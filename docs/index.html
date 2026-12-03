@@ -21,7 +21,8 @@
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         .section-title { font-size: 14px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
         
-        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; }
+        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; cursor: pointer; transition: transform 0.1s; }
+        .card:active { transform: scale(0.98); }
         .card-thumb { width: 70px; height: 70px; border-radius: 12px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
         .card-body { flex: 1; }
         .card-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #1e293b; }
@@ -38,7 +39,6 @@
         .nav-item.active { color: #0f766e; }
         .nav-icon { font-size: 22px; margin-bottom: 2px; }
 
-        /* PERBAIKAN: Sembunyikan semua halaman kecuali beranda di awal */
         .page-content { display: none; } 
         #page-beranda { display: block; }
 
@@ -57,14 +57,34 @@
         .menu-item-btn span { font-size: 18px; }
 
         .btn-primary-action { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(15, 118, 110, 0.2); margin-bottom: 10px; }
-        .btn-primary-action:active { background: #115e59; }
         .btn-outline-action { display: block; width: 100%; background: white; color: #0f766e; border: 2px solid #0f766e; text-align: center; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; }
-        .btn-outline-action:active { background: #f0fdfa; }
+
+        /* --- CSS HALAMAN DETAIL KEDAI --- */
+        .detail-header { background: white; padding: 15px 20px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 15; }
+        .btn-back { background: #f3f4f6; border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; color: #1e293b; text-decoration: none;}
+        .detail-header h2 { margin: 0; font-size: 18px; color: #1e293b; }
+
+        .detail-hero { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
+        .detail-hero .thumb { width: 80px; height: 80px; border-radius: 20px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px; }
+        .detail-hero h1 { margin: 0 0 5px 0; font-size: 22px; color: #1e293b; }
+        .detail-hero .meta { color: #6b7280; font-size: 14px; margin-bottom: 15px; line-height: 1.5; }
+        .detail-hero .wa-btn { display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: #25d366; color: white; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 16px; }
+
+        .detail-menu-section { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .detail-menu-section h3 { margin: 0 0 15px 0; font-size: 16px; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
+        .detail-menu-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #f3f4f6; }
+        .detail-menu-item:last-child { border-bottom: none; }
+        .detail-menu-name { font-weight: 600; color: #1e293b; }
+        .detail-menu-price { font-weight: bold; color: #0f766e; }
+        
+        /* Sembunyikan header & bottom nav saat di halaman detail */
+        body.detail-mode header, body.detail-mode .bottom-nav { display: none !important; }
     </style>
 </head>
 <body>
 
-    <header>
+    <!-- HEADER UTAMA (Hanya muncul di Beranda) -->
+    <header id="main-header">
         <div class="brand-row">
             <span style="font-size: 28px;">🧊</span>
             <div>
@@ -80,24 +100,22 @@
 
     <!-- HALAMAN: BERANDA -->
     <div id="page-beranda" class="container page-content">
-        <div class="section-title">
-            📍 Lapak Terdekat dari Lokasi Anda
-        </div>
+        <div class="section-title">📍 Lapak Terdekat dari Lokasi Anda</div>
         <div id="daftar-kedai">
             <div class="loading">Mendeteksi lokasi Anda...</div>
         </div>
     </div>
 
-    <!-- HALAMAN: TRANSAKSI -->
+    <!-- HALAMAN: TRANSAKSI (Sementara) -->
     <div id="page-transaksi" class="container page-content">
         <div class="temp-page">
             <div style="font-size: 50px; margin-bottom: 15px;">🧾</div>
             <h2>Riwayat Transaksi</h2>
-            <p>Belum ada transaksi. Pesanan yang Anda buat (Pre-Order) akan muncul di sini.</p>
+            <p>Belum ada transaksi. Pesanan yang Anda buat akan muncul di sini.</p>
         </div>
     </div>
 
-    <!-- HALAMAN: FAVORIT -->
+    <!-- HALAMAN: FAVORIT (Sementara) -->
     <div id="page-favorit" class="container page-content">
         <div class="temp-page">
             <div style="font-size: 50px; margin-bottom: 15px;">❤️</div>
@@ -113,12 +131,10 @@
             <h2>Halo, Kak!</h2>
             <p>Mau cari es teh atau punya lapak?</p>
         </div>
-
         <div style="margin-bottom: 25px;">
             <a href="owner.html" class="btn-primary-action">🏪 Masuk Dasbor Owner</a>
             <a href="owner.html" class="btn-outline-action">+ Daftarkan Lapak Baru</a>
         </div>
-
         <div class="menu-list">
             <a href="#" class="menu-item-btn"><div>💬 Bantuan & Laporan</div><span>›</span></a>
             <a href="#" class="menu-item-btn"><div>📜 Syarat & Ketentuan</div><span>›</span></a>
@@ -127,8 +143,34 @@
         </div>
     </div>
 
+    <!-- HALAMAN: DETAIL KEDAI (Tersembunyi, muncul saat kartu diklik) -->
+    <div id="page-detail" class="page-content">
+        <div class="detail-header">
+            <a href="#" class="btn-back" onclick="tutupDetail()">←</a>
+            <h2>Detail Lapak</h2>
+        </div>
+        <div class="container">
+            <div class="detail-hero">
+                <div class="thumb">🥤</div>
+                <h1 id="detail-nama">Nama Kedai</h1>
+                <div class="meta">
+                    <div id="detail-alamat">Alamat</div>
+                    <div id="detail-jarak" style="margin-top: 5px; font-weight: bold; color: #0369a1;">📍 Jarak</div>
+                </div>
+                <a href="#" id="detail-wa" class="wa-btn" target="_blank">💬 Pesan via WhatsApp</a>
+            </div>
+
+            <div class="detail-menu-section">
+                <h3>📋 Daftar Menu</h3>
+                <div id="detail-daftar-menu">
+                    <div class="loading">Memuat menu...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- BOTTOM NAVIGATION -->
-    <div class="bottom-nav">
+    <div class="bottom-nav" id="main-nav">
         <a href="#" class="nav-item active" onclick="gantiMenu('beranda', this)">
             <span class="nav-icon">🏠</span> Beranda
         </a>
@@ -145,9 +187,8 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
-        // KONFIGURASI FIREBASE BOS SUDAH DITANAMKAN DI SINI
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
             authDomain: "estehdekat.firebaseapp.com",
@@ -159,16 +200,14 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+        let daftarKedaiGlobal = []; // Simpan data untuk keperluan detail
 
+        // --- FUNGSI NAVIGASI MENU BAWAH ---
         window.gantiMenu = function(menu, element) {
-            // Sembunyikan semua halaman
             const pages = document.querySelectorAll('.page-content');
             pages.forEach(page => page.style.display = 'none');
-
-            // Tampilkan halaman yang dipilih
             document.getElementById('page-' + menu).style.display = 'block';
-
-            // Atur warna menu aktif
+            
             const navItems = document.querySelectorAll('.nav-item');
             navItems.forEach(item => item.classList.remove('active'));
             element.classList.add('active');
@@ -176,6 +215,7 @@
             window.scrollTo(0, 0);
         };
 
+        // --- FUNGSI HAVERSINE ---
         function hitungJarak(lat1, lon1, lat2, lon2) {
             const R = 6371;
             const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -188,7 +228,7 @@
         function renderKedai(listKedai) {
             const container = document.getElementById('daftar-kedai');
             if (listKedai.length === 0) {
-                container.innerHTML = '<div class="loading">Belum ada lapak yang terdaftar di sekitar Anda.</div>';
+                container.innerHTML = '<div class="loading">Belum ada lapak yang terdaftar.</div>';
                 return;
             }
 
@@ -207,13 +247,17 @@
                     }
                 }
 
+                // Kartu bisa diklik (onclick bukaDetail)
                 html += `
-                    <div class="card">
+                    <div class="card" onclick="bukaDetail('${data.id}')">
                         <div class="card-thumb">🥤</div>
                         <div class="card-body">
                             <div class="card-name">${data.nama}</div>
-                            <div class="card-meta">${jarakTeks}<span>🗺️ ${data.alamat}</span></div>
-                            ${waNumber ? `<a href="${waLink}" target="_blank" class="btn-wa">💬 Pesan via WA</a>` : ''}
+                            <div class="card-meta">
+                                ${jarakTeks}
+                                <span>🗺️ ${data.alamat}</span>
+                            </div>
+                            <div style="font-size: 13px; color: #0f766e; font-weight: bold;">Lihat Menu & Detail ›</div>
                         </div>
                     </div>
                 `;
@@ -226,7 +270,11 @@
             let daftarKedai = [];
             try {
                 const querySnapshot = await getDocs(collection(db, "kedai"));
-                querySnapshot.forEach((doc) => { daftarKedai.push(doc.data()); });
+                querySnapshot.forEach((doc) => { 
+                    let data = doc.data();
+                    data.id = doc.id; // Simpan ID dokumen untuk buka detail
+                    daftarKedai.push(data); 
+                });
             } catch (error) {
                 container.innerHTML = `<div class="error-box">Gagal memuat data.</div>`;
                 return;
@@ -245,6 +293,8 @@
                             } else { kedai.jarak = 99999; }
                         });
                         daftarKedai.sort((a, b) => a.jarak - b.jarak);
+                        
+                        daftarKedaiGlobal = daftarKedai; // Simpan ke variabel global
                         renderKedai(daftarKedai);
                     },
                     (error) => {
@@ -256,6 +306,79 @@
                 renderKedai(daftarKedai);
             }
         }
+
+        // --- FUNGSI BUKA HALAMAN DETAIL ---
+        window.bukaDetail = async function(idKedai) {
+            // Cari data kedai dari memori
+            const kedai = daftarKedaiGlobal.find(k => k.id === idKedai);
+            if (!kedai) return;
+
+            // Sembunyikan halaman lain, tampilkan halaman detail
+            document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
+            document.getElementById('page-detail').style.display = 'block';
+            
+            // Tambahkan class khusus ke body agar Header & Bottom Nav hilang
+            document.body.classList.add('detail-mode');
+
+            // Isi Data Hero
+            document.getElementById('detail-nama').textContent = kedai.nama;
+            document.getElementById('detail-alamat').textContent = `🗺️ ${kedai.alamat}`;
+            
+            let jarakTeks = "";
+            if (kedai.jarak !== undefined) {
+                if (kedai.jarak < 1) {
+                    jarakTeks = `📍 ${Math.round(kedai.jarak * 1000)} meter dari lokasi Anda`;
+                } else {
+                    jarakTeks = `📍 ${kedai.jarak.toFixed(1)} km dari lokasi Anda`;
+                }
+            }
+            document.getElementById('detail-jarak').textContent = jarakTeks;
+
+            // Tombol WA
+            let waNumber = kedai.nomorWA || "";
+            if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
+            document.getElementById('detail-wa').href = waNumber ? `https://wa.me/${waNumber}` : '#';
+
+            // Muat Menu dari sub-koleksi
+            const menuContainer = document.getElementById('detail-daftar-menu');
+            menuContainer.innerHTML = '<div class="loading">Memuat menu...</div>';
+
+            try {
+                const menuSnapshot = await getDocs(collection(db, "kedai", idKedai, "produk"));
+                if (menuSnapshot.empty) {
+                    menuContainer.innerHTML = '<div style="text-align:center; color:#6b7280; padding: 20px 0;">Lapak ini belum menambahkan menu.</div>';
+                    return;
+                }
+
+                let menuHtml = '';
+                menuSnapshot.forEach((doc) => {
+                    const menu = doc.data();
+                    menuHtml += `
+                        <div class="detail-menu-item">
+                            <div class="detail-menu-name">${menu.nama}</div>
+                            <div class="detail-menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
+                        </div>
+                    `;
+                });
+                menuContainer.innerHTML = menuHtml;
+
+            } catch (error) {
+                console.error(error);
+                menuContainer.innerHTML = '<div class="error-box">Gagal memuat menu.</div>';
+            }
+        };
+
+        // --- FUNGSI TUTUP DETAIL (KEMBALI KE BERANDA) ---
+        window.tutupDetail = function() {
+            document.getElementById('page-detail').style.display = 'none';
+            document.getElementById('page-beranda').style.display = 'block';
+            document.body.classList.remove('detail-mode'); // Munculkan lagi Header & Bottom Nav
+            
+            // Reset menu aktif di bottom nav ke Beranda
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            navItems[0].classList.add('active');
+        };
 
         muatDataDanLokasi();
     </script>
