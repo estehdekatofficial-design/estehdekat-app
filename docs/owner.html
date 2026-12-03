@@ -15,16 +15,13 @@
 
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         
-        /* Navigasi Halaman Dasbor */
         .page-view { display: none; }
         .page-view.active { display: block; }
 
-        /* Header Halaman Dalam */
         .page-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
         .btn-back { background: white; border: 1px solid #d1d5db; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; text-decoration: none; color: #1e293b; }
         .page-header h2 { margin: 0; font-size: 20px; color: #1e293b; }
 
-        /* Status Toggle */
         .status-card { background: white; border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
         .status-info h2 { font-size: 18px; margin: 0 0 5px 0; color: #1e293b; }
         .status-info p { font-size: 13px; margin: 0; color: #6b7280; }
@@ -35,11 +32,11 @@
         input:checked + .slider { background-color: #16a34a; }
         input:checked + .slider:before { transform: translateX(26px); }
 
-        /* Statistik & Menu Dasbor */
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
         .stat-box { background: white; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         .stat-box h3 { font-size: 28px; margin: 0; color: #0f766e; font-weight: 800; }
         .stat-box p { font-size: 13px; margin: 5px 0 0 0; color: #6b7280; font-weight: 600; }
+        
         .menu-section { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;}
         .menu-section h2 { font-size: 16px; margin: 0 0 15px 0; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
         .menu-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #f3f4f6; cursor: pointer; text-decoration: none; color: #1e293b; }
@@ -48,12 +45,14 @@
         .menu-icon { font-size: 20px; }
         .menu-item-right { color: #9ca3af; }
 
-        /* Daftar Produk (Kelola Menu) */
-        .product-card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+        /* Daftar Produk */
+        .product-card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #0f766e; }
         .product-info h4 { margin: 0 0 4px 0; font-size: 16px; color: #1e293b; }
-        .product-info p { margin: 0; font-size: 14px; font-weight: bold; color: #0f766e; }
+        .product-info p { margin: 0; font-size: 15px; font-weight: bold; color: #0f766e; }
+        .btn-hapus { background: #fee2e2; color: #dc2626; border: none; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        
         .btn-add-menu { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; border: none; cursor: pointer; }
-        .empty-state { text-align: center; color: #9ca3af; padding: 30px 10px; font-style: italic; }
+        .empty-state { text-align: center; color: #9ca3af; padding: 30px 10px; font-style: italic; background: white; border-radius: 12px; }
 
         /* Modal & Form */
         .modal { display: none; position: fixed; z-index: 50; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
@@ -62,6 +61,7 @@
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #4b5563;}
         .form-group input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; }
+        .form-group input:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15,118,110,0.1); }
         .btn-save { background: #0f766e; color: white; border: none; padding: 14px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
         .btn-close { background: #e5e7eb; color: #1e293b; border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
 
@@ -210,7 +210,11 @@
             <h2>Tambah Menu Baru</h2>
             <div id="modal-menu-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
             <div class="form-group"><label>Nama Menu</label><input type="text" id="menu-nama" placeholder="Cth: Es Teh Jumbo Original"></div>
-            <div class="form-group"><label>Harga (Angka saja)</label><input type="number" id="menu-harga" placeholder="Cth: 8000"></div>
+            <div class="form-group">
+                <label>Harga (Rp)</label>
+                <!-- Input ini akan diformat otomatis -->
+                <input type="text" id="menu-harga" placeholder="Cth: 8.000" oninput="formatRupiah(this)">
+            </div>
             <button class="btn-save" onclick="simpanMenu()">Simpan Menu</button>
             <button class="btn-close" onclick="tutupModalMenu()">Batal</button>
         </div>
@@ -237,6 +241,24 @@
 
         let currentUserUid = null;
         let dataKedaiSekarang = {};
+
+        // --- FUNGSI FORMAT RUPIAH SAAT MENGETIK ---
+        window.formatRupiah = function(input) {
+            // Hapus semua karakter selain angka
+            let angka = input.value.replace(/[^,\d]/g, '').toString();
+            // Format dengan titik setiap 3 angka
+            let split = angka.split(',');
+            let sisa = split[0].length % 3;
+            let rupiah = split[0].substr(0, sisa);
+            let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+            if (ribuan) {
+                let separator = sisa ? '.' : '';
+                rupiah += separator + ribuan.join('.');
+            }
+            rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
+            input.value = rupiah;
+        };
 
         // --- FUNGSI NAVIGASI LOGIN ---
         window.tampilkanLogin = function() {
@@ -358,18 +380,21 @@
         
         window.simpanMenu = async function() {
             const nama = document.getElementById('menu-nama').value;
-            const harga = document.getElementById('menu-harga').value;
+            const hargaFormatted = document.getElementById('menu-harga').value;
             const statusDiv = document.getElementById('modal-menu-status');
 
-            if(!nama || !harga) {
+            if(!nama || !hargaFormatted) {
                 statusDiv.textContent = "Nama dan Harga wajib diisi!";
                 statusDiv.className = "status error"; return;
             }
+
+            // Kembalikan ke angka asli (hilangkan titik) sebelum disimpan
+            const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
+
             try {
-                // Simpan ke sub-koleksi produk di dalam dokumen kedai
                 await addDoc(collection(db, "kedai", currentUserUid, "produk"), {
                     nama: nama,
-                    harga: parseInt(harga),
+                    harga: hargaAsli,
                     createdAt: new Date()
                 });
                 statusDiv.textContent = "Menu berhasil ditambahkan!";
@@ -405,7 +430,7 @@
                                 <h4>${data.nama}</h4>
                                 <p>Rp ${data.harga.toLocaleString('id-ID')}</p>
                             </div>
-                            <button onclick="hapusMenu('${doc.id}')" style="background:none; border:none; font-size:18px; cursor:pointer;">🗑️</button>
+                            <button class="btn-hapus" onclick="hapusMenu('${doc.id}')">Hapus</button>
                         </div>
                     `;
                 });
