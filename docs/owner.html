@@ -15,11 +15,19 @@
 
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         
+        /* Navigasi Halaman Dasbor */
+        .page-view { display: none; }
+        .page-view.active { display: block; }
+
+        /* Header Halaman Dalam */
+        .page-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .btn-back { background: white; border: 1px solid #d1d5db; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; text-decoration: none; color: #1e293b; }
+        .page-header h2 { margin: 0; font-size: 20px; color: #1e293b; }
+
         /* Status Toggle */
         .status-card { background: white; border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
         .status-info h2 { font-size: 18px; margin: 0 0 5px 0; color: #1e293b; }
         .status-info p { font-size: 13px; margin: 0; color: #6b7280; }
-        
         .toggle-switch { position: relative; display: inline-block; width: 60px; height: 34px; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; }
         .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
@@ -27,23 +35,27 @@
         input:checked + .slider { background-color: #16a34a; }
         input:checked + .slider:before { transform: translateX(26px); }
 
-        /* Statistik */
+        /* Statistik & Menu Dasbor */
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
         .stat-box { background: white; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         .stat-box h3 { font-size: 28px; margin: 0; color: #0f766e; font-weight: 800; }
         .stat-box p { font-size: 13px; margin: 5px 0 0 0; color: #6b7280; font-weight: 600; }
-
-        /* Menu Pengaturan */
         .menu-section { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;}
         .menu-section h2 { font-size: 16px; margin: 0 0 15px 0; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
-        
         .menu-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #f3f4f6; cursor: pointer; text-decoration: none; color: #1e293b; }
         .menu-item:last-child { border-bottom: none; padding-bottom: 0; }
         .menu-item-left { display: flex; align-items: center; gap: 12px; font-weight: 600; }
         .menu-icon { font-size: 20px; }
         .menu-item-right { color: #9ca3af; }
 
-        /* Form Modal (Tersembunyi) */
+        /* Daftar Produk (Kelola Menu) */
+        .product-card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .product-info h4 { margin: 0 0 4px 0; font-size: 16px; color: #1e293b; }
+        .product-info p { margin: 0; font-size: 14px; font-weight: bold; color: #0f766e; }
+        .btn-add-menu { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; border: none; cursor: pointer; }
+        .empty-state { text-align: center; color: #9ca3af; padding: 30px 10px; font-style: italic; }
+
+        /* Modal & Form */
         .modal { display: none; position: fixed; z-index: 50; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
         .modal-content { background-color: white; margin: 10% auto; padding: 20px; border-radius: 14px; width: 90%; max-width: 500px; }
         .modal-content h2 { margin-top: 0; font-size: 18px; }
@@ -53,7 +65,7 @@
         .btn-save { background: #0f766e; color: white; border: none; padding: 14px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
         .btn-close { background: #e5e7eb; color: #1e293b; border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
 
-        /* Tampilan Login (Sama seperti sebelumnya) */
+        /* Login Styles */
         .login-container { width: 100%; max-width: 480px; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 40px auto; }
         .login-container h1 { color: #0f766e; text-align: center; font-size: 26px; margin-bottom: 8px; }
         .login-container h2 { font-size: 20px; text-align: center; color: #1e293b; margin-top: 0; margin-bottom: 20px; }
@@ -124,58 +136,58 @@
         </header>
 
         <div class="container">
-            <!-- Status Buka/Tutup -->
-            <div class="status-card">
-                <div class="status-info">
-                    <h2 id="label-status">Status Kedai</h2>
-                    <p id="desc-status">Sedang Tutup</p>
+            
+            <!-- HALAMAN 1: RINGKASAN DASBOR -->
+            <div id="view-utama" class="page-view active">
+                <div class="status-card">
+                    <div class="status-info">
+                        <h2 id="label-status">Status Kedai</h2>
+                        <p id="desc-status">Sedang Tutup</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggle-buka" onchange="ubahStatus()">
+                        <span class="slider"></span>
+                    </label>
                 </div>
-                <label class="toggle-switch">
-                    <input type="checkbox" id="toggle-buka" onchange="ubahStatus()">
-                    <span class="slider"></span>
-                </label>
+
+                <div class="stats-grid">
+                    <div class="stat-box"><h3>0</h3><p>Dilihat Minggu Ini</p></div>
+                    <div class="stat-box"><h3>0</h3><p>Klik WhatsApp</p></div>
+                </div>
+
+                <div class="menu-section">
+                    <h2>Pengaturan Lapak</h2>
+                    <a href="#" class="menu-item" onclick="bukaModalProfil()">
+                        <div class="menu-item-left"><span class="menu-icon">🏪</span> Edit Profil Kedai</div>
+                        <div class="menu-item-right">›</div>
+                    </a>
+                    <a href="#" class="menu-item" onclick="bukaHalamanMenu()">
+                        <div class="menu-item-left"><span class="menu-icon">📋</span> Kelola Menu & Harga</div>
+                        <div class="menu-item-right">›</div>
+                    </a>
+                    <a href="#" class="menu-item" onclick="alert('Fitur premium akan segera hadir')">
+                        <div class="menu-item-left"><span class="menu-icon">⭐</span> Upgrade Premium</div>
+                        <div class="menu-item-right">›</div>
+                    </a>
+                </div>
+
+                <a href="index.html" style="display: block; text-align: center; color: #0f766e; text-decoration: none; font-weight: bold; margin-top: 30px;">← Kembali ke Halaman Konsumen</a>
             </div>
 
-            <!-- Statistik -->
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <h3>0</h3>
-                    <p>Dilihat Minggu Ini</p>
+            <!-- HALAMAN 2: KELOLA MENU -->
+            <div id="view-menu" class="page-view">
+                <div class="page-header">
+                    <a href="#" class="btn-back" onclick="kembaliKeDasbor()">←</a>
+                    <h2>Kelola Menu</h2>
                 </div>
-                <div class="stat-box">
-                    <h3>0</h3>
-                    <p>Klik WhatsApp</p>
+
+                <button class="btn-add-menu" onclick="bukaModalMenu()">+ Tambah Menu Baru</button>
+
+                <div id="daftar-menu-container">
+                    <div class="empty-state">Belum ada menu. Silakan tambah menu.</div>
                 </div>
             </div>
 
-            <!-- Menu Pengaturan -->
-            <div class="menu-section">
-                <h2>Pengaturan Lapak</h2>
-                
-                <a href="#" class="menu-item" onclick="bukaModalProfil()">
-                    <div class="menu-item-left">
-                        <span class="menu-icon">🏪</span> Edit Profil Kedai
-                    </div>
-                    <div class="menu-item-right">›</div>
-                </a>
-                
-                <a href="#" class="menu-item" onclick="alert('Fitur menu akan segera hadir')">
-                    <div class="menu-item-left">
-                        <span class="menu-icon">📋</span> Kelola Menu & Harga
-                    </div>
-                    <div class="menu-item-right">›</div>
-                </a>
-
-                <a href="#" class="menu-item" onclick="alert('Fitur premium akan segera hadir')">
-                    <div class="menu-item-left">
-                        <span class="menu-icon">⭐</span> Upgrade Premium
-                    </div>
-                    <div class="menu-item-right">›</div>
-                </a>
-            </div>
-
-            <!-- Tombol Kembali ke Konsumen -->
-            <a href="index.html" style="display: block; text-align: center; color: #0f766e; text-decoration: none; font-weight: bold; margin-top: 30px;">← Kembali ke Halaman Konsumen</a>
         </div>
     </div>
 
@@ -184,30 +196,31 @@
         <div class="modal-content">
             <h2>Edit Profil Kedai</h2>
             <div id="modal-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
-            
-            <div class="form-group">
-                <label>Nama Kedai</label>
-                <input type="text" id="edit-nama">
-            </div>
-            <div class="form-group">
-                <label>Alamat Lengkap</label>
-                <input type="text" id="edit-alamat">
-            </div>
-            <div class="form-group">
-                <label>Nomor WhatsApp</label>
-                <input type="tel" id="edit-wa">
-            </div>
-            
+            <div class="form-group"><label>Nama Kedai</label><input type="text" id="edit-nama"></div>
+            <div class="form-group"><label>Alamat Lengkap</label><input type="text" id="edit-alamat"></div>
+            <div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="edit-wa"></div>
             <button class="btn-save" onclick="simpanProfil()">Simpan Perubahan</button>
             <button class="btn-close" onclick="tutupModalProfil()">Batal</button>
         </div>
     </div>
 
-    <!-- SDK FIREBASE (SUDAH DITANAMKAN) -->
+    <!-- MODAL TAMBAH MENU -->
+    <div id="modal-menu" class="modal">
+        <div class="modal-content">
+            <h2>Tambah Menu Baru</h2>
+            <div id="modal-menu-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
+            <div class="form-group"><label>Nama Menu</label><input type="text" id="menu-nama" placeholder="Cth: Es Teh Jumbo Original"></div>
+            <div class="form-group"><label>Harga (Angka saja)</label><input type="number" id="menu-harga" placeholder="Cth: 8000"></div>
+            <button class="btn-save" onclick="simpanMenu()">Simpan Menu</button>
+            <button class="btn-close" onclick="tutupModalMenu()">Batal</button>
+        </div>
+    </div>
+
+    <!-- SDK FIREBASE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -223,7 +236,7 @@
         const db = getFirestore(app);
 
         let currentUserUid = null;
-        let dataKedaiSekarang = {}; // Menyimpan data sementara di memori
+        let dataKedaiSekarang = {};
 
         // --- FUNGSI NAVIGASI LOGIN ---
         window.tampilkanLogin = function() {
@@ -283,18 +296,28 @@
 
         window.logout = async function() { await signOut(auth); };
 
-        // --- FUNGSI DASBOR ---
+        // --- FUNGSI NAVIGASI DASBOR ---
+        window.bukaHalamanMenu = function() {
+            document.getElementById('view-utama').classList.remove('active');
+            document.getElementById('view-menu').classList.add('active');
+            muatDaftarMenu();
+        };
+
+        window.kembaliKeDasbor = function() {
+            document.getElementById('view-menu').classList.remove('active');
+            document.getElementById('view-utama').classList.add('active');
+        };
+
+        // --- FUNGSI UPDATE STATUS BUKA/TUTUP ---
         window.ubahStatus = async function() {
             const isOpen = document.getElementById('toggle-buka').checked;
             const desc = document.getElementById('desc-status');
-            
             desc.textContent = isOpen ? "Sedang Buka" : "Sedang Tutup";
             desc.style.color = isOpen ? "#16a34a" : "#6b7280";
 
             if(currentUserUid) {
-                try {
-                    await updateDoc(doc(db, "kedai", currentUserUid), { isOpen: isOpen });
-                } catch(e) { console.log("Gagal update status", e); }
+                try { await updateDoc(doc(db, "kedai", currentUserUid), { isOpen: isOpen }); } 
+                catch(e) { console.log("Gagal update status", e); }
             }
         };
 
@@ -305,11 +328,7 @@
             document.getElementById('edit-wa').value = dataKedaiSekarang.nomorWA || '';
             document.getElementById('modal-profil').style.display = 'block';
         };
-
-        window.tutupModalProfil = function() {
-            document.getElementById('modal-profil').style.display = 'none';
-        };
-
+        window.tutupModalProfil = function() { document.getElementById('modal-profil').style.display = 'none'; };
         window.simpanProfil = async function() {
             const nama = document.getElementById('edit-nama').value;
             const alamat = document.getElementById('edit-alamat').value;
@@ -318,27 +337,91 @@
 
             if(!nama || !alamat) {
                 statusDiv.textContent = "Nama dan Alamat wajib diisi!";
-                statusDiv.className = "status error";
-                return;
+                statusDiv.className = "status error"; return;
             }
+            try {
+                await updateDoc(doc(db, "kedai", currentUserUid), { nama: nama, alamat: alamat, nomorWA: wa });
+                statusDiv.textContent = "Berhasil disimpan!"; statusDiv.className = "status success";
+                document.getElementById('header-nama-kedai').textContent = nama;
+                dataKedaiSekarang.nama = nama; dataKedaiSekarang.alamat = alamat; dataKedaiSekarang.nomorWA = wa;
+                setTimeout(() => { tutupModalProfil(); statusDiv.textContent=""; }, 1500);
+            } catch(e) { statusDiv.textContent = "Gagal menyimpan data."; statusDiv.className = "status error"; }
+        };
+
+        // --- MODAL MENU (TAMBAH PRODUK) ---
+        window.bukaModalMenu = function() {
+            document.getElementById('menu-nama').value = '';
+            document.getElementById('menu-harga').value = '';
+            document.getElementById('modal-menu').style.display = 'block';
+        };
+        window.tutupModalMenu = function() { document.getElementById('modal-menu').style.display = 'none'; };
+        
+        window.simpanMenu = async function() {
+            const nama = document.getElementById('menu-nama').value;
+            const harga = document.getElementById('menu-harga').value;
+            const statusDiv = document.getElementById('modal-menu-status');
+
+            if(!nama || !harga) {
+                statusDiv.textContent = "Nama dan Harga wajib diisi!";
+                statusDiv.className = "status error"; return;
+            }
+            try {
+                // Simpan ke sub-koleksi produk di dalam dokumen kedai
+                await addDoc(collection(db, "kedai", currentUserUid, "produk"), {
+                    nama: nama,
+                    harga: parseInt(harga),
+                    createdAt: new Date()
+                });
+                statusDiv.textContent = "Menu berhasil ditambahkan!";
+                statusDiv.className = "status success";
+                document.getElementById('menu-nama').value = '';
+                document.getElementById('menu-harga').value = '';
+                setTimeout(() => { tutupModalMenu(); statusDiv.textContent=""; muatDaftarMenu(); }, 1500);
+            } catch(e) {
+                statusDiv.textContent = "Gagal menyimpan menu.";
+                statusDiv.className = "status error";
+                console.error(e);
+            }
+        };
+
+        // --- FUNGSI MENAMPILKAN DAFTAR MENU ---
+        async function muatDaftarMenu() {
+            const container = document.getElementById('daftar-menu-container');
+            container.innerHTML = '<div class="empty-state">Memuat menu...</div>';
 
             try {
-                await updateDoc(doc(db, "kedai", currentUserUid), {
-                    nama: nama, alamat: alamat, nomorWA: wa
-                });
-                statusDiv.textContent = "Berhasil disimpan!";
-                statusDiv.className = "status success";
-                
-                // Update Header
-                document.getElementById('header-nama-kedai').textContent = nama;
-                dataKedaiSekarang.nama = nama;
-                dataKedaiSekarang.alamat = alamat;
-                dataKedaiSekarang.nomorWA = wa;
+                const querySnapshot = await getDocs(collection(db, "kedai", currentUserUid, "produk"));
+                if (querySnapshot.empty) {
+                    container.innerHTML = '<div class="empty-state">Belum ada menu. Silakan tambah menu.</div>';
+                    return;
+                }
 
-                setTimeout(() => { tutupModalProfil(); statusDiv.textContent=""; }, 1500);
-            } catch(e) {
-                statusDiv.textContent = "Gagal menyimpan data.";
-                statusDiv.className = "status error";
+                let html = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    html += `
+                        <div class="product-card">
+                            <div class="product-info">
+                                <h4>${data.nama}</h4>
+                                <p>Rp ${data.harga.toLocaleString('id-ID')}</p>
+                            </div>
+                            <button onclick="hapusMenu('${doc.id}')" style="background:none; border:none; font-size:18px; cursor:pointer;">🗑️</button>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            } catch (error) {
+                container.innerHTML = '<div class="empty-state">Gagal memuat menu.</div>';
+            }
+        }
+
+        // --- HAPUS MENU ---
+        window.hapusMenu = async function(id) {
+            if(confirm("Hapus menu ini?")) {
+                try {
+                    await deleteDoc(doc(db, "kedai", currentUserUid, "produk", id));
+                    muatDaftarMenu();
+                } catch(e) { alert("Gagal menghapus menu."); }
             }
         };
 
@@ -350,39 +433,31 @@
                 document.getElementById('dashboard-view').classList.remove('hidden');
                 document.getElementById('header-email').textContent = user.email;
 
-                // Ambil data kedai
                 try {
                     const docRef = doc(db, "kedai", user.uid);
                     const docSnap = await getDoc(docRef);
-                    
                     if (docSnap.exists()) {
                         dataKedaiSekarang = docSnap.data();
                         document.getElementById('header-nama-kedai').textContent = dataKedaiSekarang.nama || 'Nama Kedai';
                         
-                        // Set toggle status
                         const toggle = document.getElementById('toggle-buka');
                         const desc = document.getElementById('desc-status');
                         toggle.checked = dataKedaiSekarang.isOpen || false;
                         desc.textContent = toggle.checked ? "Sedang Buka" : "Sedang Tutup";
                         desc.style.color = toggle.checked ? "#16a34a" : "#6b7280";
-
                     } else {
-                        // Jika user baru login tapi belum punya data kedai
                         document.getElementById('header-nama-kedai').textContent = "Lengkapi Profil";
-                        alert("Silakan lengkapi profil kedai Anda terlebih dahulu.");
                         bukaModalProfil();
                     }
-                } catch (error) {
-                    console.error("Error ambil data:", error);
-                }
+                } catch (error) { console.error("Error ambil data:", error); }
 
             } else {
                 currentUserUid = null;
-                dataKedaiSekarang = {};
                 document.getElementById('login-view').classList.remove('hidden');
                 document.getElementById('dashboard-view').classList.add('hidden');
                 document.getElementById('login-email').value = '';
                 document.getElementById('login-password').value = '';
+                kembaliKeDasbor(); // Reset halaman ke tampilan utama
             }
         });
     </script>
