@@ -5,41 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EsTehDekat - Area Owner</title>
     <style>
-        /* Ukuran dasar font dinaikkan */
-        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; color: #1a1a1a; font-size: 16px; }
+        /* --- CSS DASAR & RESPONSIF --- */
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; color: #1a1a1a; font-size: 16px; display: flex; justify-content: center; }
         
-        /* Container dibuat lebih lega */
-        .container { max-width: 420px; margin: 0 auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .container { width: 100%; max-width: 480px; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         
+        /* Media Query untuk Tablet/Desktop */
+        @media (min-width: 768px) {
+            .container { max-width: 600px; padding: 32px; }
+            .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        }
+
         h1 { color: #0f766e; text-align: center; font-size: 26px; margin-bottom: 8px; }
         h2 { font-size: 20px; text-align: center; color: #1e293b; margin-top: 0; margin-bottom: 20px; }
+        h3 { font-size: 18px; color: #1e293b; margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid #f3f4f6; padding-bottom: 8px; }
         
         .form-group { margin-bottom: 18px; }
         label { display: block; font-size: 15px; font-weight: 600; color: #4b5563; margin-bottom: 8px; }
         
-        /* Input dibuat lebih besar dan font 16px agar tidak auto-zoom di iPhone */
-        input { width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
-        input:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1); }
+        input, textarea { width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; font-family: inherit; }
+        input:focus, textarea:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1); }
         
-        /* Tombol lebih tinggi dan teks lebih besar */
         button { width: 100%; padding: 15px; background: #0f766e; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; margin-bottom: 12px; transition: background 0.2s; }
         button:hover { background: #115e59; }
         
         .btn-secondary { background: #f3f4f6; color: #1e293b; border: 1px solid #d1d5db; }
         .btn-secondary:hover { background: #e5e7eb; }
-        .btn-logout { background: #dc2626; margin-top: 20px; font-size: 16px; }
+        .btn-logout { background: #dc2626; margin-top: 10px; }
         .btn-logout:hover { background: #b91c1c; }
-        
+        .btn-location { background: #3b82f6; margin-bottom: 18px; }
+        .btn-location:hover { background: #2563eb; }
+
         .hidden { display: none; }
         .status { text-align: center; font-size: 15px; margin-top: 12px; font-weight: bold; }
         .error { color: #dc2626; }
         .success { color: #16a34a; }
         
         .text-link { text-align: center; font-size: 15px; margin-top: 18px; color: #0f766e; cursor: pointer; text-decoration: underline; font-weight: 500; }
-        
         .role-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 8px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; margin-bottom: 15px; }
         
-        p { line-height: 1.5; }
+        .card-box { background: #f9fafb; border: 1px solid #e5e7eb; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .coords-info { font-size: 12px; color: #6b7280; margin-top: 5px; font-style: italic; }
     </style>
 </head>
 <body>
@@ -47,7 +54,7 @@
 <div class="container">
     <h1>🧊 EsTehDekat</h1>
 
-    <!-- BAGIAN LOGIN -->
+    <!-- 1. BAGIAN LOGIN -->
     <div id="login-section">
         <h2>Login Owner</h2>
         <div class="form-group">
@@ -60,12 +67,11 @@
         </div>
         <button onclick="login()">Masuk</button>
         <div id="login-status" class="status"></div>
-        
         <div class="text-link" onclick="tampilkanLupaPassword()">Lupa Password?</div>
         <div class="text-link" onclick="tampilkanRegistrasi()">Belum punya akun? Daftar di sini</div>
     </div>
 
-    <!-- BAGIAN REGISTRASI -->
+    <!-- 2. BAGIAN REGISTRASI -->
     <div id="register-section" class="hidden">
         <h2>Daftar Akun Owner</h2>
         <div class="form-group">
@@ -81,7 +87,7 @@
         <button class="btn-secondary" onclick="tampilkanLogin()" style="margin-top: 15px;">Kembali ke Login</button>
     </div>
 
-    <!-- BAGIAN LUPA PASSWORD -->
+    <!-- 3. BAGIAN LUPA PASSWORD -->
     <div id="forgot-section" class="hidden">
         <h2>Reset Password</h2>
         <p style="font-size: 15px; color: #4b5563; text-align: center;">Masukkan email Anda. Kami akan mengirimkan tautan untuk membuat password baru.</p>
@@ -94,19 +100,44 @@
         <button class="btn-secondary" onclick="tampilkanLogin()" style="margin-top: 15px;">Kembali ke Login</button>
     </div>
 
-    <!-- BAGIAN DASBOR OWNER -->
+    <!-- 4. BAGIAN DASBOR OWNER (DENGAN FORM PROFIL KEDAI) -->
     <div id="dashboard-section" class="hidden">
-        <h2>Dasbor Owner</h2>
-        <div style="text-align: center;">
-            <span class="role-badge" id="user-role">Role: Owner</span>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span class="role-badge" style="margin-bottom:0;" id="user-role">Owner</span>
+            <button class="btn-logout" onclick="logout()" style="width: auto; padding: 8px 15px; margin: 0; font-size: 14px;">Logout</button>
         </div>
-        <p style="text-align: center; color: #4b5563; font-size: 16px;">Selamat datang, <br><strong id="owner-email" style="font-size: 18px;">-</strong></p>
         
-        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 20px; border-radius: 8px; margin-top: 25px;">
-            <h3 style="margin-top: 0; color: #166534; font-size: 18px;">Status Akun</h3>
-            <p style="font-size: 15px; color: #4b5563;">Akun berhasil terautentikasi. Fitur pengaturan kedai akan segera hadir di sini.</p>
+        <p style="color: #4b5563; font-size: 14px; margin-bottom: 20px;">Login sebagai: <strong id="owner-email">-</strong></p>
+        
+        <!-- Form Profil Kedai -->
+        <div class="card-box">
+            <h3>🏪 Profil Kedai Anda</h3>
+            <div id="kedai-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
+            
+            <div class="form-group">
+                <label>Nama Kedai</label>
+                <input type="text" id="nama-kedai" placeholder="Contoh: Es Teh Jumbo Pak Budi">
+            </div>
+            
+            <div class="form-group">
+                <label>Alamat Lengkap</label>
+                <textarea id="alamat-kedai" rows="3" placeholder="Contoh: Jl. Melati No. 12, Jakarta Selatan"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Nomor WhatsApp (Aktif)</label>
+                <input type="tel" id="wa-kedai" placeholder="Contoh: 081234567890">
+            </div>
+
+            <!-- Fitur Ambil Koordinat Otomatis -->
+            <button type="button" class="btn-location" onclick="ambilLokasi()">📍 Ambil Lokasi Saat Ini</button>
+            <div class="coords-info" id="info-lokasi">Koordinat belum diambil.</div>
+            <input type="hidden" id="lat-kedai">
+            <input type="hidden" id="lng-kedai">
+
+            <button onclick="simpanProfilKedai()" style="margin-top: 20px;">Simpan Profil Kedai</button>
         </div>
-        <button class="btn-logout" onclick="logout()">Keluar (Logout)</button>
+
     </div>
 </div>
 
@@ -114,6 +145,7 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
     // GANTI DENGAN KONFIGURASI FIREBASE BOS
     const firebaseConfig = {
@@ -127,6 +159,9 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUserUid = null;
 
     // --- FUNGSI NAVIGASI UI ---
     window.tampilkanLogin = function() {
@@ -148,14 +183,13 @@
         document.getElementById('forgot-section').classList.remove('hidden');
     };
 
-    // --- FUNGSI LOGIN ---
+    // --- FUNGSI AUTH ---
     window.login = async function() {
         const email = document.getElementById('login-email').value;
         const password = document.getElementById('login-password').value;
         const statusDiv = document.getElementById('login-status');
         statusDiv.textContent = "Memproses...";
         statusDiv.className = "status";
-
         try {
             await signInWithEmailAndPassword(auth, email, password);
         } catch (error) {
@@ -164,69 +198,147 @@
         }
     };
 
-    // --- FUNGSI REGISTRASI ---
     window.registrasi = async function() {
         const email = document.getElementById('reg-email').value;
         const password = document.getElementById('reg-password').value;
         const statusDiv = document.getElementById('reg-status');
-        statusDiv.textContent = "Memproses pendaftaran...";
+        statusDiv.textContent = "Memproses...";
         statusDiv.className = "status";
-
         try {
             await createUserWithEmailAndPassword(auth, email, password);
-            statusDiv.textContent = "Pendaftaran berhasil! Mengalihkan...";
-            statusDiv.classList.add('success');
         } catch (error) {
-            if(error.code === 'auth/email-already-in-use') {
-                statusDiv.textContent = "Gagal: Email sudah terdaftar.";
-            } else if(error.code === 'auth/weak-password') {
-                statusDiv.textContent = "Gagal: Password minimal 6 karakter.";
-            } else {
-                statusDiv.textContent = "Gagal: " + error.message;
-            }
+            statusDiv.textContent = "Gagal: " + error.message;
             statusDiv.classList.add('error');
         }
     };
 
-    // --- FUNGSI LUPA PASSWORD ---
     window.resetPassword = async function() {
         const email = document.getElementById('reset-email').value;
         const statusDiv = document.getElementById('reset-status');
         statusDiv.textContent = "Mengirim...";
-        statusDiv.className = "status";
-
         try {
             await sendPasswordResetEmail(auth, email);
-            statusDiv.textContent = "Tautan reset telah dikirim. Cek kotak masuk/spam email Anda.";
+            statusDiv.textContent = "Tautan reset terkirim! Cek email Anda.";
             statusDiv.classList.add('success');
         } catch (error) {
-            statusDiv.textContent = "Gagal: Pastikan email terdaftar.";
+            statusDiv.textContent = "Gagal mengirim. Pastikan email terdaftar.";
             statusDiv.classList.add('error');
         }
     };
 
-    // --- FUNGSI LOGOUT ---
     window.logout = async function() {
         await signOut(auth);
     };
 
+    // --- FUNGSI AMBIL LOKASI (GEOLOCATION) ---
+    window.ambilLokasi = function() {
+        const info = document.getElementById('info-lokasi');
+        info.textContent = "Mengambil lokasi...";
+        
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    document.getElementById('lat-kedai').value = lat;
+                    document.getElementById('lng-kedai').value = lng;
+                    info.textContent = `Berhasil: Lat ${lat.toFixed(5)}, Lng ${lng.toFixed(5)}`;
+                    info.style.color = "#16a34a";
+                },
+                (error) => {
+                    info.textContent = "Gagal mengambil lokasi. Pastikan izin GPS aktif.";
+                    info.style.color = "#dc2626";
+                }
+            );
+        } else {
+            info.textContent = "Browser tidak mendukung Geolocation.";
+            info.style.color = "#dc2626";
+        }
+    };
+
+    // --- FUNGSI SIMPAN PROFIL KE FIRESTORE ---
+    window.simpanProfilKedai = async function() {
+        if (!currentUserUid) return;
+        
+        const nama = document.getElementById('nama-kedai').value;
+        const alamat = document.getElementById('alamat-kedai').value;
+        const wa = document.getElementById('wa-kedai').value;
+        const lat = document.getElementById('lat-kedai').value;
+        const lng = document.getElementById('lng-kedai').value;
+        const statusDiv = document.getElementById('kedai-status');
+
+        if (!nama || !alamat) {
+            statusDiv.textContent = "Nama dan Alamat wajib diisi!";
+            statusDiv.className = "status error";
+            return;
+        }
+
+        statusDiv.textContent = "Menyimpan data...";
+        statusDiv.className = "status";
+
+        try {
+            // Menggunakan UID user sebagai ID dokumen kedai agar 1 user = 1 kedai
+            await setDoc(doc(db, "kedai", currentUserUid), {
+                ownerUid: currentUserUid,
+                nama: nama,
+                alamat: alamat,
+                nomorWA: wa,
+                latitude: lat ? parseFloat(lat) : null,
+                longitude: lng ? parseFloat(lng) : null,
+                isPremium: false, // Default gratis
+                isOpen: true,
+                updatedAt: new Date()
+            }, { merge: true }); // Merge agar tidak menimpa data lain jika ada
+
+            statusDiv.textContent = "Profil kedai berhasil disimpan!";
+            statusDiv.className = "status success";
+        } catch (error) {
+            console.error(error);
+            statusDiv.textContent = "Gagal menyimpan. Cek Security Rules Firestore.";
+            statusDiv.className = "status error";
+        }
+    };
+
+    // --- FUNGSI LOAD DATA KEDAI SAAT LOGIN ---
+    async function loadProfilKedai(uid) {
+        try {
+            const docRef = doc(db, "kedai", uid);
+            const docSnap = await getDoc(docRef);
+            
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                document.getElementById('nama-kedai').value = data.nama || '';
+                document.getElementById('alamat-kedai').value = data.alamat || '';
+                document.getElementById('wa-kedai').value = data.nomorWA || '';
+                document.getElementById('lat-kedai').value = data.latitude || '';
+                document.getElementById('lng-kedai').value = data.longitude || '';
+                
+                if (data.latitude && data.longitude) {
+                    document.getElementById('info-lokasi').textContent = `Tersimpan: Lat ${data.latitude}, Lng ${data.longitude}`;
+                }
+            }
+        } catch (error) {
+            console.log("Belum ada data kedai atau error membaca:", error);
+        }
+    }
+
     // --- PEMANTAU STATUS LOGIN ---
     onAuthStateChanged(auth, (user) => {
-        const dashboardSection = document.getElementById('dashboard-section');
-        
         if (user) {
+            currentUserUid = user.uid;
             document.getElementById('login-section').classList.add('hidden');
             document.getElementById('register-section').classList.add('hidden');
             document.getElementById('forgot-section').classList.add('hidden');
-            dashboardSection.classList.remove('hidden');
+            document.getElementById('dashboard-section').classList.remove('hidden');
+            
             document.getElementById('owner-email').textContent = user.email;
-            document.getElementById('user-role').textContent = "Role: Owner Terverifikasi";
+            document.getElementById('user-role').textContent = "Owner Terverifikasi";
+            
+            // Ambil data kedai milik user ini dari database
+            loadProfilKedai(user.uid);
         } else {
+            currentUserUid = null;
             tampilkanLogin();
-            document.getElementById('login-email').value = '';
-            document.getElementById('login-password').value = '';
-            document.getElementById('reg-email').value = '';
-            document.getElementById('reg-password').value = '';
         }
     });
 </script>
