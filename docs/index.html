@@ -3,37 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EsTehDekat - Cari Es Teh Jumbo Terdekat</title>
+    <title>EsTehDekat - Area Owner</title>
     <style>
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; color: #1a1a1a; }
-        .header { text-align: center; margin-bottom: 20px; }
-        .header h1 { color: #0f766e; margin-bottom: 5px; }
-        .header p { color: #6b7280; font-size: 14px; margin-top: 0; }
-        .loading { text-align: center; color: #6b7280; font-style: italic; }
-        .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; border-left: 4px solid #0f766e; }
-        .card h3 { margin: 0 0 5px 0; color: #1e293b; }
-        .card p { margin: 0; font-size: 13px; color: #4b5563; }
-        .badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 10px; font-weight: bold; padding: 3px 6px; border-radius: 4px; margin-bottom: 8px; }
+        .container { max-width: 400px; margin: 0 auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0f766e; text-align: center; font-size: 24px; }
+        h2 { font-size: 18px; text-align: center; color: #1e293b; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 14px; color: #4b5563; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+        button { width: 100%; padding: 12px; background: #0f766e; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
+        button:hover { background: #115e59; }
+        .btn-logout { background: #dc2626; margin-top: 15px; }
+        .btn-logout:hover { background: #b91c1c; }
+        .hidden { display: none; }
+        .status { text-align: center; font-size: 13px; margin-top: 10px; font-weight: bold; }
+        .error { color: #dc2626; }
+        .success { color: #16a34a; }
+        .role-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 15px; }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>🧊 EsTehDekat</h1>
-        <p>Es teh jumbo favoritmu, selalu dekat.</p>
+<div class="container">
+    <h1>🧊 EsTehDekat</h1>
+
+    <!-- BAGIAN LOGIN -->
+    <div id="login-section">
+        <h2>Login Owner</h2>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="owner@email.com">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="••••••••">
+        </div>
+        <button onclick="login()">Masuk</button>
+        <div id="login-status" class="status"></div>
     </div>
 
-    <div id="daftar-kedai">
-        <p class="loading">Memuat data kedai dari Firebase...</p>
+    <!-- BAGIAN DASBOR OWNER (Tersembunyi dulu) -->
+    <div id="dashboard-section" class="hidden">
+        <h2>Dasbor Owner</h2>
+        <div style="text-align: center;">
+            <span class="role-badge" id="user-role">Role: -</span>
+        </div>
+        
+        <p style="text-align: center; color: #4b5563;">Selamat datang, <strong id="owner-email">-</strong></p>
+        
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; margin-top: 20px;">
+            <h3 style="margin-top: 0; color: #166534; font-size: 15px;">Status Kedai Anda</h3>
+            <p style="font-size: 13px; color: #4b5563;">Fitur pengaturan menu dan profil akan hadir di sini.</p>
+        </div>
+
+        <button class="btn-logout" onclick="logout()">Keluar (Logout)</button>
     </div>
+</div>
 
-    <!-- 1. Panggil SDK Firebase -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+<!-- SDK Firebase -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 
-        // 2. Masukkan Kode Konfigurasi Firebase Bos di Sini
-        const firebaseConfig = {
+    // GANTI DENGAN KONFIGURASI FIREBASE BOS
+    const firebaseConfig = {
   apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
   authDomain: "estehdekat.firebaseapp.com",
   projectId: "estehdekat",
@@ -42,46 +76,64 @@
   appId: "1:584743819618:web:8274211076e840ed00743b"
 };
 
-        // 3. Inisialisasi Firebase
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
 
-        // 4. Fungsi Mengambil Data dari Firestore
-        async function ambilDataKedai() {
-            const container = document.getElementById('daftar-kedai');
-            try {
-                const querySnapshot = await getDocs(collection(db, "kedai"));
-                
-                if (querySnapshot.empty) {
-                    container.innerHTML = '<p class="loading">Belum ada kedai yang terdaftar di database.</p>';
-                    return;
-                }
+    // Fungsi Login
+    window.login = async function() {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const statusDiv = document.getElementById('login-status');
+        statusDiv.textContent = "Memproses...";
+        statusDiv.className = "status";
 
-                let html = '';
-                querySnapshot.forEach((doc) => {
-                    const data = doc.data();
-                    const badgePremium = data.isPremium ? '<span class="badge">⭐ MITRA</span><br>' : '';
-                    
-                    html += `
-                        <div class="card">
-                            ${badgePremium}
-                            <h3>${data.nama || 'Nama Kedai'}</h3>
-                            <p>📍 ${data.alamat || 'Alamat belum diisi'}</p>
-                            <p>🕐 Status: ${data.isOpen ? 'Buka' : 'Tutup'}</p>
-                        </div>
-                    `;
-                });
-                
-                container.innerHTML = html;
-            } catch (error) {
-                console.error("Error mengambil data: ", error);
-                container.innerHTML = `<p class="loading" style="color:red;">Gagal memuat data. Pastikan Security Rules Firestore mengizinkan baca (allow read: if true;).</p>`;
-            }
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+            // Jika sukses, onAuthStateChanged akan otomatis menangani perpindahan layar
+        } catch (error) {
+            statusDiv.textContent = "Gagal: Email atau Password salah.";
+            statusDiv.classList.add('error');
         }
+    };
 
-        // Jalankan fungsi saat halaman dimuat
-        ambilDataKedai();
-    </script>
+    // Fungsi Logout
+    window.logout = async function() {
+        await signOut(auth);
+    };
 
+    // Fungsi Mengecek Status Login (Berjalan otomatis saat halaman dibuka)
+    onAuthStateChanged(auth, (user) => {
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const ownerEmail = document.getElementById('owner-email');
+        const userRole = document.getElementById('user-role');
+
+        if (user) {
+            // JIKA SUDAH LOGIN
+            loginSection.classList.add('hidden');
+            dashboardSection.classList.remove('hidden');
+            ownerEmail.textContent = user.email;
+            
+            // --- LOGIKA ROLE SEMENTARA ---
+            // Nanti kita akan ubah ini pakai Custom Claims yang lebih aman
+            if (user.email === 'owner@estehdekat.my.id') {
+                userRole.textContent = "Role: Admin/Owner Utama";
+                userRole.style.background = "#f59e0b";
+                userRole.style.color = "white";
+            } else {
+                userRole.textContent = "Role: Owner Biasa";
+                userRole.style.background = "#dcfce7";
+                userRole.style.color = "#166534";
+            }
+        } else {
+            // JIKA BELUM LOGIN / SUDAH LOGOUT
+            loginSection.classList.remove('hidden');
+            dashboardSection.classList.add('hidden');
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('login-status').textContent = '';
+        }
+    });
+</script>
 </body>
 </html>
