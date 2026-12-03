@@ -5,16 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EsTehDekat - Area Owner</title>
     <style>
-        /* --- CSS DASAR & RESPONSIF --- */
         * { box-sizing: border-box; }
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; color: #1a1a1a; font-size: 16px; display: flex; justify-content: center; }
-        
         .container { width: 100%; max-width: 480px; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         
-        /* Media Query untuk Tablet/Desktop */
         @media (min-width: 768px) {
             .container { max-width: 600px; padding: 32px; }
-            .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         }
 
         h1 { color: #0f766e; text-align: center; font-size: 26px; margin-bottom: 8px; }
@@ -47,6 +43,10 @@
         
         .card-box { background: #f9fafb; border: 1px solid #e5e7eb; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
         .coords-info { font-size: 12px; color: #6b7280; margin-top: 5px; font-style: italic; }
+        
+        /* CSS untuk validasi error */
+        .input-error { border-color: #dc2626 !important; background-color: #fef2f2; }
+        .error-msg { color: #dc2626; font-size: 13px; margin-top: 5px; display: none; }
     </style>
 </head>
 <body>
@@ -54,7 +54,6 @@
 <div class="container">
     <h1>🧊 EsTehDekat</h1>
 
-    <!-- 1. BAGIAN LOGIN -->
     <div id="login-section">
         <h2>Login Owner</h2>
         <div class="form-group">
@@ -71,7 +70,6 @@
         <div class="text-link" onclick="tampilkanRegistrasi()">Belum punya akun? Daftar di sini</div>
     </div>
 
-    <!-- 2. BAGIAN REGISTRASI -->
     <div id="register-section" class="hidden">
         <h2>Daftar Akun Owner</h2>
         <div class="form-group">
@@ -87,7 +85,6 @@
         <button class="btn-secondary" onclick="tampilkanLogin()" style="margin-top: 15px;">Kembali ke Login</button>
     </div>
 
-    <!-- 3. BAGIAN LUPA PASSWORD -->
     <div id="forgot-section" class="hidden">
         <h2>Reset Password</h2>
         <p style="font-size: 15px; color: #4b5563; text-align: center;">Masukkan email Anda. Kami akan mengirimkan tautan untuk membuat password baru.</p>
@@ -100,7 +97,6 @@
         <button class="btn-secondary" onclick="tampilkanLogin()" style="margin-top: 15px;">Kembali ke Login</button>
     </div>
 
-    <!-- 4. BAGIAN DASBOR OWNER (DENGAN FORM PROFIL KEDAI) -->
     <div id="dashboard-section" class="hidden">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
             <span class="role-badge" style="margin-bottom:0;" id="user-role">Owner</span>
@@ -109,39 +105,40 @@
         
         <p style="color: #4b5563; font-size: 14px; margin-bottom: 20px;">Login sebagai: <strong id="owner-email">-</strong></p>
         
-        <!-- Form Profil Kedai -->
         <div class="card-box">
             <h3>🏪 Profil Kedai Anda</h3>
             <div id="kedai-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
             
             <div class="form-group">
-                <label>Nama Kedai</label>
+                <label>Nama Kedai *</label>
                 <input type="text" id="nama-kedai" placeholder="Contoh: Es Teh Jumbo Pak Budi">
+                <div class="error-msg" id="err-nama">Nama kedai tidak boleh kosong</div>
             </div>
             
             <div class="form-group">
-                <label>Alamat Lengkap</label>
+                <label>Alamat Lengkap *</label>
                 <textarea id="alamat-kedai" rows="3" placeholder="Contoh: Jl. Melati No. 12, Jakarta Selatan"></textarea>
+                <div class="error-msg" id="err-alamat">Alamat tidak boleh kosong</div>
             </div>
 
             <div class="form-group">
-                <label>Nomor WhatsApp (Aktif)</label>
+                <label>Nomor WhatsApp (Aktif) *</label>
                 <input type="tel" id="wa-kedai" placeholder="Contoh: 081234567890">
+                <div class="error-msg" id="err-wa">Nomor WhatsApp tidak boleh kosong</div>
             </div>
 
-            <!-- Fitur Ambil Koordinat Otomatis -->
-            <button type="button" class="btn-location" onclick="ambilLokasi()">📍 Ambil Lokasi Saat Ini</button>
+            <button type="button" class="btn-location" onclick="ambilLokasi()">📍 Ambil Lokasi Saat Ini *</button>
             <div class="coords-info" id="info-lokasi">Koordinat belum diambil.</div>
+            <div class="error-msg" id="err-lokasi" style="margin-bottom: 10px;">Wajib mengambil lokasi kedai</div>
+            
             <input type="hidden" id="lat-kedai">
             <input type="hidden" id="lng-kedai">
 
             <button onclick="simpanProfilKedai()" style="margin-top: 20px;">Simpan Profil Kedai</button>
         </div>
-
     </div>
 </div>
 
-<!-- SDK Firebase -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -163,7 +160,6 @@
 
     let currentUserUid = null;
 
-    // --- FUNGSI NAVIGASI UI ---
     window.tampilkanLogin = function() {
         document.getElementById('login-section').classList.remove('hidden');
         document.getElementById('register-section').classList.add('hidden');
@@ -183,7 +179,6 @@
         document.getElementById('forgot-section').classList.remove('hidden');
     };
 
-    // --- FUNGSI AUTH ---
     window.login = async function() {
         const email = document.getElementById('login-email').value;
         const password = document.getElementById('login-password').value;
@@ -230,7 +225,6 @@
         await signOut(auth);
     };
 
-    // --- FUNGSI AMBIL LOKASI (GEOLOCATION) ---
     window.ambilLokasi = function() {
         const info = document.getElementById('info-lokasi');
         info.textContent = "Mengambil lokasi...";
@@ -244,6 +238,9 @@
                     document.getElementById('lng-kedai').value = lng;
                     info.textContent = `Berhasil: Lat ${lat.toFixed(5)}, Lng ${lng.toFixed(5)}`;
                     info.style.color = "#16a34a";
+                    
+                    // Hilangkan error lokasi jika sudah diambil
+                    document.getElementById('err-lokasi').style.display = 'none';
                 },
                 (error) => {
                     info.textContent = "Gagal mengambil lokasi. Pastikan izin GPS aktif.";
@@ -256,39 +253,72 @@
         }
     };
 
-    // --- FUNGSI SIMPAN PROFIL KE FIRESTORE ---
+    // --- FUNGSI SIMPAN DENGAN VALIDASI ---
     window.simpanProfilKedai = async function() {
         if (!currentUserUid) return;
         
-        const nama = document.getElementById('nama-kedai').value;
-        const alamat = document.getElementById('alamat-kedai').value;
-        const wa = document.getElementById('wa-kedai').value;
+        const nama = document.getElementById('nama-kedai');
+        const alamat = document.getElementById('alamat-kedai');
+        const wa = document.getElementById('wa-kedai');
         const lat = document.getElementById('lat-kedai').value;
         const lng = document.getElementById('lng-kedai').value;
         const statusDiv = document.getElementById('kedai-status');
+        
+        // Reset status dan border error
+        statusDiv.textContent = "";
+        let isValid = true;
+        [nama, alamat, wa].forEach(el => el.classList.remove('input-error'));
+        document.getElementById('err-nama').style.display = 'none';
+        document.getElementById('err-alamat').style.display = 'none';
+        document.getElementById('err-wa').style.display = 'none';
+        document.getElementById('err-lokasi').style.display = 'none';
 
-        if (!nama || !alamat) {
-            statusDiv.textContent = "Nama dan Alamat wajib diisi!";
+        // Validasi satu per satu
+        if (!nama.value.trim()) {
+            nama.classList.add('input-error');
+            document.getElementById('err-nama').style.display = 'block';
+            isValid = false;
+        }
+        
+        if (!alamat.value.trim()) {
+            alamat.classList.add('input-error');
+            document.getElementById('err-alamat').style.display = 'block';
+            isValid = false;
+        }
+        
+        if (!wa.value.trim()) {
+            wa.classList.add('input-error');
+            document.getElementById('err-wa').style.display = 'block';
+            isValid = false;
+        }
+
+        if (!lat || !lng) {
+            document.getElementById('err-lokasi').style.display = 'block';
+            isValid = false;
+        }
+
+        // Jika ada yang kosong, hentikan proses
+        if (!isValid) {
+            statusDiv.textContent = "Lengkapi semua kolom bertanda * terlebih dahulu!";
             statusDiv.className = "status error";
-            return;
+            return; // Berhenti di sini, tidak lanjut simpan
         }
 
         statusDiv.textContent = "Menyimpan data...";
         statusDiv.className = "status";
 
         try {
-            // Menggunakan UID user sebagai ID dokumen kedai agar 1 user = 1 kedai
             await setDoc(doc(db, "kedai", currentUserUid), {
                 ownerUid: currentUserUid,
-                nama: nama,
-                alamat: alamat,
-                nomorWA: wa,
-                latitude: lat ? parseFloat(lat) : null,
-                longitude: lng ? parseFloat(lng) : null,
-                isPremium: false, // Default gratis
+                nama: nama.value.trim(),
+                alamat: alamat.value.trim(),
+                nomorWA: wa.value.trim(),
+                latitude: parseFloat(lat),
+                longitude: parseFloat(lng),
+                isPremium: false,
                 isOpen: true,
                 updatedAt: new Date()
-            }, { merge: true }); // Merge agar tidak menimpa data lain jika ada
+            }, { merge: true });
 
             statusDiv.textContent = "Profil kedai berhasil disimpan!";
             statusDiv.className = "status success";
@@ -299,7 +329,6 @@
         }
     };
 
-    // --- FUNGSI LOAD DATA KEDAI SAAT LOGIN ---
     async function loadProfilKedai(uid) {
         try {
             const docRef = doc(db, "kedai", uid);
@@ -322,7 +351,6 @@
         }
     }
 
-    // --- PEMANTAU STATUS LOGIN ---
     onAuthStateChanged(auth, (user) => {
         if (user) {
             currentUserUid = user.uid;
@@ -334,7 +362,6 @@
             document.getElementById('owner-email').textContent = user.email;
             document.getElementById('user-role').textContent = "Owner Terverifikasi";
             
-            // Ambil data kedai milik user ini dari database
             loadProfilKedai(user.uid);
         } else {
             currentUserUid = null;
