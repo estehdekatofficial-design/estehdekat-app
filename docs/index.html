@@ -8,18 +8,27 @@
         * { box-sizing: border-box; }
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; }
         
+        /* Header Konsumen */
         header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
-        .brand h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
-        .brand span { color: #fbbf24; }
         
-        .search-box { display: flex; gap: 8px; background: white; border-radius: 12px; padding: 5px; }
-        .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; }
-        .search-box button { background: #0f766e; color: white; border: none; padding: 0 20px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+        /* Perbaikan tata letak brand dan tombol owner */
+        .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .brand-logo { display: flex; align-items: center; gap: 8px; }
+        .brand-logo h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+        .brand-logo span { color: #fbbf24; } /* Aksen kuning pada kata Dekat */
+        
+        .btn-owner { background: rgba(255,255,255,0.2); color: white; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+        .btn-owner:hover { background: rgba(255,255,255,0.3); }
 
+        .search-box { display: flex; gap: 8px; background: white; border-radius: 12px; padding: 5px; width: 100%; }
+        .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; }
+        .search-box button { background: #0f766e; color: white; border: none; padding: 0 20px; border-radius: 8px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+
+        /* Konten */
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         .section-title { font-size: 14px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
         
+        /* Kartu Kedai */
         .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; }
         .card-thumb { width: 70px; height: 70px; border-radius: 12px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
         .card-body { flex: 1; }
@@ -36,15 +45,13 @@
 <body>
 
     <header>
-        <div class="brand">
-        <div class="brand" style="display: flex; justify-content: space-between; width: 100%;">
-    <div style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 28px;">🧊</span>
-        <h1>EsTeh<span>Dekat</span></h1>
-    </div>
-    <!-- TOMBOL MASUK OWNER -->
-    <a href="owner.html" style="color: white; text-decoration: none; font-size: 13px; background: rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 8px;">👤 Owner</a>
-</div>
+        <div class="brand-row">
+            <div class="brand-logo">
+                <span style="font-size: 28px;">🧊</span>
+                <h1>EsTeh<span>Dekat</span></h1>
+            </div>
+            <a href="owner.html" class="btn-owner">👤 Owner</a>
+        </div>
         <div class="search-box">
             <input type="text" placeholder="Cari es teh jumbo...">
             <button>🔍</button>
@@ -149,7 +156,7 @@
                 });
             } catch (error) {
                 console.error("Error:", error);
-                container.innerHTML = `<div class="error-box">Gagal memuat data dari database.</div>`;
+                container.innerHTML = `<div class="error-box">Gagal memuat data dari database. Pastikan koneksi internet stabil.</div>`;
                 return;
             }
 
