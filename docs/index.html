@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EsTehDekat - Cari Es Teh Jumbo Terdekat</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; }
+        
+        header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .brand h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+        .brand span { color: #fbbf24; }
+        
+        .search-box { display: flex; gap: 8px; background: white; border-radius: 12px; padding: 5px; }
+        .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; }
+        .search-box button { background: #0f766e; color: white; border: none; padding: 0 20px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+
+        .container { padding: 20px; max-width: 800px; margin: 0 auto; }
+        .section-title { font-size: 14px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        
+        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; }
+        .card-thumb { width: 70px; height: 70px; border-radius: 12px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
+        .card-body { flex: 1; }
+        .card-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #1e293b; }
+        .card-meta { font-size: 13px; color: #6b7280; margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+        .distance-badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; margin-bottom: 5px; }
+        
+        .btn-wa { background: #25d366; color: white; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: bold; display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer; }
+        
+        .loading { text-align: center; color: #6b7280; font-style: italic; margin-top: 20px; }
+        .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <span style="font-size: 28px;">🧊</span>
+            <h1>EsTeh<span>Dekat</span></h1>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Cari es teh jumbo...">
+            <button>🔍</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section-title">
+            📍 Lapak Terdekat dari Lokasi Anda
+        </div>
+        
+        <div id="daftar-kedai">
+            <div class="loading">Mendeteksi lokasi Anda...</div>
+        </div>
+    </div>
+
+    <!-- SDK Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        // GANTI DENGAN KONFIGURASI FIREBASE BOS
+        const firebaseConfig = {
+  apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
+  authDomain: "estehdekat.firebaseapp.com",
+  projectId: "estehdekat",
+  storageBucket: "estehdekat.firebasestorage.app",
+  messagingSenderId: "584743819618",
+  appId: "1:584743819618:web:8274211076e840ed00743b"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- FUNGSI HAVERSINE (Menghitung Jarak Km) ---
+        function hitungJarak(lat1, lon1, lat2, lon2) {
+            const R = 6371; // Radius bumi dalam km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c; // Hasil dalam kilometer
+        }
+
+        // Fungsi untuk menampilkan UI kartu
+        function renderKedai(listKedai) {
+            const container = document.getElementById('daftar-kedai');
+            
+            if (listKedai.length === 0) {
+                container.innerHTML = '<div class="loading">Belum ada lapak yang terdaftar di sekitar Anda.</div>';
+                return;
+            }
+
+            let html = '';
+            listKedai.forEach((data) => {
+                let waNumber = data.nomorWA || "";
+                if (waNumber.startsWith("0")) {
+                    waNumber = "62" + waNumber.substring(1);
+                }
+                const waLink = waNumber ? `https://wa.me/${waNumber}` : '#';
+                
+                // Format jarak (jika di bawah 1 km, tampilkan meter)
+                let jarakTeks = "";
+                if (data.jarak !== undefined) {
+                    if (data.jarak < 1) {
+                        jarakTeks = `<span class="distance-badge">📍 ${Math.round(data.jarak * 1000)} meter</span>`;
+                    } else {
+                        jarakTeks = `<span class="distance-badge">📍 ${data.jarak.toFixed(1)} km</span>`;
+                    }
+                }
+
+                html += `
+                    <div class="card">
+                        <div class="card-thumb">🥤</div>
+                        <div class="card-body">
+                            <div class="card-name">${data.nama}</div>
+                            <div class="card-meta">
+                                ${jarakTeks}
+                                <span>🗺️ ${data.alamat}</span>
+                            </div>
+                            ${waNumber ? `<a href="${waLink}" target="_blank" class="btn-wa">💬 Pesan via WA</a>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Fungsi Utama untuk mengambil data dan lokasi
+        async function muatDataDanLokasi() {
+            const container = document.getElementById('daftar-kedai');
+            
+            // 1. Ambil data kedai dari Firestore dulu
+            let daftarKedai = [];
+            try {
+                const querySnapshot = await getDocs(collection(db, "kedai"));
+                querySnapshot.forEach((doc) => {
+                    daftarKedai.push(doc.data());
+                });
+            } catch (error) {
+                console.error("Error:", error);
+                container.innerHTML = `<div class="error-box">Gagal memuat data dari database.</div>`;
+                return;
+            }
+
+            // Jika belum ada kedai sama sekali, tampilkan pesan
+            if (daftarKedai.length === 0) {
+                renderKedai([]);
+                return;
+            }
+
+            // 2. Minta izin lokasi konsumen
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        // Jika lokasi didapat, hitung jarak
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+
+                        daftarKedai.forEach(kedai => {
+                            if (kedai.latitude && kedai.longitude) {
+                                kedai.jarak = hitungJarak(userLat, userLng, kedai.latitude, kedai.longitude);
+                            } else {
+                                kedai.jarak = 99999; // Jika tidak ada koordinat, taruh paling bawah
+                            }
+                        });
+
+                        // Urutkan dari yang terdekat
+                        daftarKedai.sort((a, b) => a.jarak - b.jarak);
+                        
+                        // Tampilkan
+                        renderKedai(daftarKedai);
+                    },
+                    (error) => {
+                        // Jika user menolak akses lokasi
+                        container.innerHTML = `<div class="error-box">Akses lokasi ditolak. Menampilkan daftar lapak secara acak. <br><br><button onclick="window.location.reload()" style="padding:8px; border-radius:5px; border:none; background:#0f766e; color:white;">Coba Lagi</button></div>` + container.innerHTML;
+                        
+                        // Tetap tampilkan kedai tanpa jarak
+                        renderKedai(daftarKedai);
+                    }
+                );
+            } else {
+                container.innerHTML = `<div class="error-box">Browser Anda tidak mendukung Geolocation.</div>`;
+                renderKedai(daftarKedai);
+            }
+        }
+
+        // Jalankan
+        muatDataDanLokasi();
+    </script>
+</body>
+</html>
