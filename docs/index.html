@@ -223,10 +223,8 @@
                     else { jarakTeks = `📍 ${data.jarak.toFixed(1)} km`; }
                 }
 
-                // --- LOGIKA PEMISAH KARTU PREMIUM & GRATIS ---
                 if (data.isPremium === true) {
-                    // KARTU PREMIUM (MITRA)
-                    // Ambil maksimal 3 produk untuk etalase sorotan
+                    // KARTU PREMIUM
                     let etalaseHtml = '';
                     try {
                         const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
@@ -263,12 +261,9 @@
                                 </div>
                             </div>
                             ${promoHtml}
-                            
-                            <!-- Etalase Sorotan (Hanya untuk Premium) -->
                             <div class="etalase-row">
                                 ${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}
                             </div>
-
                             <div class="premium-actions">
                                 <button class="btn-wa-sm" onclick="event.stopPropagation(); window.open('${waLink}', '_blank');">💬 Pesan WA</button>
                                 <button class="btn-route-sm">🧭 Rute</button>
@@ -277,7 +272,7 @@
                         </div>
                     `;
                 } else {
-                    // KARTU GRATIS (POLOS)
+                    // KARTU GRATIS
                     html += `
                         <div class="card" onclick="bukaDetail('${data.id}')">
                             <div class="card-thumb">🥤</div>
@@ -303,8 +298,7 @@
                 const querySnapshot = await getDocs(collection(db, "kedai"));
                 querySnapshot.forEach((doc) => { 
                     let data = doc.data();
-                    data.id = doc.id; // Simpan ID dokumen
-                    // PASTIKAN: Jika isPremium tidak ada, anggap false
+                    data.id = doc.id;
                     data.isPremium = data.isPremium || false; 
                     daftarKedai.push(data); 
                 });
@@ -320,12 +314,23 @@
                     (position) => {
                         const userLat = position.coords.latitude;
                         const userLng = position.coords.longitude;
+                        
                         daftarKedai.forEach(kedai => {
                             if (kedai.latitude && kedai.longitude) {
                                 kedai.jarak = hitungJarak(userLat, userLng, kedai.latitude, kedai.longitude);
                             } else { kedai.jarak = 99999; }
                         });
-                        daftarKedai.sort((a, b) => a.jarak - b.jarak);
+
+                        // --- LOGIKA PENGURUTAN BARU ---
+                        // 1. Urutkan Premium & Gratis (Premium di atas)
+                        // 2. Jika status sama (sama-sama premium/gratis), urutkan berdasarkan jarak terdekat
+                        daftarKedai.sort((a, b) => {
+                            if (a.isPremium === b.isPremium) {
+                                return a.jarak - b.jarak; // Jika status sama, urutkan jarak
+                            }
+                            return a.isPremium ? -1 : 1; // Jika beda, yang premium (-1) di atas
+                        });
+
                         daftarKedaiGlobal = daftarKedai;
                         renderKedai(daftarKedai);
                     },
