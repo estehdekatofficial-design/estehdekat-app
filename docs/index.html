@@ -21,16 +21,40 @@
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         .section-title { font-size: 14px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
         
-        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; cursor: pointer; transition: transform 0.1s; }
+        /* --- DESAIN KARTU GRATIS --- */
+        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; cursor: pointer; transition: transform 0.1s; border: 1px solid #e5e7eb; }
         .card:active { transform: scale(0.98); }
         .card-thumb { width: 70px; height: 70px; border-radius: 12px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
         .card-body { flex: 1; }
-        .card-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #1e293b; }
+        .card-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #1e293b; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
         .card-meta { font-size: 13px; color: #6b7280; margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
         .distance-badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; margin-bottom: 5px; }
         
-        .btn-wa { background: #25d366; color: white; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: bold; display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer; }
+        /* --- DESAIN KARTU PREMIUM (MITRA) --- */
+        .card.premium { border: 2px solid #f59e0b; flex-direction: column; gap: 12px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.15); }
+        .card.premium .card-top { display: flex; gap: 15px; }
+        .badge-mitra { background: #f59e0b; color: white; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+        .badge-buka { background: #dcfce7; color: #166534; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+        .badge-tutup { background: #fee2e2; color: #991b1b; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
         
+        .card.premium .card-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 0; }
+        .card.premium .card-meta span { display: flex; align-items: center; gap: 4px; }
+        
+        .promo-tag { background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; display: inline-block; margin-top: 4px; margin-bottom: 4px; width: fit-content;}
+        
+        /* Etalase Produk di Kartu Premium */
+        .etalase-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; border-top: 1px dashed #e5e7eb; padding-top: 12px; }
+        .etalase-item { flex-shrink: 0; width: 85px; text-align: center; background: #f9fafb; padding: 8px; border-radius: 10px; position: relative; border: 1px solid #f3f4f6;}
+        .etalase-thumb { width: 100%; height: 50px; border-radius: 6px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 6px; }
+        .etalase-name { font-size: 11px; font-weight: 600; color: #1e293b; line-height: 1.2; margin-bottom: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .etalase-price { font-size: 11px; font-weight: 800; color: #0f766e; }
+        .best-label { position: absolute; top: -5px; left: -5px; background: #dc2626; color: white; font-size: 8px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+        
+        .premium-actions { display: flex; gap: 8px; margin-top: 5px; align-items: center; }
+        .btn-wa-sm { background: #25d366; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .btn-route-sm { background: #e5e7eb; color: #1a1a1a; border: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .btn-lihat-semua { margin-left: auto; color: #0f766e; font-size: 13px; font-weight: bold; text-decoration: none; }
+
         .loading { text-align: center; color: #6b7280; font-style: italic; margin-top: 20px; }
         .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 14px; }
 
@@ -59,31 +83,26 @@
         .btn-primary-action { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(15, 118, 110, 0.2); margin-bottom: 10px; }
         .btn-outline-action { display: block; width: 100%; background: white; color: #0f766e; border: 2px solid #0f766e; text-align: center; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; }
 
-        /* --- CSS HALAMAN DETAIL KEDAI --- */
+        /* Detail Halaman */
         .detail-header { background: white; padding: 15px 20px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 15; }
         .btn-back { background: #f3f4f6; border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; color: #1e293b; text-decoration: none;}
         .detail-header h2 { margin: 0; font-size: 18px; color: #1e293b; }
-
         .detail-hero { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
         .detail-hero .thumb { width: 80px; height: 80px; border-radius: 20px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px; }
         .detail-hero h1 { margin: 0 0 5px 0; font-size: 22px; color: #1e293b; }
         .detail-hero .meta { color: #6b7280; font-size: 14px; margin-bottom: 15px; line-height: 1.5; }
         .detail-hero .wa-btn { display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: #25d366; color: white; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 16px; }
-
         .detail-menu-section { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         .detail-menu-section h3 { margin: 0 0 15px 0; font-size: 16px; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
         .detail-menu-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #f3f4f6; }
         .detail-menu-item:last-child { border-bottom: none; }
         .detail-menu-name { font-weight: 600; color: #1e293b; }
         .detail-menu-price { font-weight: bold; color: #0f766e; }
-        
-        /* Sembunyikan header & bottom nav saat di halaman detail */
         body.detail-mode header, body.detail-mode .bottom-nav { display: none !important; }
     </style>
 </head>
 <body>
 
-    <!-- HEADER UTAMA (Hanya muncul di Beranda) -->
     <header id="main-header">
         <div class="brand-row">
             <span style="font-size: 28px;">🧊</span>
@@ -98,7 +117,6 @@
         </div>
     </header>
 
-    <!-- HALAMAN: BERANDA -->
     <div id="page-beranda" class="container page-content">
         <div class="section-title">📍 Lapak Terdekat dari Lokasi Anda</div>
         <div id="daftar-kedai">
@@ -106,44 +124,22 @@
         </div>
     </div>
 
-    <!-- HALAMAN: TRANSAKSI (Sementara) -->
     <div id="page-transaksi" class="container page-content">
-        <div class="temp-page">
-            <div style="font-size: 50px; margin-bottom: 15px;">🧾</div>
-            <h2>Riwayat Transaksi</h2>
-            <p>Belum ada transaksi. Pesanan yang Anda buat akan muncul di sini.</p>
-        </div>
+        <div class="temp-page"><div style="font-size: 50px; margin-bottom: 15px;">🧾</div><h2>Riwayat Transaksi</h2><p>Belum ada transaksi.</p></div>
     </div>
 
-    <!-- HALAMAN: FAVORIT (Sementara) -->
     <div id="page-favorit" class="container page-content">
-        <div class="temp-page">
-            <div style="font-size: 50px; margin-bottom: 15px;">❤️</div>
-            <h2>Favorit Anda</h2>
-            <p>Simpan lapak langganan Anda di sini agar mudah dicari.</p>
-        </div>
+        <div class="temp-page"><div style="font-size: 50px; margin-bottom: 15px;">❤️</div><h2>Favorit Anda</h2><p>Simpan lapak langganan Anda di sini.</p></div>
     </div>
 
-    <!-- HALAMAN: AKUN -->
     <div id="page-akun" class="container page-content">
-        <div class="profile-header">
-            <div class="avatar">👤</div>
-            <h2>Halo, Kak!</h2>
-            <p>Mau cari es teh atau punya lapak?</p>
-        </div>
+        <div class="profile-header"><div class="avatar">👤</div><h2>Halo, Kak!</h2><p>Mau cari es teh atau punya lapak?</p></div>
         <div style="margin-bottom: 25px;">
             <a href="owner.html" class="btn-primary-action">🏪 Masuk Dasbor Owner</a>
             <a href="owner.html" class="btn-outline-action">+ Daftarkan Lapak Baru</a>
         </div>
-        <div class="menu-list">
-            <a href="#" class="menu-item-btn"><div>💬 Bantuan & Laporan</div><span>›</span></a>
-            <a href="#" class="menu-item-btn"><div>📜 Syarat & Ketentuan</div><span>›</span></a>
-            <a href="#" class="menu-item-btn"><div>🛡️ Kebijakan Privasi</div><span>›</span></a>
-            <a href="#" class="menu-item-btn"><div>ℹ️ Tentang EsTehDekat</div><span>›</span></a>
-        </div>
     </div>
 
-    <!-- HALAMAN: DETAIL KEDAI (Tersembunyi, muncul saat kartu diklik) -->
     <div id="page-detail" class="page-content">
         <div class="detail-header">
             <a href="#" class="btn-back" onclick="tutupDetail()">←</a>
@@ -159,30 +155,18 @@
                 </div>
                 <a href="#" id="detail-wa" class="wa-btn" target="_blank">💬 Pesan via WhatsApp</a>
             </div>
-
             <div class="detail-menu-section">
-                <h3>📋 Daftar Menu</h3>
-                <div id="detail-daftar-menu">
-                    <div class="loading">Memuat menu...</div>
-                </div>
+                <h3>📋 Daftar Menu Lengkap</h3>
+                <div id="detail-daftar-menu"><div class="loading">Memuat menu...</div></div>
             </div>
         </div>
     </div>
 
-    <!-- BOTTOM NAVIGATION -->
     <div class="bottom-nav" id="main-nav">
-        <a href="#" class="nav-item active" onclick="gantiMenu('beranda', this)">
-            <span class="nav-icon">🏠</span> Beranda
-        </a>
-        <a href="#" class="nav-item" onclick="gantiMenu('transaksi', this)">
-            <span class="nav-icon">🧾</span> Transaksi
-        </a>
-        <a href="#" class="nav-item" onclick="gantiMenu('favorit', this)">
-            <span class="nav-icon">❤️</span> Favorit
-        </a>
-        <a href="#" class="nav-item" onclick="gantiMenu('akun', this)">
-            <span class="nav-icon">👤</span> Akun
-        </a>
+        <a href="#" class="nav-item active" onclick="gantiMenu('beranda', this)"><span class="nav-icon">🏠</span> Beranda</a>
+        <a href="#" class="nav-item" onclick="gantiMenu('transaksi', this)"><span class="nav-icon">🧾</span> Transaksi</a>
+        <a href="#" class="nav-item" onclick="gantiMenu('favorit', this)"><span class="nav-icon">❤️</span> Favorit</a>
+        <a href="#" class="nav-item" onclick="gantiMenu('akun', this)"><span class="nav-icon">👤</span> Akun</a>
     </div>
 
     <script type="module">
@@ -200,22 +184,16 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        let daftarKedaiGlobal = []; // Simpan data untuk keperluan detail
+        let daftarKedaiGlobal = [];
 
-        // --- FUNGSI NAVIGASI MENU BAWAH ---
         window.gantiMenu = function(menu, element) {
-            const pages = document.querySelectorAll('.page-content');
-            pages.forEach(page => page.style.display = 'none');
+            document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
             document.getElementById('page-' + menu).style.display = 'block';
-            
-            const navItems = document.querySelectorAll('.nav-item');
-            navItems.forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
             element.classList.add('active');
-            
             window.scrollTo(0, 0);
         };
 
-        // --- FUNGSI HAVERSINE ---
         function hitungJarak(lat1, lon1, lat2, lon2) {
             const R = 6371;
             const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -225,7 +203,7 @@
             return R * c;
         }
 
-        function renderKedai(listKedai) {
+        async function renderKedai(listKedai) {
             const container = document.getElementById('daftar-kedai');
             if (listKedai.length === 0) {
                 container.innerHTML = '<div class="loading">Belum ada lapak yang terdaftar.</div>';
@@ -233,35 +211,88 @@
             }
 
             let html = '';
-            listKedai.forEach((data) => {
+            
+            for (const data of listKedai) {
                 let waNumber = data.nomorWA || "";
                 if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
                 const waLink = waNumber ? `https://wa.me/${waNumber}` : '#';
                 
                 let jarakTeks = "";
                 if (data.jarak !== undefined) {
-                    if (data.jarak < 1) {
-                        jarakTeks = `<span class="distance-badge">📍 ${Math.round(data.jarak * 1000)} meter</span>`;
-                    } else {
-                        jarakTeks = `<span class="distance-badge">📍 ${data.jarak.toFixed(1)} km</span>`;
-                    }
+                    if (data.jarak < 1) { jarakTeks = `📍 ${Math.round(data.jarak * 1000)} m`; } 
+                    else { jarakTeks = `📍 ${data.jarak.toFixed(1)} km`; }
                 }
 
-                // Kartu bisa diklik (onclick bukaDetail)
-                html += `
-                    <div class="card" onclick="bukaDetail('${data.id}')">
-                        <div class="card-thumb">🥤</div>
-                        <div class="card-body">
-                            <div class="card-name">${data.nama}</div>
-                            <div class="card-meta">
-                                ${jarakTeks}
-                                <span>🗺️ ${data.alamat}</span>
+                // --- LOGIKA PEMISAH KARTU PREMIUM & GRATIS ---
+                if (data.isPremium === true) {
+                    // KARTU PREMIUM (MITRA)
+                    // Ambil maksimal 3 produk untuk etalase sorotan
+                    let etalaseHtml = '';
+                    try {
+                        const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
+                        let count = 0;
+                        menuSnapshot.forEach(menuDoc => {
+                            if (count < 3) {
+                                const menu = menuDoc.data();
+                                etalaseHtml += `
+                                    <div class="etalase-item">
+                                        ${count === 0 ? '<span class="best-label">BEST</span>' : ''}
+                                        <div class="etalase-thumb">🧊</div>
+                                        <div class="etalase-name">${menu.nama}</div>
+                                        <div class="etalase-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
+                                    </div>
+                                `;
+                                count++;
+                            }
+                        });
+                    } catch(e) { console.log("Gagal ambil menu premium", e); }
+
+                    const statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
+                    const promoHtml = data.promo ? `<div class="promo-tag">🎉 ${data.promo}</div>` : '';
+
+                    html += `
+                        <div class="card premium" onclick="bukaDetail('${data.id}')">
+                            <div class="card-top">
+                                <div class="card-thumb">🥤</div>
+                                <div class="card-body">
+                                    <div class="card-name">${data.nama} <span class="badge-mitra">MITRA</span> ${statusBadge}</div>
+                                    <div class="card-meta">
+                                        <span style="color:#0369a1; font-weight:bold;">${jarakTeks}</span>
+                                        <span>⭐ 4.8 (120)</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div style="font-size: 13px; color: #0f766e; font-weight: bold;">Lihat Menu & Detail ›</div>
+                            ${promoHtml}
+                            
+                            <!-- Etalase Sorotan (Hanya untuk Premium) -->
+                            <div class="etalase-row">
+                                ${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}
+                            </div>
+
+                            <div class="premium-actions">
+                                <button class="btn-wa-sm" onclick="event.stopPropagation(); window.open('${waLink}', '_blank');">💬 Pesan WA</button>
+                                <button class="btn-route-sm">🧭 Rute</button>
+                                <a href="#" class="btn-lihat-semua" onclick="event.stopPropagation(); bukaDetail('${data.id}');">Lihat Semua ›</a>
+                            </div>
                         </div>
-                    </div>
-                `;
-            });
+                    `;
+                } else {
+                    // KARTU GRATIS (POLOS)
+                    html += `
+                        <div class="card" onclick="bukaDetail('${data.id}')">
+                            <div class="card-thumb">🥤</div>
+                            <div class="card-body">
+                                <div class="card-name">${data.nama}</div>
+                                <div class="card-meta">
+                                    <span class="distance-badge">${jarakTeks}</span>
+                                    <span>🗺️ ${data.alamat}</span>
+                                </div>
+                                <div style="font-size: 13px; color: #0f766e; font-weight: bold;">Lihat Menu & Detail ›</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
             container.innerHTML = html;
         }
 
@@ -272,7 +303,9 @@
                 const querySnapshot = await getDocs(collection(db, "kedai"));
                 querySnapshot.forEach((doc) => { 
                     let data = doc.data();
-                    data.id = doc.id; // Simpan ID dokumen untuk buka detail
+                    data.id = doc.id; // Simpan ID dokumen
+                    // PASTIKAN: Jika isPremium tidak ada, anggap false
+                    data.isPremium = data.isPremium || false; 
                     daftarKedai.push(data); 
                 });
             } catch (error) {
@@ -293,8 +326,7 @@
                             } else { kedai.jarak = 99999; }
                         });
                         daftarKedai.sort((a, b) => a.jarak - b.jarak);
-                        
-                        daftarKedaiGlobal = daftarKedai; // Simpan ke variabel global
+                        daftarKedaiGlobal = daftarKedai;
                         renderKedai(daftarKedai);
                     },
                     (error) => {
@@ -307,39 +339,28 @@
             }
         }
 
-        // --- FUNGSI BUKA HALAMAN DETAIL ---
         window.bukaDetail = async function(idKedai) {
-            // Cari data kedai dari memori
             const kedai = daftarKedaiGlobal.find(k => k.id === idKedai);
             if (!kedai) return;
 
-            // Sembunyikan halaman lain, tampilkan halaman detail
             document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
             document.getElementById('page-detail').style.display = 'block';
-            
-            // Tambahkan class khusus ke body agar Header & Bottom Nav hilang
             document.body.classList.add('detail-mode');
 
-            // Isi Data Hero
             document.getElementById('detail-nama').textContent = kedai.nama;
             document.getElementById('detail-alamat').textContent = `🗺️ ${kedai.alamat}`;
             
             let jarakTeks = "";
             if (kedai.jarak !== undefined) {
-                if (kedai.jarak < 1) {
-                    jarakTeks = `📍 ${Math.round(kedai.jarak * 1000)} meter dari lokasi Anda`;
-                } else {
-                    jarakTeks = `📍 ${kedai.jarak.toFixed(1)} km dari lokasi Anda`;
-                }
+                if (kedai.jarak < 1) { jarakTeks = `📍 ${Math.round(kedai.jarak * 1000)} meter dari lokasi Anda`; } 
+                else { jarakTeks = `📍 ${kedai.jarak.toFixed(1)} km dari lokasi Anda`; }
             }
             document.getElementById('detail-jarak').textContent = jarakTeks;
 
-            // Tombol WA
             let waNumber = kedai.nomorWA || "";
             if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
             document.getElementById('detail-wa').href = waNumber ? `https://wa.me/${waNumber}` : '#';
 
-            // Muat Menu dari sub-koleksi
             const menuContainer = document.getElementById('detail-daftar-menu');
             menuContainer.innerHTML = '<div class="loading">Memuat menu...</div>';
 
@@ -361,23 +382,17 @@
                     `;
                 });
                 menuContainer.innerHTML = menuHtml;
-
             } catch (error) {
-                console.error(error);
                 menuContainer.innerHTML = '<div class="error-box">Gagal memuat menu.</div>';
             }
         };
 
-        // --- FUNGSI TUTUP DETAIL (KEMBALI KE BERANDA) ---
         window.tutupDetail = function() {
             document.getElementById('page-detail').style.display = 'none';
             document.getElementById('page-beranda').style.display = 'block';
-            document.body.classList.remove('detail-mode'); // Munculkan lagi Header & Bottom Nav
-            
-            // Reset menu aktif di bottom nav ke Beranda
-            const navItems = document.querySelectorAll('.nav-item');
-            navItems.forEach(item => item.classList.remove('active'));
-            navItems[0].classList.add('active');
+            document.body.classList.remove('detail-mode');
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.nav-item')[0].classList.add('active');
         };
 
         muatDataDanLokasi();
