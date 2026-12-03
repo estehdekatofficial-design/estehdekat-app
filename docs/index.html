@@ -38,7 +38,7 @@
         .nav-item.active { color: #0f766e; }
         .nav-icon { font-size: 22px; margin-bottom: 2px; }
 
-        /* KUNCI PERBAIKAN: Sembunyikan halaman selain beranda di awal */
+        /* PERBAIKAN: Sembunyikan semua halaman kecuali beranda di awal */
         .page-content { display: none; } 
         #page-beranda { display: block; }
 
@@ -147,15 +147,15 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
-        // SILAKAN KIRIMKAN KONFIGURASI BOS, NANTI SAYA MASUKKAN KE SINI
+        // KONFIGURASI FIREBASE BOS SUDAH DITANAMKAN DI SINI
         const firebaseConfig = {
-  apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
-  authDomain: "estehdekat.firebaseapp.com",
-  projectId: "estehdekat",
-  storageBucket: "estehdekat.firebasestorage.app",
-  messagingSenderId: "584743819618",
-  appId: "1:584743819618:web:8274211076e840ed00743b"
-};
+            apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
+            authDomain: "estehdekat.firebaseapp.com",
+            projectId: "estehdekat",
+            storageBucket: "estehdekat.firebasestorage.app",
+            messagingSenderId: "584743819618",
+            appId: "1:584743819618:web:8274211076e840ed00743b"
+        };
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
