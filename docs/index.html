@@ -6,19 +6,14 @@
     <title>EsTehDekat - Cari Es Teh Jumbo Terdekat</title>
     <style>
         * { box-sizing: border-box; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 75px; }
         
-        /* Header Konsumen */
+        /* Header */
         header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        
-        /* Perbaikan tata letak brand dan tombol owner */
-        .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .brand-logo { display: flex; align-items: center; gap: 8px; }
-        .brand-logo h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
-        .brand-logo span { color: #fbbf24; } /* Aksen kuning pada kata Dekat */
-        
-        .btn-owner { background: rgba(255,255,255,0.2); color: white; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
-        .btn-owner:hover { background: rgba(255,255,255,0.3); }
+        .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .brand-row h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+        .brand-row span { color: #fbbf24; }
+        .tagline { font-size: 13px; opacity: 0.9; margin-top: 2px; }
 
         .search-box { display: flex; gap: 8px; background: white; border-radius: 12px; padding: 5px; width: 100%; }
         .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; }
@@ -40,32 +35,125 @@
         
         .loading { text-align: center; color: #6b7280; font-style: italic; margin-top: 20px; }
         .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 14px; }
+
+        /* Bottom Nav */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 20; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 11px; font-weight: 600; transition: color 0.2s; }
+        .nav-item.active { color: #0f766e; }
+        .nav-icon { font-size: 22px; margin-bottom: 2px; }
+
+        /* Halaman Sementara (Transaksi & Favorit) */
+        .temp-page { display: none; padding: 40px 20px; text-align: center; color: #6b7280; }
+        .temp-page h2 { color: #1e293b; margin-bottom: 8px; }
+
+        /* Desain Khusus Halaman Akun */
+        .profile-header { text-align: center; margin-bottom: 30px; }
+        .profile-header .avatar { width: 80px; height: 80px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px; }
+        .profile-header h2 { margin: 0 0 5px 0; color: #1e293b; }
+        .profile-header p { margin: 0; color: #6b7280; font-size: 14px; }
+
+        .menu-list { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .menu-item-btn { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid #f3f4f6; text-decoration: none; color: #1e293b; font-weight: 600; font-size: 15px; }
+        .menu-item-btn:last-child { border-bottom: none; }
+        .menu-item-btn:active { background: #f9fafb; }
+        .menu-item-btn span { font-size: 18px; }
+
+        .btn-primary-action { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(15, 118, 110, 0.2); margin-bottom: 10px; }
+        .btn-primary-action:active { background: #115e59; }
+        .btn-outline-action { display: block; width: 100%; background: white; color: #0f766e; border: 2px solid #0f766e; text-align: center; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; }
+        .btn-outline-action:active { background: #f0fdfa; }
     </style>
 </head>
 <body>
 
+    <!-- HEADER -->
     <header>
         <div class="brand-row">
-            <div class="brand-logo">
-                <span style="font-size: 28px;">🧊</span>
+            <span style="font-size: 28px;">🧊</span>
+            <div>
                 <h1>EsTeh<span>Dekat</span></h1>
+                <div class="tagline">Es teh jumbo favoritmu, selalu dekat.</div>
             </div>
-            <a href="owner.html" class="btn-owner">👤 Owner</a>
         </div>
         <div class="search-box">
-            <input type="text" placeholder="Cari es teh jumbo...">
+            <input type="text" placeholder="Cari lapak es teh jumbo...">
             <button>🔍</button>
         </div>
     </header>
 
-    <div class="container">
+    <!-- HALAMAN: BERANDA -->
+    <div id="page-beranda" class="container">
         <div class="section-title">
             📍 Lapak Terdekat dari Lokasi Anda
         </div>
-        
         <div id="daftar-kedai">
             <div class="loading">Mendeteksi lokasi Anda...</div>
         </div>
+    </div>
+
+    <!-- HALAMAN: TRANSAKSI (Sementara) -->
+    <div id="page-transaksi" class="temp-page">
+        <div style="font-size: 50px; margin-bottom: 15px;">🧾</div>
+        <h2>Riwayat Transaksi</h2>
+        <p>Belum ada transaksi. Pesanan yang Anda buat (Pre-Order) akan muncul di sini.</p>
+    </div>
+
+    <!-- HALAMAN: FAVORIT (Sementara) -->
+    <div id="page-favorit" class="temp-page">
+        <div style="font-size: 50px; margin-bottom: 15px;">❤️</div>
+        <h2>Favorit Anda</h2>
+        <p>Simpan lapak langganan Anda di sini agar mudah dicari.</p>
+    </div>
+
+    <!-- HALAMAN: AKUN (Desain Baru) -->
+    <div id="page-akun" class="container">
+        <div class="profile-header">
+            <div class="avatar">👤</div>
+            <h2>Halo, Kak!</h2>
+            <p>Mau cari es teh atau punya lapak?</p>
+        </div>
+
+        <!-- Bagian Owner -->
+        <div style="margin-bottom: 25px;">
+            <a href="owner.html" class="btn-primary-action">🏪 Masuk Dasbor Owner</a>
+            <a href="owner.html" class="btn-outline-action">+ Daftarkan Lapak Baru</a>
+        </div>
+
+        <!-- Menu Pengaturan -->
+        <div class="menu-list">
+            <a href="#" class="menu-item-btn">
+                <div>💬 Bantuan & Laporan</div>
+                <span>›</span>
+            </a>
+            <a href="#" class="menu-item-btn">
+                <div>📜 Syarat & Ketentuan</div>
+                <span>›</span>
+            </a>
+            <a href="#" class="menu-item-btn">
+                <div>🛡️ Kebijakan Privasi</div>
+                <span>›</span>
+            </a>
+            <a href="#" class="menu-item-btn">
+                <div>ℹ️ Tentang EsTehDekat</div>
+                <span>›</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active" onclick="gantiMenu('beranda', this)">
+            <span class="nav-icon">🏠</span> Beranda
+        </a>
+        <a href="#" class="nav-item" onclick="gantiMenu('transaksi', this)">
+            <span class="nav-icon">🧾</span> Transaksi
+        </a>
+        <a href="#" class="nav-item" onclick="gantiMenu('favorit', this)">
+            <span class="nav-icon">❤️</span> Favorit
+        </a>
+        <a href="#" class="nav-item" onclick="gantiMenu('akun', this)">
+            <span class="nav-icon">👤</span> Akun
+        </a>
     </div>
 
     <!-- SDK Firebase -->
@@ -86,19 +174,38 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // --- FUNGSI HAVERSINE (Menghitung Jarak Km) ---
+        // --- FUNGSI NAVIGASI MENU BAWAH ---
+        window.gantiMenu = function(menu, element) {
+            // Sembunyikan semua halaman
+            document.getElementById('page-beranda').style.display = 'none';
+            document.getElementById('page-transaksi').style.display = 'none';
+            document.getElementById('page-favorit').style.display = 'none';
+            document.getElementById('page-akun').style.display = 'none';
+
+            // Tampilkan halaman yang dipilih
+            document.getElementById('page-' + menu).style.display = 'block';
+
+            // Atur warna menu aktif
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            
+            // Scroll ke atas saat ganti menu
+            window.scrollTo(0, 0);
+        };
+
+        // --- FUNGSI HAVERSINE ---
         function hitungJarak(lat1, lon1, lat2, lon2) {
-            const R = 6371; // Radius bumi dalam km
+            const R = 6371;
             const dLat = (lat2 - lat1) * Math.PI / 180;
             const dLon = (lon2 - lon1) * Math.PI / 180;
             const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
                       Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
                       Math.sin(dLon/2) * Math.sin(dLon/2);
             const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-            return R * c; // Hasil dalam kilometer
+            return R * c;
         }
 
-        // Fungsi untuk menampilkan UI kartu
         function renderKedai(listKedai) {
             const container = document.getElementById('daftar-kedai');
             
@@ -110,12 +217,9 @@
             let html = '';
             listKedai.forEach((data) => {
                 let waNumber = data.nomorWA || "";
-                if (waNumber.startsWith("0")) {
-                    waNumber = "62" + waNumber.substring(1);
-                }
+                if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
                 const waLink = waNumber ? `https://wa.me/${waNumber}` : '#';
                 
-                // Format jarak (jika di bawah 1 km, tampilkan meter)
                 let jarakTeks = "";
                 if (data.jarak !== undefined) {
                     if (data.jarak < 1) {
@@ -139,38 +243,27 @@
                     </div>
                 `;
             });
-            
             container.innerHTML = html;
         }
 
-        // Fungsi Utama untuk mengambil data dan lokasi
         async function muatDataDanLokasi() {
             const container = document.getElementById('daftar-kedai');
-            
-            // 1. Ambil data kedai dari Firestore dulu
             let daftarKedai = [];
+            
             try {
                 const querySnapshot = await getDocs(collection(db, "kedai"));
-                querySnapshot.forEach((doc) => {
-                    daftarKedai.push(doc.data());
-                });
+                querySnapshot.forEach((doc) => { daftarKedai.push(doc.data()); });
             } catch (error) {
                 console.error("Error:", error);
-                container.innerHTML = `<div class="error-box">Gagal memuat data dari database. Pastikan koneksi internet stabil.</div>`;
+                container.innerHTML = `<div class="error-box">Gagal memuat data.</div>`;
                 return;
             }
 
-            // Jika belum ada kedai sama sekali, tampilkan pesan
-            if (daftarKedai.length === 0) {
-                renderKedai([]);
-                return;
-            }
+            if (daftarKedai.length === 0) { renderKedai([]); return; }
 
-            // 2. Minta izin lokasi konsumen
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     (position) => {
-                        // Jika lokasi didapat, hitung jarak
                         const userLat = position.coords.latitude;
                         const userLng = position.coords.longitude;
 
@@ -178,31 +271,24 @@
                             if (kedai.latitude && kedai.longitude) {
                                 kedai.jarak = hitungJarak(userLat, userLng, kedai.latitude, kedai.longitude);
                             } else {
-                                kedai.jarak = 99999; // Jika tidak ada koordinat, taruh paling bawah
+                                kedai.jarak = 99999;
                             }
                         });
 
-                        // Urutkan dari yang terdekat
                         daftarKedai.sort((a, b) => a.jarak - b.jarak);
-                        
-                        // Tampilkan
                         renderKedai(daftarKedai);
                     },
                     (error) => {
-                        // Jika user menolak akses lokasi
-                        container.innerHTML = `<div class="error-box">Akses lokasi ditolak. Menampilkan daftar lapak secara acak. <br><br><button onclick="window.location.reload()" style="padding:8px; border-radius:5px; border:none; background:#0f766e; color:white;">Coba Lagi</button></div>` + container.innerHTML;
-                        
-                        // Tetap tampilkan kedai tanpa jarak
+                        container.innerHTML = `<div class="error-box">Akses lokasi ditolak. <br><br><button onclick="window.location.reload()" style="padding:8px; border-radius:5px; border:none; background:#0f766e; color:white;">Coba Lagi</button></div>` + container.innerHTML;
                         renderKedai(daftarKedai);
                     }
                 );
             } else {
-                container.innerHTML = `<div class="error-box">Browser Anda tidak mendukung Geolocation.</div>`;
+                container.innerHTML = `<div class="error-box">Browser tidak mendukung Geolocation.</div>`;
                 renderKedai(daftarKedai);
             }
         }
 
-        // Jalankan
         muatDataDanLokasi();
     </script>
 </body>
