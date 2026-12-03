@@ -5,32 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EsTehDekat - Cari Es Teh Jumbo Terdekat</title>
     <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: #f5f5f5;
-            margin: 0;
-            padding: 20px;
-            color: #1a1a1a;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .header h1 {
-            color: #0f766e;
-            margin-bottom: 5px;
-        }
-        .header p {
-            color: #6b7280;
-            font-size: 14px;
-        }
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            text-align: center;
-        }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; color: #1a1a1a; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .header h1 { color: #0f766e; margin-bottom: 5px; }
+        .header p { color: #6b7280; font-size: 14px; margin-top: 0; }
+        .loading { text-align: center; color: #6b7280; font-style: italic; }
+        .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; border-left: 4px solid #0f766e; }
+        .card h3 { margin: 0 0 5px 0; color: #1e293b; }
+        .card p { margin: 0; font-size: 13px; color: #4b5563; }
+        .badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 10px; font-weight: bold; padding: 3px 6px; border-radius: 4px; margin-bottom: 8px; }
     </style>
 </head>
 <body>
@@ -40,11 +23,65 @@
         <p>Es teh jumbo favoritmu, selalu dekat.</p>
     </div>
 
-    <div class="card">
-        <h2>Halo, Bos!</h2>
-        <p>Aplikasi PWA pertama berhasil di-deploy.</p>
-        <p>Langkah selanjutnya kita akan menyambungkan ini ke Firebase.</p>
+    <div id="daftar-kedai">
+        <p class="loading">Memuat data kedai dari Firebase...</p>
     </div>
+
+    <!-- 1. Panggil SDK Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        // 2. Masukkan Kode Konfigurasi Firebase Bos di Sini
+        const firebaseConfig = {
+  apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
+  authDomain: "estehdekat.firebaseapp.com",
+  projectId: "estehdekat",
+  storageBucket: "estehdekat.firebasestorage.app",
+  messagingSenderId: "584743819618",
+  appId: "1:584743819618:web:8274211076e840ed00743b"
+};
+
+        // 3. Inisialisasi Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // 4. Fungsi Mengambil Data dari Firestore
+        async function ambilDataKedai() {
+            const container = document.getElementById('daftar-kedai');
+            try {
+                const querySnapshot = await getDocs(collection(db, "kedai"));
+                
+                if (querySnapshot.empty) {
+                    container.innerHTML = '<p class="loading">Belum ada kedai yang terdaftar di database.</p>';
+                    return;
+                }
+
+                let html = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const badgePremium = data.isPremium ? '<span class="badge">⭐ MITRA</span><br>' : '';
+                    
+                    html += `
+                        <div class="card">
+                            ${badgePremium}
+                            <h3>${data.nama || 'Nama Kedai'}</h3>
+                            <p>📍 ${data.alamat || 'Alamat belum diisi'}</p>
+                            <p>🕐 Status: ${data.isOpen ? 'Buka' : 'Tutup'}</p>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            } catch (error) {
+                console.error("Error mengambil data: ", error);
+                container.innerHTML = `<p class="loading" style="color:red;">Gagal memuat data. Pastikan Security Rules Firestore mengizinkan baca (allow read: if true;).</p>`;
+            }
+        }
+
+        // Jalankan fungsi saat halaman dimuat
+        ambilDataKedai();
+    </script>
 
 </body>
 </html>
