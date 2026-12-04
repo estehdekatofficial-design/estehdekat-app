@@ -240,10 +240,10 @@
             window.open(waLink, '_blank');
         };
 
-        async function renderKedai(listKedai) {
+        // Ubah ke window. agar bisa diakses HTML
+        window.renderKedai = async function(listKedai) {
             const container = document.getElementById('daftar-kedai');
             
-            // Hapus info box error sebelumnya jika ada (saat reload pencarian/lokasi)
             const oldInfo = container.querySelector('.error-box');
             if (oldInfo) oldInfo.remove();
 
@@ -261,7 +261,6 @@
                 let jarakTeks = "";
                 let jarakClass = "";
                 
-                // Logika Tampilan Jarak & Loading
                 if (data.jarak === undefined) {
                     jarakTeks = `⏳ Menghitung...`;
                     jarakClass = "jarak-loading";
@@ -335,6 +334,7 @@
             container.innerHTML = html;
         }
 
+        // Kembali ke fungsi biasa, tidak perlu global karena tombol pakai reload
         async function muatDataDanLokasi() {
             const container = document.getElementById('daftar-kedai');
             let daftarKedai = [];
@@ -359,20 +359,17 @@
                 return; 
             }
 
-            // 1. RENDER DULU TANPA JARAK (Agar animasi loading jarak muncul)
             daftarKedai.sort((a, b) => {
-                // Sementara urutkan premium dulu, lalu berdasarkan nama
                 if (a.isPremium === b.isPremium) { return (a.nama || '').localeCompare(b.nama || ''); }
                 return a.isPremium ? -1 : 1;
             });
             daftarKedaiGlobal = daftarKedai;
             renderKedai(daftarKedai);
 
-            // 2. BARU MINTA LOKASI (DENGAN TIMEOUT)
             if (navigator.geolocation) {
                 const options = {
-                    enableHighAccuracy: true,
-                    timeout: 8000,
+                    enableHighAccuracy: true, // Kembali ke true
+                    timeout: 8000,            // Kembali ke 8 detik
                     maximumAge: 60000
                 };
 
@@ -389,320 +386,106 @@
                             }
                         });
 
-                        // Urutkan ulang berdasarkan jarak setelah dapat koordinat
                         daftarKedai.sort((a, b) => {
                             if (a.isPremium === b.isPremium) { return a.jarak - b.jarak; }
                             return a.isPremium ? -1 : 1;
                         });
 
                         daftarKedaiGlobal = daftarKedai;
-                        renderKedai(daftarKedai); // Render ulang (jarak muncul)
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+                        renderKedai(daftarKedai);
+                    },
+                    (error) => {
+                        console.warn("Geolocation error:", error.message);
+                        
+                        let pesanError = "";
+                        if (error.code === 1) pesanError = "Akses lokasi ditolak.";
+                        else if (error.code === 2) pesanError = "Lokasi tidak tersedia.";
+                        else if (error.code === 3) pesanError = "Waktu deteksi lokasi habis (Timeout).";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
-        authDomain: "estehdekat.firebaseapp.com",
-        projectId: "estehdekat",
-        storageBucket: "estehdekat.firebasestorage.app",
-        messagingSenderId: "584743819618",
-        appId: "1:584743819618:web:8274211076e840ed00743b"
-    };
+                        daftarKedai.forEach(k => k.jarak = 99999);
+                        daftarKedaiGlobal = daftarKedai;
+                        renderKedai(daftarKedai);
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    let daftarKedaiGlobal = [];
-    let kedaiAktifDetail = null;
-
-    window.gantiMenu = function(menu, element) {
-        document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
-        document.getElementById('page-' + menu).style.display = 'block';
-        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-        element.classList.add('active');
-        window.scrollTo(0, 0);
-    };
-
-    function hitungJarak(lat1, lon1, lat2, lon2) {
-        const R = 6371;
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
-        const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
-        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-        return R * c;
-    }
-
-    window.filterKedai = function(keyword) {
-        const kw = keyword.toLowerCase().trim();
-        const filtered = daftarKedaiGlobal.filter(k => (k.nama || '').toLowerCase().includes(kw));
-        renderKedai(filtered);
-    };
-
-    window.bukaRute = function(lat, lng) {
-        if (!lat || !lng || lat === 'undefined' || lng === 'undefined' || lat === '' || lng === '') {
-            alert('Lokasi kedai belum tersedia.');
-            return;
-        }
-        const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-        window.open(url, '_blank');
-    };
-
-    window.ruteDariDetail = function() {
-        if (!kedaiAktifDetail) return;
-        bukaRute(kedaiAktifDetail.latitude, kedaiAktifDetail.longitude);
-    };
-
-    window.klikWA = async function(kedaiId, waLink) {
-        try { await updateDoc(doc(db, "kedai", kedaiId), { "stats.waClicks": increment(1) }); } catch(e) {}
-        window.open(waLink, '_blank');
-    };
-
-    // Ubah ke window. agar bisa diakses HTML
-    window.renderKedai = async function(listKedai) {
-        const container = document.getElementById('daftar-kedai');
-        
-        const oldInfo = container.querySelector('.error-box');
-        if (oldInfo) oldInfo.remove();
-
-        if (listKedai.length === 0) {
-            container.innerHTML = '<div class="loading">Tidak ada lapak yang cocok.</div>';
-            return;
+                        const infoBox = document.createElement('div');
+                        infoBox.className = 'error-box';
+                        infoBox.style.marginBottom = '15px';
+                        infoBox.innerHTML = `
+                            <b>${pesanError}</b> Urutan tidak berdasarkan jarak.
+                            <button onclick="window.location.reload()" style="margin-left:10px; padding:6px 12px; border:none; border-radius:6px; background:#0f766e; color:white; cursor:pointer;">Coba Lagi</button>
+                        `;
+                        container.insertBefore(infoBox, container.firstChild);
+                    },
+                    options
+                );
+            } else {
+                daftarKedai.forEach(k => k.jarak = 99999);
+                renderKedai(daftarKedai);
+            }
         }
 
-        let html = '';
-        for (const data of listKedai) {
-            let waNumber = data.nomorWA || "";
-            if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
-            const waLink = waNumber ? `https://wa.me/${waNumber}?text=Halo%20saya%20mau%20pesan%20es%20teh` : '#';
+        window.bukaDetail = async function(idKedai) {
+            const kedai = daftarKedaiGlobal.find(k => k.id === idKedai);
+            if (!kedai) return;
+            kedaiAktifDetail = kedai;
+
+            document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
+            document.getElementById('page-detail').style.display = 'block';
+            document.body.classList.add('detail-mode');
+
+            try { await updateDoc(doc(db, "kedai", idKedai), { "stats.views": increment(1) }); } catch(e) {}
+
+            document.getElementById('detail-nama').textContent = kedai.nama;
+            document.getElementById('detail-alamat').textContent = `🗺️ ${kedai.alamat}`;
 
             let jarakTeks = "";
-            let jarakClass = "";
-            
-            if (data.jarak === undefined) {
-                jarakTeks = `⏳ Menghitung...`;
-                jarakClass = "jarak-loading";
-            } else if (data.jarak !== 99999) {
-                if (data.jarak < 1) { jarakTeks = `📍 ${Math.round(data.jarak * 1000)} m`; }
-                else { jarakTeks = `📍 ${data.jarak.toFixed(1)} km`; }
+            if (kedai.jarak !== undefined && kedai.jarak !== 99999) {
+                if (kedai.jarak < 1) { jarakTeks = `📍 ${Math.round(kedai.jarak * 1000)} meter dari lokasi Anda`; }
+                else { jarakTeks = `📍 ${kedai.jarak.toFixed(1)} km dari lokasi Anda`; }
             } else { 
-                jarakTeks = "📍 Jarak tidak diketahui"; 
+                jarakTeks = (kedai.jarak === undefined) ? "📍 Menghitung jarak..." : "📍 Jarak tidak diketahui"; 
             }
+            document.getElementById('detail-jarak').textContent = jarakTeks;
 
-            if (data.isPremium === true) {
-                let etalaseHtml = '';
-                try {
-                    const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
-                    let count = 0;
-                    menuSnapshot.forEach(menuDoc => {
-                        if (count < 3) {
-                            const menu = menuDoc.data();
-                            etalaseHtml += `
-                                <div class="etalase-item">
-                                    ${count === 0 ? '<span class="best-label">BEST</span>' : ''}
-                                    <div class="etalase-thumb">🧊</div>
-                                    <div class="etalase-name">${menu.nama}</div>
-                                    <div class="etalase-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
-                                </div>`;
-                            count++;
-                        }
-                    });
-                } catch(e) { console.log("Gagal ambil menu premium", e); }
+            let waNumber = kedai.nomorWA || "";
+            if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
+            const waLink = waNumber ? `https://wa.me/${waNumber}?text=Halo%20saya%20mau%20pesan%20es%20teh` : '#';
+            const waEl = document.getElementById('detail-wa');
+            waEl.href = waLink;
+            waEl.onclick = (e) => { e.preventDefault(); klikWA(idKedai, waLink); };
 
-                const statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
-                const promoHtml = data.promo ? `<div class="promo-tag">🎉 ${data.promo}</div>` : '';
-                const lat = data.latitude || '';
-                const lng = data.longitude || '';
-
-                html += `
-                    <div class="card premium" onclick="bukaDetail('${data.id}')">
-                        <div class="card-top">
-                            <div class="card-thumb">🥤</div>
-                            <div class="card-body">
-                                <div class="card-name">${data.nama} <span class="badge-mitra">MITRA</span> ${statusBadge}</div>
-                                <div class="card-meta">
-                                    <span class="${jarakClass}" style="color:#0369a1; font-weight:bold; padding: 2px 6px; border-radius: 4px;">${jarakTeks}</span>
-                                    <span>⭐ 4.8 (120)</span>
-                                </div>
-                            </div>
-                        </div>
-                        ${promoHtml}
-                        <div class="etalase-row">${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}</div>
-                        <div class="premium-actions">
-                            <button class="btn-wa-sm" onclick="event.stopPropagation(); klikWA('${data.id}', '${waLink}');">💬 Pesan WA</button>
-                            <button class="btn-route-sm" onclick="event.stopPropagation(); bukaRute('${lat}', '${lng}');">🧭 Rute</button>
-                            <a href="#" class="btn-lihat-semua" onclick="event.stopPropagation(); bukaDetail('${data.id}');">Lihat Semua ›</a>
-                        </div>
-                    </div>`;
-            } else {
-                html += `
-                    <div class="card" onclick="bukaDetail('${data.id}')">
-                        <div class="card-thumb">🥤</div>
-                        <div class="card-body">
-                            <div class="card-name">${data.nama}</div>
-                            <div class="card-meta">
-                                <span class="distance-badge ${jarakClass}">${jarakTeks}</span>
-                                <span>🗺️ ${data.alamat}</span>
-                            </div>
-                            <div style="font-size: 13px; color: #0f766e; font-weight: bold;">Lihat Menu & Detail ›</div>
-                        </div>
-                    </div>`;
+            const menuContainer = document.getElementById('detail-daftar-menu');
+            menuContainer.innerHTML = '<div class="loading">Memuat menu...</div>';
+            try {
+                const menuSnapshot = await getDocs(collection(db, "kedai", idKedai, "produk"));
+                if (menuSnapshot.empty) {
+                    menuContainer.innerHTML = '<div style="text-align:center; color:#6b7280; padding: 20px 0;">Lapak ini belum menambahkan menu.</div>';
+                    return;
+                }
+                let menuHtml = '';
+                menuSnapshot.forEach((doc) => {
+                    const menu = doc.data();
+                    menuHtml += `
+                        <div class="detail-menu-item">
+                            <div class="detail-menu-name">${menu.nama}</div>
+                            <div class="detail-menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
+                        </div>`;
+                });
+                menuContainer.innerHTML = menuHtml;
+            } catch (error) {
+                menuContainer.innerHTML = '<div class="error-box">Gagal memuat menu.</div>';
             }
-        }
-        container.innerHTML = html;
-    }
+        };
 
-    // Kembali ke fungsi biasa, tidak perlu global karena tombol pakai reload
-    async function muatDataDanLokasi() {
-        const container = document.getElementById('daftar-kedai');
-        let daftarKedai = [];
-        
-        container.innerHTML = '<div class="loading">Memuat data lapak...</div>';
+        window.tutupDetail = function() {
+            document.getElementById('page-detail').style.display = 'none';
+            document.getElementById('page-beranda').style.display = 'block';
+            document.body.classList.remove('detail-mode');
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.nav-item')[0].classList.add('active');
+            kedaiAktifDetail = null;
+        };
 
-        try {
-            const querySnapshot = await getDocs(collection(db, "kedai"));
-            querySnapshot.forEach((doc) => {
-                let data = doc.data();
-                data.id = doc.id;
-                data.isPremium = data.isPremium || false;
-                daftarKedai.push(data);
-            });
-        } catch (error) {
-            container.innerHTML = `<div class="error-box">Gagal memuat data lapak.</div>`;
-            return;
-        }
-
-        if (daftarKedai.length === 0) { 
-            renderKedai([]); 
-            return; 
-        }
-
-        daftarKedai.sort((a, b) => {
-            if (a.isPremium === b.isPremium) { return (a.nama || '').localeCompare(b.nama || ''); }
-            return a.isPremium ? -1 : 1;
-        });
-        daftarKedaiGlobal = daftarKedai;
-        renderKedai(daftarKedai);
-
-        if (navigator.geolocation) {
-            const options = {
-                enableHighAccuracy: true, // Kembali ke true
-                timeout: 8000,            // Kembali ke 8 detik
-                maximumAge: 60000
-            };
-
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    const userLat = position.coords.latitude;
-                    const userLng = position.coords.longitude;
-                    
-                    daftarKedai.forEach(kedai => {
-                        if (kedai.latitude && kedai.longitude) {
-                            kedai.jarak = hitungJarak(userLat, userLng, kedai.latitude, kedai.longitude);
-                        } else { 
-                            kedai.jarak = 99999; 
-                        }
-                    });
-
-                    daftarKedai.sort((a, b) => {
-                        if (a.isPremium === b.isPremium) { return a.jarak - b.jarak; }
-                        return a.isPremium ? -1 : 1;
-                    });
-
-                    daftarKedaiGlobal = daftarKedai;
-                    renderKedai(daftarKedai);
-                },
-                (error) => {
-                    console.warn("Geolocation error:", error.message);
-                    
-                    let pesanError = "";
-                    if (error.code === 1) pesanError = "Akses lokasi ditolak.";
-                    else if (error.code === 2) pesanError = "Lokasi tidak tersedia.";
-                    else if (error.code === 3) pesanError = "Waktu deteksi lokasi habis (Timeout).";
-
-                    daftarKedai.forEach(k => k.jarak = 99999);
-                    daftarKedaiGlobal = daftarKedai;
-                    renderKedai(daftarKedai);
-
-                    const infoBox = document.createElement('div');
-                    infoBox.className = 'error-box';
-                    infoBox.style.marginBottom = '15px';
-                    infoBox.innerHTML = `
-                        <b>${pesanError}</b> Urutan tidak berdasarkan jarak.
-                        <button onclick="window.location.reload()" style="margin-left:10px; padding:6px 12px; border:none; border-radius:6px; background:#0f766e; color:white; cursor:pointer;">Coba Lagi</button>
-                    `;
-                    container.insertBefore(infoBox, container.firstChild);
-                },
-                options
-            );
-        } else {
-            daftarKedai.forEach(k => k.jarak = 99999);
-            renderKedai(daftarKedai);
-        }
-    }
-
-    window.bukaDetail = async function(idKedai) {
-        const kedai = daftarKedaiGlobal.find(k => k.id === idKedai);
-        if (!kedai) return;
-        kedaiAktifDetail = kedai;
-
-        document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
-        document.getElementById('page-detail').style.display = 'block';
-        document.body.classList.add('detail-mode');
-
-        try { await updateDoc(doc(db, "kedai", idKedai), { "stats.views": increment(1) }); } catch(e) {}
-
-        document.getElementById('detail-nama').textContent = kedai.nama;
-        document.getElementById('detail-alamat').textContent = `🗺️ ${kedai.alamat}`;
-
-        let jarakTeks = "";
-        if (kedai.jarak !== undefined && kedai.jarak !== 99999) {
-            if (kedai.jarak < 1) { jarakTeks = `📍 ${Math.round(kedai.jarak * 1000)} meter dari lokasi Anda`; }
-            else { jarakTeks = `📍 ${kedai.jarak.toFixed(1)} km dari lokasi Anda`; }
-        } else { 
-            jarakTeks = (kedai.jarak === undefined) ? "📍 Menghitung jarak..." : "📍 Jarak tidak diketahui"; 
-        }
-        document.getElementById('detail-jarak').textContent = jarakTeks;
-
-        let waNumber = kedai.nomorWA || "";
-        if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
-        const waLink = waNumber ? `https://wa.me/${waNumber}?text=Halo%20saya%20mau%20pesan%20es%20teh` : '#';
-        const waEl = document.getElementById('detail-wa');
-        waEl.href = waLink;
-        waEl.onclick = (e) => { e.preventDefault(); klikWA(idKedai, waLink); };
-
-        const menuContainer = document.getElementById('detail-daftar-menu');
-        menuContainer.innerHTML = '<div class="loading">Memuat menu...</div>';
-        try {
-            const menuSnapshot = await getDocs(collection(db, "kedai", idKedai, "produk"));
-            if (menuSnapshot.empty) {
-                menuContainer.innerHTML = '<div style="text-align:center; color:#6b7280; padding: 20px 0;">Lapak ini belum menambahkan menu.</div>';
-                return;
-            }
-            let menuHtml = '';
-            menuSnapshot.forEach((doc) => {
-                const menu = doc.data();
-                menuHtml += `
-                    <div class="detail-menu-item">
-                        <div class="detail-menu-name">${menu.nama}</div>
-                        <div class="detail-menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
-                    </div>`;
-            });
-            menuContainer.innerHTML = menuHtml;
-        } catch (error) {
-            menuContainer.innerHTML = '<div class="error-box">Gagal memuat menu.</div>';
-        }
-    };
-
-    window.tutupDetail = function() {
-        document.getElementById('page-detail').style.display = 'none';
-        document.getElementById('page-beranda').style.display = 'block';
-        document.body.classList.remove('detail-mode');
-        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-        document.querySelectorAll('.nav-item')[0].classList.add('active');
-        kedaiAktifDetail = null;
-    };
-
-    muatDataDanLokasi();
-</script>
+        muatDataDanLokasi();
+    </script>
 </body>
 </html>
