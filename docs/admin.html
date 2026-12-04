@@ -7,58 +7,79 @@
     <style>
         * { box-sizing: border-box; }
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; }
-        
         header { background: #0f172a; color: white; padding: 20px; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
         .header-info h1 { font-size: 20px; font-weight: 800; margin: 0; }
         .header-info p { font-size: 12px; opacity: 0.7; margin: 2px 0 0 0; }
-        
+        .btn-logout { background: #dc2626; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
-        
         .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; color: #1e40af; line-height: 1.5; }
-
-        /* Tabel Kedai */
         .kedai-card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
         .kedai-info h3 { margin: 0 0 5px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px; }
         .kedai-info p { margin: 0; font-size: 13px; color: #6b7280; }
-        
         .badge-premium { background: #f59e0b; color: white; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
         .badge-gratis { background: #e5e7eb; color: #4b5563; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
-
-        /* Toggle Switch Admin */
         .toggle-switch { position: relative; display: inline-block; width: 56px; height: 30px; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; }
         .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 30px; }
         .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
         input:checked + .slider { background-color: #f59e0b; }
         input:checked + .slider:before { transform: translateX(26px); }
-
         .loading { text-align: center; color: #6b7280; font-style: italic; padding: 40px 0; }
         .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; }
+        .login-container { width: 100%; max-width: 420px; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 60px auto; }
+        .login-container h1 { color: #0f172a; text-align: center; font-size: 24px; margin-bottom: 8px; }
+        .login-container h2 { font-size: 18px; text-align: center; color: #4b5563; margin-top: 0; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #4b5563; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; }
+        .form-group input:focus { outline: none; border-color: #0f172a; box-shadow: 0 0 0 3px rgba(15,23,42,0.1); }
+        .btn-primary-login { width: 100%; padding: 15px; background: #0f172a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+        .status { text-align: center; font-size: 15px; margin-top: 12px; font-weight: bold; }
+        .error { color: #dc2626; }
+        .success { color: #16a34a; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-info">
-            <h1>🛡️ Dasbor Admin</h1>
-            <p>Kontrol Status Premium Kedai</p>
-        </div>
-        <a href="index.html" style="color: white; font-size: 13px; text-decoration: none; background: rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 6px;">← Ke Beranda</a>
-    </header>
+    <div id="login-view" class="login-container hidden">
+        <h1>🛡️ Admin EsTehDekat</h1>
+        <h2>Login Admin</h2>
+        <div class="form-group"><label>Email Admin</label><input type="email" id="admin-email" placeholder="admin@email.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="admin-password" placeholder="••••••••"></div>
+        <button class="btn-primary-login" onclick="loginAdmin()">Masuk</button>
+        <div id="login-status" class="status"></div>
+    </div>
 
-    <div class="container">
-        <div class="info-box">
-            <strong>Info:</strong> Sakelar di kanan berfungsi untuk mengubah status kedai menjadi <b>Premium (MITRA)</b> atau kembali ke <b>Gratis</b>. Perubahan akan langsung terlihat di halaman konsumen.
-        </div>
+    <div id="denied-view" class="login-container hidden" style="text-align: center;">
+        <div style="font-size: 50px; margin-bottom: 10px;">🚫</div>
+        <h2>Akses Ditolak</h2>
+        <p style="color: #6b7280; font-size: 14px;">Akun ini bukan admin. Silakan logout dan login dengan akun admin yang sah.</p>
+        <button class="btn-primary-login" onclick="logoutAdmin()" style="margin-top: 15px;">Logout</button>
+    </div>
 
-        <div id="daftar-kedai-admin">
-            <div class="loading">Memuat data kedai...</div>
+    <div id="dashboard-view" class="hidden">
+        <header>
+            <div class="header-info">
+                <h1>🛡️ Dasbor Admin</h1>
+                <p>Kontrol Status Premium Kedai</p>
+            </div>
+            <button class="btn-logout" onclick="logoutAdmin()">Logout</button>
+        </header>
+        <div class="container">
+            <div class="info-box">
+                <strong>Info:</strong> Sakelar di kanan mengubah status kedai menjadi <b>Premium (MITRA)</b> atau <b>Gratis</b>. Hanya admin yang login yang bisa mengubah.
+            </div>
+            <div id="daftar-kedai-admin"><div class="loading">Memuat data kedai...</div></div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const ADMIN_UID = 'cCadyn49HVMDC1G65Mvs4NYN7DF2';
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -70,83 +91,106 @@
         };
 
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
+
+        window.loginAdmin = async function() {
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+            const statusDiv = document.getElementById('login-status');
+            statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
+            try { await signInWithEmailAndPassword(auth, email, password); }
+            catch (error) { statusDiv.textContent = "Gagal: Email atau Password salah."; statusDiv.className = "status error"; }
+        };
+        window.logoutAdmin = async function() { await signOut(auth); };
 
         async function muatDataKedai() {
             const container = document.getElementById('daftar-kedai-admin');
+            container.innerHTML = '<div class="loading">Memuat data kedai...</div>';
             try {
                 const querySnapshot = await getDocs(collection(db, "kedai"));
-                
                 if (querySnapshot.empty) {
                     container.innerHTML = '<div class="loading">Belum ada kedai yang terdaftar.</div>';
                     return;
                 }
-
                 let html = '';
                 querySnapshot.forEach((docSnap) => {
                     const data = docSnap.data();
                     const id = docSnap.id;
-                    
-                    // Cek status premium
                     const isPremium = data.isPremium === true;
-                    const badge = isPremium 
-                        ? '<span class="badge-premium">PREMIUM</span>' 
-                        : '<span class="badge-gratis">GRATIS</span>';
-                    
-                    // Toggle checked state
+                    const badge = isPremium ? '<span class="badge-premium">PREMIUM</span>' : '<span class="badge-gratis">GRATIS</span>';
                     const checked = isPremium ? 'checked' : '';
-
+                    const nama = data.nama || '(Belum diisi)';
+                    const alamat = data.alamat || '(Belum diisi)';
                     html += `
                         <div class="kedai-card">
                             <div class="kedai-info">
-                                <h3>${data.nama} ${badge}</h3>
-                                <p>📍 ${data.alamat}</p>
+                                <h3>${nama} ${badge}</h3>
+                                <p>📍 ${alamat}</p>
                                 <p style="font-size:11px; margin-top:5px; color:#9ca3af;">ID: ${id}</p>
                             </div>
                             <label class="toggle-switch">
                                 <input type="checkbox" ${checked} onchange="ubahStatusPremium('${id}', this)">
                                 <span class="slider"></span>
                             </label>
-                        </div>
-                    `;
+                        </div>`;
                 });
                 container.innerHTML = html;
             } catch (error) {
                 console.error("Error:", error);
-                container.innerHTML = `<div class="error-box">Gagal memuat data. Pastikan koneksi internet stabil.</div>`;
+                container.innerHTML = `<div class="error-box">Gagal memuat data. Pastikan rules sudah dideploy & koneksi stabil.</div>`;
             }
         }
 
-        // Fungsi untuk mengubah status premium di database
         window.ubahStatusPremium = async function(idKedai, element) {
             const isPremiumBaru = element.checked;
-            
-            // Ubah tampilan badge secara langsung (Optimistic UI)
             const badgeElement = element.parentElement.parentElement.querySelector('.badge-premium, .badge-gratis');
-            if (isPremiumBaru) {
-                badgeElement.className = 'badge-premium';
-                badgeElement.textContent = 'PREMIUM';
-            } else {
-                badgeElement.className = 'badge-gratis';
-                badgeElement.textContent = 'GRATIS';
-            }
+            if (isPremiumBaru) { badgeElement.className = 'badge-premium'; badgeElement.textContent = 'PREMIUM'; }
+            else { badgeElement.className = 'badge-gratis'; badgeElement.textContent = 'GRATIS'; }
 
             try {
-                // Update ke Firestore
                 const kedaiRef = doc(db, "kedai", idKedai);
-                await updateDoc(kedaiRef, {
-                    isPremium: isPremiumBaru
-                });
-                console.log("Status premium berhasil diubah untuk kedai:", idKedai);
+                const payload = {
+                    isPremium: isPremiumBaru,
+                    premiumUntil: isPremiumBaru ? new Date(Date.now() + 30*24*60*60*1000) : null,
+                    premiumScore: isPremiumBaru ? 1000 : 0
+                };
+                await updateDoc(kedaiRef, payload);
+                console.log("Status premium berhasil diubah:", idKedai);
             } catch (error) {
                 console.error("Gagal update:", error);
-                alert("Gagal menyimpan perubahan ke database.");
-                // Kembalikan toggle jika gagal
+                alert("Gagal menyimpan perubahan. Pastikan Anda login sebagai admin.");
                 element.checked = !isPremiumBaru;
+                if (!isPremiumBaru) { badgeElement.className = 'badge-premium'; badgeElement.textContent = 'PREMIUM'; }
+                else { badgeElement.className = 'badge-gratis'; badgeElement.textContent = 'GRATIS'; }
             }
         };
 
-        muatDataKedai();
+        onAuthStateChanged(auth, (user) => {
+            const loginView = document.getElementById('login-view');
+            const deniedView = document.getElementById('denied-view');
+            const dashView = document.getElementById('dashboard-view');
+
+            if (user) {
+                if (user.uid === ADMIN_UID) {
+                    loginView.classList.add('hidden');
+                    deniedView.classList.add('hidden');
+                    dashView.classList.remove('hidden');
+                    muatDataKedai();
+                } else {
+                    loginView.classList.add('hidden');
+                    dashView.classList.add('hidden');
+                    deniedView.classList.remove('hidden');
+                }
+            } else {
+                loginView.classList.remove('hidden');
+                deniedView.classList.add('hidden');
+                dashView.classList.add('hidden');
+                document.getElementById('admin-email').value = '';
+                document.getElementById('admin-password').value = '';
+                document.getElementById('login-status').textContent = '';
+            }
+        });
     </script>
 </body>
 </html>
