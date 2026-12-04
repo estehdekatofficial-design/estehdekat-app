@@ -39,10 +39,11 @@
         .review-date { font-size: 12px; color: #9ca3af; }
         .review-text { font-size: 14px; color: #4b5563; line-height: 1.4; }
 
-        .form-ulasan { background: #f9fafb; padding: 15px; border-radius: 10px; margin-top: 15px; }
+        .form-ulasan { background: #f9fafb; padding: 15px; border-radius: 10px; margin-top: 15px; border: 1px solid #e5e7eb; }
+        .form-ulasan h4 { margin-top: 0; color: #1e293b; }
         .form-ulasan label { font-size: 14px; font-weight: 600; display: block; margin-bottom: 5px;}
         .form-ulasan select, .form-ulasan textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-family: inherit; margin-bottom: 10px; }
-        .btn-submit-ulasan { background: #0f766e; color: white; border: none; padding: 10px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; }
+        .btn-submit-ulasan { background: #0f766e; color: white; border: none; padding: 12px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 15px; }
         
         .loading { text-align: center; color: #6b7280; font-style: italic; padding: 20px; }
         .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; text-align: center; }
@@ -78,9 +79,10 @@
             <div id="review-summary" class="rating-summary"></div>
             <div id="daftar-ulasan"></div>
             
+            <!-- Form Ulasan -->
             <div class="form-ulasan" id="form-ulasan-container" style="display:none;">
-                <h4 style="margin-top:0;">Beri Ulasan</h4>
-                <label>Rating</label>
+                <h4>Beri Ulasan Anda</h4>
+                <label>Rating Bintang</label>
                 <select id="input-rating">
                     <option value="5">⭐⭐⭐⭐⭐ (Sangat Baik)</option>
                     <option value="4">⭐⭐⭐⭐ (Baik)</option>
@@ -89,7 +91,7 @@
                     <option value="1">⭐ (Buruk)</option>
                 </select>
                 <label>Komentar (Opsional)</label>
-                <textarea id="input-komentar" rows="2" placeholder="Enak, murah, pelayanan cepat..."></textarea>
+                <textarea id="input-komentar" rows="2" placeholder="Es tehnya enak, jumbo, dan murah..."></textarea>
                 <button class="btn-submit-ulasan" onclick="kirimUlasan()">Kirim Ulasan</button>
                 <div id="status-ulasan" style="font-size:13px; margin-top:5px; text-align:center;"></div>
             </div>
@@ -114,7 +116,6 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // 1. Dapatkan ID Kedai dari URL
         const urlParams = new URLSearchParams(window.location.search);
         const kedaiId = urlParams.get('id');
         
@@ -125,14 +126,16 @@
             document.getElementById('detail-nama').textContent = "Error";
             document.getElementById('detail-alamat').innerHTML = "<div class='error-box'>ID Lapak tidak ditemukan di URL.</div>";
         } else {
-            // 2. LANGSUNG muat data publik (Tanpa menunggu login)
+            // Muat data publik seketika
             muatDetailKedai();
             muatMenu();
             muatUlasan();
 
-            // 3. Proses login anonim berjalan di latar belakang (untuk fitur WA & Ulasan)
+            // Login anonim di background
             signInAnonymously(auth).catch((error) => {
                 console.warn("Login anonim gagal:", error);
+                // Jika login gagal, tetap munculkan form (meski nanti gagal saat submit)
+                document.getElementById('form-ulasan-container').style.display = 'block';
             });
 
             onAuthStateChanged(auth, async (user) => {
@@ -149,14 +152,13 @@
                 const docSnap = await getDoc(docRef);
                 
                 if (!docSnap.exists()) {
-                    document.getElementById('detail-nama').textContent = "Tidak Ditemukan";
+                    document.getElementById('detail-nama').textContent = "Lapak Tidak Ditemukan";
                     return;
                 }
 
                 kedaiData = docSnap.data();
                 
-                // Increment views (abaikan jika gagal karena aturan/anonim)
-                try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) { console.log("Gagal increment views"); }
+                try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) {}
                 
                 document.getElementById('detail-nama').textContent = kedaiData.nama || "Tanpa Nama";
                 document.getElementById('detail-alamat').textContent = `🗺️ ${kedaiData.alamat || '-'}`;
@@ -165,10 +167,8 @@
                 const totalUlasan = kedaiData.totalUlasan || 0;
                 document.getElementById('detail-rating').textContent = `⭐ ${rating.toFixed(1)} (${totalUlasan} ulasan)`;
 
-                // Setup Tombol WA
                 document.getElementById('detail-wa').onclick = () => klikWA(kedaiId);
                 
-                // Setup Tombol Rute
                 document.getElementById('detail-rute').onclick = () => {
                     const lat = kedaiData.latitude;
                     const lng = kedaiData.longitude;
@@ -179,7 +179,7 @@
 
             } catch (error) {
                 console.error("Error muat detail:", error);
-                document.getElementById('detail-alamat').innerHTML = `<div class="error-box">Gagal memuat data. Cek koneksi internet.</div>`;
+                document.getElementById('detail-alamat').innerHTML = `<div class="error-box">Gagal memuat data.</div>`;
             }
         }
 
@@ -206,14 +206,11 @@
         async function klikWA(id) {
             if (!auth.currentUser) return alert("Sistem sedang menyiapkan koneksi. Tunggu sebentar lalu klik lagi.");
             try {
-                // Ambil nomor dari sub-koleksi kontakPrivat
                 const kontakSnap = await getDoc(doc(db, "kedai", id, "kontakPrivat", "dataKontak"));
                 if (kontakSnap.exists()) {
                     let wa = kontakSnap.data().nomorWA || "";
                     if (wa.startsWith("0")) wa = "62" + wa.substring(1);
-                    // Increment WA clicks
                     try { await updateDoc(doc(db, "kedai", id), { "stats.waClicks": increment(1) }); } catch(e) {}
-                    // Buka WA
                     window.open(`https://wa.me/${wa}?text=Halo%20saya%20mau%20pesan%20es%20teh`, '_blank');
                 } else {
                     alert("Pemilik belum mengisi nomor WA.");
@@ -231,11 +228,15 @@
                 const ulasanRef = doc(db, "kedai", kedaiId, "ulasan", currentUserId);
                 const ulasanSnap = await getDoc(ulasanRef);
                 
-                // Tampilkan form jika user belum pernah ulasan
+                // Tampilkan form hanya jika belum pernah ulasan
                 if (!ulasanSnap.exists()) {
                     document.getElementById('form-ulasan-container').style.display = 'block';
                 }
-            } catch(e) { console.error("Gagal cek status ulasan:", e); }
+            } catch(e) { 
+                console.error("Gagal cek status ulasan:", e); 
+                // Fallback: jika rules error, tetap tampilkan form
+                document.getElementById('form-ulasan-container').style.display = 'block';
+            }
         }
 
         window.kirimUlasan = async function() {
