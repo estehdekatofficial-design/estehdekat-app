@@ -248,67 +248,242 @@
                     totalUlasan: count
                 });
 
-                statusDiv.textContent = "Ulasan terkirim! Terima kasih.";
-                statusDiv.style.color = "#16a34a";
-                document.getElementById('form-ulasan-container').style.display = 'none';
-                
-                // Update UI
-                document.getElementById('detail-rating').textContent = `⭐ ${rataRata.toFixed(1)} (${count} ulasan)`;
+                statusDiv<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, getDocs, collection, setDoc, query, orderBy, limit, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
+        authDomain: "estehdekat.firebaseapp.com",
+        projectId: "estehdekat",
+        storageBucket: "estehdekat.firebasestorage.app",
+        messagingSenderId: "584743819618",
+        appId: "1:584743819618:web:8274211076e840ed00743b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const kedaiId = urlParams.get('id');
+    
+    let currentUserId = null;
+    let kedaiData = {};
+    let dataSudahDimuat = false;
+
+    if (!kedaiId) {
+        alert("ID Lapak tidak ditemukan.");
+        window.location.href = "index.html";
+    }
+
+    // 1. Coba login anonim
+    signInAnonymously(auth).catch((error) => {
+        console.warn("Login anonim gagal:", error);
+        // Tetap muat data meski login gagal
+        if (!dataSudahDimuat) {
+            muatDetailKedai();
+            dataSudahDimuat = true;
+        }
+    });
+
+    // 2. Pantau status login
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            currentUserId = user.uid;
+            if (!dataSudahDimuat) {
+                await muatDetailKedai();
+                await cekStatusUlasan();
                 muatUlasan();
-            } catch(e) {
-                console.error(e);
-                statusDiv.textContent = "Gagal mengirim ulasan.";
-                statusDiv.style.color = "#dc2626";
-            }
-        };
-
-        async function muatUlasan() {
-            const summaryDiv = document.getElementById('review-summary');
-            const listDiv = document.getElementById('daftar-ulasan');
-            
-            try {
-                const q = query(collection(db, "kedai", kedaiId, "ulasan"), orderBy("tanggal", "desc"), limit(20));
-                const snapshot = await getDocs(q);
-                
-                if (snapshot.empty) {
-                    summaryDiv.innerHTML = '<div style="color:#6b7280;">Belum ada ulasan. Jadilah yang pertama!</div>';
-                    listDiv.innerHTML = '';
-                    return;
-                }
-
-                let total = 0;
-                let html = '';
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    total += data.rating;
-                    
-                    let stars = '⭐'.repeat(data.rating);
-                    let tanggal = data.tanggal ? data.tanggal.toDate().toLocaleDateString('id-ID') : '-';
-                    
-                    html += `
-                        <div class="review-card">
-                            <div class="review-header">
-                                <div class="review-name">Pengguna Anonim</div>
-                                <div class="review-date">${tanggal}</div>
-                            </div>
-                            <div style="font-size:14px; margin-bottom:5px;">${stars}</div>
-                            <div class="review-text">${data.komentar || '-'}</div>
-                        </div>
-                    `;
-                });
-
-                const rataRata = total / snapshot.size;
-                summaryDiv.innerHTML = `
-                    <div class="rating-big">${rataRata.toFixed(1)}</div>
-                    <div class="rating-stars">${'⭐'.repeat(Math.round(rataRata))}</div>
-                    <div class="rating-count">Berdasarkan ${snapshot.size} ulasan</div>
-                `;
-                listDiv.innerHTML = html;
-            } catch(e) {
-                console.error(e);
-                listDiv.innerHTML = '<div style="color:red;">Gagal memuat ulasan.</div>';
+                dataSudahDimuat = true;
             }
         }
-    </script>
+    });
+
+    async function muatDetailKedai() {
+        try {
+            const docRef = doc(db, "kedai", kedaiId);
+            const docSnap = await getDoc(docRef);
+            
+            if (!docSnap.exists()) {
+                alert("Lapak tidak ditemukan.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            kedaiData = docSnap.data();
+            
+            // Increment views (abaikan jika gagal karena aturan)
+            try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) {}
+            
+            document.getElementById('detail-nama').textContent = kedaiData.nama;
+            document.getElementById('detail-alamat').textContent = `🗺️ ${kedaiData.alamat}`;
+            
+            const rating = kedaiData.ratingRataRata || 0;
+            const totalUlasan = kedaiData.totalUlasan || 0;
+            document.getElementById('detail-rating').textContent = `⭐ ${rating.toFixed(1)} (${totalUlasan} ulasan)`;
+
+            // Tombol WA & Rute
+            document.getElementById('detail-wa').onclick = () => klikWA(kedaiId);
+            document.getElementById('detail-rute').onclick = () => {
+                const lat = kedaiData.latitude;
+                const lng = kedaiData.longitude;
+                if (!lat || !lng) return alert('Lokasi belum tersedia');
+                const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&q=${encodeURIComponent(kedaiData.nama)}`;
+                window.open(url, '_blank');
+            };
+
+            muatMenu();
+        } catch (error) {
+            console.error(error);
+            alert("Gagal memuat detail kedai.");
+        }
+    }
+
+    async function muatMenu() {
+        const container = document.getElementById('detail-daftar-menu');
+        try {
+            // Perbaikan: gunakan variabel kedaiId (bukan idKedai)
+            const menuSnapshot = await getDocs(collection(db, "kedai", kedaiId, "produk"));
+            if (menuSnapshot.empty) {
+                container.innerHTML = '<div style="text-align:center; color:#6b7280;">Belum ada menu.</div>';
+                return;
+            }
+            let html = '';
+            menuSnapshot.forEach(doc => {
+                const menu = doc.data();
+                html += `<div class="menu-item"><div class="menu-name">${menu.nama}</div><div class="menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div></div>`;
+            });
+            container.innerHTML = html;
+        } catch (error) {
+            console.error("Gagal muat menu:", error);
+            container.innerHTML = '<div style="text-align:center; color:#dc2626;">Gagal memuat menu.</div>';
+        }
+    }
+
+    async function klikWA(id) {
+        if (!auth.currentUser) return alert("Sistem sedang menyiapkan koneksi. Coba lagi.");
+        try {
+            const kontakSnap = await getDoc(doc(db, "kedai", id, "kontakPrivat", "dataKontak"));
+            if (kontakSnap.exists()) {
+                let wa = kontakSnap.data().nomorWA || "";
+                if (wa.startsWith("0")) wa = "62" + wa.substring(1);
+                try { await updateDoc(doc(db, "kedai", id), { "stats.waClicks": increment(1) }); } catch(e) {}
+                window.open(`https://wa.me/${wa}?text=Halo%20saya%20mau%20pesan%20es%20teh`, '_blank');
+            } else {
+                alert("Nomor WA belum tersedia.");
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Gagal mengambil kontak.");
+        }
+    }
+
+    // --- SISTEM ULASAN ---
+    async function cekStatusUlasan() {
+        if (!currentUserId) return;
+        try {
+            const ulasanRef = doc(db, "kedai", kedaiId, "ulasan", currentUserId);
+            const ulasanSnap = await getDoc(ulasanRef);
+            
+            if (!ulasanSnap.exists()) {
+                document.getElementById('form-ulasan-container').style.display = 'block';
+            }
+        } catch(e) { console.error(e); }
+    }
+
+    window.kirimUlasan = async function() {
+        if (!currentUserId) return alert("Sistem belum siap.");
+        
+        const rating = parseInt(document.getElementById('input-rating').value);
+        const komentar = document.getElementById('input-komentar').value.trim();
+        const statusDiv = document.getElementById('status-ulasan');
+        
+        statusDiv.textContent = "Mengirim...";
+        statusDiv.style.color = "#6b7280";
+
+        try {
+            await setDoc(doc(db, "kedai", kedaiId, "ulasan", currentUserId), {
+                rating: rating,
+                komentar: komentar,
+                tanggal: new Date()
+            });
+
+            const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
+            let totalRating = 0;
+            let count = 0;
+            ulasanSnapshot.forEach(doc => {
+                totalRating += doc.data().rating;
+                count++;
+            });
+            const rataRata = totalRating / count;
+
+            await updateDoc(doc(db, "kedai", kedaiId), {
+                ratingRataRata: rataRata,
+                totalUlasan: count
+            });
+
+            statusDiv.textContent = "Ulasan terkirim! Terima kasih.";
+            statusDiv.style.color = "#16a34a";
+            document.getElementById('form-ulasan-container').style.display = 'none';
+            
+            document.getElementById('detail-rating').textContent = `⭐ ${rataRata.toFixed(1)} (${count} ulasan)`;
+            muatUlasan();
+        } catch(e) {
+            console.error(e);
+            statusDiv.textContent = "Gagal mengirim ulasan.";
+            statusDiv.style.color = "#dc2626";
+        }
+    };
+
+    async function muatUlasan() {
+        const summaryDiv = document.getElementById('review-summary');
+        const listDiv = document.getElementById('daftar-ulasan');
+        
+        try {
+            const q = query(collection(db, "kedai", kedaiId, "ulasan"), orderBy("tanggal", "desc"), limit(20));
+            const snapshot = await getDocs(q);
+            
+            if (snapshot.empty) {
+                summaryDiv.innerHTML = '<div style="color:#6b7280;">Belum ada ulasan. Jadilah yang pertama!</div>';
+                listDiv.innerHTML = '';
+                return;
+            }
+
+            let total = 0;
+            let html = '';
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                total += data.rating;
+                
+                let stars = '⭐'.repeat(data.rating);
+                let tanggal = data.tanggal ? data.tanggal.toDate().toLocaleDateString('id-ID') : '-';
+                
+                html += `
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-name">Pengguna Anonim</div>
+                            <div class="review-date">${tanggal}</div>
+                        </div>
+                        <div style="font-size:14px; margin-bottom:5px;">${stars}</div>
+                        <div class="review-text">${data.komentar || '-'}</div>
+                    </div>
+                `;
+            });
+
+            const rataRata = total / snapshot.size;
+            summaryDiv.innerHTML = `
+                <div class="rating-big">${rataRata.toFixed(1)}</div>
+                <div class="rating-stars">${'⭐'.repeat(Math.round(rataRata))}</div>
+                <div class="rating-count">Berdasarkan ${snapshot.size} ulasan</div>
+            `;
+            listDiv.innerHTML = html;
+        } catch(e) {
+            console.error(e);
+            listDiv.innerHTML = '<div style="color:red;">Gagal memuat ulasan.</div>';
+        }
+    }
+</script>
 </body>
 </html>
