@@ -18,14 +18,14 @@
         .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; }
         .search-box button { background: #0f766e; color: white; border: none; padding: 0 20px; border-radius: 8px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
 
-        .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; background: white; margin-bottom: 10px; }
-        .filter-chip { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+        .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; background: white; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .filter-chip { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 0.2s; }
         .filter-chip.active { background: #0f766e; color: white; border-color: #0f766e; }
 
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         .section-title { font-size: 14px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
         
-        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; cursor: pointer; transition: transform 0.1s; border: 1px solid #e5e7eb; text-decoration: none; color: inherit;}
+        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; cursor: pointer; transition: transform 0.1s; border: 1px solid #e5e7eb; text-decoration: none; color: inherit; }
         .card:active { transform: scale(0.98); }
         .card-thumb { width: 70px; height: 70px; border-radius: 12px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
         .card-body { flex: 1; }
@@ -61,8 +61,6 @@
         #page-beranda { display: block; }
         #page-favorit { display: block; }
         
-        .temp-page { padding: 40px 20px; text-align: center; color: #6b7280; }
-        .temp-page h2 { color: #1e293b; margin-bottom: 8px; }
         @keyframes pulse-badge { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
         .jarak-loading { background: #e5e7eb !important; color: #9ca3af !important; animation: pulse-badge 1.5s ease-in-out infinite; border: none !important; }
     </style>
@@ -120,7 +118,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, query, where, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -140,14 +138,27 @@
         let currentUserId = null;
         let filterAktif = 'semua';
         let keywordSearch = '';
+        let dataSudahDimuat = false;
 
-        signInAnonymously(auth).catch((error) => console.error("Gagal login anonim:", error));
+        // 1. Login Anonim otomatis di background
+        signInAnonymously(auth).catch((error) => {
+            console.warn("Login anonim gagal:", error);
+            // Jika gagal login, tetap paksa tampilkan data tanpa fitur favorit
+            if (!dataSudahDimuat) {
+                muatDataDanLokasi();
+                dataSudahDimuat = true;
+            }
+        });
 
+        // 2. Pantau status login
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserId = user.uid;
                 await muatFavorit();
-                muatDataDanLokasi(); // Muat data setelah UID didapat
+                if (!dataSudahDimuat) {
+                    muatDataDanLokasi();
+                    dataSudahDimuat = true;
+                }
             }
         });
 
@@ -192,8 +203,13 @@
         }
 
         window.toggleFavorit = async function(event, kedaiId) {
+            event.preventDefault();
             event.stopPropagation();
-            if (!currentUserId) return;
+            
+            if (!currentUserId) {
+                alert("Sistem sedang menyiapkan koneksi. Coba lagi sebentar.");
+                return;
+            }
             
             const favRef = doc(db, "users", currentUserId, "favorit", kedaiId);
             if (userFavoritIds.includes(kedaiId)) {
@@ -204,14 +220,15 @@
                 userFavoritIds.push(kedaiId);
             }
             terapkanFilterDanRender();
+            if (document.getElementById('page-favorit').style.display === 'block') {
+                renderFavoritPage();
+            }
         };
 
         function terapkanFilterDanRender() {
             let hasil = daftarKedaiGlobal.filter(k => {
-                // Filter Keyword
                 if (keywordSearch && !(k.nama || '').toLowerCase().includes(keywordSearch)) return false;
                 
-                // Filter Chip
                 if (filterAktif === 'buka' && !k.isOpen) return false;
                 if (filterAktif === 'promo' && !k.promo) return false;
                 if (filterAktif === 'rating') {
@@ -221,11 +238,11 @@
                 return true;
             });
 
-            // Pisahkan Mitra & Biasa
             const mitra = hasil.filter(k => k.isPremium).slice(0, 5);
-            const biasa = hasil.filter(k => !k.isPremium || !mitra.includes(k)); // Sisa premium + gratis
+            const biasa = hasil.filter(k => !k.isPremium || !mitra.includes(k));
 
             renderBlok(mitra, biasa);
+            renderFavoritPage();
         }
 
         function renderBlok(mitra, biasa) {
@@ -234,7 +251,6 @@
             const contBiasa = document.getElementById('daftar-kedai');
             const judulBiasa = document.getElementById('judul-section');
 
-            // Render Mitra
             if (mitra.length > 0) {
                 secMitra.style.display = 'block';
                 contMitra.innerHTML = mitra.map(k => buatHtmlKartu(k, true)).join('');
@@ -242,13 +258,23 @@
                 secMitra.style.display = 'none';
             }
 
-            // Render Sisa
             judulBiasa.textContent = mitra.length > 0 ? "📍 Lapak Lainnya" : "📍 Semua Lapak Terdekat";
             if (biasa.length === 0) {
                 contBiasa.innerHTML = '<div class="loading">Tidak ada lapak yang cocok.</div>';
             } else {
                 contBiasa.innerHTML = biasa.map(k => buatHtmlKartu(k, false)).join('');
             }
+        }
+
+        function renderFavoritPage() {
+            const container = document.getElementById('daftar-favorit');
+            const favoritKedai = daftarKedaiGlobal.filter(k => userFavoritIds.includes(k.id));
+            
+            if (favoritKedai.length === 0) {
+                container.innerHTML = '<div class="loading">Belum ada lapak favorit.<br>Klik ikon hati 🤍 di beranda untuk menyimpan.</div>';
+                return;
+            }
+            container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
         }
 
         function buatHtmlKartu(data, isMitraBlok) {
@@ -265,7 +291,6 @@
             const statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
 
-            // Jika masuk blok Mitra (5 besar), tampilannya Premium
             if (isMitraBlok && data.isPremium) {
                 let etalaseHtml = data._etalaseHtml || '';
                 return `
@@ -287,7 +312,6 @@
                 `;
             }
 
-            // Kartu Biasa (Gratis atau sisa premium)
             return `
                 <a href="detail.html?id=${data.id}" class="card">
                     <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
@@ -305,8 +329,9 @@
 
         async function muatDataDanLokasi() {
             const container = document.getElementById('daftar-kedai');
-            let daftarKedai = [];
+            container.innerHTML = '<div class="loading">Memuat data lapak...</div>';
             
+            let daftarKedai = [];
             try {
                 const querySnapshot = await getDocs(collection(db, "kedai"));
                 for (const docSnap of querySnapshot.docs) {
@@ -331,7 +356,13 @@
                     daftarKedai.push(data);
                 }
             } catch (error) {
-                container.innerHTML = `<div class="error-box">Gagal memuat data lapak.</div>`;
+                console.error(error);
+                container.innerHTML = `<div class="error-box">Gagal memuat data. Periksa koneksi atau aturan database.</div>`;
+                return;
+            }
+
+            if (daftarKedai.length === 0) {
+                container.innerHTML = '<div class="loading">Belum ada lapak yang terdaftar.</div>';
                 return;
             }
 
