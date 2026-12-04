@@ -97,7 +97,6 @@
         .detail-menu-price { font-weight: bold; color: #0f766e; }
         body.detail-mode header, body.detail-mode .bottom-nav { display: none !important; }
 
-        /* --- Animasi Loading Jarak --- */
         @keyframes pulse-badge {
             0% { opacity: 0.6; }
             50% { opacity: 1; }
@@ -182,6 +181,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -194,9 +194,15 @@
         };
 
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
         let daftarKedaiGlobal = [];
         let kedaiAktifDetail = null;
+
+        // --- LOGIN ANONIM OTOMATIS DI BACKGROUND ---
+        signInAnonymously(auth).catch((error) => {
+            console.error("Gagal login anonim:", error);
+        });
 
         window.gantiMenu = function(menu, element) {
             document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
@@ -221,26 +227,55 @@
             renderKedai(filtered);
         };
 
-        window.bukaRute = function(lat, lng) {
+        window.bukaRute = function(lat, lng, nama) {
             if (!lat || !lng || lat === 'undefined' || lng === 'undefined' || lat === '' || lng === '') {
                 alert('Lokasi kedai belum tersedia.');
                 return;
             }
-            const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+            const encodedNama = encodeURIComponent(nama || "Lokasi Kedai");
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&q=${encodedNama}&travelmode=driving`;
             window.open(url, '_blank');
         };
 
         window.ruteDariDetail = function() {
             if (!kedaiAktifDetail) return;
-            bukaRute(kedaiAktifDetail.latitude, kedaiAktifDetail.longitude);
+            bukaRute(kedaiAktifDetail.latitude, kedaiAktifDetail.longitude, kedaiAktifDetail.nama);
         };
 
-        window.klikWA = async function(kedaiId, waLink) {
-            try { await updateDoc(doc(db, "kedai", kedaiId), { "stats.waClicks": increment(1) }); } catch(e) {}
-            window.open(waLink, '_blank');
+        // FUNGSI BARU: Ambil nomor WA dari sub-koleksi privat
+        window.klikWA = async function(kedaiId) {
+            // Cek apakah user sudah login (anonim)
+            if (!auth.currentUser) {
+                alert("Sistem sedang menyiapkan koneksi. Coba lagi sebentar.");
+                return;
+            }
+
+            try {
+                const kontakRef = doc(db, "kedai", kedaiId, "kontakPrivat", "dataKontak");
+                const kontakSnap = await getDoc(kontakRef);
+                
+                if (kontakSnap.exists()) {
+                    let waNumber = kontakSnap.data().nomorWA || "";
+                    if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
+                    
+                    if (waNumber) {
+                        // Increment stats waClicks
+                        try { await updateDoc(doc(db, "kedai", kedaiId), { "stats.waClicks": increment(1) }); } catch(e) {}
+                        
+                        const waLink = `https://wa.me/${waNumber}?text=Halo%20saya%20mau%20pesan%20es%20teh`;
+                        window.open(waLink, '_blank');
+                    } else {
+                        alert("Nomor WA belum diisi oleh pemilik.");
+                    }
+                } else {
+                    alert("Nomor WA belum tersedia.");
+                }
+            } catch (error) {
+                console.error("Gagal mengambil kontak:", error);
+                alert("Gagal mengambil nomor WA. Pastikan aturan database sudah diperbarui.");
+            }
         };
 
-        // Ubah ke window. agar bisa diakses HTML
         window.renderKedai = async function(listKedai) {
             const container = document.getElementById('daftar-kedai');
             
@@ -254,10 +289,6 @@
 
             let html = '';
             for (const data of listKedai) {
-                let waNumber = data.nomorWA || "";
-                if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
-                const waLink = waNumber ? `https://wa.me/${waNumber}?text=Halo%20saya%20mau%20pesan%20es%20teh` : '#';
-
                 let jarakTeks = "";
                 let jarakClass = "";
                 
@@ -311,8 +342,8 @@
                             ${promoHtml}
                             <div class="etalase-row">${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}</div>
                             <div class="premium-actions">
-                                <button class="btn-wa-sm" onclick="event.stopPropagation(); klikWA('${data.id}', '${waLink}');">💬 Pesan WA</button>
-                                <button class="btn-route-sm" onclick="event.stopPropagation(); bukaRute('${lat}', '${lng}');">🧭 Rute</button>
+                                <button class="btn-wa-sm" onclick="event.stopPropagation(); klikWA('${data.id}');">💬 Pesan WA</button>
+                                <button class="btn-route-sm" onclick="event.stopPropagation(); bukaRute('${lat}', '${lng}', '${data.nama}');">🧭 Rute</button>
                                 <a href="#" class="btn-lihat-semua" onclick="event.stopPropagation(); bukaDetail('${data.id}');">Lihat Semua ›</a>
                             </div>
                         </div>`;
@@ -334,7 +365,6 @@
             container.innerHTML = html;
         }
 
-        // Kembali ke fungsi biasa, tidak perlu global karena tombol pakai reload
         async function muatDataDanLokasi() {
             const container = document.getElementById('daftar-kedai');
             let daftarKedai = [];
@@ -368,8 +398,8 @@
 
             if (navigator.geolocation) {
                 const options = {
-                    enableHighAccuracy: true, // Kembali ke true
-                    timeout: 8000,            // Kembali ke 8 detik
+                    enableHighAccuracy: true,
+                    timeout: 8000,
                     maximumAge: 60000
                 };
 
@@ -446,12 +476,9 @@
             }
             document.getElementById('detail-jarak').textContent = jarakTeks;
 
-            let waNumber = kedai.nomorWA || "";
-            if (waNumber.startsWith("0")) { waNumber = "62" + waNumber.substring(1); }
-            const waLink = waNumber ? `https://wa.me/${waNumber}?text=Halo%20saya%20mau%20pesan%20es%20teh` : '#';
             const waEl = document.getElementById('detail-wa');
-            waEl.href = waLink;
-            waEl.onclick = (e) => { e.preventDefault(); klikWA(idKedai, waLink); };
+            waEl.href = "#";
+            waEl.onclick = (e) => { e.preventDefault(); klikWA(idKedai); };
 
             const menuContainer = document.getElementById('detail-daftar-menu');
             menuContainer.innerHTML = '<div class="loading">Memuat menu...</div>';
