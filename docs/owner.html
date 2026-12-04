@@ -230,11 +230,8 @@
         let mapPin = null;
         let markerPin = null;
         let pendingLat = null, pendingLng = null;
-        
-        // Timer untuk mencegah spam ke API Nominatim (Reverse Geocoding)
         let geocodeTimeout = null;
 
-        // ============ UTIL ============
         window.formatRupiah = function(input) {
             let angka = input.value.replace(/[^,\d]/g, '').toString();
             let split = angka.split(',');
@@ -249,7 +246,6 @@
             input.value = rupiah;
         };
 
-        // ============ AUTH ============
         window.tampilkanLogin = function() {
             document.getElementById('login-section').classList.remove('hidden');
             document.getElementById('register-section').classList.add('hidden');
@@ -290,7 +286,6 @@
         };
         window.logout = async function() { await signOut(auth); };
 
-        // ============ NAVIGASI ============
         window.bukaHalamanMenu = function() {
             document.getElementById('view-utama').classList.remove('active');
             document.getElementById('view-menu').classList.add('active');
@@ -301,7 +296,6 @@
             document.getElementById('view-utama').classList.add('active');
         };
 
-        // ============ STATUS BUKA/TUTUP ============
         window.ubahStatus = async function() {
             const isOpen = document.getElementById('toggle-buka').checked;
             const desc = document.getElementById('desc-status');
@@ -313,7 +307,6 @@
             }
         };
 
-        // ============ PETA LEAFLET & REVERSE GEOCODING ============
         function initMapPin(lat, lng) {
             const defaultLat = lat || -6.2615;
             const defaultLng = lng || 106.8106;
@@ -328,20 +321,17 @@
             markerPin = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(mapPin);
             updateCoordInfo(defaultLat, defaultLng);
 
-            // Saat pin selesai digeser (dragend)
             markerPin.on('dragend', function(e) {
                 const p = e.target.getLatLng();
                 updateCoordInfo(p.lat, p.lng);
             });
 
-            // Saat peta di-klik
             mapPin.on('click', function(e) {
                 markerPin.setLatLng(e.latlng);
                 updateCoordInfo(e.latlng.lat, e.latlng.lng);
             });
         }
 
-        // Fungsi ini sekarang dilengkapi dengan Reverse Geocoding
         function updateCoordInfo(lat, lng) {
             pendingLat = lat; pendingLng = lng;
             document.getElementById('coord-lat').textContent = lat.toFixed(6);
@@ -350,7 +340,6 @@
             const alamatInput = document.getElementById('edit-alamat');
             alamatInput.placeholder = "Mencari alamat...";
 
-            // Debounce: Tunggu 1 detik sebelum memanggil API, mencegah spam jika user geser berkali-kali
             if (geocodeTimeout) clearTimeout(geocodeTimeout);
             
             geocodeTimeout = setTimeout(() => {
@@ -359,7 +348,6 @@
                     .then(data => {
                         if (data && data.display_name) {
                             let alamatLengkap = data.display_name;
-                            // Potong alamat agar tidak terlalu panjang (ambil maksimal 4 bagian pertama)
                             let parts = alamatLengkap.split(', ');
                             if (parts.length > 4) {
                                 alamatLengkap = parts.slice(0, 4).join(', ');
@@ -373,7 +361,7 @@
                         console.error("Gagal mengambil alamat:", error);
                         alamatInput.placeholder = "Gagal memuat alamat, ketik manual.";
                     });
-            }, 1000); // 1000ms = 1 detik
+            }, 1000);
         }
 
         function getLocationOnce() {
@@ -385,12 +373,11 @@
             } else { initMapPin(null, null); }
         }
 
-        // ============ MODAL PROFIL ============
         window.bukaModalProfil = function() {
             document.getElementById('edit-nama').value = dataKedaiSekarang.nama || '';
             document.getElementById('edit-alamat').value = dataKedaiSekarang.alamat || '';
             document.getElementById('edit-kota').value = dataKedaiSekarang.kota || '';
-            document.getElementById('edit-wa').value = dataKedaiSekarang.nomorWA || '';
+            document.getElementById('edit-wa').value = dataKedaiSekarang.nomorWA || ''; // Ini akan kosong jika nomor dipisah
             document.getElementById('edit-kategori').value = dataKedaiSekarang.kategori || 'es_teh';
             document.getElementById('edit-jam').value = dataKedaiSekarang.jamOperasional || '';
             document.getElementById('modal-profil').style.display = 'block';
@@ -398,12 +385,10 @@
             const lat = dataKedaiSekarang.latitude || null;
             const lng = dataKedaiSekarang.longitude || null;
             
-            // Jika sudah punya alamat, jangan timpa dengan geocoding saat modal dibuka
             if (lat && lng) {
                 document.getElementById('edit-alamat').value = dataKedaiSekarang.alamat || '';
                 setTimeout(() => {
                     initMapPin(lat, lng); 
-                    // Matikan timer geocode sebentar agar saat modal dibuka alamat tidak berubah otomatis
                     if (geocodeTimeout) clearTimeout(geocodeTimeout);
                 }, 200);
             } else {
@@ -437,18 +422,28 @@
                 statusDiv.className = "status error"; return;
             }
 
-            const payload = {
-                nama, alamat, kota, nomorWA: wa,
+            // Data publik (TANPA nomor WA)
+            const payloadPublik = {
+                nama, alamat, kota,
                 kategori, jamOperasional: jam,
                 latitude: pendingLat, longitude: pendingLng,
                 ownerUid: currentUserUid
             };
 
             try {
-                await setDoc(doc(db, "kedai", currentUserUid), payload, { merge: true });
+                // 1. Simpan data publik ke dokumen kedai
+                await setDoc(doc(db, "kedai", currentUserUid), payloadPublik, { merge: true });
+                
+                // 2. Simpan nomor WA ke sub-koleksi privat
+                if (wa) {
+                    await setDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), {
+                        nomorWA: wa
+                    }, { merge: true });
+                }
+
                 statusDiv.textContent = "Berhasil disimpan!"; statusDiv.className = "status success";
                 document.getElementById('header-nama-kedai').textContent = nama;
-                Object.assign(dataKedaiSekarang, payload);
+                Object.assign(dataKedaiSekarang, payloadPublik);
                 setTimeout(() => { tutupModalProfil(); statusDiv.textContent=""; }, 1200);
             } catch(e) {
                 console.error(e);
@@ -457,7 +452,6 @@
             }
         };
 
-        // ============ MODAL MENU ============
         window.bukaModalMenu = function() {
             document.getElementById('menu-nama').value = '';
             document.getElementById('menu-harga').value = '';
@@ -483,7 +477,6 @@
             } catch(e) { statusDiv.textContent = "Gagal menyimpan menu."; statusDiv.className = "status error"; }
         };
 
-        // ============ DAFTAR MENU ============
         async function muatDaftarMenu() {
             const container = document.getElementById('daftar-menu-container');
             container.innerHTML = '<div class="empty-state">Memuat menu...</div>';
@@ -530,7 +523,6 @@
             }
         });
 
-        // ============ PANTAU LOGIN ============
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserUid = user.uid;
@@ -549,7 +541,6 @@
                         toggle.checked = dataKedaiSekarang.isOpen || false;
                         desc.textContent = toggle.checked ? "Sedang Buka" : "Sedang Tutup";
                         desc.style.color = toggle.checked ? "#16a34a" : "#6b7280";
-                        // statistik
                         const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0 };
                         document.getElementById('stat-views').textContent = st.views || 0;
                         document.getElementById('stat-wa').textContent = st.waClicks || 0;
