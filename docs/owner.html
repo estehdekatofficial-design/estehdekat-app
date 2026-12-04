@@ -157,7 +157,11 @@
             <h2>Edit Profil Kedai</h2>
             <div id="modal-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
             <div class="form-group"><label>Nama Kedai *</label><input type="text" id="edit-nama"></div>
-            <div class="form-group"><label>Alamat Lengkap *</label><input type="text" id="edit-alamat"></div>
+            <div class="form-group">
+                <label>Alamat Lengkap *</label>
+                <input type="text" id="edit-alamat" placeholder="Otomatis terisi saat pin digeser...">
+                <div style="font-size: 11px; color: #6b7280; margin-top: 5px;">💡 Geser pin di peta untuk mengisi alamat otomatis.</div>
+            </div>
             <div class="form-group"><label>Kota *</label><input type="text" id="edit-kota" placeholder="Cth: Jakarta Selatan"></div>
             <div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="edit-wa" placeholder="08xxxxxxxxxx"></div>
             <div class="form-group"><label>Kategori</label>
@@ -226,6 +230,9 @@
         let mapPin = null;
         let markerPin = null;
         let pendingLat = null, pendingLng = null;
+        
+        // Timer untuk mencegah spam ke API Nominatim (Reverse Geocoding)
+        let geocodeTimeout = null;
 
         // ============ UTIL ============
         window.formatRupiah = function(input) {
@@ -306,34 +313,69 @@
             }
         };
 
-        // ============ PETA LEAFLET ============
+        // ============ PETA LEAFLET & REVERSE GEOCODING ============
         function initMapPin(lat, lng) {
-            const defaultLat = lat || -6.2615;   // Jakarta Selatan default
+            const defaultLat = lat || -6.2615;
             const defaultLng = lng || 106.8106;
 
             if (mapPin) { mapPin.remove(); mapPin = null; }
-            mapPin = L.map('map-pin').setView([defaultLat, defaultLng], 15);
+            mapPin = L.map('map-pin').setView([defaultLat, defaultLng], 16);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
                 attribution: '© OpenStreetMap'
             }).addTo(mapPin);
+            
             markerPin = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(mapPin);
             updateCoordInfo(defaultLat, defaultLng);
 
+            // Saat pin selesai digeser (dragend)
             markerPin.on('dragend', function(e) {
                 const p = e.target.getLatLng();
                 updateCoordInfo(p.lat, p.lng);
             });
+
+            // Saat peta di-klik
             mapPin.on('click', function(e) {
                 markerPin.setLatLng(e.latlng);
                 updateCoordInfo(e.latlng.lat, e.latlng.lng);
             });
         }
+
+        // Fungsi ini sekarang dilengkapi dengan Reverse Geocoding
         function updateCoordInfo(lat, lng) {
             pendingLat = lat; pendingLng = lng;
             document.getElementById('coord-lat').textContent = lat.toFixed(6);
             document.getElementById('coord-lng').textContent = lng.toFixed(6);
+            
+            const alamatInput = document.getElementById('edit-alamat');
+            alamatInput.placeholder = "Mencari alamat...";
+
+            // Debounce: Tunggu 1 detik sebelum memanggil API, mencegah spam jika user geser berkali-kali
+            if (geocodeTimeout) clearTimeout(geocodeTimeout);
+            
+            geocodeTimeout = setTimeout(() => {
+                fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data && data.display_name) {
+                            let alamatLengkap = data.display_name;
+                            // Potong alamat agar tidak terlalu panjang (ambil maksimal 4 bagian pertama)
+                            let parts = alamatLengkap.split(', ');
+                            if (parts.length > 4) {
+                                alamatLengkap = parts.slice(0, 4).join(', ');
+                            }
+                            alamatInput.value = alamatLengkap;
+                        } else {
+                            alamatInput.placeholder = "Alamat tidak ditemukan, ketik manual.";
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Gagal mengambil alamat:", error);
+                        alamatInput.placeholder = "Gagal memuat alamat, ketik manual.";
+                    });
+            }, 1000); // 1000ms = 1 detik
         }
+
         function getLocationOnce() {
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
@@ -355,12 +397,26 @@
 
             const lat = dataKedaiSekarang.latitude || null;
             const lng = dataKedaiSekarang.longitude || null;
+            
+            // Jika sudah punya alamat, jangan timpa dengan geocoding saat modal dibuka
+            if (lat && lng) {
+                document.getElementById('edit-alamat').value = dataKedaiSekarang.alamat || '';
+                setTimeout(() => {
+                    initMapPin(lat, lng); 
+                    // Matikan timer geocode sebentar agar saat modal dibuka alamat tidak berubah otomatis
+                    if (geocodeTimeout) clearTimeout(geocodeTimeout);
+                }, 200);
+            } else {
+                setTimeout(() => {
+                    getLocationOnce();
+                }, 200);
+            }
+            
             setTimeout(() => {
-                if (lat && lng) { initMapPin(lat, lng); }
-                else { getLocationOnce(); }
                 if (mapPin) mapPin.invalidateSize();
-            }, 200);
+            }, 300);
         };
+        
         window.tutupModalProfil = function() { document.getElementById('modal-profil').style.display = 'none'; };
 
         window.simpanProfil = async function() {
@@ -389,7 +445,6 @@
             };
 
             try {
-                // setDoc + merge: aman untuk dokumen baru maupun lama
                 await setDoc(doc(db, "kedai", currentUserUid), payload, { merge: true });
                 statusDiv.textContent = "Berhasil disimpan!"; statusDiv.className = "status success";
                 document.getElementById('header-nama-kedai').textContent = nama;
