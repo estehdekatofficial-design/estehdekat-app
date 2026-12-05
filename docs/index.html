@@ -67,7 +67,7 @@
         .page-content { display: none; } 
         #page-beranda { display: block; }
         
-        /* --- PERBAIKAN CSS PETA --- */
+        /* --- CSS PETA --- */
         #peta-wrapper { 
             display: none; 
             position: fixed; 
@@ -77,16 +77,46 @@
             right: 0; 
             z-index: 5; 
         }
-        #peta-container { 
-            width: 100%; 
-            height: 100%; 
-        }
+        #peta-container { width: 100%; height: 100%; }
         
         .map-popup-card { font-family: system-ui; font-size: 14px; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 5px;}
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 12px; }
         .map-popup-card a { background: #0f766e; color: white; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; display: inline-block;}
         .popup-badge-mitra { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 3px; text-transform: uppercase; }
+
+        /* --- EFEK NEON UNTUK PIN PREMIUM --- */
+        @keyframes pulse-neon {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        
+        .custom-div-icon-premium {
+            background-color: #f59e0b;
+            border: 3px solid white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            animation: pulse-neon 2s infinite;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.8); /* Efek Menyala */
+        }
+
+        .custom-div-icon-gratis {
+            background-color: #3b82f6; /* Biru */
+            border: 3px solid white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
     </style>
 </head>
 <body>
@@ -270,16 +300,24 @@
             hasil.forEach(k => {
                 if (!k.latitude || !k.longitude) return;
 
-                // Warna Pin: Oranye untuk Premium, Biru untuk Gratis
-                const iconUrl = k.isPremium 
-                    ? 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-orange.png'
-                    : 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png';
-                
-                const customIcon = L.icon({
-                    iconUrl: iconUrl,
-                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-                    iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
-                });
+                let customIcon;
+                if (k.isPremium) {
+                    // Ikon HTML/CSS dengan efek Neon untuk Premium
+                    customIcon = L.divIcon({
+                        className: 'custom-div-icon-premium',
+                        html: '⭐',
+                        iconSize: [24, 24],
+                        iconAnchor: [12, 12],
+                        popupAnchor: [0, -12]
+                    });
+                } else {
+                    // Ikon standar (biru) untuk Gratis
+                    customIcon = L.icon({
+                        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+                        shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                        iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+                    });
+                }
 
                 const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
                 
