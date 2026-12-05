@@ -4,14 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EsTehDekat - Cari Es Teh Jumbo Terdekat</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
     <style>
         * { box-sizing: border-box; }
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 75px; }
         
         header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
-        .brand-row h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
-        .brand-row span { color: #fbbf24; }
+        .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; justify-content: space-between; }
+        .brand-title { display: flex; align-items: center; gap: 10px; }
+        .brand-title h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+        .brand-title span { color: #fbbf24; }
+        .btn-map-toggle { background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        
         .tagline { font-size: 13px; opacity: 0.9; margin-top: 2px; }
 
         .search-box { display: flex; gap: 8px; background: white; border-radius: 12px; padding: 5px; width: 100%; }
@@ -59,23 +66,29 @@
 
         .page-content { display: none; } 
         #page-beranda { display: block; }
-        #page-favorit { display: block; }
         
-        @keyframes pulse-badge { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
-        .jarak-loading { background: #e5e7eb !important; color: #9ca3af !important; animation: pulse-badge 1.5s ease-in-out infinite; border: none !important; }
+        /* CSS Peta */
+        #peta-container { display: none; height: calc(100vh - 150px); width: 100%; border-radius: 14px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .map-popup-card { font-family: system-ui; font-size: 14px; }
+        .map-popup-card h4 { margin: 0 0 5px 0; font-size: 16px; color: #1e293b; }
+        .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 12px; }
+        .map-popup-card a { background: #0f766e; color: white; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; display: inline-block;}
     </style>
 </head>
 <body>
 
     <header id="main-header">
         <div class="brand-row">
-            <span style="font-size: 28px;">🧊</span>
-            <div>
-                <h1>EsTeh<span>Dekat</span></h1>
-                <div class="tagline">Es teh jumbo favoritmu, selalu dekat.</div>
+            <div class="brand-title">
+                <span style="font-size: 28px;">🧊</span>
+                <div>
+                    <h1>EsTeh<span>Dekat</span></h1>
+                    <div class="tagline">Es teh jumbo favoritmu, selalu dekat.</div>
+                </div>
             </div>
+            <button class="btn-map-toggle" onclick="togglePeta()" id="btn-map">🗺️ Peta</button>
         </div>
-        <div class="search-box">
+        <div class="search-box" id="search-container">
             <input type="text" id="input-search" placeholder="Cari lapak es teh jumbo..." oninput="filterKedai(this.value)">
             <button>🔍</button>
         </div>
@@ -88,25 +101,25 @@
         <button class="filter-chip" onclick="setFilter('rating', this)">Rating 4.5+</button>
     </div>
 
+    <!-- PETA FULL SCREEN -->
+    <div class="container" id="peta-wrapper" style="display: none;">
+        <div id="peta-container"></div>
+    </div>
+
     <div id="page-beranda" class="container page-content">
         <div id="section-mitra" style="display:none;">
             <div class="section-title">⭐ Mitra Rekomendasi</div>
             <div id="daftar-mitra"></div>
         </div>
-
         <div id="section-semua">
             <div class="section-title" id="judul-section">📍 Semua Lapak</div>
-            <div id="daftar-kedai">
-                <div class="loading">Memuat data lapak...</div>
-            </div>
+            <div id="daftar-kedai"><div class="loading">Memuat data lapak...</div></div>
         </div>
     </div>
 
     <div id="page-favorit" class="container page-content" style="display:none;">
         <div class="section-title">❤️ Lapak Favorit Anda</div>
-        <div id="daftar-favorit">
-            <div class="loading">Memuat favorit...</div>
-        </div>
+        <div id="daftar-favorit"><div class="loading">Memuat favorit...</div></div>
     </div>
 
     <div class="bottom-nav" id="main-nav">
@@ -114,6 +127,9 @@
         <a href="#" class="nav-item" onclick="gantiMenu('favorit', this)"><span class="nav-icon">❤️</span> Favorit</a>
         <a href="owner.html" class="nav-item"><span class="nav-icon">🏪</span> Owner</a>
     </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
@@ -139,31 +155,32 @@
         let filterAktif = 'semua';
         let keywordSearch = '';
         let dataSudahDimuat = false;
+        
+        // Variabel Peta
+        let mapInstance = null;
+        let markersLayer = null;
+        let userLocation = null;
+        let isPetaMode = false;
 
-        // 1. Login Anonim otomatis di background
         signInAnonymously(auth).catch((error) => {
-            console.warn("Login anonim gagal:", error);
-            // Jika gagal login, tetap paksa tampilkan data tanpa fitur favorit
-            if (!dataSudahDimuat) {
-                muatDataDanLokasi();
-                dataSudahDimuat = true;
-            }
+            if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
         });
 
-        // 2. Pantau status login
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserId = user.uid;
                 await muatFavorit();
-                if (!dataSudahDimuat) {
-                    muatDataDanLokasi();
-                    dataSudahDimuat = true;
-                }
+                if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
             }
         });
 
         window.gantiMenu = function(menu, element) {
             document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
+            document.getElementById('peta-wrapper').style.display = 'none'; // Sembunyikan peta jika ganti menu
+            isPetaMode = false;
+            document.getElementById('btn-map').textContent = "🗺️ Peta";
+            document.getElementById('search-container').style.display = 'flex';
+
             if(menu === 'beranda') document.getElementById('page-beranda').style.display = 'block';
             if(menu === 'favorit') document.getElementById('page-favorit').style.display = 'block';
             
@@ -172,16 +189,114 @@
             window.scrollTo(0, 0);
         };
 
+        // --- FUNGSI TOGGLE PETA ---
+        window.togglePeta = function() {
+            isPetaMode = !isPetaMode;
+            const btn = document.getElementById('btn-map');
+            const petaWrapper = document.getElementById('peta-wrapper');
+            const pageContent = document.querySelectorAll('.page-content');
+            const filterChips = document.getElementById('filter-chips');
+            const searchContainer = document.getElementById('search-container');
+
+            if (isPetaMode) {
+                btn.textContent = "📋 Daftar";
+                // Sembunyikan daftar, tampilkan peta
+                pageContent.forEach(page => page.style.display = 'none');
+                filterChips.style.display = 'none';
+                searchContainer.style.display = 'none';
+                petaWrapper.style.display = 'block';
+
+                if (!mapInstance) {
+                    initPeta(); // Buat peta jika belum ada
+                } else {
+                    mapInstance.invalidateSize(); // Perbaiki render peta jika tersembunyi
+                }
+                renderMarkers(); // Selalu update marker jika ada perubahan filter
+            } else {
+                btn.textContent = "🗺️ Peta";
+                petaWrapper.style.display = 'none';
+                filterChips.style.display = 'flex';
+                searchContainer.style.display = 'flex';
+                // Tampilkan halaman yang aktif
+                const activeNav = document.querySelector('.nav-item.active');
+                if (activeNav.textContent.includes("Beranda")) {
+                    document.getElementById('page-beranda').style.display = 'block';
+                } else {
+                    document.getElementById('page-favorit').style.display = 'block';
+                }
+            }
+        };
+
+        function initPeta() {
+            mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13); // Default Jakarta
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19, attribution: '© OpenStreetMap'
+            }).addTo(mapInstance);
+            
+            markersLayer = L.layerGroup().addTo(mapInstance);
+            if (userLocation) {
+                L.circleMarker([userLocation.lat, userLocation.lng], {
+                    color: '#0f766e', fillColor: '#0f766e', fillOpacity: 0.5, radius: 8
+                }).addTo(mapInstance).bindPopup("Lokasi Anda");
+                mapInstance.setView([userLocation.lat, userLocation.lng], 14);
+            }
+        }
+
+        function renderMarkers() {
+            if (!mapInstance || !markersLayer) return;
+            markersLayer.clearLayers();
+
+            let hasil = daftarKedaiGlobal.filter(k => {
+                if (keywordSearch && !(k.nama || '').toLowerCase().includes(keywordSearch)) return false;
+                if (filterAktif === 'buka' && !k.isOpen) return false;
+                if (filterAktif === 'promo' && !k.promo) return false;
+                if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
+                return true;
+            });
+
+            hasil.forEach(k => {
+                if (!k.latitude || !k.longitude) return;
+
+                // Ikon beda untuk premium
+                const iconUrl = k.isPremium 
+                    ? 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-gold.png'
+                    : 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png';
+                
+                const customIcon = L.icon({
+                    iconUrl: iconUrl,
+                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                    iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+                });
+
+                const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
+                
+                const jarakTeks = k.jarak && k.jarak !== 99999 ? (k.jarak < 1 ? `${Math.round(k.jarak*1000)} m` : `${k.jarak.toFixed(1)} km`) : '';
+                
+                const popupContent = `
+                    <div class="map-popup-card">
+                        <h4>${k.nama}</h4>
+                        <p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p>
+                        <a href="detail.html?id=${k.id}">Lihat Detail</a>
+                    </div>
+                `;
+                marker.bindPopup(popupContent);
+                markersLayer.addLayer(marker);
+            });
+        }
+
+        // --- FUNGSI FILTER & RENDER LIST ---
         window.setFilter = function(filter, element) {
             filterAktif = filter;
             document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active');
             terapkanFilterDanRender();
+            if (isPetaMode) renderMarkers();
         };
 
         window.filterKedai = function(keyword) {
             keywordSearch = keyword.toLowerCase().trim();
             terapkanFilterDanRender();
+            if (isPetaMode) renderMarkers();
         };
 
         function hitungJarak(lat1, lon1, lat2, lon2) {
@@ -199,18 +314,12 @@
                 const favSnapshot = await getDocs(collection(db, "users", currentUserId, "favorit"));
                 userFavoritIds = [];
                 favSnapshot.forEach(doc => userFavoritIds.push(doc.id));
-            } catch(e) { console.error("Gagal load favorit", e); }
+            } catch(e) {}
         }
 
         window.toggleFavorit = async function(event, kedaiId) {
-            event.preventDefault();
-            event.stopPropagation();
-            
-            if (!currentUserId) {
-                alert("Sistem sedang menyiapkan koneksi. Coba lagi sebentar.");
-                return;
-            }
-            
+            event.preventDefault(); event.stopPropagation();
+            if (!currentUserId) { alert("Sistem sedang menyiapkan koneksi. Coba lagi."); return; }
             const favRef = doc(db, "users", currentUserId, "favorit", kedaiId);
             if (userFavoritIds.includes(kedaiId)) {
                 await deleteDoc(favRef);
@@ -220,21 +329,15 @@
                 userFavoritIds.push(kedaiId);
             }
             terapkanFilterDanRender();
-            if (document.getElementById('page-favorit').style.display === 'block') {
-                renderFavoritPage();
-            }
+            if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
         };
 
         function terapkanFilterDanRender() {
             let hasil = daftarKedaiGlobal.filter(k => {
                 if (keywordSearch && !(k.nama || '').toLowerCase().includes(keywordSearch)) return false;
-                
                 if (filterAktif === 'buka' && !k.isOpen) return false;
                 if (filterAktif === 'promo' && !k.promo) return false;
-                if (filterAktif === 'rating') {
-                    const rating = k.ratingRataRata || 0;
-                    if (rating < 4.5) return false;
-                }
+                if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
                 return true;
             });
 
@@ -254,9 +357,7 @@
             if (mitra.length > 0) {
                 secMitra.style.display = 'block';
                 contMitra.innerHTML = mitra.map(k => buatHtmlKartu(k, true)).join('');
-            } else {
-                secMitra.style.display = 'none';
-            }
+            } else { secMitra.style.display = 'none'; }
 
             judulBiasa.textContent = mitra.length > 0 ? "📍 Lapak Lainnya" : "📍 Semua Lapak Terdekat";
             if (biasa.length === 0) {
@@ -269,7 +370,6 @@
         function renderFavoritPage() {
             const container = document.getElementById('daftar-favorit');
             const favoritKedai = daftarKedaiGlobal.filter(k => userFavoritIds.includes(k.id));
-            
             if (favoritKedai.length === 0) {
                 container.innerHTML = '<div class="loading">Belum ada lapak favorit.<br>Klik ikon hati 🤍 di beranda untuk menyimpan.</div>';
                 return;
@@ -281,12 +381,10 @@
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
             
-            let jarakTeks = "";
-            let jarakClass = "";
+            let jarakTeks = ""; let jarakClass = "";
             if (data.jarak === undefined) { jarakTeks = `⏳ ...`; jarakClass = "jarak-loading"; }
-            else if (data.jarak !== 99999) {
-                jarakTeks = data.jarak < 1 ? `📍 ${Math.round(data.jarak * 1000)} m` : `📍 ${data.jarak.toFixed(1)} km`;
-            } else { jarakTeks = "📍 ?"; }
+            else if (data.jarak !== 99999) { jarakTeks = data.jarak < 1 ? `📍 ${Math.round(data.jarak * 1000)} m` : `📍 ${data.jarak.toFixed(1)} km`; }
+            else { jarakTeks = "📍 ?"; }
 
             const statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
@@ -308,8 +406,7 @@
                         </div>
                         ${data.promo ? `<div class="promo-tag">🎉 ${data.promo}</div>` : ''}
                         <div class="etalase-row">${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}</div>
-                    </a>
-                `;
+                    </a>`;
             }
 
             return `
@@ -323,8 +420,7 @@
                             <span>${rating} • 🗺️ ${data.alamat}</span>
                         </div>
                     </div>
-                </a>
-            `;
+                </a>`;
         }
 
         async function muatDataDanLokasi() {
@@ -335,10 +431,7 @@
             try {
                 const querySnapshot = await getDocs(collection(db, "kedai"));
                 for (const docSnap of querySnapshot.docs) {
-                    let data = docSnap.data();
-                    data.id = docSnap.id;
-                    data.isPremium = data.isPremium || false;
-                    
+                    let data = docSnap.data(); data.id = docSnap.id; data.isPremium = data.isPremium || false;
                     if (data.isPremium) {
                         try {
                             const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
@@ -356,15 +449,11 @@
                     daftarKedai.push(data);
                 }
             } catch (error) {
-                console.error(error);
-                container.innerHTML = `<div class="error-box">Gagal memuat data. Periksa koneksi atau aturan database.</div>`;
+                container.innerHTML = `<div class="error-box">Gagal memuat data.</div>`;
                 return;
             }
 
-            if (daftarKedai.length === 0) {
-                container.innerHTML = '<div class="loading">Belum ada lapak yang terdaftar.</div>';
-                return;
-            }
+            if (daftarKedai.length === 0) { container.innerHTML = '<div class="loading">Belum ada lapak terdaftar.</div>'; return; }
 
             daftarKedaiGlobal = daftarKedai;
             terapkanFilterDanRender();
@@ -372,26 +461,19 @@
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     (position) => {
-                        const userLat = position.coords.latitude;
-                        const userLng = position.coords.longitude;
-                        
+                        userLocation = { lat: position.coords.latitude, lng: position.coords.longitude };
                         daftarKedai.forEach(k => {
-                            k.jarak = (k.latitude && k.longitude) ? hitungJarak(userLat, userLng, k.latitude, k.longitude) : 99999;
+                            k.jarak = (k.latitude && k.longitude) ? hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude) : 99999;
                         });
-
                         daftarKedai.sort((a, b) => {
                             if (a.isPremium === b.isPremium) { return a.jarak - b.jarak; }
                             return a.isPremium ? -1 : 1;
                         });
-
                         daftarKedaiGlobal = daftarKedai;
                         terapkanFilterDanRender();
+                        if (isPetaMode && mapInstance) { mapInstance.setView([userLocation.lat, userLocation.lng], 14); renderMarkers(); }
                     },
-                    (error) => {
-                        daftarKedai.forEach(k => k.jarak = 99999);
-                        daftarKedaiGlobal = daftarKedai;
-                        terapkanFilterDanRender();
-                    },
+                    (error) => { daftarKedai.forEach(k => k.jarak = 99999); terapkanFilterDanRender(); },
                     { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
                 );
             }
