@@ -58,10 +58,39 @@
         .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 14px; }
 
         /* --- NAVIGASI BAWAH (5 MENU) --- */
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 20; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: 600; transition: color 0.2s; flex: 1; }
-        .nav-item.active { color: #0f766e; }
-        .nav-icon { font-size: 20px; margin-bottom: 2px; }
+        /* --- NAVIGASI BAWAH (5 MENU DENGAN FAB PETA) --- */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; align-items: center; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 20; }
+.nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: 600; transition: color 0.2s; flex: 1; position: relative; }
+.nav-item.active { color: #0f766e; }
+.nav-icon { font-size: 20px; margin-bottom: 2px; }
+
+/* Gaya Khusus untuk Tombol Peta (FAB) */
+.nav-item.nav-fab {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+.nav-fab-inner {
+    background: #0f766e;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.4);
+    transform: translateY(-15px); /* Efek melayang ke atas */
+    border: 4px solid white;
+    transition: transform 0.2s;
+}
+.nav-item.nav-fab:active .nav-fab-inner { transform: translateY(-12px) scale(0.95); }
+.nav-item.nav-fab.active .nav-fab-inner { background: #115e59; box-shadow: 0 6px 15px rgba(15, 118, 110, 0.6); }
+
+/* Mengatur teks di bawah tombol peta */
+.nav-fab-label { position: absolute; bottom: -15px; font-size: 10px; font-weight: 600; color: #9ca3af; }
+.nav-item.nav-fab.active .nav-fab-label { color: #0f766e; }
 
         .page-content { display: none; } 
         #page-beranda { display: block; }
@@ -171,13 +200,28 @@
     </div>
 
     <!-- NAVIGASI BAWAH -->
-    <div class="bottom-nav" id="main-nav">
-        <a href="#" class="nav-item active" data-menu="beranda" onclick="gantiMenu('beranda', this)"><span class="nav-icon">🏠</span> Beranda</a>
-        <a href="#" class="nav-item" data-menu="favorit" onclick="gantiMenu('favorit', this)"><span class="nav-icon">❤️</span> Favorit</a>
-        <a href="#" class="nav-item" data-menu="peta" onclick="gantiMenu('peta', this)"><span class="nav-icon">🗺️</span> Peta</a>
-        <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)"><span class="nav-icon">🧾</span> Transaksi</a>
-        <a href="owner.html" class="nav-item" id="nav-akun-owner"><span class="nav-icon">👤</span> <span id="text-nav-akun">Akun</span></a>
-    </div>
+    <!-- NAVIGASI BAWAH -->
+<div class="bottom-nav" id="main-nav">
+    <a href="#" class="nav-item active" data-menu="beranda" onclick="gantiMenu('beranda', this)">
+        <span class="nav-icon">🏠</span> Beranda
+    </a>
+    <a href="#" class="nav-item" data-menu="favorit" onclick="gantiMenu('favorit', this)">
+        <span class="nav-icon">❤️</span> Favorit
+    </a>
+    
+    <!-- Tombol Peta Dibuat Menonjol -->
+    <a href="#" class="nav-item nav-fab" data-menu="peta" onclick="gantiMenu('peta', this)">
+        <div class="nav-fab-inner">🗺️</div>
+        <span class="nav-fab-label">Peta</span>
+    </a>
+
+    <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)">
+        <span class="nav-icon">🧾</span> Transaksi
+    </a>
+    <a href="owner.html" class="nav-item" id="nav-akun-owner">
+        <span class="nav-icon">👤</span> <span id="text-nav-akun">Akun</span>
+    </a>
+</div>
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
