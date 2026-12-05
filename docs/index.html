@@ -23,29 +23,62 @@
         .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; }
         .search-box button { background: #0f766e; color: white; border: none; padding: 0 20px; border-radius: 8px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
 
-        /* Filter Row */
-        .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; background: white; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-        .filter-chip { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 0.2s; }
+        /* --- CSS REVISI 1: FILTER 1 BARIS (KATEGORI PALING DEPAN) --- */
+        .filter-main-container {
+            display: flex; align-items: center; gap: 8px;
+            overflow-x: auto; padding: 12px 20px;
+            background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            scrollbar-width: none; 
+        }
+        .filter-main-container::-webkit-scrollbar { display: none; }
+
+        .filter-chip {
+            background: #f3f4f6; color: #4b5563;
+            border: 1px solid #e5e7eb; padding: 8px 16px; border-radius: 20px;
+            font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 0.2s;
+        }
         .filter-chip.active { background: #0f766e; color: white; border-color: #0f766e; }
 
-        /* Filter Kategori */
-        .filter-kategori { display: flex; gap: 8px; overflow-x: auto; padding: 5px 20px 10px 20px; background: white; margin-bottom: 10px; }
-        .filter-kategori .filter-chip { border-radius: 8px; padding: 6px 12px; font-size: 12px; }
-        .filter-kategori .filter-chip.active { background: #f59e0b; color: white; border-color: #f59e0b; }
+        .btn-open-sheet {
+            background: #f59e0b; color: white; border: 1px solid #d97706;
+            padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700;
+            white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 5px;
+            flex-shrink: 0; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.3);
+        }
+        .separator { width: 1px; height: 24px; background-color: #d1d5db; margin: 0 4px; flex-shrink: 0; }
+
+        /* BOTTOM SHEET KATEGORI */
+        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s; }
+        .overlay.show { opacity: 1; visibility: visible; }
+        .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-radius: 20px 20px 0 0; padding: 20px; z-index: 101; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 -5px 20px rgba(0,0,0,0.1); }
+        .bottom-sheet.show { transform: translateY(0); }
+        .sheet-handle { width: 40px; height: 5px; background: #d1d5db; border-radius: 5px; margin: 0 auto 20px auto; }
+        .sheet-title { font-size: 16px; font-weight: 800; color: #1e293b; margin-bottom: 15px; text-align: center; }
+        .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .category-btn { background: #f9fafb; border: 2px solid #e5e7eb; padding: 15px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #4b5563; cursor: pointer; text-align: center; transition: all 0.2s; }
+        .category-btn.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+        .btn-apply { width: 100%; background: #0f766e; color: white; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
+
+        /* --- CSS REVISI 4: TOMBOL SEMUA MENU DI ETALASE --- */
+        .btn-all-menu { flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f9fafb; border: 1px dashed #d1d5db; border-radius: 10px; width: 60px; text-decoration: none; color: #0f766e; font-size: 11px; font-weight: 700; text-align: center; padding: 5px; }
+        .btn-all-menu span { display: block; font-size: 18px; margin-bottom: 2px; }
 
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         .section-title { font-size: 14px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
         
+        /* --- CSS REVISI 3: PERBAIKAN KARTU GRATIS (IKON HATI) --- */
         .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; cursor: pointer; transition: transform 0.1s; border: 1px solid #e5e7eb; text-decoration: none; color: inherit; }
         .card:active { transform: scale(0.98); }
         .card-thumb { width: 70px; height: 70px; border-radius: 12px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
-        .card-body { flex: 1; }
+        .card-body { flex: 1; padding-right: 30px; /* Jarak aman dari ikon hati */ }
         .card-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #1e293b; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
         .card-meta { font-size: 13px; color: #6b7280; margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
         .distance-badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; margin-bottom: 5px; }
         
+        /* CSS KARTU PREMIUM */
         .card.premium { border: 2px solid #f59e0b; flex-direction: column; gap: 12px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.15); }
         .card.premium .card-top { display: flex; gap: 15px; width: 100%; }
+        .card.premium .card-body { padding-right: 30px; }
         .badge-mitra { background: #f59e0b; color: white; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
         .badge-buka { background: #dcfce7; color: #166534; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
         .badge-tutup { background: #fee2e2; color: #991b1b; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
@@ -63,7 +96,7 @@
         .loading { text-align: center; color: #6b7280; font-style: italic; margin-top: 20px; }
         .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 14px; }
 
-        /* --- NAVIGASI BAWAH (5 MENU DENGAN FAB PETA) --- */
+        /* --- CSS REVISI 2: NAVIGASI BAWAH TANPA TEKS PETA --- */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; align-items: center; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 20; }
         .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: 600; transition: color 0.2s; flex: 1; position: relative; }
         .nav-item.active { color: #0f766e; }
@@ -72,13 +105,11 @@
         .nav-fab-inner { background: #0f766e; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 10px rgba(15, 118, 110, 0.4); transform: translateY(-15px); border: 4px solid white; transition: transform 0.2s; }
         .nav-item.nav-fab:active .nav-fab-inner { transform: translateY(-12px) scale(0.95); }
         .nav-item.nav-fab.active .nav-fab-inner { background: #115e59; box-shadow: 0 6px 15px rgba(15, 118, 110, 0.6); }
-        .nav-fab-label { position: absolute; bottom: -15px; font-size: 10px; font-weight: 600; color: #9ca3af; }
-        .nav-item.nav-fab.active .nav-fab-label { color: #0f766e; }
+        /* Label peta dihapus */
 
         .page-content { display: none; } 
         #page-beranda { display: block; }
         
-        /* --- CSS PETA --- */
         #peta-wrapper { display: none; position: fixed; top: 130px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
@@ -88,18 +119,12 @@
         .map-popup-card a { background: #0f766e; color: white; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; display: inline-block;}
         .popup-badge-mitra { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 3px; text-transform: uppercase; }
 
-        /* --- EFEK PIN PREMIUM --- */
-        @keyframes pulse-neon {
-            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8); }
-            70% { box-shadow: 0 0 0 20px rgba(245, 158, 11, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
-        }
+        @keyframes pulse-neon { 0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8); } 70% { box-shadow: 0 0 0 20px rgba(245, 158, 11, 0); } 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } }
         .pin-premium-wrapper { position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
         .pin-premium-body { background-color: #f59e0b; width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid white; position: absolute; top: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
         .pin-premium-star { position: absolute; top: 8px; font-size: 14px; z-index: 2; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
         .pin-premium-wrapper::after { content: ''; position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px; background-color: rgba(245, 158, 11, 0.6); border-radius: 50%; z-index: -1; animation: pulse-neon 1.5s infinite ease-out; }
 
-        /* Halaman Akun & Transaksi */
         .account-page { text-align: center; padding: 40px 20px; }
         .account-icon { font-size: 60px; margin-bottom: 15px; }
         .account-page h2 { color: #1e293b; margin-bottom: 10px; }
@@ -125,19 +150,16 @@
         </div>
     </header>
 
-    <!-- Filter Tipe -->
-    <div class="filter-row" id="filter-chips">
+    <!-- FILTER UTAMA (REVISI 1: KATEGORI DULUAN) -->
+    <div class="filter-main-container" id="filter-main-bar">
+        <button class="btn-open-sheet" onclick="bukaSheet()">
+            ☕ Kategori: <span id="indikator-kategori" style="margin-left:3px;">Semua</span>
+        </button>
+        <div class="separator"></div>
         <button class="filter-chip active" onclick="setFilter('semua', this)">Semua</button>
         <button class="filter-chip" onclick="setFilter('buka', this)">Buka Sekarang</button>
         <button class="filter-chip" onclick="setFilter('promo', this)">Promo</button>
         <button class="filter-chip" onclick="setFilter('rating', this)">Rating 4.5+</button>
-    </div>
-
-    <!-- Filter Kategori (Es Teh / Jus) -->
-    <div class="filter-kategori" id="filter-kategori-chips">
-        <button class="filter-chip active" onclick="setKategoriFilter('semua', this)">Semua Menu</button>
-        <button class="filter-chip" onclick="setKategoriFilter('es_teh', this)">🧊 Es Teh</button>
-        <button class="filter-chip" onclick="setKategoriFilter('jus', this)">🍹 Jus</button>
     </div>
 
     <!-- PETA FULL SCREEN -->
@@ -182,7 +204,7 @@
         </div>
     </div>
 
-    <!-- NAVIGASI BAWAH -->
+    <!-- NAVIGASI BAWAH (REVISI 2: HAPUS TEKS PETA) -->
     <div class="bottom-nav" id="main-nav">
         <a href="#" class="nav-item active" data-menu="beranda" onclick="gantiMenu('beranda', this)">
             <span class="nav-icon">🏠</span> Beranda
@@ -191,10 +213,8 @@
             <span class="nav-icon">❤️</span> Favorit
         </a>
         
-        <!-- Tombol Peta Dibuat Menonjol -->
         <a href="#" class="nav-item nav-fab" data-menu="peta" onclick="gantiMenu('peta', this)">
             <div class="nav-fab-inner">🗺️</div>
-            <span class="nav-fab-label">Peta</span>
         </a>
 
         <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)">
@@ -203,6 +223,20 @@
         <a href="owner.html" class="nav-item" id="nav-akun-owner">
             <span class="nav-icon">👤</span> <span id="text-nav-akun">Akun</span>
         </a>
+    </div>
+
+    <!-- OVERLAY & BOTTOM SHEET KATEGORI -->
+    <div class="overlay" id="overlay" onclick="tutupSheet()"></div>
+    <div class="bottom-sheet" id="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Pilih Kategori Menu</div>
+        <div class="category-grid">
+            <button class="category-btn active" id="btn-kat-semua" onclick="pilihKategoriSheet('semua', this)">Semua</button>
+            <button class="category-btn" id="btn-kat-esteh" onclick="pilihKategoriSheet('es_teh', this)">🧊 Es Teh</button>
+            <button class="category-btn" id="btn-kat-jus" onclick="pilihKategoriSheet('jus', this)">🍹 Jus</button>
+            <button class="category-btn" id="btn-kat-keduanya" onclick="pilihKategoriSheet('keduanya', this)">🥤 Es Teh & Jus</button>
+        </div>
+        <button class="btn-apply" onclick="tutupSheet()">Terapkan Filter</button>
     </div>
 
     <!-- Leaflet JS -->
@@ -262,9 +296,8 @@
         window.gantiMenu = function(menu, element) {
             document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
             document.getElementById('peta-wrapper').style.display = 'none';
-            document.getElementById('filter-chips').style.display = 'none';
-            document.getElementById('filter-kategori-chips').style.display = 'none';
-            document.getElementById('search-container').style.display = 'none';
+            document.getElementById('filter-main-bar').style.display = 'flex';
+            document.getElementById('search-container').style.display = 'flex';
 
             if (menu === 'peta') {
                 document.getElementById('peta-wrapper').style.display = 'block';
@@ -272,9 +305,6 @@
                 else { setTimeout(() => { mapInstance.invalidateSize(); }, 100); }
                 renderMarkers();
             } else {
-                document.getElementById('filter-chips').style.display = 'flex';
-                if(menu === 'beranda') document.getElementById('filter-kategori-chips').style.display = 'flex';
-                document.getElementById('search-container').style.display = 'flex';
                 document.getElementById('page-' + menu).style.display = 'block';
             }
             
@@ -304,18 +334,15 @@
             markersLayer.clearLayers();
 
             let hasil = daftarKedaiGlobal.filter(k => {
-                // Filter Keyword
                 if (keywordSearch) {
                     const cariNama = (k.nama || '').toLowerCase().includes(keywordSearch);
                     const cariAlamat = (k.alamat || '').toLowerCase().includes(keywordSearch);
                     const cariKota = (k.kota || '').toLowerCase().includes(keywordSearch);
                     if (!cariNama && !cariAlamat && !cariKota) return false;
                 }
-                // Filter Chip
                 if (filterAktif === 'buka' && !k.isOpen) return false;
                 if (filterAktif === 'promo' && !k.promo) return false;
                 if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
-                // Filter Kategori
                 if (kategoriAktif !== 'semua') {
                     if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false;
                 }
@@ -358,23 +385,52 @@
 
         window.setFilter = function(filter, element) {
             filterAktif = filter;
-            document.querySelectorAll('#filter-chips .filter-chip').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.filter-main-container .filter-chip').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active');
             terapkanFilterDanRender();
             if (document.querySelector('.nav-item.active').dataset.menu === 'peta') renderMarkers();
-        };
-
-        window.setKategoriFilter = function(kategori, element) {
-            kategoriAktif = kategori;
-            document.querySelectorAll('#filter-kategori-chips .filter-chip').forEach(btn => btn.classList.remove('active'));
-            element.classList.add('active');
-            terapkanFilterDanRender();
         };
 
         window.filterKedai = function(keyword) {
             keywordSearch = keyword.toLowerCase().trim();
             terapkanFilterDanRender();
             if (document.querySelector('.nav-item.active').dataset.menu === 'peta') renderMarkers();
+        };
+
+        // FUNGSI BOTTOM SHEET
+        let tempKategori = 'semua';
+        window.bukaSheet = function() {
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('bottom-sheet').classList.add('show');
+            tempKategori = kategoriAktif;
+            
+            // Sinkronisasi UI tombol sheet
+            document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+            if(kategoriAktif === 'semua') document.getElementById('btn-kat-semua').classList.add('active');
+            if(kategoriAktif === 'es_teh') document.getElementById('btn-kat-esteh').classList.add('active');
+            if(kategoriAktif === 'jus') document.getElementById('btn-kat-jus').classList.add('active');
+            if(kategoriAktif === 'keduanya') document.getElementById('btn-kat-keduanya').classList.add('active');
+        };
+
+        window.tutupSheet = function() {
+            kategoriAktif = tempKategori;
+            
+            let teksIndikator = "Semua";
+            if (kategoriAktif === 'es_teh') teksIndikator = "Es Teh";
+            if (kategoriAktif === 'jus') teksIndikator = "Jus";
+            if (kategoriAktif === 'keduanya') teksIndikator = "Es Teh & Jus";
+            document.getElementById('indikator-kategori').textContent = teksIndikator;
+
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('bottom-sheet').classList.remove('show');
+            terapkanFilterDanRender();
+            if (document.querySelector('.nav-item.active').dataset.menu === 'peta') renderMarkers();
+        };
+
+        window.pilihKategoriSheet = function(kat, element) {
+            tempKategori = kat;
+            document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
         };
 
         function hitungJarak(lat1, lon1, lat2, lon2) {
@@ -412,7 +468,6 @@
 
         function terapkanFilterDanRender() {
             let hasil = daftarKedaiGlobal.filter(k => {
-                // Filter Keyword (Nama, Alamat, Kota)
                 if (keywordSearch) {
                     const cariNama = (k.nama || '').toLowerCase().includes(keywordSearch);
                     const cariAlamat = (k.alamat || '').toLowerCase().includes(keywordSearch);
@@ -420,12 +475,10 @@
                     if (!cariNama && !cariAlamat && !cariKota) return false;
                 }
                 
-                // Filter Chip
                 if (filterAktif === 'buka' && !k.isOpen) return false;
                 if (filterAktif === 'promo' && !k.promo) return false;
                 if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
 
-                // Filter Kategori
                 if (kategoriAktif !== 'semua') {
                     if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false;
                 }
@@ -477,7 +530,6 @@
             else if (data.jarak !== 99999) { jarakTeks = data.jarak < 1 ? `📍 ${Math.round(data.jarak * 1000)} m` : `📍 ${data.jarak.toFixed(1)} km`; }
             else { jarakTeks = "📍 ?"; }
 
-            // LOGIKA BADGE BUKA/TUTUP & RAMADAN
             let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
             let infoJam = "";
             
@@ -489,13 +541,19 @@
             }
 
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
-            // Ikon Kategori
             let iconKategori = '🧊';
             if (data.kategori === 'jus') iconKategori = '🍹';
             if (data.kategori === 'keduanya') iconKategori = '🥤';
 
             if (isMitraBlok && data.isPremium) {
                 let etalaseHtml = data._etalaseHtml || '';
+                
+                // REVISI 4: Tambah tombol Semua Menu jika lebih dari 3
+                let tombolSemuaMenu = '';
+                if (data._totalProduk > 3) {
+                    tombolSemuaMenu = `<a href="detail.html?id=${data.id}" class="btn-all-menu" style="flex-shrink:0; display:flex; align-items:center; justify-content:center; text-decoration:none; color:#0f766e; font-weight:bold; font-size:12px;" onclick="event.stopPropagation()">Semua <br>Menu ›</a>`;
+                }
+
                 return `
                     <a href="detail.html?id=${data.id}" class="card premium">
                         <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
@@ -511,7 +569,7 @@
                             </div>
                         </div>
                         ${data.promo ? `<div class="promo-tag">🎉 ${data.promo}</div>` : ''}
-                        <div class="etalase-row">${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}</div>
+                        <div class="etalase-row">${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'} ${tombolSemuaMenu}</div>
                     </a>`;
             }
 
@@ -543,6 +601,8 @@
                         try {
                             const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
                             let count = 0; let html = '';
+                            data._totalProduk = menuSnapshot.size; // Simpan total produk
+                            
                             menuSnapshot.forEach(menuDoc => {
                                 if (count < 3) {
                                     const menu = menuDoc.data();
