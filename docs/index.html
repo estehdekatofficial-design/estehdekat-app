@@ -10,7 +10,7 @@
 
     <style>
         * { box-sizing: border-box; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 75px; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 75px; overflow-x: hidden; }
         
         header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
         .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; justify-content: space-between; }
@@ -67,8 +67,21 @@
         .page-content { display: none; } 
         #page-beranda { display: block; }
         
-        /* CSS Peta */
-        #peta-container { display: none; height: calc(100vh - 150px); width: 100%; border-radius: 14px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        /* --- PERBAIKAN CSS PETA --- */
+        #peta-wrapper { 
+            display: none; 
+            position: fixed; 
+            top: 130px;
+            bottom: 65px;
+            left: 0; 
+            right: 0; 
+            z-index: 5; 
+        }
+        #peta-container { 
+            width: 100%; 
+            height: 100%; 
+        }
+        
         .map-popup-card { font-family: system-ui; font-size: 14px; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 16px; color: #1e293b; }
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 12px; }
@@ -102,7 +115,7 @@
     </div>
 
     <!-- PETA FULL SCREEN -->
-    <div class="container" id="peta-wrapper" style="display: none;">
+    <div id="peta-wrapper">
         <div id="peta-container"></div>
     </div>
 
@@ -156,7 +169,6 @@
         let keywordSearch = '';
         let dataSudahDimuat = false;
         
-        // Variabel Peta
         let mapInstance = null;
         let markersLayer = null;
         let userLocation = null;
@@ -176,10 +188,11 @@
 
         window.gantiMenu = function(menu, element) {
             document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
-            document.getElementById('peta-wrapper').style.display = 'none'; // Sembunyikan peta jika ganti menu
+            document.getElementById('peta-wrapper').style.display = 'none';
             isPetaMode = false;
             document.getElementById('btn-map').textContent = "🗺️ Peta";
             document.getElementById('search-container').style.display = 'flex';
+            document.getElementById('filter-chips').style.display = 'flex';
 
             if(menu === 'beranda') document.getElementById('page-beranda').style.display = 'block';
             if(menu === 'favorit') document.getElementById('page-favorit').style.display = 'block';
@@ -189,7 +202,6 @@
             window.scrollTo(0, 0);
         };
 
-        // --- FUNGSI TOGGLE PETA ---
         window.togglePeta = function() {
             isPetaMode = !isPetaMode;
             const btn = document.getElementById('btn-map');
@@ -200,24 +212,23 @@
 
             if (isPetaMode) {
                 btn.textContent = "📋 Daftar";
-                // Sembunyikan daftar, tampilkan peta
                 pageContent.forEach(page => page.style.display = 'none');
                 filterChips.style.display = 'none';
                 searchContainer.style.display = 'none';
                 petaWrapper.style.display = 'block';
 
                 if (!mapInstance) {
-                    initPeta(); // Buat peta jika belum ada
+                    initPeta();
                 } else {
-                    mapInstance.invalidateSize(); // Perbaiki render peta jika tersembunyi
+                    setTimeout(() => { mapInstance.invalidateSize(); }, 100);
                 }
-                renderMarkers(); // Selalu update marker jika ada perubahan filter
+                renderMarkers();
             } else {
                 btn.textContent = "🗺️ Peta";
                 petaWrapper.style.display = 'none';
                 filterChips.style.display = 'flex';
                 searchContainer.style.display = 'flex';
-                // Tampilkan halaman yang aktif
+                
                 const activeNav = document.querySelector('.nav-item.active');
                 if (activeNav.textContent.includes("Beranda")) {
                     document.getElementById('page-beranda').style.display = 'block';
@@ -228,12 +239,13 @@
         };
 
         function initPeta() {
-            mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13); // Default Jakarta
+            mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19, attribution: '© OpenStreetMap'
             }).addTo(mapInstance);
             
             markersLayer = L.layerGroup().addTo(mapInstance);
+            
             if (userLocation) {
                 L.circleMarker([userLocation.lat, userLocation.lng], {
                     color: '#0f766e', fillColor: '#0f766e', fillOpacity: 0.5, radius: 8
@@ -257,7 +269,6 @@
             hasil.forEach(k => {
                 if (!k.latitude || !k.longitude) return;
 
-                // Ikon beda untuk premium
                 const iconUrl = k.isPremium 
                     ? 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-gold.png'
                     : 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png';
@@ -284,7 +295,6 @@
             });
         }
 
-        // --- FUNGSI FILTER & RENDER LIST ---
         window.setFilter = function(filter, element) {
             filterAktif = filter;
             document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
