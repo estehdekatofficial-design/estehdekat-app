@@ -10,7 +10,20 @@
 
     <style>
         * { box-sizing: border-box; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 75px; overflow-x: hidden; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 75px; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+        
+        /* --- DARK MODE --- */
+        body.dark-mode { background: #111827; color: #f3f4f6; }
+        body.dark-mode header { background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); }
+        body.dark-mode .search-box, body.dark-mode .filter-main-container, body.dark-mode .bottom-nav, body.dark-mode .card, body.dark-mode .menu-section, body.dark-mode .status-card, body.dark-mode .stat-box, body.dark-mode .modal-content, body.dark-mode .bottom-sheet, body.dark-mode .profile-header, body.dark-mode .settings-list { background: #1f2937; border-color: #374151; color: #f3f4f6; }
+        body.dark-mode .card-name, body.dark-mode .account-page h2, body.dark-mode .section-title, body.dark-mode .modal-content h2, body.dark-mode .profile-info h2 { color: #f3f4f6; }
+        body.dark-mode .card-meta, body.dark-mode .account-page p, body.dark-mode .settings-item { color: #9ca3af; }
+        body.dark-mode .settings-item { border-bottom: 1px solid #374151; }
+        body.dark-mode .filter-chip { background: #374151; color: #d1d5db; border-color: #4b5563; }
+        body.dark-mode .filter-chip.active { background: #0f766e; color: white; border-color: #0f766e; }
+        body.dark-mode .input-search { background: #374151; color: white; }
+        body.dark-mode .etalase-item { background: #111827; border-color: #374151; }
+        body.dark-mode .etalase-name { color: #f3f4f6; }
         
         header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
         .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
@@ -20,16 +33,11 @@
         .tagline { font-size: 13px; opacity: 0.9; margin-top: 2px; }
 
         .search-box { display: flex; gap: 8px; background: white; border-radius: 12px; padding: 5px; width: 100%; }
-        .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; }
+        .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; background: transparent; }
         .search-box button { background: #0f766e; color: white; border: none; padding: 0 20px; border-radius: 8px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
 
         /* FILTER UTAMA */
-        .filter-main-container {
-            display: flex; align-items: center; gap: 8px;
-            overflow-x: auto; padding: 12px 20px;
-            background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            scrollbar-width: none; 
-        }
+        .filter-main-container { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 12px 20px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02); scrollbar-width: none; }
         .filter-main-container::-webkit-scrollbar { display: none; }
         .filter-chip { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 0.2s; }
         .filter-chip.active { background: #0f766e; color: white; border-color: #0f766e; }
@@ -71,19 +79,23 @@
         
         .promo-tag { background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; display: inline-block; margin-top: 4px; margin-bottom: 4px; width: fit-content;}
         
-        /* ETALASE PRODUK (Menyatu di dalam kartu) */
+        /* ETALASE PRODUK */
+        .etalase-wrapper { position: relative; width: 100%; }
         .etalase-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; border-top: 1px dashed #e5e7eb; padding-top: 12px; width: 100%; }
         .etalase-item { flex-shrink: 0; width: 85px; text-align: center; background: #f9fafb; padding: 8px; border-radius: 10px; position: relative; border: 1px solid #f3f4f6;}
         .etalase-thumb { width: 100%; height: 50px; border-radius: 6px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 6px; }
         .etalase-name { font-size: 11px; font-weight: 600; color: #1e293b; line-height: 1.2; margin-bottom: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .etalase-price { font-size: 11px; font-weight: 800; color: #0f766e; }
+        
+        /* Teks Menu Lainnya */
+        .teks-menu-lainnya { text-align: right; font-size: 12px; font-weight: 700; color: #f59e0b; margin-top: 5px; display: block; }
 
         .btn-fav { background: none; border: none; font-size: 24px; cursor: pointer; padding: 0; position: absolute; top: 15px; right: 15px; z-index: 2;}
         
         .loading { text-align: center; color: #6b7280; font-style: italic; margin-top: 20px; }
         .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 14px; }
 
-        /* NAVIGASI BAWAH */
+        /* --- NAVIGASI BAWAH --- */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; align-items: center; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 20; }
         .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: 600; transition: color 0.2s; flex: 1; position: relative; }
         .nav-item.active { color: #0f766e; }
@@ -97,7 +109,8 @@
         .page-content { display: none; } 
         #page-beranda { display: block; }
         
-        #peta-wrapper { display: none; position: fixed; top: 130px; bottom: 65px; left: 0; right: 0; z-index: 5; }
+        /* --- PERBAIKAN PETA --- */
+        #peta-wrapper { display: none; position: fixed; top: 155px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
         .map-popup-card { font-family: system-ui; font-size: 14px; }
@@ -112,11 +125,29 @@
         .pin-premium-star { position: absolute; top: 8px; font-size: 14px; z-index: 2; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
         .pin-premium-wrapper::after { content: ''; position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px; background-color: rgba(245, 158, 11, 0.6); border-radius: 50%; z-index: -1; animation: pulse-neon 1.5s infinite ease-out; }
 
-        .account-page { text-align: center; padding: 40px 20px; }
-        .account-icon { font-size: 60px; margin-bottom: 15px; }
-        .account-page h2 { color: #1e293b; margin-bottom: 10px; }
-        .account-page p { color: #6b7280; margin-bottom: 25px; line-height: 1.5; }
-        .btn-owner-cta { display: inline-block; background: #0f766e; color: white; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(15, 118, 110, 0.2); }
+        /* --- HALAMAN AKUN BARU --- */
+        .account-page { padding: 10px 0; }
+        .profile-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding: 15px; background: white; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .avatar-circle { width: 60px; height: 60px; border-radius: 50%; background: #ccfbf1; color: #0f766e; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; }
+        .profile-info h2 { margin: 0 0 5px 0; font-size: 18px; color: #1e293b; }
+        .btn-edit-nama { background: none; border: none; color: #0f766e; font-size: 13px; font-weight: bold; cursor: pointer; padding: 0; }
+        
+        .settings-list { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .settings-item { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid #f3f4f6; text-decoration: none; color: #1e293b; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .settings-item:last-child { border-bottom: none; }
+        .settings-item-left { display: flex; align-items: center; gap: 12px; }
+        .settings-icon { font-size: 20px; }
+        
+        /* Toggle Switch */
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #0f766e; }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .btn-owner-cta { display: block; text-align: center; background: #0f766e; color: white; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(15, 118, 110, 0.2); margin-top: 20px; }
+        .footer-text { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 30px; margin-bottom: 20px; }
     </style>
 </head>
 <body>
@@ -132,7 +163,7 @@
             </div>
         </div>
         <div class="search-box" id="search-container">
-            <input type="text" id="input-search" placeholder="Cari kedai, es teh, jus, wilayah..." oninput="filterKedai(this.value)">
+            <input type="text" id="input-search" class="input-search" placeholder="Cari kedai, es teh, jus, wilayah..." oninput="filterKedai(this.value)">
             <button>🔍</button>
         </div>
     </header>
@@ -174,20 +205,71 @@
 
     <!-- HALAMAN TRANSAKSI -->
     <div id="page-transaksi" class="container page-content">
-        <div class="account-page">
-            <div class="account-icon">🧾</div>
+        <div class="account-page" style="text-align:center; padding-top:40px;">
+            <div class="account-icon" style="font-size:60px; margin-bottom:15px;">🧾</div>
             <h2>Riwayat Transaksi</h2>
             <p>Fitur Pre-Order dan Riwayat Pesanan akan segera hadir di sini.</p>
         </div>
     </div>
 
-    <!-- HALAMAN AKUN -->
+    <!-- HALAMAN AKUN BARU -->
     <div id="page-akun" class="container page-content">
         <div class="account-page">
-            <div class="account-icon">🏪</div>
-            <h2>Anda seorang Owner?</h2>
-            <p>Daftarkan kedai es teh jumbo atau jus segar Anda di EsTehDekat dan jangkau lebih banyak konsumen di sekitar Anda.</p>
-            <a href="owner.html" class="btn-owner-cta" id="btn-owner-link">Daftar / Masuk Dasbor Owner</a>
+            <!-- Profil -->
+            <div class="profile-header">
+                <div class="avatar-circle" id="avatar-inisial">P</div>
+                <div class="profile-info">
+                    <h2 id="nama-pengguna">Pengguna EsTehDekat</h2>
+                    <button class="btn-edit-nama" onclick="ubahNama()">Ubah Nama</button>
+                </div>
+            </div>
+
+            <!-- Menu List -->
+            <div class="settings-list">
+                <a href="#" class="settings-item" onclick="gantiMenu('transaksi', document.querySelector('[data-menu=transaksi]'))">
+                    <div class="settings-item-left"><span class="settings-icon">🧾</span> Transaksi Saya</div>
+                    <span>›</span>
+                </a>
+                <a href="#" class="settings-item" onclick="gantiMenu('favorit', document.querySelector('[data-menu=favorit]'))">
+                    <div class="settings-item-left"><span class="settings-icon">❤️</span> Lapak Favorit</div>
+                    <span>›</span>
+                </a>
+                <div class="settings-item" onclick="toggleDarkMode()">
+                    <div class="settings-item-left"><span class="settings-icon">🌙</span> Mode Gelap</div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-dark">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-left"><span class="settings-icon">🔔</span> Notifikasi Promo</div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Bantuan & Lainnya -->
+            <div class="settings-list">
+                <a href="#" class="settings-item" onclick="alert('Fitur Bantuan akan segera hadir.')">
+                    <div class="settings-item-left"><span class="settings-icon">❓</span> Pusat Bantuan</div>
+                    <span>›</span>
+                </a>
+                <a href="#" class="settings-item" onclick="window.open('https://wa.me/6281234567890', '_blank')">
+                    <div class="settings-item-left"><span class="settings-icon">💬</span> Hubungi Admin</div>
+                    <span>›</span>
+                </a>
+                <a href="#" class="settings-item" onclick="alert('Syarat & Ketentuan akan segera hadir.')">
+                    <div class="settings-item-left"><span class="settings-icon">📄</span> Syarat & Ketentuan</div>
+                    <span>›</span>
+                </a>
+            </div>
+
+            <!-- Tombol Owner -->
+            <a href="owner.html" class="btn-owner-cta" id="btn-owner-link">Daftarkan Kedai Es Teh Anda</a>
+            
+            <div class="footer-text">EsTehDekat v1.0.0 - PT SURYA INDO RASA</div>
         </div>
     </div>
 
@@ -207,7 +289,7 @@
         <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)">
             <span class="nav-icon">🧾</span> Transaksi
         </a>
-        <a href="owner.html" class="nav-item" id="nav-akun-owner">
+        <a href="#" class="nav-item" data-menu="akun" onclick="gantiMenu('akun', this)" id="nav-akun-owner">
             <span class="nav-icon">👤</span> <span id="text-nav-akun">Akun</span>
         </a>
     </div>
@@ -259,6 +341,41 @@
         let mapInstance = null;
         let markersLayer = null;
         let userLocation = null;
+
+        // --- DARK MODE LOGIC ---
+        function initDarkMode() {
+            const isDark = localStorage.getItem('darkMode') === 'true';
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('toggle-dark').checked = true;
+            }
+        }
+        window.toggleDarkMode = function() {
+            const isDark = document.getElementById('toggle-dark').checked;
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'false');
+            }
+        };
+        initDarkMode();
+
+        // --- NAMA PENGGUNA ---
+        function loadNamaPengguna() {
+            const nama = localStorage.getItem('namaPengguna') || 'Pengguna EsTehDekat';
+            document.getElementById('nama-pengguna').textContent = nama;
+            document.getElementById('avatar-inisial').textContent = nama.charAt(0).toUpperCase();
+        }
+        window.ubahNama = function() {
+            const namaBaru = prompt("Masukkan nama panggilan Anda:", localStorage.getItem('namaPengguna') || '');
+            if (namaBaru && namaBaru.trim() !== '') {
+                localStorage.setItem('namaPengguna', namaBaru.trim());
+                loadNamaPengguna();
+            }
+        };
+        loadNamaPengguna();
 
         signInAnonymously(auth).catch((error) => {
             if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
@@ -530,9 +647,14 @@
             if (data.kategori === 'jus') iconKategori = '🍹';
             if (data.kategori === 'keduanya') iconKategori = '🥤';
 
+            // LOGIKA MENU LAINNYA (> 3)
+            let teksMenuLainnya = "";
+            if (data._totalProduk > 3) {
+                teksMenuLainnya = `<span class="teks-menu-lainnya">Menu Lainnya ></span>`;
+            }
+
             if (isMitraBlok && data.isPremium) {
                 let etalaseHtml = data._etalaseHtml || '';
-
                 return `
                     <a href="detail.html?id=${data.id}" class="card premium">
                         <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
@@ -550,8 +672,11 @@
                         ${data.promo ? `<div class="promo-tag">🎉 ${data.promo}</div>` : ''}
                         
                         <!-- Etalase Murni di dalam Kartu -->
-                        <div class="etalase-row">
-                            ${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}
+                        <div class="etalase-wrapper">
+                            <div class="etalase-row">
+                                ${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}
+                            </div>
+                            ${teksMenuLainnya}
                         </div>
                     </a>`;
             }
