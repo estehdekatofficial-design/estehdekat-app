@@ -365,6 +365,7 @@
         let kategoriAktif = 'semua';
         let keywordSearch = '';
         let dataSudahDimuat = false;
+        let isPetaMode = false;
         
         let mapInstance = null;
         let markersLayer = null;
@@ -483,12 +484,17 @@
             document.getElementById('peta-wrapper').style.display = 'none';
             isPetaMode = false;
 
-            if (menu === 'akun' || menu === 'transaksi') {
-                document.getElementById('filter-main-bar').style.display = 'none';
-                document.getElementById('search-container').style.display = 'none';
-            } else {
-                document.getElementById('filter-main-bar').style.display = 'flex';
-                document.getElementById('search-container').style.display = 'flex';
+            const filterBar = document.getElementById('filter-main-bar');
+            const searchContainer = document.getElementById('search-container');
+            
+            if (filterBar && searchContainer) {
+                if (menu === 'akun' || menu === 'transaksi') {
+                    filterBar.style.display = 'none';
+                    searchContainer.style.display = 'none';
+                } else {
+                    filterBar.style.display = 'flex';
+                    searchContainer.style.display = 'flex';
+                }
             }
 
             if (menu === 'peta') {
@@ -497,11 +503,12 @@
                 else { setTimeout(() => { mapInstance.invalidateSize(); }, 100); }
                 renderMarkers();
             } else {
-                document.getElementById('page-' + menu).style.display = 'block';
+                const pageTarget = document.getElementById('page-' + menu);
+                if (pageTarget) pageTarget.style.display = 'block';
             }
             
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-            element.classList.add('active');
+            if (element) element.classList.add('active');
             window.scrollTo(0, 0);
         };
 
@@ -580,13 +587,13 @@
             document.querySelectorAll('.filter-main-container .filter-chip').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active');
             terapkanFilterDanRender();
-            if (document.querySelector('.nav-item.active').dataset.menu === 'peta') renderMarkers();
+            if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta') renderMarkers();
         };
 
         window.filterKedai = function(keyword) {
             keywordSearch = keyword.toLowerCase().trim();
             terapkanFilterDanRender();
-            if (document.querySelector('.nav-item.active').dataset.menu === 'peta') renderMarkers();
+            if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta') renderMarkers();
         };
 
         let tempKategori = 'semua';
@@ -614,7 +621,7 @@
             document.getElementById('overlay').classList.remove('show');
             document.getElementById('bottom-sheet').classList.remove('show');
             terapkanFilterDanRender();
-            if (document.querySelector('.nav-item.active').dataset.menu === 'peta') renderMarkers();
+            if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta') renderMarkers();
         };
 
         window.pilihKategoriSheet = function(kat, element) {
@@ -832,7 +839,7 @@
                         });
                         daftarKedaiGlobal = daftarKedai;
                         terapkanFilterDanRender();
-                        if (document.querySelector('.nav-item.active').dataset.menu === 'peta' && mapInstance) { mapInstance.setView([userLocation.lat, userLocation.lng], 14); renderMarkers(); }
+                        if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta' && mapInstance) { mapInstance.setView([userLocation.lat, userLocation.lng], 14); renderMarkers(); }
                     },
                     (error) => { daftarKedai.forEach(k => k.jarak = 99999); terapkanFilterDanRender(); },
                     { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
