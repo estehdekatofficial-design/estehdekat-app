@@ -262,11 +262,8 @@
                 searchContainer.style.display = 'none';
                 petaWrapper.style.display = 'block';
 
-                if (!mapInstance) {
-                    initPeta();
-                } else {
-                    setTimeout(() => { mapInstance.invalidateSize(); }, 100);
-                }
+                if (!mapInstance) { initPeta(); } 
+                else { setTimeout(() => { mapInstance.invalidateSize(); }, 100); }
                 renderMarkers();
             } else {
                 btn.textContent = "🗺️ Peta EsTehDekat";
@@ -316,21 +313,12 @@
 
                 let customIcon;
                 if (k.isPremium) {
-                    // Ikon HTML/CSS berbentuk pin lancip dengan bintang di dalamnya
                     customIcon = L.divIcon({
                         className: '', 
-                        html: `
-                            <div class="pin-premium-wrapper">
-                                <div class="pin-premium-body"></div>
-                                <div class="pin-premium-star">⭐</div>
-                            </div>
-                        `,
-                        iconSize: [36, 36],
-                        iconAnchor: [18, 36],
-                        popupAnchor: [0, -36]
+                        html: `<div class="pin-premium-wrapper"><div class="pin-premium-body"></div><div class="pin-premium-star">⭐</div></div>`,
+                        iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -36]
                     });
                 } else {
-                    // Ikon standar (biru) untuk Gratis
                     customIcon = L.icon({
                         iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
                         shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
@@ -339,7 +327,6 @@
                 }
 
                 const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
-                
                 const jarakTeks = k.jarak && k.jarak !== 99999 ? (k.jarak < 1 ? `${Math.round(k.jarak*1000)} m` : `${k.jarak.toFixed(1)} km`) : '';
                 const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">MITRA</span>' : '';
                 
@@ -456,7 +443,17 @@
             else if (data.jarak !== 99999) { jarakTeks = data.jarak < 1 ? `📍 ${Math.round(data.jarak * 1000)} m` : `📍 ${data.jarak.toFixed(1)} km`; }
             else { jarakTeks = "📍 ?"; }
 
-            const statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
+            // LOGIKA BADGE BUKA/TUTUP & RAMADAN
+            let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
+            let infoJam = "";
+            
+            if (data.modeRamadan && data.jamOperasionalRamadan) {
+                statusBadge = `<span class="badge-buka" style="background:#fef3c7; color:#92400e;">🌙 RAMADAN</span>`;
+                infoJam = `<div style="font-size:11px; color:#92400e; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
+            } else if (data.jamOperasional) {
+                infoJam = `<div style="font-size:11px; color:#6b7280; margin-top:2px;">Buka: ${data.jamOperasional}</div>`;
+            }
+
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
 
             if (isMitraBlok && data.isPremium) {
@@ -472,6 +469,7 @@
                                     <span style="color:#0369a1; font-weight:bold;">${jarakTeks}</span>
                                     <span>${rating}</span>
                                 </div>
+                                ${infoJam}
                             </div>
                         </div>
                         ${data.promo ? `<div class="promo-tag">🎉 ${data.promo}</div>` : ''}
@@ -488,6 +486,7 @@
                         <div class="card-meta">
                             <span class="distance-badge ${jarakClass}">${jarakTeks}</span>
                             <span>${rating} • 🗺️ ${data.alamat}</span>
+                            ${infoJam}
                         </div>
                     </div>
                 </a>`;
