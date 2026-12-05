@@ -120,23 +120,16 @@
         
         let kedaiData = {};
 
-        // Inisialisasi Awal
         if (!kedaiId) {
             document.getElementById('detail-nama').textContent = "Error";
             document.getElementById('detail-alamat').innerHTML = "<div class='error-box'>ID Lapak tidak ditemukan di URL.</div>";
         } else {
-            // Jalankan fungsi pemuatan data secara mandiri
             muatDetailKedai();
             muatMenu();
             muatUlasan();
-
-            // Tampilkan form ulasan langsung tanpa menunggu login
             document.getElementById('form-ulasan-container').style.display = 'block';
 
-            // Proses login anonim di background (untuk fitur WA)
-            signInAnonymously(auth).catch((error) => {
-                console.warn("Login anonim gagal (abaikan jika hanya untuk ulasan):", error);
-            });
+            signInAnonymously(auth).catch((error) => { console.warn("Login anonim gagal:", error); });
         }
 
         async function muatDetailKedai() {
@@ -150,8 +143,6 @@
                 }
 
                 kedaiData = docSnap.data();
-                
-                // Coba increment views (abaikan jika gagal)
                 try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) {}
                 
                 document.getElementById('detail-nama').textContent = kedaiData.nama || "Tanpa Nama";
@@ -161,18 +152,21 @@
                 const totalUlasan = kedaiData.totalUlasan || 0;
                 document.getElementById('detail-rating').textContent = `⭐ ${rating.toFixed(1)} (${totalUlasan} ulasan)`;
 
-                // Tombol WA
                 document.getElementById('detail-wa').onclick = () => klikWA(kedaiId);
                 
-                // Tombol Rute
                 document.getElementById('detail-rute').onclick = () => {
-                    const lat = kedaiData.latitude;
-                    const lng = kedaiData.longitude;
-                    if (!lat || !lng) return alert('Lokasi belum tersedia');
-                    const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&q=${encodeURIComponent(kedaiData.nama)}`;
-                    window.open(url, '_blank');
+                    // LOGIKA BARU: Cek placeId
+                    if (kedaiData.placeId) {
+                        const url = `https://www.google.com/maps/place/?q=place_id:${kedaiData.placeId}`;
+                        window.open(url, '_blank');
+                    } else {
+                        const lat = kedaiData.latitude;
+                        const lng = kedaiData.longitude;
+                        if (!lat || !lng) return alert('Lokasi belum tersedia');
+                        const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&q=${encodeURIComponent(kedaiData.nama)}`;
+                        window.open(url, '_blank');
+                    }
                 };
-
             } catch (error) {
                 console.error("Error muat detail:", error);
                 document.getElementById('detail-alamat').innerHTML = `<div class="error-box">Gagal memuat data.</div>`;
@@ -217,93 +211,53 @@
             }
         }
 
-        // --- SISTEM ULASAN (TANPA LOGIN) ---
+        // --- SISTEM ULASAN ---
         window.kirimUlasan = async function() {
             const rating = parseInt(document.getElementById('input-rating').value);
             const komentar = document.getElementById('input-komentar').value.trim();
             const statusDiv = document.getElementById('status-ulasan');
             
-            statusDiv.textContent = "Mengirim...";
-            statusDiv.style.color = "#6b7280";
+            statusDiv.textContent = "Mengirim..."; statusDiv.style.color = "#6b7280";
 
             try {
-                // Gunakan addDoc untuk ID acak otomatis
-                await addDoc(collection(db, "kedai", kedaiId, "ulasan"), {
-                    rating: rating,
-                    komentar: komentar,
-                    tanggal: new Date(),
-                    isAnonymous: true
-                });
+                await addDoc(collection(db, "kedai", kedaiId, "ulasan"), { rating: rating, komentar: komentar, tanggal: new Date(), isAnonymous: true });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
-                let totalRating = 0;
-                let count = 0;
-                ulasanSnapshot.forEach(doc => {
-                    totalRating += doc.data().rating;
-                    count++;
-                });
+                let totalRating = 0; let count = 0;
+                ulasanSnapshot.forEach(doc => { totalRating += doc.data().rating; count++; });
                 const rataRata = totalRating / count;
 
-                await updateDoc(doc(db, "kedai", kedaiId), {
-                    ratingRataRata: rataRata,
-                    totalUlasan: count
-                });
+                await updateDoc(doc(db, "kedai", kedaiId), { ratingRataRata: rataRata, totalUlasan: count });
 
-                statusDiv.textContent = "Ulasan terkirim! Terima kasih.";
-                statusDiv.style.color = "#16a34a";
+                statusDiv.textContent = "Ulasan terkirim! Terima kasih."; statusDiv.style.color = "#16a34a";
                 document.getElementById('form-ulasan-container').style.display = 'none';
-                
                 document.getElementById('detail-rating').textContent = `⭐ ${rataRata.toFixed(1)} (${count} ulasan)`;
                 muatUlasan();
             } catch(e) {
-                console.error(e);
-                statusDiv.textContent = "Gagal mengirim ulasan.";
-                statusDiv.style.color = "#dc2626";
+                console.error(e); statusDiv.textContent = "Gagal mengirim ulasan."; statusDiv.style.color = "#dc2626";
             }
         };
 
         async function muatUlasan() {
             const summaryDiv = document.getElementById('review-summary');
             const listDiv = document.getElementById('daftar-ulasan');
-            
             try {
                 const q = query(collection(db, "kedai", kedaiId, "ulasan"), orderBy("tanggal", "desc"), limit(20));
                 const snapshot = await getDocs(q);
-                
                 if (snapshot.empty) {
                     summaryDiv.innerHTML = '<div style="color:#6b7280;">Belum ada ulasan. Jadilah yang pertama!</div>';
-                    listDiv.innerHTML = '';
-                    return;
+                    listDiv.innerHTML = ''; return;
                 }
-
-                let total = 0;
-                let html = '';
+                let total = 0; let html = '';
                 snapshot.forEach(doc => {
-                    const data = doc.data();
-                    total += data.rating;
-                    
+                    const data = doc.data(); total += data.rating;
                     let stars = '⭐'.repeat(data.rating);
                     let tanggal = "-";
                     try { tanggal = data.tanggal ? data.tanggal.toDate().toLocaleDateString('id-ID') : '-'; } catch(e){}
-                    
-                    html += `
-                        <div class="review-card">
-                            <div class="review-header">
-                                <div class="review-name">Pengguna Anonim</div>
-                                <div class="review-date">${tanggal}</div>
-                            </div>
-                            <div style="font-size:14px; margin-bottom:5px;">${stars}</div>
-                            <div class="review-text">${data.komentar || '-'}</div>
-                        </div>
-                    `;
+                    html += `<div class="review-card"><div class="review-header"><div class="review-name">Pengguna Anonim</div><div class="review-date">${tanggal}</div></div><div style="font-size:14px; margin-bottom:5px;">${stars}</div><div class="review-text">${data.komentar || '-'}</div></div>`;
                 });
-
                 const rataRata = total / snapshot.size;
-                summaryDiv.innerHTML = `
-                    <div class="rating-big">${rataRata.toFixed(1)}</div>
-                    <div class="rating-stars">${'⭐'.repeat(Math.round(rataRata))}</div>
-                    <div class="rating-count">Berdasarkan ${snapshot.size} ulasan</div>
-                `;
+                summaryDiv.innerHTML = `<div class="rating-big">${rataRata.toFixed(1)}</div><div class="rating-stars">${'⭐'.repeat(Math.round(rataRata))}</div><div class="rating-count">Berdasarkan ${snapshot.size} ulasan</div>`;
                 listDiv.innerHTML = html;
             } catch(e) {
                 console.error("Error muat ulasan:", e);
