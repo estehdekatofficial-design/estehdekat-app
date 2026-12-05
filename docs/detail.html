@@ -6,12 +6,15 @@
     <title>Detail Lapak - EsTehDekat</title>
     <style>
         * { box-sizing: border-box; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 20px; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 100px; }
+        
+        /* Header */
         .detail-header { background: white; padding: 15px 20px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 15; }
         .btn-back { background: #f3f4f6; border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; color: #1e293b; text-decoration: none;}
         .detail-header h2 { margin: 0; font-size: 18px; color: #1e293b; }
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         
+        /* Hero */
         .detail-hero { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
         .detail-hero .thumb { width: 80px; height: 80px; border-radius: 20px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px; }
         .detail-hero h1 { margin: 0 0 5px 0; font-size: 22px; color: #1e293b; }
@@ -19,18 +22,23 @@
         .detail-hero .wa-btn { display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: #25d366; color: white; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer; border: none;}
         .detail-hero .route-btn { display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: #e5e7eb; color: #1e293b; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 16px; margin-top: 8px; border: none; cursor: pointer; }
         
+        /* Sections */
         .section-box { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
         .section-box h3 { margin: 0 0 15px 0; font-size: 16px; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
-        .menu-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #f3f4f6; }
-        .menu-item:last-child { border-bottom: none; }
-        .menu-name { font-weight: 600; color: #1e293b; }
-        .menu-price { font-weight: bold; color: #0f766e; }
         
+        /* Menu dengan Tombol + */
+        .menu-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed #f3f4f6; }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-info { flex: 1; }
+        .menu-name { font-weight: 600; color: #1e293b; margin-bottom: 4px; }
+        .menu-price { font-weight: bold; color: #0f766e; }
+        .btn-plus { background: #0f766e; color: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(15,118,110,0.3); }
+        
+        /* Ulasan */
         .rating-summary { text-align: center; margin-bottom: 20px; background: #f9fafb; padding: 15px; border-radius: 10px;}
         .rating-big { font-size: 36px; font-weight: 800; color: #f59e0b; }
         .rating-stars { color: #f59e0b; font-size: 18px; margin: 5px 0; }
         .rating-count { font-size: 13px; color: #6b7280; }
-        
         .review-card { border-bottom: 1px solid #f3f4f6; padding: 15px 0; }
         .review-card:last-child { border-bottom: none; }
         .review-header { display: flex; justify-content: space-between; margin-bottom: 5px; }
@@ -38,6 +46,7 @@
         .review-date { font-size: 12px; color: #9ca3af; }
         .review-text { font-size: 14px; color: #4b5563; line-height: 1.4; }
 
+        /* Form Ulasan */
         .form-ulasan { background: #f9fafb; padding: 15px; border-radius: 10px; margin-top: 15px; border: 1px solid #e5e7eb; }
         .form-ulasan h4 { margin-top: 0; color: #1e293b; }
         .form-ulasan label { font-size: 14px; font-weight: 600; display: block; margin-bottom: 5px;}
@@ -46,6 +55,35 @@
         
         .loading { text-align: center; color: #6b7280; font-style: italic; padding: 20px; }
         .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; text-align: center; }
+
+        /* --- KERANJANG MENGAMBANG --- */
+        .floating-cart { position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 760px; margin: 0 auto; background: #0f766e; color: white; padding: 15px 20px; border-radius: 12px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 10px 25px rgba(15,118,110,0.4); z-index: 50; cursor: pointer; }
+        .floating-cart.show { display: flex; animation: slideUp 0.3s ease-out; }
+        .cart-info { display: flex; flex-direction: column; }
+        .cart-total { font-size: 18px; font-weight: 800; }
+        .cart-count { font-size: 12px; opacity: 0.9; }
+        .btn-checkout { background: white; color: #0f766e; padding: 8px 16px; border-radius: 8px; font-weight: bold; border: none; cursor: pointer; }
+        @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* --- MODAL CHECKOUT --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 100; display: none; align-items: flex-end; }
+        .modal-overlay.show { display: flex; }
+        .modal-content { background: white; width: 100%; max-width: 800px; margin: 0 auto; border-radius: 20px 20px 0 0; padding: 20px; max-height: 90vh; overflow-y: auto; animation: slideUp 0.3s ease-out; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
+        .modal-header h3 { margin: 0; font-size: 18px; color: #1e293b; }
+        .btn-close-modal { background: #f3f4f6; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+        
+        .cart-item-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #f3f4f6; }
+        .cart-item-name { font-weight: 600; font-size: 15px; }
+        .cart-item-price { color: #0f766e; font-weight: bold; font-size: 14px; }
+        .qty-control { display: flex; align-items: center; gap: 10px; background: #f3f4f6; padding: 5px 10px; border-radius: 8px; }
+        .btn-qty { background: white; border: 1px solid #d1d5db; width: 24px; height: 24px; border-radius: 4px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { font-size: 14px; font-weight: 600; display: block; margin-bottom: 5px; color: #4b5563; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; font-family: inherit; }
+        
+        .btn-submit-order { background: #0f766e; color: white; border: none; padding: 15px; border-radius: 10px; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
     </style>
 </head>
 <body>
@@ -78,7 +116,6 @@
             <div id="review-summary" class="rating-summary"></div>
             <div id="daftar-ulasan"></div>
             
-            <!-- Form Ulasan -->
             <div class="form-ulasan" id="form-ulasan-container" style="display:none;">
                 <h4>Beri Ulasan Anda</h4>
                 <label>Rating Bintang</label>
@@ -97,10 +134,55 @@
         </div>
     </div>
 
+    <!-- KERANJANG MENGAMBANG -->
+    <div class="floating-cart" id="floating-cart" onclick="bukaCheckout()">
+        <div class="cart-info">
+            <span class="cart-count" id="cart-count-text">0 Item</span>
+            <span class="cart-total" id="cart-total-text">Rp 0</span>
+        </div>
+        <button class="btn-checkout">Pesan Sekarang</button>
+    </div>
+
+    <!-- MODAL CHECKOUT -->
+    <div class="modal-overlay" id="modal-checkout">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Konfirmasi Pesanan</h3>
+                <button class="btn-close-modal" onclick="tutupCheckout()">✕</button>
+            </div>
+            
+            <div id="checkout-items-list" style="margin-bottom: 20px;"></div>
+
+            <div class="form-group">
+                <label>Nama Pemesan</label>
+                <input type="text" id="order-nama" placeholder="Cth: Budi">
+            </div>
+            <div class="form-group">
+                <label>Jam Ambil</label>
+                <input type="time" id="order-jam">
+            </div>
+            <div class="form-group">
+                <label>Catatan (Opsional)</label>
+                <textarea id="order-catatan" rows="2" placeholder="Cth: Esnya dipisah ya..."></textarea>
+            </div>
+
+            <div style="background: #f0fdf4; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 18px;">
+                    <span>Total:</span>
+                    <span id="checkout-total-text" style="color: #0f766e;">Rp 0</span>
+                </div>
+                <div style="font-size: 12px; color: #6b7280; margin-top: 5px;">*Pembayaran dilakukan saat pengambilan (Tunai/QRIS).</div>
+            </div>
+
+            <button class="btn-submit-order" onclick="prosesPesanan()">Buat Pesanan</button>
+            <div id="status-pesanan" style="text-align: center; font-size: 14px; margin-top: 10px; font-weight: bold;"></div>
+        </div>
+    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, orderBy, limit, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, orderBy, limit, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -120,6 +202,8 @@
         
         let currentUserId = null;
         let namaPenggunaSekarang = "Pengguna Anonim";
+        let daftarMenuLengkap = [];
+        let keranjang = {}; // Format: { menuId: { nama, harga, qty } }
 
         if (!kedaiId) {
             document.getElementById('detail-nama').textContent = "Error";
@@ -135,7 +219,6 @@
             onAuthStateChanged(auth, async (user) => {
                 if (user) {
                     currentUserId = user.uid;
-                    // Ambil nama panggilan dari Firestore
                     try {
                         const userSnap = await getDoc(doc(db, "users", currentUserId));
                         if (userSnap.exists() && userSnap.data().namaPanggilan) {
@@ -194,10 +277,21 @@
                     container.innerHTML = '<div style="text-align:center; color:#6b7280;">Belum ada menu.</div>';
                     return;
                 }
+                
+                daftarMenuLengkap = [];
                 let html = '';
                 menuSnapshot.forEach(doc => {
                     const menu = doc.data();
-                    html += `<div class="menu-item"><div class="menu-name">${menu.nama}</div><div class="menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div></div>`;
+                    daftarMenuLengkap.push({ id: doc.id, ...menu });
+                    
+                    html += `
+                        <div class="menu-item">
+                            <div class="menu-info">
+                                <div class="menu-name">${menu.nama}</div>
+                                <div class="menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
+                            </div>
+                            <button class="btn-plus" onclick="tambahKeKeranjang('${doc.id}')">+</button>
+                        </div>`;
                 });
                 container.innerHTML = html;
             } catch (error) {
@@ -205,6 +299,159 @@
                 container.innerHTML = '<div style="text-align:center; color:#dc2626;">Gagal memuat menu.</div>';
             }
         }
+
+        // --- LOGIKA KERANJANG ---
+        window.tambahKeKeranjang = function(menuId) {
+            const menu = daftarMenuLengkap.find(m => m.id === menuId);
+            if (!menu) return;
+
+            if (keranjang[menuId]) {
+                keranjang[menuId].qty += 1;
+            } else {
+                keranjang[menuId] = { nama: menu.nama, harga: menu.harga, qty: 1 };
+            }
+            updateKeranjangUI();
+        };
+
+        window.kurangiDariKeranjang = function(menuId) {
+            if (keranjang[menuId]) {
+                keranjang[menuId].qty -= 1;
+                if (keranjang[menuId].qty <= 0) {
+                    delete keranjang[menuId];
+                }
+            }
+            updateKeranjangUI();
+            if (Object.keys(keranjang).length === 0) tutupCheckout();
+        };
+
+        function updateKeranjangUI() {
+            const cartEl = document.getElementById('floating-cart');
+            let totalHarga = 0;
+            let totalItem = 0;
+
+            for (const id in keranjang) {
+                totalHarga += keranjang[id].harga * keranjang[id].qty;
+                totalItem += keranjang[id].qty;
+            }
+
+            if (totalItem > 0) {
+                cartEl.classList.add('show');
+                document.getElementById('cart-count-text').textContent = `${totalItem} Item`;
+                document.getElementById('cart-total-text').textContent = `Rp ${totalHarga.toLocaleString('id-ID')}`;
+            } else {
+                cartEl.classList.remove('show');
+            }
+            
+            renderCheckoutList();
+        }
+
+        function renderCheckoutList() {
+            const container = document.getElementById('checkout-items-list');
+            let totalHarga = 0;
+            let html = '';
+            
+            for (const id in keranjang) {
+                const item = keranjang[id];
+                totalHarga += item.harga * item.qty;
+                html += `
+                    <div class="cart-item-row">
+                        <div>
+                            <div class="cart-item-name">${item.nama}</div>
+                            <div class="cart-item-price">Rp ${item.harga.toLocaleString('id-ID')} x ${item.qty}</div>
+                        </div>
+                        <div class="qty-control">
+                            <button class="btn-qty" onclick="kurangiDariKeranjang('${id}')">-</button>
+                            <span>${item.qty}</span>
+                            <button class="btn-qty" onclick="tambahKeKeranjang('${id}')">+</button>
+                        </div>
+                    </div>`;
+            }
+            container.innerHTML = html;
+            document.getElementById('checkout-total-text').textContent = `Rp ${totalHarga.toLocaleString('id-ID')}`;
+        }
+
+        window.bukaCheckout = function() {
+            if (Object.keys(keranjang).length === 0) return;
+            document.getElementById('modal-checkout').classList.add('show');
+            // Isi nama dari profil jika ada
+            const namaInput = document.getElementById('order-nama');
+            if (!namaInput.value) {
+                namaInput.value = (namaPenggunaSekarang !== "Pengguna Anonim") ? namaPenggunaSekarang : "";
+            }
+        };
+
+        window.tutupCheckout = function() {
+            document.getElementById('modal-checkout').classList.remove('show');
+        };
+
+        window.prosesPesanan = async function() {
+            const nama = document.getElementById('order-nama').value.trim();
+            const jam = document.getElementById('order-jam').value;
+            const catatan = document.getElementById('order-catatan').value.trim();
+            const statusDiv = document.getElementById('status-pesanan');
+
+            if (!nama || !jam) {
+                statusDiv.textContent = "Nama dan Jam Ambil wajib diisi!";
+                statusDiv.style.color = "#dc2626";
+                return;
+            }
+
+            if (!currentUserId) {
+                statusDiv.textContent = "Sistem sedang menyiapkan koneksi. Coba lagi.";
+                statusDiv.style.color = "#dc2626";
+                return;
+            }
+
+            statusDiv.textContent = "Memproses pesanan...";
+            statusDiv.style.color = "#6b7280";
+
+            // Siapkan data items
+            let itemsPesanan = [];
+            let totalHarga = 0;
+            for (const id in keranjang) {
+                const item = keranjang[id];
+                itemsPesanan.push({
+                    produkId: id,
+                    nama: item.nama,
+                    harga: item.harga,
+                    qty: item.qty
+                });
+                totalHarga += item.harga * item.qty;
+            }
+
+            try {
+                await addDoc(collection(db, "kedai", kedaiId, "pesanan"), {
+                    konsumenUid: currentUserId,
+                    namaKonsumen: nama,
+                    items: itemsPesanan,
+                    total: totalHarga,
+                    jamAmbil: jam,
+                    catatan: catatan,
+                    status: "pending",
+                    metodePembayaran: "tempat",
+                    createdAt: serverTimestamp()
+                });
+
+                statusDiv.textContent = "Pesanan berhasil dibuat! Silakan datang ke lapak sesuai jam yang ditentukan.";
+                statusDiv.style.color = "#16a34a";
+                
+                // Reset keranjang
+                keranjang = {};
+                updateKeranjangUI();
+                document.getElementById('order-jam').value = '';
+                document.getElementById('order-catatan').value = '';
+
+                setTimeout(() => {
+                    tutupCheckout();
+                    statusDiv.textContent = "";
+                }, 3000);
+
+            } catch (error) {
+                console.error(error);
+                statusDiv.textContent = "Gagal membuat pesanan: " + error.message;
+                statusDiv.style.color = "#dc2626";
+            }
+        };
 
         async function klikWA(id) {
             if (!auth.currentUser) return alert("Sistem sedang menyiapkan koneksi. Tunggu sebentar lalu klik lagi.");
