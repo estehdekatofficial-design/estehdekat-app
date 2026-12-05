@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EsTehDekat - Cari Es Teh Jumbo Terdekat</title>
+    <title>EsTehDekat - Cari Es Teh Jumbo & Jus Terdekat</title>
     
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -23,9 +23,15 @@
         .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; }
         .search-box button { background: #0f766e; color: white; border: none; padding: 0 20px; border-radius: 8px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
 
+        /* Filter Row */
         .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; background: white; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
         .filter-chip { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 0.2s; }
         .filter-chip.active { background: #0f766e; color: white; border-color: #0f766e; }
+
+        /* Filter Kategori */
+        .filter-kategori { display: flex; gap: 8px; overflow-x: auto; padding: 5px 20px 10px 20px; background: white; margin-bottom: 10px; }
+        .filter-kategori .filter-chip { border-radius: 8px; padding: 6px 12px; font-size: 12px; }
+        .filter-kategori .filter-chip.active { background: #f59e0b; color: white; border-color: #f59e0b; }
 
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         .section-title { font-size: 14px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
@@ -57,54 +63,23 @@
         .loading { text-align: center; color: #6b7280; font-style: italic; margin-top: 20px; }
         .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 14px; }
 
-        /* --- NAVIGASI BAWAH (5 MENU) --- */
         /* --- NAVIGASI BAWAH (5 MENU DENGAN FAB PETA) --- */
-.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; align-items: center; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 20; }
-.nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: 600; transition: color 0.2s; flex: 1; position: relative; }
-.nav-item.active { color: #0f766e; }
-.nav-icon { font-size: 20px; margin-bottom: 2px; }
-
-/* Gaya Khusus untuk Tombol Peta (FAB) */
-.nav-item.nav-fab {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-}
-.nav-fab-inner {
-    background: #0f766e;
-    color: white;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.4);
-    transform: translateY(-15px); /* Efek melayang ke atas */
-    border: 4px solid white;
-    transition: transform 0.2s;
-}
-.nav-item.nav-fab:active .nav-fab-inner { transform: translateY(-12px) scale(0.95); }
-.nav-item.nav-fab.active .nav-fab-inner { background: #115e59; box-shadow: 0 6px 15px rgba(15, 118, 110, 0.6); }
-
-/* Mengatur teks di bawah tombol peta */
-.nav-fab-label { position: absolute; bottom: -15px; font-size: 10px; font-weight: 600; color: #9ca3af; }
-.nav-item.nav-fab.active .nav-fab-label { color: #0f766e; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; align-items: center; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 20; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: 600; transition: color 0.2s; flex: 1; position: relative; }
+        .nav-item.active { color: #0f766e; }
+        .nav-icon { font-size: 20px; margin-bottom: 2px; }
+        .nav-item.nav-fab { flex: 1; display: flex; justify-content: center; }
+        .nav-fab-inner { background: #0f766e; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 10px rgba(15, 118, 110, 0.4); transform: translateY(-15px); border: 4px solid white; transition: transform 0.2s; }
+        .nav-item.nav-fab:active .nav-fab-inner { transform: translateY(-12px) scale(0.95); }
+        .nav-item.nav-fab.active .nav-fab-inner { background: #115e59; box-shadow: 0 6px 15px rgba(15, 118, 110, 0.6); }
+        .nav-fab-label { position: absolute; bottom: -15px; font-size: 10px; font-weight: 600; color: #9ca3af; }
+        .nav-item.nav-fab.active .nav-fab-label { color: #0f766e; }
 
         .page-content { display: none; } 
         #page-beranda { display: block; }
         
         /* --- CSS PETA --- */
-        #peta-wrapper { 
-            display: none; 
-            position: fixed; 
-            top: 130px;
-            bottom: 65px;
-            left: 0; 
-            right: 0; 
-            z-index: 5; 
-        }
+        #peta-wrapper { display: none; position: fixed; top: 130px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
         .map-popup-card { font-family: system-ui; font-size: 14px; }
@@ -124,7 +99,7 @@
         .pin-premium-star { position: absolute; top: 8px; font-size: 14px; z-index: 2; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
         .pin-premium-wrapper::after { content: ''; position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px; background-color: rgba(245, 158, 11, 0.6); border-radius: 50%; z-index: -1; animation: pulse-neon 1.5s infinite ease-out; }
 
-        /* Halaman Akun */
+        /* Halaman Akun & Transaksi */
         .account-page { text-align: center; padding: 40px 20px; }
         .account-icon { font-size: 60px; margin-bottom: 15px; }
         .account-page h2 { color: #1e293b; margin-bottom: 10px; }
@@ -140,21 +115,29 @@
                 <span style="font-size: 28px;">🧊</span>
                 <div>
                     <h1>EsTeh<span>Dekat</span></h1>
-                    <div class="tagline">Es teh jumbo favoritmu, selalu dekat.</div>
+                    <div class="tagline">Es teh jumbo & jus segar favoritmu, selalu dekat.</div>
                 </div>
             </div>
         </div>
         <div class="search-box" id="search-container">
-            <input type="text" id="input-search" placeholder="Cari lapak es teh jumbo..." oninput="filterKedai(this.value)">
+            <input type="text" id="input-search" placeholder="Cari nama kedai, es teh, jus, atau wilayah..." oninput="filterKedai(this.value)">
             <button>🔍</button>
         </div>
     </header>
 
+    <!-- Filter Tipe -->
     <div class="filter-row" id="filter-chips">
         <button class="filter-chip active" onclick="setFilter('semua', this)">Semua</button>
         <button class="filter-chip" onclick="setFilter('buka', this)">Buka Sekarang</button>
         <button class="filter-chip" onclick="setFilter('promo', this)">Promo</button>
         <button class="filter-chip" onclick="setFilter('rating', this)">Rating 4.5+</button>
+    </div>
+
+    <!-- Filter Kategori (Es Teh / Jus) -->
+    <div class="filter-kategori" id="filter-kategori-chips">
+        <button class="filter-chip active" onclick="setKategoriFilter('semua', this)">Semua Menu</button>
+        <button class="filter-chip" onclick="setKategoriFilter('es_teh', this)">🧊 Es Teh</button>
+        <button class="filter-chip" onclick="setKategoriFilter('jus', this)">🍹 Jus</button>
     </div>
 
     <!-- PETA FULL SCREEN -->
@@ -180,7 +163,7 @@
         <div id="daftar-favorit"><div class="loading">Memuat favorit...</div></div>
     </div>
 
-    <!-- HALAMAN TRANSAKSI (Placeholder) -->
+    <!-- HALAMAN TRANSAKSI -->
     <div id="page-transaksi" class="container page-content">
         <div class="account-page">
             <div class="account-icon">🧾</div>
@@ -189,39 +172,38 @@
         </div>
     </div>
 
-    <!-- HALAMAN AKUN / DASBOR -->
+    <!-- HALAMAN AKUN -->
     <div id="page-akun" class="container page-content">
         <div class="account-page">
             <div class="account-icon">🏪</div>
             <h2>Anda seorang Owner?</h2>
-            <p>Daftarkan kedai es teh jumbo Anda di EsTehDekat dan jangkau lebih banyak konsumen di sekitar Anda.</p>
+            <p>Daftarkan kedai es teh jumbo atau jus segar Anda di EsTehDekat dan jangkau lebih banyak konsumen di sekitar Anda.</p>
             <a href="owner.html" class="btn-owner-cta" id="btn-owner-link">Daftar / Masuk Dasbor Owner</a>
         </div>
     </div>
 
     <!-- NAVIGASI BAWAH -->
-    <!-- NAVIGASI BAWAH -->
-<div class="bottom-nav" id="main-nav">
-    <a href="#" class="nav-item active" data-menu="beranda" onclick="gantiMenu('beranda', this)">
-        <span class="nav-icon">🏠</span> Beranda
-    </a>
-    <a href="#" class="nav-item" data-menu="favorit" onclick="gantiMenu('favorit', this)">
-        <span class="nav-icon">❤️</span> Favorit
-    </a>
-    
-    <!-- Tombol Peta Dibuat Menonjol -->
-    <a href="#" class="nav-item nav-fab" data-menu="peta" onclick="gantiMenu('peta', this)">
-        <div class="nav-fab-inner">🗺️</div>
-        <span class="nav-fab-label">Peta</span>
-    </a>
+    <div class="bottom-nav" id="main-nav">
+        <a href="#" class="nav-item active" data-menu="beranda" onclick="gantiMenu('beranda', this)">
+            <span class="nav-icon">🏠</span> Beranda
+        </a>
+        <a href="#" class="nav-item" data-menu="favorit" onclick="gantiMenu('favorit', this)">
+            <span class="nav-icon">❤️</span> Favorit
+        </a>
+        
+        <!-- Tombol Peta Dibuat Menonjol -->
+        <a href="#" class="nav-item nav-fab" data-menu="peta" onclick="gantiMenu('peta', this)">
+            <div class="nav-fab-inner">🗺️</div>
+            <span class="nav-fab-label">Peta</span>
+        </a>
 
-    <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)">
-        <span class="nav-icon">🧾</span> Transaksi
-    </a>
-    <a href="owner.html" class="nav-item" id="nav-akun-owner">
-        <span class="nav-icon">👤</span> <span id="text-nav-akun">Akun</span>
-    </a>
-</div>
+        <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)">
+            <span class="nav-icon">🧾</span> Transaksi
+        </a>
+        <a href="owner.html" class="nav-item" id="nav-akun-owner">
+            <span class="nav-icon">👤</span> <span id="text-nav-akun">Akun</span>
+        </a>
+    </div>
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -247,34 +229,28 @@
         let daftarKedaiGlobal = [];
         let userFavoritIds = [];
         let currentUserId = null;
+        
         let filterAktif = 'semua';
+        let kategoriAktif = 'semua';
         let keywordSearch = '';
         let dataSudahDimuat = false;
         
         let mapInstance = null;
         let markersLayer = null;
         let userLocation = null;
-        let isPetaMode = false;
 
-        // 1. Coba login anonim (untuk konsumen)
         signInAnonymously(auth).catch((error) => {
             if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
         });
 
-        // 2. Pantau status login (Cek apakah Owner atau Anonim)
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserId = user.uid;
-                
-                // Deteksi Owner: Jika provider-nya Email (bukan anonim), maka ini Owner
                 const isOwner = user.providerData.length > 0 && user.providerData[0].providerId === 'password';
-                
                 if (isOwner) {
-                    // Ubah tombol navigasi kanan menjadi "Dasbor"
                     document.getElementById('text-nav-akun').textContent = "Dasbor";
                     document.getElementById('nav-akun-owner').onclick = () => window.location.href = "owner.html";
                 } else {
-                    // Konsumen Biasa
                     document.getElementById('text-nav-akun').textContent = "Akun";
                 }
 
@@ -287,8 +263,8 @@
             document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
             document.getElementById('peta-wrapper').style.display = 'none';
             document.getElementById('filter-chips').style.display = 'none';
+            document.getElementById('filter-kategori-chips').style.display = 'none';
             document.getElementById('search-container').style.display = 'none';
-            isPetaMode = false;
 
             if (menu === 'peta') {
                 document.getElementById('peta-wrapper').style.display = 'block';
@@ -297,6 +273,7 @@
                 renderMarkers();
             } else {
                 document.getElementById('filter-chips').style.display = 'flex';
+                if(menu === 'beranda') document.getElementById('filter-kategori-chips').style.display = 'flex';
                 document.getElementById('search-container').style.display = 'flex';
                 document.getElementById('page-' + menu).style.display = 'block';
             }
@@ -327,10 +304,21 @@
             markersLayer.clearLayers();
 
             let hasil = daftarKedaiGlobal.filter(k => {
-                if (keywordSearch && !(k.nama || '').toLowerCase().includes(keywordSearch)) return false;
+                // Filter Keyword
+                if (keywordSearch) {
+                    const cariNama = (k.nama || '').toLowerCase().includes(keywordSearch);
+                    const cariAlamat = (k.alamat || '').toLowerCase().includes(keywordSearch);
+                    const cariKota = (k.kota || '').toLowerCase().includes(keywordSearch);
+                    if (!cariNama && !cariAlamat && !cariKota) return false;
+                }
+                // Filter Chip
                 if (filterAktif === 'buka' && !k.isOpen) return false;
                 if (filterAktif === 'promo' && !k.promo) return false;
                 if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
+                // Filter Kategori
+                if (kategoriAktif !== 'semua') {
+                    if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false;
+                }
                 return true;
             });
 
@@ -370,10 +358,17 @@
 
         window.setFilter = function(filter, element) {
             filterAktif = filter;
-            document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('#filter-chips .filter-chip').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active');
             terapkanFilterDanRender();
             if (document.querySelector('.nav-item.active').dataset.menu === 'peta') renderMarkers();
+        };
+
+        window.setKategoriFilter = function(kategori, element) {
+            kategoriAktif = kategori;
+            document.querySelectorAll('#filter-kategori-chips .filter-chip').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            terapkanFilterDanRender();
         };
 
         window.filterKedai = function(keyword) {
@@ -417,10 +412,23 @@
 
         function terapkanFilterDanRender() {
             let hasil = daftarKedaiGlobal.filter(k => {
-                if (keywordSearch && !(k.nama || '').toLowerCase().includes(keywordSearch)) return false;
+                // Filter Keyword (Nama, Alamat, Kota)
+                if (keywordSearch) {
+                    const cariNama = (k.nama || '').toLowerCase().includes(keywordSearch);
+                    const cariAlamat = (k.alamat || '').toLowerCase().includes(keywordSearch);
+                    const cariKota = (k.kota || '').toLowerCase().includes(keywordSearch);
+                    if (!cariNama && !cariAlamat && !cariKota) return false;
+                }
+                
+                // Filter Chip
                 if (filterAktif === 'buka' && !k.isOpen) return false;
                 if (filterAktif === 'promo' && !k.promo) return false;
                 if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
+
+                // Filter Kategori
+                if (kategoriAktif !== 'semua') {
+                    if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false;
+                }
                 return true;
             });
 
@@ -469,6 +477,7 @@
             else if (data.jarak !== 99999) { jarakTeks = data.jarak < 1 ? `📍 ${Math.round(data.jarak * 1000)} m` : `📍 ${data.jarak.toFixed(1)} km`; }
             else { jarakTeks = "📍 ?"; }
 
+            // LOGIKA BADGE BUKA/TUTUP & RAMADAN
             let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
             let infoJam = "";
             
@@ -480,6 +489,10 @@
             }
 
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
+            // Ikon Kategori
+            let iconKategori = '🧊';
+            if (data.kategori === 'jus') iconKategori = '🍹';
+            if (data.kategori === 'keduanya') iconKategori = '🥤';
 
             if (isMitraBlok && data.isPremium) {
                 let etalaseHtml = data._etalaseHtml || '';
@@ -487,7 +500,7 @@
                     <a href="detail.html?id=${data.id}" class="card premium">
                         <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
                         <div class="card-top">
-                            <div class="card-thumb">🥤</div>
+                            <div class="card-thumb">${iconKategori}</div>
                             <div class="card-body">
                                 <div class="card-name">${data.nama} <span class="badge-mitra">MITRA</span> ${statusBadge}</div>
                                 <div class="card-meta" style="flex-direction: row; gap: 10px; margin-top: 5px;">
@@ -505,7 +518,7 @@
             return `
                 <a href="detail.html?id=${data.id}" class="card">
                     <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
-                    <div class="card-thumb">🥤</div>
+                    <div class="card-thumb">${iconKategori}</div>
                     <div class="card-body">
                         <div class="card-name">${data.nama} ${data.isPremium ? '<span class="badge-mitra" style="font-size:8px;">MITRA</span>' : ''}</div>
                         <div class="card-meta">
