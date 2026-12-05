@@ -163,6 +163,10 @@
                         <div class="menu-item-left"><span class="menu-icon">🌙</span> Mode Ramadan <span id="badge-ramadan" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-ramadan">🔒 Premium</div>
                     </a>
+                    <a href="#" class="menu-item" id="menu-google" onclick="bukaPanduanGoogle()">
+                        <div class="menu-item-left"><span class="menu-icon">📍</span> Daftar Google Maps <span id="badge-google" class="badge-premium-active hidden">MITRA</span></div>
+                        <div class="menu-item-right" id="lock-google">🔒 Premium</div>
+                    </a>
                     <a href="#" class="menu-item" onclick="bukaHalamanUpgrade()">
                         <div class="menu-item-left"><span class="menu-icon">⭐</span> Upgrade Premium</div>
                         <div class="menu-item-right">›</div>
@@ -195,6 +199,7 @@
                     <div style="background:#fef3c7; padding:15px; border-radius:10px; margin:20px 0;">
                         <h2 style="margin:0; color:#92400e;">Rp 75.000 <span style="font-size:14px; font-weight:normal;">/ bulan</span></h2>
                     </div>
+                    
                     <button class="btn-save" onclick="aktifkanPremiumSimulasi()" id="btn-upgrade-action">Aktifkan Premium (Simulasi)</button>
                     <p style="font-size:12px; color:#9ca3af; margin-top:10px;">*Ini adalah tombol simulasi untuk pengujian. Sistem pembayaran QRIS akan hadir di tahap berikutnya.</p>
                 </div>
@@ -273,6 +278,37 @@
             </div>
 
             <button class="btn-close" onclick="tutupModalPremium()" style="margin-top: 10px;">Batal</button>
+        </div>
+    </div>
+
+    <!-- MODAL PANDUAN GOOGLE MAPS -->
+    <div id="modal-google" class="modal">
+        <div class="modal-content">
+            <h2>🚀 Daftarkan Kedai ke Google Maps</h2>
+            <p style="font-size:14px; color:#6b7280; margin-bottom:15px;">Ikuti langkah mudah ini agar kedai Anda muncul di Google Maps dan mempermudah konsumen menemukan lokasi.</p>
+            
+            <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:10px; margin-bottom:15px;">
+                <strong style="color:#166534;">Langkah 1: Kunjungi Google Bisnis</strong>
+                <p style="margin:5px 0 0 0; font-size:13px;">Klik tombol di bawah untuk membuka halaman pendaftaran Google Business Profile (gratis).</p>
+                <a href="https://business.google.com/add" target="_blank" style="display:inline-block; margin-top:8px; background:#16a34a; color:white; padding:8px 15px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:13px;">Buka Google Bisnis ↗</a>
+            </div>
+
+            <div style="background:#f0f9ff; border-left:4px solid #0ea5e9; padding:10px; margin-bottom:15px;">
+                <strong style="color:#0369a1;">Langkah 2: Daftarkan & Verifikasi</strong>
+                <p style="margin:5px 0 0 0; font-size:13px;">Isi nama kedai, alamat, dan nomor WA. Google akan mengirim kartu verifikasi atau menelepon Anda untuk memastikan kedai benar-benar ada.</p>
+            </div>
+
+            <div style="background:#fef3c7; border-left:4px solid #f59e0b; padding:10px; margin-bottom:15px;">
+                <strong style="color:#92400e;">Langkah 3: Dapatkan Place ID</strong>
+                <p style="margin:5px 0 0 0; font-size:13px;">Setelah kedai muncul di Google Maps, cari Place ID Anda menggunakan situs <a href="https://developers.google.com/maps/documentation/places/web-service/place-id" target="_blank" style="font-weight:bold;">Place ID Finder</a>.</p>
+            </div>
+
+            <div style="background:#f3f4f6; border-left:4px solid #6b7280; padding:10px; margin-bottom:15px;">
+                <strong style="color:#374151;">Langkah 4: Tempel Place ID</strong>
+                <p style="margin:5px 0 0 0; font-size:13px;">Kembali ke aplikasi EsTehDekat, buka menu <strong>Edit Profil</strong>, dan tempelkan kode Place ID (dimulai dengan <i>ChIJ...</i>) ke kolom yang tersedia.</p>
+            </div>
+
+            <button class="btn-close" onclick="tutupPanduanGoogle()" style="margin-top: 10px;">Tutup Panduan</button>
         </div>
     </div>
 
@@ -522,6 +558,19 @@
             } catch(e) { alert("Gagal mengaktifkan premium."); }
         };
 
+        window.bukaPanduanGoogle = function() {
+            if (!isPremiumActive) {
+                alert("Fitur ini khusus untuk Mitra Premium. Silakan upgrade terlebih dahulu.");
+                bukaHalamanUpgrade();
+                return;
+            }
+            document.getElementById('modal-google').style.display = 'block';
+        };
+
+        window.tutupPanduanGoogle = function() {
+            document.getElementById('modal-google').style.display = 'none';
+        };
+
         window.bukaModalMenu = function() { document.getElementById('menu-nama').value = ''; document.getElementById('menu-harga').value = ''; document.getElementById('modal-menu').style.display = 'block'; };
         window.tutupModalMenu = function() { document.getElementById('modal-menu').style.display = 'none'; };
         
@@ -597,9 +646,15 @@
                             document.getElementById('badge-promo').classList.remove('hidden');
                             document.getElementById('badge-ramadan').classList.remove('hidden');
                             document.getElementById('btn-upgrade-action').classList.add('hidden');
+                            
+                            // Google Maps UI
+                            document.getElementById('lock-google').textContent = "Aktif";
+                            document.getElementById('lock-google').style.color = "#16a34a";
+                            document.getElementById('badge-google').classList.remove('hidden');
                         } else {
                             document.getElementById('menu-promo').classList.add('locked');
                             document.getElementById('menu-ramadan').classList.add('locked');
+                            document.getElementById('menu-google').classList.add('locked');
                         }
                     } else {
                         document.getElementById('header-nama-kedai').textContent = "Lengkapi Profil";
