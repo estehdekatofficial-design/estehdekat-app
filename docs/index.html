@@ -391,10 +391,9 @@
         };
         initDarkMode();
 
-        // --- NAMA PENGGUNA (FIRESTORE) ---
+        // --- NAMA PENGGUNA ---
         async function loadNamaPengguna() {
             let nama = 'Pengguna EsTehDekat';
-            
             if (currentUserId) {
                 try {
                     const userRef = doc(db, "users", currentUserId);
@@ -402,11 +401,8 @@
                     if (userSnap.exists() && userSnap.data().namaPanggilan) {
                         nama = userSnap.data().namaPanggilan;
                     }
-                } catch (error) {
-                    console.error("Gagal load nama dari DB:", error);
-                }
+                } catch (error) { console.error("Gagal load nama:", error); }
             }
-            
             document.getElementById('nama-pengguna').textContent = nama;
             document.getElementById('avatar-inisial').textContent = nama.charAt(0).toUpperCase();
         }
@@ -430,14 +426,22 @@
                 return;
             }
 
-            if (!currentUserId) {
-                alert("Sistem sedang menyiapkan koneksi. Coba lagi.");
-                return;
-            }
-
             const btnSimpan = document.querySelector('.btn-modal-simpan');
             btnSimpan.textContent = "Menyimpan...";
             btnSimpan.disabled = true;
+
+            // Paksa login jika UID belum ada
+            if (!currentUserId) {
+                try {
+                    const userCred = await signInAnonymously(auth);
+                    currentUserId = userCred.user.uid;
+                } catch (error) {
+                    alert("Koneksi gagal. Pastikan internet stabil dan coba lagi.");
+                    btnSimpan.textContent = "Simpan";
+                    btnSimpan.disabled = false;
+                    return;
+                }
+            }
 
             try {
                 await setDoc(doc(db, "users", currentUserId), {
@@ -451,7 +455,7 @@
                 alert("Nama panggilan berhasil disimpan!");
             } catch (error) {
                 console.error(error);
-                alert("Gagal menyimpan nama. Periksa koneksi internet.");
+                alert("Gagal menyimpan nama: " + error.message);
             } finally {
                 btnSimpan.textContent = "Simpan";
                 btnSimpan.disabled = false;
@@ -459,6 +463,7 @@
         };
 
         signInAnonymously(auth).catch((error) => {
+            console.warn("Auto-login gagal:", error);
             if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
         });
 
