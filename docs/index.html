@@ -15,15 +15,17 @@
         /* --- DARK MODE --- */
         body.dark-mode { background: #111827; color: #f3f4f6; }
         body.dark-mode header { background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); }
-        body.dark-mode .search-box, body.dark-mode .filter-main-container, body.dark-mode .bottom-nav, body.dark-mode .card, body.dark-mode .menu-section, body.dark-mode .status-card, body.dark-mode .stat-box, body.dark-mode .modal-content, body.dark-mode .bottom-sheet, body.dark-mode .profile-header, body.dark-mode .settings-list { background: #1f2937; border-color: #374151; color: #f3f4f6; }
-        body.dark-mode .card-name, body.dark-mode .account-page h2, body.dark-mode .section-title, body.dark-mode .modal-content h2, body.dark-mode .profile-info h2 { color: #f3f4f6; }
-        body.dark-mode .card-meta, body.dark-mode .account-page p, body.dark-mode .settings-item { color: #9ca3af; }
+        body.dark-mode .search-box, body.dark-mode .filter-main-container, body.dark-mode .bottom-nav, body.dark-mode .card, body.dark-mode .menu-section, body.dark-mode .status-card, body.dark-mode .stat-box, body.dark-mode .modal-content, body.dark-mode .bottom-sheet, body.dark-mode .profile-header, body.dark-mode .settings-list, body.dark-mode .modal-box { background: #1f2937; border-color: #374151; color: #f3f4f6; }
+        body.dark-mode .card-name, body.dark-mode .account-page h2, body.dark-mode .section-title, body.dark-mode .modal-content h2, body.dark-mode .profile-info h2, body.dark-mode .modal-box h3 { color: #f3f4f6; }
+        body.dark-mode .card-meta, body.dark-mode .account-page p, body.dark-mode .settings-item, body.dark-mode .modal-box p { color: #9ca3af; }
         body.dark-mode .settings-item { border-bottom: 1px solid #374151; }
         body.dark-mode .filter-chip { background: #374151; color: #d1d5db; border-color: #4b5563; }
         body.dark-mode .filter-chip.active { background: #0f766e; color: white; border-color: #0f766e; }
         body.dark-mode .input-search { background: #374151; color: white; }
         body.dark-mode .etalase-item { background: #111827; border-color: #374151; }
         body.dark-mode .etalase-name { color: #f3f4f6; }
+        body.dark-mode .modal-box input { background: #374151; border-color: #4b5563; color: white; }
+        body.dark-mode .btn-modal-batal { background: #374151; color: #d1d5db; }
         
         header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
         .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
@@ -148,6 +150,19 @@
 
         .btn-owner-cta { display: block; text-align: center; background: #0f766e; color: white; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(15, 118, 110, 0.2); margin-top: 20px; }
         .footer-text { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 30px; margin-bottom: 20px; }
+
+        /* --- MODAL KUSTOM UBAH NAMA --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 200; display: none; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
+        .modal-overlay.show { display: flex; }
+        .modal-box { background: white; width: 90%; max-width: 350px; border-radius: 16px; padding: 25px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .modal-box h3 { margin: 0 0 10px 0; font-size: 18px; color: #1e293b; }
+        .modal-box p { font-size: 14px; color: #6b7280; margin-bottom: 20px; }
+        .modal-box input { width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 16px; margin-bottom: 20px; outline: none; transition: border 0.2s; text-align: center; font-weight: bold; color: #1e293b; }
+        .modal-box input:focus { border-color: #0f766e; }
+        .modal-actions { display: flex; gap: 10px; }
+        .btn-modal-batal { flex: 1; padding: 12px; background: #f3f4f6; color: #4b5563; border: none; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .btn-modal-simpan { flex: 1; padding: 12px; background: #0f766e; color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     </style>
 </head>
 <body>
@@ -308,13 +323,26 @@
         <button class="btn-apply" onclick="tutupSheet()">Terapkan Filter</button>
     </div>
 
+    <!-- MODAL KUSTOM UBAH NAMA -->
+    <div class="modal-overlay" id="modal-ubah-nama">
+        <div class="modal-box">
+            <h3>Ubah Nama Panggilan</h3>
+            <p>Nama ini akan muncul saat Anda memberi ulasan.</p>
+            <input type="text" id="input-nama-baru" placeholder="Masukkan nama..." maxlength="20">
+            <div class="modal-actions">
+                <button class="btn-modal-batal" onclick="tutupModalNama()">Batal</button>
+                <button class="btn-modal-simpan" onclick="simpanNamaBaru()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -362,20 +390,72 @@
         };
         initDarkMode();
 
-        // --- NAMA PENGGUNA ---
-        function loadNamaPengguna() {
-            const nama = localStorage.getItem('namaPengguna') || 'Pengguna EsTehDekat';
+        // --- NAMA PENGGUNA (FIRESTORE) ---
+        async function loadNamaPengguna() {
+            let nama = 'Pengguna EsTehDekat';
+            
+            if (currentUserId) {
+                try {
+                    const userRef = doc(db, "users", currentUserId);
+                    const userSnap = await getDoc(userRef);
+                    if (userSnap.exists() && userSnap.data().namaPanggilan) {
+                        nama = userSnap.data().namaPanggilan;
+                    }
+                } catch (error) {
+                    console.error("Gagal load nama dari DB:", error);
+                }
+            }
+            
             document.getElementById('nama-pengguna').textContent = nama;
             document.getElementById('avatar-inisial').textContent = nama.charAt(0).toUpperCase();
         }
+        
         window.ubahNama = function() {
-            const namaBaru = prompt("Masukkan nama panggilan Anda:", localStorage.getItem('namaPengguna') || '');
-            if (namaBaru && namaBaru.trim() !== '') {
-                localStorage.setItem('namaPengguna', namaBaru.trim());
-                loadNamaPengguna();
+            const namaSekarang = document.getElementById('nama-pengguna').textContent;
+            const namaDefault = 'Pengguna EsTehDekat';
+            document.getElementById('input-nama-baru').value = (namaSekarang === namaDefault) ? '' : namaSekarang;
+            document.getElementById('modal-ubah-nama').classList.add('show');
+            setTimeout(() => document.getElementById('input-nama-baru').focus(), 100);
+        };
+
+        window.tutupModalNama = function() {
+            document.getElementById('modal-ubah-nama').classList.remove('show');
+        };
+
+        window.simpanNamaBaru = async function() {
+            const namaBaru = document.getElementById('input-nama-baru').value.trim();
+            if (namaBaru === '') {
+                alert("Nama tidak boleh kosong!");
+                return;
+            }
+
+            if (!currentUserId) {
+                alert("Sistem sedang menyiapkan koneksi. Coba lagi.");
+                return;
+            }
+
+            const btnSimpan = document.querySelector('.btn-modal-simpan');
+            btnSimpan.textContent = "Menyimpan...";
+            btnSimpan.disabled = true;
+
+            try {
+                await setDoc(doc(db, "users", currentUserId), {
+                    namaPanggilan: namaBaru,
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+                
+                document.getElementById('nama-pengguna').textContent = namaBaru;
+                document.getElementById('avatar-inisial').textContent = namaBaru.charAt(0).toUpperCase();
+                tutupModalNama();
+                alert("Nama panggilan berhasil disimpan!");
+            } catch (error) {
+                console.error(error);
+                alert("Gagal menyimpan nama. Periksa koneksi internet.");
+            } finally {
+                btnSimpan.textContent = "Simpan";
+                btnSimpan.disabled = false;
             }
         };
-        loadNamaPengguna();
 
         signInAnonymously(auth).catch((error) => {
             if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
@@ -392,6 +472,7 @@
                     document.getElementById('text-nav-akun').textContent = "Akun";
                 }
 
+                await loadNamaPengguna();
                 await muatFavorit();
                 if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
             }
@@ -400,8 +481,15 @@
         window.gantiMenu = function(menu, element) {
             document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
             document.getElementById('peta-wrapper').style.display = 'none';
-            document.getElementById('filter-main-bar').style.display = 'flex';
-            document.getElementById('search-container').style.display = 'flex';
+            isPetaMode = false;
+
+            if (menu === 'akun' || menu === 'transaksi') {
+                document.getElementById('filter-main-bar').style.display = 'none';
+                document.getElementById('search-container').style.display = 'none';
+            } else {
+                document.getElementById('filter-main-bar').style.display = 'flex';
+                document.getElementById('search-container').style.display = 'flex';
+            }
 
             if (menu === 'peta') {
                 document.getElementById('peta-wrapper').style.display = 'block';
@@ -647,7 +735,6 @@
             if (data.kategori === 'jus') iconKategori = '🍹';
             if (data.kategori === 'keduanya') iconKategori = '🥤';
 
-            // LOGIKA MENU LAINNYA (> 3)
             let teksMenuLainnya = "";
             if (data._totalProduk > 3) {
                 teksMenuLainnya = `<span class="teks-menu-lainnya">Menu Lainnya ></span>`;
@@ -671,7 +758,6 @@
                         </div>
                         ${data.promo ? `<div class="promo-tag">🎉 ${data.promo}</div>` : ''}
                         
-                        <!-- Etalase Murni di dalam Kartu -->
                         <div class="etalase-wrapper">
                             <div class="etalase-row">
                                 ${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}
