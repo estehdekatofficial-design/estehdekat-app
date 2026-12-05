@@ -127,7 +127,6 @@
         </header>
 
         <div class="container">
-            
             <!-- HALAMAN 1: RINGKASAN DASBOR -->
             <div id="view-utama" class="page-view active">
                 <div class="status-card">
@@ -196,13 +195,10 @@
                     <div style="background:#fef3c7; padding:15px; border-radius:10px; margin:20px 0;">
                         <h2 style="margin:0; color:#92400e;">Rp 75.000 <span style="font-size:14px; font-weight:normal;">/ bulan</span></h2>
                     </div>
-                    
-                    <!-- TOMBOL SIMULASI UNTUK TESTING -->
                     <button class="btn-save" onclick="aktifkanPremiumSimulasi()" id="btn-upgrade-action">Aktifkan Premium (Simulasi)</button>
                     <p style="font-size:12px; color:#9ca3af; margin-top:10px;">*Ini adalah tombol simulasi untuk pengujian. Sistem pembayaran QRIS akan hadir di tahap berikutnya.</p>
                 </div>
             </div>
-
         </div>
     </div>
 
@@ -227,6 +223,14 @@
                 </select>
             </div>
             <div class="form-group"><label>Jam Operasional Normal</label><input type="text" id="edit-jam" placeholder="Cth: 10.00 - 21.00"></div>
+            
+            <!-- INPUT PLACE ID (Hanya Premium) -->
+            <div class="form-group hidden" id="container-place-id">
+                <label>Place ID Google Maps (Khusus Premium)</label>
+                <input type="text" id="edit-place-id" placeholder="Cth: ChIJN1t_tDeuEmsRUsoyG83frY4">
+                <div style="font-size: 11px; color: #6b7280; margin-top: 5px;">💡 Dapatkan Place ID dari <a href="https://developers.google.com/maps/documentation/places/web-service/place-id" target="_blank">Google Place ID Finder</a>.</div>
+            </div>
+
             <div class="form-group">
                 <label>Lokasi di Peta *</label>
                 <div id="map-pin"></div>
@@ -237,7 +241,7 @@
         </div>
     </div>
 
-    <!-- MODAL FORM PREMIUM (PROMO / RAMADAN) -->
+    <!-- MODAL FORM PREMIUM -->
     <div id="modal-premium" class="modal">
         <div class="modal-content">
             <h2 id="premium-modal-title">Fitur Premium</h2>
@@ -297,7 +301,6 @@
         </div>
     </div>
 
-    <!-- SDK FIREBASE -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
@@ -326,7 +329,6 @@
         let pendingLat = null, pendingLng = null;
         let geocodeTimeout = null;
 
-        // --- FUNGSI FORMAT RUPIAH ---
         window.formatRupiah = function(input) {
             let angka = input.value.replace(/[^,\d]/g, '').toString();
             let split = angka.split(',');
@@ -341,101 +343,54 @@
             input.value = rupiah;
         };
 
-        // --- FUNGSI AUTH ---
-        window.tampilkanLogin = function() {
-            document.getElementById('login-section').classList.remove('hidden');
-            document.getElementById('register-section').classList.add('hidden');
-            document.getElementById('forgot-section').classList.add('hidden');
-        };
-        window.tampilkanRegistrasi = function() {
-            document.getElementById('login-section').classList.add('hidden');
-            document.getElementById('register-section').classList.remove('hidden');
-            document.getElementById('forgot-section').classList.add('hidden');
-        };
-        window.tampilkanLupaPassword = function() {
-            document.getElementById('login-section').classList.add('hidden');
-            document.getElementById('register-section').classList.add('hidden');
-            document.getElementById('forgot-section').classList.remove('hidden');
-        };
-
+        window.tampilkanLogin = function() { document.getElementById('login-section').classList.remove('hidden'); document.getElementById('register-section').classList.add('hidden'); document.getElementById('forgot-section').classList.add('hidden'); };
+        window.tampilkanRegistrasi = function() { document.getElementById('login-section').classList.add('hidden'); document.getElementById('register-section').classList.remove('hidden'); document.getElementById('forgot-section').classList.add('hidden'); };
+        window.tampilkanLupaPassword = function() { document.getElementById('login-section').classList.add('hidden'); document.getElementById('register-section').classList.add('hidden'); document.getElementById('forgot-section').classList.remove('hidden'); };
+        
         window.login = async function() {
             const email = document.getElementById('login-email').value;
             const password = document.getElementById('login-password').value;
             const statusDiv = document.getElementById('login-status');
-            statusDiv.textContent = "Memproses...";
-            try { await signInWithEmailAndPassword(auth, email, password); } 
+            statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
+            try { await signInWithEmailAndPassword(auth, email, password); }
             catch (error) { statusDiv.textContent = "Gagal: Email atau Password salah."; statusDiv.className = "status error"; }
         };
-
         window.registrasi = async function() {
             const email = document.getElementById('reg-email').value;
             const password = document.getElementById('reg-password').value;
             const statusDiv = document.getElementById('reg-status');
-            try { await createUserWithEmailAndPassword(auth, email, password); } 
+            try { await createUserWithEmailAndPassword(auth, email, password); }
             catch (error) { statusDiv.textContent = "Gagal: " + error.message; statusDiv.className = "status error"; }
         };
-
         window.resetPassword = async function() {
             const email = document.getElementById('reset-email').value;
             const statusDiv = document.getElementById('reset-status');
-            try {
-                await sendPasswordResetEmail(auth, email);
-                statusDiv.textContent = "Tautan reset terkirim! Cek email Anda.";
-                statusDiv.className = "status success";
-            } catch (error) { statusDiv.textContent = "Gagal mengirim. Pastikan email terdaftar."; statusDiv.className = "status error"; }
+            try { await sendPasswordResetEmail(auth, email); statusDiv.textContent = "Tautan reset terkirim!"; statusDiv.className = "status success"; }
+            catch (error) { statusDiv.textContent = "Gagal mengirim."; statusDiv.className = "status error"; }
         };
-
         window.logout = async function() { await signOut(auth); };
 
-        // --- FUNGSI NAVIGASI DASBOR ---
-        window.bukaHalamanMenu = function() {
-            document.getElementById('view-utama').classList.remove('active');
-            document.getElementById('view-upgrade').classList.remove('active');
-            document.getElementById('view-menu').classList.add('active');
-            muatDaftarMenu();
-        };
-        window.bukaHalamanUpgrade = function() {
-            document.getElementById('view-utama').classList.remove('active');
-            document.getElementById('view-menu').classList.remove('active');
-            document.getElementById('view-upgrade').classList.add('active');
-        };
-        window.kembaliKeDasbor = function() {
-            document.getElementById('view-menu').classList.remove('active');
-            document.getElementById('view-upgrade').classList.remove('active');
-            document.getElementById('view-utama').classList.add('active');
-        };
+        window.bukaHalamanMenu = function() { document.getElementById('view-utama').classList.remove('active'); document.getElementById('view-upgrade').classList.remove('active'); document.getElementById('view-menu').classList.add('active'); muatDaftarMenu(); };
+        window.bukaHalamanUpgrade = function() { document.getElementById('view-utama').classList.remove('active'); document.getElementById('view-menu').classList.remove('active'); document.getElementById('view-upgrade').classList.add('active'); };
+        window.kembaliKeDasbor = function() { document.getElementById('view-menu').classList.remove('active'); document.getElementById('view-upgrade').classList.remove('active'); document.getElementById('view-utama').classList.add('active'); };
 
-        // --- FUNGSI UPDATE STATUS BUKA/TUTUP ---
         window.ubahStatus = async function() {
             const isOpen = document.getElementById('toggle-buka').checked;
             const desc = document.getElementById('desc-status');
             desc.textContent = isOpen ? "Sedang Buka" : "Sedang Tutup";
             desc.style.color = isOpen ? "#16a34a" : "#6b7280";
-            if(currentUserUid) {
-                try { await updateDoc(doc(db, "kedai", currentUserUid), { isOpen: isOpen }); } 
-                catch(e) { console.log("Gagal update status", e); }
-            }
+            if(currentUserUid) { try { await updateDoc(doc(db, "kedai", currentUserUid), { isOpen: isOpen }); } catch(e) {} }
         };
 
-        // --- PETA LEAFLET ---
         function initMapPin(lat, lng) {
-            const defaultLat = lat || -6.2615;
-            const defaultLng = lng || 106.8106;
+            const defaultLat = lat || -6.2615; const defaultLng = lng || 106.8106;
             if (mapPin) { mapPin.remove(); mapPin = null; }
             mapPin = L.map('map-pin').setView([defaultLat, defaultLng], 15);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19, attribution: '© OpenStreetMap'
-            }).addTo(mapPin);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapPin);
             markerPin = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(mapPin);
             updateCoordInfo(defaultLat, defaultLng);
-            markerPin.on('dragend', function(e) {
-                const p = e.target.getLatLng();
-                updateCoordInfo(p.lat, p.lng);
-            });
-            mapPin.on('click', function(e) {
-                markerPin.setLatLng(e.latlng);
-                updateCoordInfo(e.latlng.lat, e.latlng.lng);
-            });
+            markerPin.on('dragend', function(e) { const p = e.target.getLatLng(); updateCoordInfo(p.lat, p.lng); });
+            mapPin.on('click', function(e) { markerPin.setLatLng(e.latlng); updateCoordInfo(e.latlng.lat, e.latlng.lng); });
         }
 
         function updateCoordInfo(lat, lng) {
@@ -447,46 +402,44 @@
             if (geocodeTimeout) clearTimeout(geocodeTimeout);
             geocodeTimeout = setTimeout(() => {
                 fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`)
-                    .then(response => response.json())
+                    .then(res => res.json())
                     .then(data => {
                         if (data && data.display_name) {
-                            let alamatLengkap = data.display_name;
-                            let parts = alamatLengkap.split(', ');
-                            if (parts.length > 4) alamatLengkap = parts.slice(0, 4).join(', ');
-                            alamatInput.value = alamatLengkap;
-                        } else { alamatInput.placeholder = "Alamat tidak ditemukan, ketik manual."; }
+                            let parts = data.display_name.split(', ');
+                            alamatInput.value = parts.slice(0, 4).join(', ');
+                        } else { alamatInput.placeholder = "Alamat tidak ditemukan."; }
                     })
-                    .catch(error => { alamatInput.placeholder = "Gagal memuat alamat, ketik manual."; });
+                    .catch(() => { alamatInput.placeholder = "Gagal memuat alamat."; });
             }, 1000);
         }
 
         function getLocationOnce() {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    (pos) => { initMapPin(pos.coords.latitude, pos.coords.longitude); },
-                    () => { initMapPin(null, null); }
-                );
-            } else { initMapPin(null, null); }
+            if (navigator.geolocation) { navigator.geolocation.getCurrentPosition((pos) => initMapPin(pos.coords.latitude, pos.coords.longitude), () => initMapPin(null, null)); }
+            else { initMapPin(null, null); }
         }
 
-        // --- MODAL PROFIL ---
         window.bukaModalProfil = function() {
             document.getElementById('edit-nama').value = dataKedaiSekarang.nama || '';
             document.getElementById('edit-alamat').value = dataKedaiSekarang.alamat || '';
             document.getElementById('edit-kota').value = dataKedaiSekarang.kota || '';
-            document.getElementById('edit-wa').value = dataKedaiSekarang.nomorWA || ''; // Akan kosong jika dipisah
+            document.getElementById('edit-wa').value = dataKedaiSekarang.nomorWA || '';
             document.getElementById('edit-kategori').value = dataKedaiSekarang.kategori || 'es_teh';
             document.getElementById('edit-jam').value = dataKedaiSekarang.jamOperasional || '';
-            document.getElementById('modal-profil').style.display = 'block';
+            
+            const containerPlaceId = document.getElementById('container-place-id');
+            if (isPremiumActive) {
+                containerPlaceId.classList.remove('hidden');
+                document.getElementById('edit-place-id').value = dataKedaiSekarang.placeId || '';
+            } else {
+                containerPlaceId.classList.add('hidden');
+            }
 
-            const lat = dataKedaiSekarang.latitude || null;
-            const lng = dataKedaiSekarang.longitude || null;
+            document.getElementById('modal-profil').style.display = 'block';
+            const lat = dataKedaiSekarang.latitude || null; const lng = dataKedaiSekarang.longitude || null;
             if (lat && lng) {
                 document.getElementById('edit-alamat').value = dataKedaiSekarang.alamat || '';
                 setTimeout(() => { initMapPin(lat, lng); if (geocodeTimeout) clearTimeout(geocodeTimeout); }, 200);
-            } else {
-                setTimeout(() => { getLocationOnce(); }, 200);
-            }
+            } else { setTimeout(() => { getLocationOnce(); }, 200); }
             setTimeout(() => { if (mapPin) mapPin.invalidateSize(); }, 300);
         };
         
@@ -499,44 +452,29 @@
             const wa = document.getElementById('edit-wa').value.trim();
             const kategori = document.getElementById('edit-kategori').value;
             const jam = document.getElementById('edit-jam').value.trim();
+            const placeId = document.getElementById('edit-place-id').value.trim();
             const statusDiv = document.getElementById('modal-status');
 
-            if (!nama || !alamat || !kota) {
-                statusDiv.textContent = "Nama, Alamat, dan Kota wajib diisi!";
-                statusDiv.className = "status error"; return;
-            }
-            if (pendingLat === null || pendingLng === null) {
-                statusDiv.textContent = "Tentukan lokasi di peta terlebih dahulu!";
-                statusDiv.className = "status error"; return;
-            }
+            if (!nama || !alamat || !kota) { statusDiv.textContent = "Nama, Alamat, dan Kota wajib!"; statusDiv.className = "status error"; return; }
+            if (pendingLat === null || pendingLng === null) { statusDiv.textContent = "Tentukan lokasi di peta!"; statusDiv.className = "status error"; return; }
 
-            const payloadPublik = {
-                nama, alamat, kota, kategori, jamOperasional: jam,
-                latitude: pendingLat, longitude: pendingLng, ownerUid: currentUserUid
-            };
+            const payload = { nama, alamat, kota, kategori, jamOperasional: jam, latitude: pendingLat, longitude: pendingLng, ownerUid: currentUserUid };
+            if (isPremiumActive && placeId) { payload.placeId = placeId; }
 
             try {
-                await setDoc(doc(db, "kedai", currentUserUid), payloadPublik, { merge: true });
-                if (wa) {
-                    await setDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), { nomorWA: wa }, { merge: true });
-                }
+                await setDoc(doc(db, "kedai", currentUserUid), payload, { merge: true });
+                if (wa) { await setDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), { nomorWA: wa }, { merge: true }); }
                 statusDiv.textContent = "Berhasil disimpan!"; statusDiv.className = "status success";
                 document.getElementById('header-nama-kedai').textContent = nama;
-                Object.assign(dataKedaiSekarang, payloadPublik);
+                Object.assign(dataKedaiSekarang, payload);
                 setTimeout(() => { tutupModalProfil(); statusDiv.textContent=""; }, 1200);
-            } catch(e) { statusDiv.textContent = "Gagal menyimpan: " + e.message; statusDiv.className = "status error"; }
+            } catch(e) { statusDiv.textContent = "Gagal: " + e.message; statusDiv.className = "status error"; }
         };
 
-        // --- FITUR PREMIUM (PROMO & RAMADAN) ---
         window.bukaFormPremium = function(tipe) {
-            if (!isPremiumActive) {
-                alert("Fitur ini khusus untuk Mitra Premium. Silakan upgrade terlebih dahulu.");
-                bukaHalamanUpgrade();
-                return;
-            }
+            if (!isPremiumActive) { alert("Fitur ini khusus Mitra Premium."); bukaHalamanUpgrade(); return; }
             document.getElementById('modal-premium').style.display = 'block';
             document.getElementById('premium-modal-status').textContent = '';
-            
             if (tipe === 'promo') {
                 document.getElementById('premium-modal-title').textContent = "Atur Promo Hari Ini";
                 document.getElementById('form-promo-container').classList.remove('hidden');
@@ -550,7 +488,6 @@
                 document.getElementById('input-ramadan-jam').value = dataKedaiSekarang.jamOperasionalRamadan || '';
             }
         };
-
         window.tutupModalPremium = function() { document.getElementById('modal-premium').style.display = 'none'; };
 
         window.simpanPromo = async function() {
@@ -569,104 +506,62 @@
             const jam = document.getElementById('input-ramadan-jam').value.trim();
             try {
                 await updateDoc(doc(db, "kedai", currentUserUid), { modeRamadan: status, jamOperasionalRamadan: jam });
-                dataKedaiSekarang.modeRamadan = status;
-                dataKedaiSekarang.jamOperasionalRamadan = jam;
+                dataKedaiSekarang.modeRamadan = status; dataKedaiSekarang.jamOperasionalRamadan = jam;
                 document.getElementById('premium-modal-status').textContent = "Pengaturan disimpan!";
                 document.getElementById('premium-modal-status').className = "status success";
                 setTimeout(() => tutupModalPremium(), 1500);
             } catch(e) { document.getElementById('premium-modal-status').textContent = "Gagal menyimpan."; document.getElementById('premium-modal-status').className = "status error"; }
         };
 
-        // --- SIMULASI UPGRADE PREMIUM ---
         window.aktifkanPremiumSimulasi = async function() {
             if (!confirm("Aktifkan simulasi Premium selama 30 hari?")) return;
             try {
-                const premiumUntil = new Date();
-                premiumUntil.setDate(premiumUntil.getDate() + 30); // 30 hari dari sekarang
-                
-                await updateDoc(doc(db, "kedai", currentUserUid), {
-                    isPremium: true,
-                    premiumUntil: premiumUntil
-                });
-                
-                alert("Selamat! Akun Anda sekarang Premium.");
-                location.reload(); // Refresh untuk memuat UI baru
-            } catch(e) {
-                console.error(e);
-                alert("Gagal mengaktifkan premium. Pastikan aturan database mengizinkan.");
-            }
+                const premiumUntil = new Date(); premiumUntil.setDate(premiumUntil.getDate() + 30);
+                await updateDoc(doc(db, "kedai", currentUserUid), { isPremium: true, premiumUntil: premiumUntil });
+                alert("Selamat! Akun Anda sekarang Premium."); location.reload();
+            } catch(e) { alert("Gagal mengaktifkan premium."); }
         };
 
-        // --- MODAL MENU ---
-        window.bukaModalMenu = function() {
-            document.getElementById('menu-nama').value = '';
-            document.getElementById('menu-harga').value = '';
-            document.getElementById('modal-menu').style.display = 'block';
-        };
+        window.bukaModalMenu = function() { document.getElementById('menu-nama').value = ''; document.getElementById('menu-harga').value = ''; document.getElementById('modal-menu').style.display = 'block'; };
         window.tutupModalMenu = function() { document.getElementById('modal-menu').style.display = 'none'; };
         
         window.simpanMenu = async function() {
             const nama = document.getElementById('menu-nama').value.trim();
             const hargaFormatted = document.getElementById('menu-harga').value;
             const statusDiv = document.getElementById('modal-menu-status');
-            if (!nama || !hargaFormatted) {
-                statusDiv.textContent = "Nama dan Harga wajib diisi!";
-                statusDiv.className = "status error"; return;
-            }
+            if (!nama || !hargaFormatted) { statusDiv.textContent = "Nama dan Harga wajib!"; statusDiv.className = "status error"; return; }
             const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
             try {
                 await addDoc(collection(db, "kedai", currentUserUid, "produk"), { nama, harga: hargaAsli, createdAt: serverTimestamp() });
-                statusDiv.textContent = "Menu berhasil ditambahkan!"; statusDiv.className = "status success";
+                statusDiv.textContent = "Menu ditambahkan!"; statusDiv.className = "status success";
                 setTimeout(() => { tutupModalMenu(); statusDiv.textContent=""; muatDaftarMenu(); }, 1200);
-            } catch(e) { statusDiv.textContent = "Gagal menyimpan menu."; statusDiv.className = "status error"; }
+            } catch(e) { statusDiv.textContent = "Gagal menyimpan."; statusDiv.className = "status error"; }
         };
 
-        // --- DAFTAR MENU ---
         async function muatDaftarMenu() {
             const container = document.getElementById('daftar-menu-container');
             container.innerHTML = '<div class="empty-state">Memuat menu...</div>';
             try {
                 const querySnapshot = await getDocs(collection(db, "kedai", currentUserUid, "produk"));
-                if (querySnapshot.empty) {
-                    container.innerHTML = '<div class="empty-state">Belum ada menu.</div>';
-                    return;
-                }
+                if (querySnapshot.empty) { container.innerHTML = '<div class="empty-state">Belum ada menu.</div>'; return; }
                 let html = '';
                 querySnapshot.forEach((doc) => {
                     const data = doc.data();
-                    html += `
-                        <div class="product-card">
-                            <div class="product-info">
-                                <h4>${data.nama}</h4>
-                                <p>Rp ${data.harga.toLocaleString('id-ID')}</p>
-                            </div>
-                            <button class="btn-hapus" onclick="konfirmasiHapus('${doc.id}', '${data.nama}')">Hapus</button>
-                        </div>`;
+                    html += `<div class="product-card"><div class="product-info"><h4>${data.nama}</h4><p>Rp ${data.harga.toLocaleString('id-ID')}</p></div><button class="btn-hapus" onclick="konfirmasiHapus('${doc.id}', '${data.nama}')">Hapus</button></div>`;
                 });
                 container.innerHTML = html;
             } catch (error) { container.innerHTML = '<div class="empty-state">Gagal memuat menu.</div>'; }
         }
 
-        window.konfirmasiHapus = function(id, nama) {
-            idMenuYangAkanDihapus = id;
-            document.getElementById('hapus-nama-menu').textContent = nama;
-            document.getElementById('modal-hapus').style.display = 'block';
-        };
-        window.tutupModalHapus = function() {
-            document.getElementById('modal-hapus').style.display = 'none';
-            idMenuYangAkanDihapus = null;
-        };
+        window.konfirmasiHapus = function(id, nama) { idMenuYangAkanDihapus = id; document.getElementById('hapus-nama-menu').textContent = nama; document.getElementById('modal-hapus').style.display = 'block'; };
+        window.tutupModalHapus = function() { document.getElementById('modal-hapus').style.display = 'none'; idMenuYangAkanDihapus = null; };
         document.getElementById('btn-konfirmasi-hapus').addEventListener('click', async () => {
             if (idMenuYangAkanDihapus) {
-                try {
-                    await deleteDoc(doc(db, "kedai", currentUserUid, "produk", idMenuYangAkanDihapus));
-                    tutupModalHapus();
-                    muatDaftarMenu();
-                } catch(e) { alert("Gagal menghapus menu."); }
+                try { await deleteDoc(doc(db, "kedai", currentUserUid, "produk", idMenuYangAkanDihapus)); tutupModalHapus(); muatDaftarMenu(); }
+                catch(e) { alert("Gagal menghapus menu."); }
             }
         });
 
-        // --- PANTAU STATUS LOGIN & RENDER UI ---
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserUid = user.uid;
@@ -690,22 +585,15 @@
                         document.getElementById('stat-views').textContent = st.views || 0;
                         document.getElementById('stat-wa').textContent = st.waClicks || 0;
 
-                        // Cek Status Premium
                         const premiumUntil = dataKedaiSekarang.premiumUntil;
                         if (dataKedaiSekarang.isPremium && premiumUntil) {
-                            // Konversi timestamp Firestore ke Date jika perlu
                             const untilDate = premiumUntil.toDate ? premiumUntil.toDate() : new Date(premiumUntil);
-                            if (untilDate > new Date()) {
-                                isPremiumActive = true;
-                            }
+                            if (untilDate > new Date()) { isPremiumActive = true; }
                         }
 
-                        // Update UI berdasarkan status premium
                         if (isPremiumActive) {
-                            document.getElementById('lock-promo').textContent = "Aktif";
-                            document.getElementById('lock-promo').style.color = "#16a34a";
-                            document.getElementById('lock-ramadan').textContent = "Aktif";
-                            document.getElementById('lock-ramadan').style.color = "#16a34a";
+                            document.getElementById('lock-promo').textContent = "Aktif"; document.getElementById('lock-promo').style.color = "#16a34a";
+                            document.getElementById('lock-ramadan').textContent = "Aktif"; document.getElementById('lock-ramadan').style.color = "#16a34a";
                             document.getElementById('badge-promo').classList.remove('hidden');
                             document.getElementById('badge-ramadan').classList.remove('hidden');
                             document.getElementById('btn-upgrade-action').classList.add('hidden');
@@ -713,12 +601,11 @@
                             document.getElementById('menu-promo').classList.add('locked');
                             document.getElementById('menu-ramadan').classList.add('locked');
                         }
-
                     } else {
                         document.getElementById('header-nama-kedai').textContent = "Lengkapi Profil";
                         bukaModalProfil();
                     }
-                } catch (error) { console.error("Error ambil data:", error); }
+                } catch (error) { console.error("Error:", error); }
             } else {
                 currentUserUid = null;
                 document.getElementById('login-view').classList.remove('hidden');
