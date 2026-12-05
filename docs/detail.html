@@ -99,7 +99,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, orderBy, limit, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -118,7 +118,8 @@
         const urlParams = new URLSearchParams(window.location.search);
         const kedaiId = urlParams.get('id');
         
-        let kedaiData = {};
+        let currentUserId = null;
+        let namaPenggunaSekarang = "Pengguna Anonim";
 
         if (!kedaiId) {
             document.getElementById('detail-nama').textContent = "Error";
@@ -130,6 +131,19 @@
             document.getElementById('form-ulasan-container').style.display = 'block';
 
             signInAnonymously(auth).catch((error) => { console.warn("Login anonim gagal:", error); });
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    currentUserId = user.uid;
+                    // Ambil nama panggilan dari Firestore
+                    try {
+                        const userSnap = await getDoc(doc(db, "users", currentUserId));
+                        if (userSnap.exists() && userSnap.data().namaPanggilan) {
+                            namaPenggunaSekarang = userSnap.data().namaPanggilan;
+                        }
+                    } catch(e) { console.log("Gagal load nama user"); }
+                }
+            });
         }
 
         async function muatDetailKedai() {
@@ -142,7 +156,7 @@
                     return;
                 }
 
-                kedaiData = docSnap.data();
+                const kedaiData = docSnap.data();
                 try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) {}
                 
                 document.getElementById('detail-nama').textContent = kedaiData.nama || "Tanpa Nama";
@@ -155,7 +169,6 @@
                 document.getElementById('detail-wa').onclick = () => klikWA(kedaiId);
                 
                 document.getElementById('detail-rute').onclick = () => {
-                    // LOGIKA BARU: Cek placeId
                     if (kedaiData.placeId) {
                         const url = `https://www.google.com/maps/place/?q=place_id:${kedaiData.placeId}`;
                         window.open(url, '_blank');
@@ -211,16 +224,21 @@
             }
         }
 
-        // --- SISTEM ULASAN ---
         window.kirimUlasan = async function() {
             const rating = parseInt(document.getElementById('input-rating').value);
             const komentar = document.getElementById('input-komentar').value.trim();
             const statusDiv = document.getElementById('status-ulasan');
             
-            statusDiv.textContent = "Mengirim..."; statusDiv.style.color = "#6b7280";
+            statusDiv.textContent = "Mengirim...";
+            statusDiv.style.color = "#6b7280";
 
             try {
-                await addDoc(collection(db, "kedai", kedaiId, "ulasan"), { rating: rating, komentar: komentar, tanggal: new Date(), isAnonymous: true });
+                await addDoc(collection(db, "kedai", kedaiId, "ulasan"), {
+                    rating: rating,
+                    komentar: komentar,
+                    tanggal: new Date(),
+                    namaPengulas: namaPenggunaSekarang
+                });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
                 let totalRating = 0; let count = 0;
@@ -229,12 +247,15 @@
 
                 await updateDoc(doc(db, "kedai", kedaiId), { ratingRataRata: rataRata, totalUlasan: count });
 
-                statusDiv.textContent = "Ulasan terkirim! Terima kasih."; statusDiv.style.color = "#16a34a";
+                statusDiv.textContent = "Ulasan terkirim! Terima kasih.";
+                statusDiv.style.color = "#16a34a";
                 document.getElementById('form-ulasan-container').style.display = 'none';
                 document.getElementById('detail-rating').textContent = `⭐ ${rataRata.toFixed(1)} (${count} ulasan)`;
                 muatUlasan();
             } catch(e) {
-                console.error(e); statusDiv.textContent = "Gagal mengirim ulasan."; statusDiv.style.color = "#dc2626";
+                console.error(e);
+                statusDiv.textContent = "Gagal mengirim ulasan.";
+                statusDiv.style.color = "#dc2626";
             }
         };
 
@@ -246,7 +267,8 @@
                 const snapshot = await getDocs(q);
                 if (snapshot.empty) {
                     summaryDiv.innerHTML = '<div style="color:#6b7280;">Belum ada ulasan. Jadilah yang pertama!</div>';
-                    listDiv.innerHTML = ''; return;
+                    listDiv.innerHTML = '';
+                    return;
                 }
                 let total = 0; let html = '';
                 snapshot.forEach(doc => {
@@ -254,7 +276,10 @@
                     let stars = '⭐'.repeat(data.rating);
                     let tanggal = "-";
                     try { tanggal = data.tanggal ? data.tanggal.toDate().toLocaleDateString('id-ID') : '-'; } catch(e){}
-                    html += `<div class="review-card"><div class="review-header"><div class="review-name">Pengguna Anonim</div><div class="review-date">${tanggal}</div></div><div style="font-size:14px; margin-bottom:5px;">${stars}</div><div class="review-text">${data.komentar || '-'}</div></div>`;
+                    
+                    const namaTampil = data.namaPengulas || "Pengguna Anonim";
+                    
+                    html += `<div class="review-card"><div class="review-header"><div class="review-name">${namaTampil}</div><div class="review-date">${tanggal}</div></div><div style="font-size:14px; margin-bottom:5px;">${stars}</div><div class="review-text">${data.komentar || '-'}</div></div>`;
                 });
                 const rataRata = total / snapshot.size;
                 summaryDiv.innerHTML = `<div class="rating-big">${rataRata.toFixed(1)}</div><div class="rating-stars">${'⭐'.repeat(Math.round(rataRata))}</div><div class="rating-count">Berdasarkan ${snapshot.size} ulasan</div>`;
