@@ -17,7 +17,7 @@
         .brand-title { display: flex; align-items: center; gap: 10px; }
         .brand-title h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
         .brand-title span { color: #fbbf24; }
-        .btn-map-toggle { background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .btn-map-toggle { background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
         
         .tagline { font-size: 13px; opacity: 0.9; margin-top: 2px; }
 
@@ -83,9 +83,10 @@
         }
         
         .map-popup-card { font-family: system-ui; font-size: 14px; }
-        .map-popup-card h4 { margin: 0 0 5px 0; font-size: 16px; color: #1e293b; }
+        .map-popup-card h4 { margin: 0 0 5px 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 5px;}
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 12px; }
         .map-popup-card a { background: #0f766e; color: white; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; display: inline-block;}
+        .popup-badge-mitra { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 3px; text-transform: uppercase; }
     </style>
 </head>
 <body>
@@ -99,7 +100,7 @@
                     <div class="tagline">Es teh jumbo favoritmu, selalu dekat.</div>
                 </div>
             </div>
-            <button class="btn-map-toggle" onclick="togglePeta()" id="btn-map">🗺️ Peta</button>
+            <button class="btn-map-toggle" onclick="togglePeta()" id="btn-map">🗺️ Peta EsTehDekat</button>
         </div>
         <div class="search-box" id="search-container">
             <input type="text" id="input-search" placeholder="Cari lapak es teh jumbo..." oninput="filterKedai(this.value)">
@@ -190,7 +191,7 @@
             document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
             document.getElementById('peta-wrapper').style.display = 'none';
             isPetaMode = false;
-            document.getElementById('btn-map').textContent = "🗺️ Peta";
+            document.getElementById('btn-map').textContent = "🗺️ Peta EsTehDekat";
             document.getElementById('search-container').style.display = 'flex';
             document.getElementById('filter-chips').style.display = 'flex';
 
@@ -211,7 +212,7 @@
             const searchContainer = document.getElementById('search-container');
 
             if (isPetaMode) {
-                btn.textContent = "📋 Daftar";
+                btn.textContent = "📋 Lihat Daftar";
                 pageContent.forEach(page => page.style.display = 'none');
                 filterChips.style.display = 'none';
                 searchContainer.style.display = 'none';
@@ -224,7 +225,7 @@
                 }
                 renderMarkers();
             } else {
-                btn.textContent = "🗺️ Peta";
+                btn.textContent = "🗺️ Peta EsTehDekat";
                 petaWrapper.style.display = 'none';
                 filterChips.style.display = 'flex';
                 searchContainer.style.display = 'flex';
@@ -269,8 +270,9 @@
             hasil.forEach(k => {
                 if (!k.latitude || !k.longitude) return;
 
+                // Warna Pin: Oranye untuk Premium, Biru untuk Gratis
                 const iconUrl = k.isPremium 
-                    ? 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-gold.png'
+                    ? 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-orange.png'
                     : 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png';
                 
                 const customIcon = L.icon({
@@ -282,10 +284,11 @@
                 const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
                 
                 const jarakTeks = k.jarak && k.jarak !== 99999 ? (k.jarak < 1 ? `${Math.round(k.jarak*1000)} m` : `${k.jarak.toFixed(1)} km`) : '';
+                const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">MITRA</span>' : '';
                 
                 const popupContent = `
                     <div class="map-popup-card">
-                        <h4>${k.nama}</h4>
+                        <h4>${k.nama} ${badgeMitra}</h4>
                         <p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p>
                         <a href="detail.html?id=${k.id}">Lihat Detail</a>
                     </div>
