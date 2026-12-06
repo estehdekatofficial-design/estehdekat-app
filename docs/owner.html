@@ -84,6 +84,19 @@
         .error { color: #dc2626; }
         .success { color: #16a34a; }
         .hidden { display: none !important; }
+
+        /* --- KARTU PESANAN --- */
+        .order-card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #f59e0b; }
+        .order-header { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 10px;}
+        .order-name { font-weight: 800; font-size: 16px; color: #1e293b; }
+        .order-time { font-size: 12px; color: #6b7280; }
+        .order-items { font-size: 14px; color: #4b5563; margin-bottom: 10px; }
+        .order-total { font-weight: bold; color: #0f766e; font-size: 16px; text-align: right; margin-bottom: 10px; }
+        .order-actions { display: flex; gap: 10px; }
+        .btn-proses { background: #3b82f6; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
+        .btn-selesai { background: #10b981; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
+        .badge-pending { background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+        .badge-diproses { background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -155,6 +168,11 @@
                         <div class="menu-item-left"><span class="menu-icon">📋</span> Kelola Menu & Harga</div>
                         <div class="menu-item-right">›</div>
                     </a>
+                    <!-- MENU PESANAN MASUK -->
+                    <a href="#" class="menu-item" onclick="bukaHalamanPesanan()">
+                        <div class="menu-item-left"><span class="menu-icon">🛍️</span> Pesanan Masuk <span id="badge-order-baru" class="badge-premium-active hidden" style="background:#dc2626;">BARU!</span></div>
+                        <div class="menu-item-right">›</div>
+                    </a>
                     <a href="#" class="menu-item" id="menu-promo" onclick="bukaFormPremium('promo')">
                         <div class="menu-item-left"><span class="menu-icon">🎉</span> Promo Hari Ini <span id="badge-promo" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-promo">🔒 Premium</div>
@@ -186,6 +204,15 @@
                 <div id="daftar-menu-container"><div class="empty-state">Memuat menu...</div></div>
             </div>
 
+            <!-- HALAMAN PESANAN MASUK -->
+            <div id="view-pesanan" class="page-view">
+                <div class="page-header">
+                    <a href="#" class="btn-back" onclick="kembaliKeDasbor()">←</a>
+                    <h2>Pesanan Masuk</h2>
+                </div>
+                <div id="daftar-pesanan-container"><div class="empty-state">Memuat pesanan...</div></div>
+            </div>
+
             <!-- HALAMAN 3: UPGRADE PREMIUM -->
             <div id="view-upgrade" class="page-view">
                 <div class="page-header">
@@ -201,7 +228,7 @@
                     </div>
                     
                     <button class="btn-save" onclick="aktifkanPremiumSimulasi()" id="btn-upgrade-action">Aktifkan Premium (Simulasi)</button>
-                    <p style="font-size:12px; color:#9ca3af; margin-top:10px;">*Ini adalah tombol simulasi untuk pengujian. Sistem pembayaran QRIS akan hadir di tahap berikutnya.</p>
+                    <p style="font-size:12px; color:#9ca3af; margin-top:10px;">*Ini adalah tombol simulasi untuk pengujian.</p>
                 </div>
             </div>
         </div>
@@ -229,7 +256,6 @@
             </div>
             <div class="form-group"><label>Jam Operasional Normal</label><input type="text" id="edit-jam" placeholder="Cth: 10.00 - 21.00"></div>
             
-            <!-- INPUT PLACE ID (Hanya Premium) -->
             <div class="form-group hidden" id="container-place-id">
                 <label>Place ID Google Maps (Khusus Premium)</label>
                 <input type="text" id="edit-place-id" placeholder="Cth: ChIJN1t_tDeuEmsRUsoyG83frY4">
@@ -252,7 +278,6 @@
             <h2 id="premium-modal-title">Fitur Premium</h2>
             <div id="premium-modal-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
             
-            <!-- Form Promo -->
             <div id="form-promo-container" class="hidden">
                 <div class="form-group">
                     <label>Teks Promo (Tampil di Banner Kuning)</label>
@@ -261,7 +286,6 @@
                 <button class="btn-save" onclick="simpanPromo()">Simpan Promo</button>
             </div>
 
-            <!-- Form Ramadan -->
             <div id="form-ramadan-container" class="hidden">
                 <div class="form-group">
                     <label>Status Mode Ramadan</label>
@@ -341,7 +365,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -364,7 +388,47 @@
         let markerPin = null;
         let pendingLat = null, pendingLng = null;
         let geocodeTimeout = null;
+        let unsubscribePesanan = null;
+        let jumlahPesananPendingSebelumnya = 0;
 
+        // --- AUDIO NOTIFIKASI (Web Audio API) ---
+        let audioCtx = null;
+        function putarSuaraNotifikasi() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Nada 1 (Tinggi)
+                let osc1 = audioCtx.createOscillator();
+                let gain1 = audioCtx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(880, audioCtx.currentTime); // A5
+                gain1.gain.setValueAtTime(1, audioCtx.currentTime); // Volume maksimal
+                gain1.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc1.connect(gain1);
+                gain1.connect(audioCtx.destination);
+                osc1.start();
+                osc1.stop(audioCtx.currentTime + 0.3);
+
+                // Nada 2 (Rendah, jeda 0.15s)
+                setTimeout(() => {
+                    let osc2 = audioCtx.createOscillator();
+                    let gain2 = audioCtx.createGain();
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(1046.50, audioCtx.currentTime); // C6
+                    gain2.gain.setValueAtTime(1, audioCtx.currentTime);
+                    gain2.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                    osc2.connect(gain2);
+                    gain2.connect(audioCtx.destination);
+                    osc2.start();
+                    osc2.stop(audioCtx.currentTime + 0.4);
+                }, 150);
+
+            } catch (e) {
+                console.warn("Browser memblokir audio otomatis. Interaksi pengguna diperlukan.", e);
+            }
+        }
+
+        // --- FUNGSI FORMAT RUPIAH ---
         window.formatRupiah = function(input) {
             let angka = input.value.replace(/[^,\d]/g, '').toString();
             let split = angka.split(',');
@@ -406,9 +470,10 @@
         };
         window.logout = async function() { await signOut(auth); };
 
-        window.bukaHalamanMenu = function() { document.getElementById('view-utama').classList.remove('active'); document.getElementById('view-upgrade').classList.remove('active'); document.getElementById('view-menu').classList.add('active'); muatDaftarMenu(); };
-        window.bukaHalamanUpgrade = function() { document.getElementById('view-utama').classList.remove('active'); document.getElementById('view-menu').classList.remove('active'); document.getElementById('view-upgrade').classList.add('active'); };
-        window.kembaliKeDasbor = function() { document.getElementById('view-menu').classList.remove('active'); document.getElementById('view-upgrade').classList.remove('active'); document.getElementById('view-utama').classList.add('active'); };
+        window.bukaHalamanMenu = function() { document.getElementById('view-utama').classList.remove('active'); document.getElementById('view-upgrade').classList.remove('active'); document.getElementById('view-pesanan').classList.remove('active'); document.getElementById('view-menu').classList.add('active'); muatDaftarMenu(); };
+        window.bukaHalamanPesanan = function() { document.getElementById('view-utama').classList.remove('active'); document.getElementById('view-upgrade').classList.remove('active'); document.getElementById('view-menu').classList.remove('active'); document.getElementById('view-pesanan').classList.add('active'); muatDaftarPesanan(true); };
+        window.bukaHalamanUpgrade = function() { document.getElementById('view-utama').classList.remove('active'); document.getElementById('view-menu').classList.remove('active'); document.getElementById('view-pesanan').classList.remove('active'); document.getElementById('view-upgrade').classList.add('active'); };
+        window.kembaliKeDasbor = function() { document.getElementById('view-menu').classList.remove('active'); document.getElementById('view-upgrade').classList.remove('active'); document.getElementById('view-pesanan').classList.remove('active'); document.getElementById('view-utama').classList.add('active'); };
 
         window.ubahStatus = async function() {
             const isOpen = document.getElementById('toggle-buka').checked;
@@ -559,17 +624,10 @@
         };
 
         window.bukaPanduanGoogle = function() {
-            if (!isPremiumActive) {
-                alert("Fitur ini khusus untuk Mitra Premium. Silakan upgrade terlebih dahulu.");
-                bukaHalamanUpgrade();
-                return;
-            }
+            if (!isPremiumActive) { alert("Fitur ini khusus Mitra Premium."); bukaHalamanUpgrade(); return; }
             document.getElementById('modal-google').style.display = 'block';
         };
-
-        window.tutupPanduanGoogle = function() {
-            document.getElementById('modal-google').style.display = 'none';
-        };
+        window.tutupPanduanGoogle = function() { document.getElementById('modal-google').style.display = 'none'; };
 
         window.bukaModalMenu = function() { document.getElementById('menu-nama').value = ''; document.getElementById('menu-harga').value = ''; document.getElementById('modal-menu').style.display = 'block'; };
         window.tutupModalMenu = function() { document.getElementById('modal-menu').style.display = 'none'; };
@@ -611,6 +669,98 @@
             }
         });
 
+        // --- FUNGSI PESANAN MASUK (REAL-TIME) ---
+        function listenPesananMasuk() {
+            if (unsubscribePesanan) unsubscribePesanan();
+            
+            const q = query(collection(db, "kedai", currentUserUid, "pesanan"), where("status", "in", ["pending", "diproses"]));
+            
+            unsubscribePesanan = onSnapshot(q, (snapshot) => {
+                const jumlahPending = snapshot.docs.filter(d => d.data().status === "pending").length;
+                
+                // Jika jumlah pending bertambah, bunyikan suara
+                if (jumlahPending > jumlahPesananPendingSebelumnya) {
+                    putarSuaraNotifikasi();
+                    document.getElementById('badge-order-baru').classList.remove('hidden');
+                }
+                jumlahPesananPendingSebelumnya = jumlahPending;
+                
+                // Render jika sedang di halaman pesanan
+                if (document.getElementById('view-pesanan').classList.contains('active')) {
+                    renderDaftarPesanan(snapshot);
+                }
+            }, (error) => {
+                console.error("Gagal memantau pesanan:", error);
+            });
+        }
+
+        async function muatDaftarPesanan(manual) {
+            if (manual && unsubscribePesanan) {
+                // Jika dibuka manual, kita bisa panggil data sekali
+                const q = query(collection(db, "kedai", currentUserUid, "pesanan"), where("status", "in", ["pending", "diproses"]));
+                const snapshot = await getDocs(q);
+                renderDaftarPesanan(snapshot);
+            }
+        }
+
+        function renderDaftarPesanan(snapshot) {
+            const container = document.getElementById('daftar-pesanan-container');
+            if (snapshot.empty) {
+                container.innerHTML = '<div class="empty-state">Belum ada pesanan masuk.</div>';
+                document.getElementById('badge-order-baru').classList.add('hidden');
+                return;
+            }
+
+            // Urutkan: Pending dulu, lalu diproses
+            let docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            docs.sort((a, b) => {
+                if (a.status === 'pending' && b.status !== 'pending') return -1;
+                if (a.status !== 'pending' && b.status === 'pending') return 1;
+                return (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0);
+            });
+
+            let html = '';
+            docs.forEach(data => {
+                let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
+                let badge = data.status === 'pending' ? '<span class="badge-pending">PENDING</span>' : '<span class="badge-diproses">DIPROSES</span>';
+                
+                let tombolAksi = '';
+                if (data.status === 'pending') {
+                    tombolAksi = `<button class="btn-proses" onclick="ubahStatusPesanan('${data.id}', 'diproses')">Proses Pesanan</button>`;
+                } else {
+                    tombolAksi = `<button class="btn-selesai" onclick="ubahStatusPesanan('${data.id}', 'selesai')">Tandai Selesai</button>`;
+                }
+
+                html += `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <div class="order-name">${data.namaKonsumen}</div>
+                                <div class="order-time">Jam Ambil: <b>${data.jamAmbil}</b></div>
+                            </div>
+                            ${badge}
+                        </div>
+                        <div class="order-items">
+                            <b>Pesanan:</b> ${itemsHtml}<br>
+                            ${data.catatan ? `<b>Catatan:</b> <i>${data.catatan}</i>` : ''}
+                        </div>
+                        <div class="order-total">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
+                        <div class="order-actions">${tombolAksi}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        window.ubahStatusPesanan = async function(pesananId, statusBaru) {
+            try {
+                await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), { status: statusBaru });
+            } catch(e) {
+                alert("Gagal mengubah status pesanan.");
+            }
+        };
+
+        // --- PANTAU STATUS LOGIN & RENDER UI ---
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserUid = user.uid;
@@ -647,7 +797,6 @@
                             document.getElementById('badge-ramadan').classList.remove('hidden');
                             document.getElementById('btn-upgrade-action').classList.add('hidden');
                             
-                            // Google Maps UI
                             document.getElementById('lock-google').textContent = "Aktif";
                             document.getElementById('lock-google').style.color = "#16a34a";
                             document.getElementById('badge-google').classList.remove('hidden');
@@ -656,6 +805,10 @@
                             document.getElementById('menu-ramadan').classList.add('locked');
                             document.getElementById('menu-google').classList.add('locked');
                         }
+                        
+                        // Mulai pantau pesanan
+                        listenPesananMasuk();
+
                     } else {
                         document.getElementById('header-nama-kedai').textContent = "Lengkapi Profil";
                         bukaModalProfil();
@@ -663,6 +816,7 @@
                 } catch (error) { console.error("Error:", error); }
             } else {
                 currentUserUid = null;
+                if (unsubscribePesanan) unsubscribePesanan();
                 document.getElementById('login-view').classList.remove('hidden');
                 document.getElementById('dashboard-view').classList.add('hidden');
                 document.getElementById('login-email').value = '';
