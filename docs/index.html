@@ -9,6 +9,7 @@
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 75px; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
         
+        /* DARK MODE */
         body.dark-mode { background: #111827; color: #f3f4f6; }
         body.dark-mode header { background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); }
         body.dark-mode .search-box, body.dark-mode .filter-main-container, body.dark-mode .bottom-nav, body.dark-mode .card, body.dark-mode .menu-section, body.dark-mode .status-card, body.dark-mode .stat-box, body.dark-mode .modal-content, body.dark-mode .bottom-sheet, body.dark-mode .profile-header, body.dark-mode .settings-list, body.dark-mode .modal-box { background: #1f2937; border-color: #374151; color: #f3f4f6; }
@@ -138,6 +139,7 @@
         input:checked + .slider:before { transform: translateX(20px); }
 
         .btn-owner-cta { display: block; text-align: center; background: #0f766e; color: white; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(15, 118, 110, 0.2); margin-top: 20px; }
+        .btn-logout-owner { display: none; text-align: center; background: #dc2626; color: white; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-top: 10px; border: none; width: 100%; cursor: pointer; }
         .footer-text { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 30px; margin-bottom: 20px; }
 
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 200; display: none; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
@@ -258,6 +260,7 @@
             </div>
 
             <a href="owner.html" class="btn-owner-cta" id="btn-owner-link">Daftarkan Kedai Es Teh Anda</a>
+            <button class="btn-logout-owner" id="btn-logout-owner" onclick="logoutDariKonsumen()">Logout Akun Owner</button>
             <div class="footer-text">EsTehDekat v1.0.0 - PT SURYA INDO RASA</div>
         </div>
     </div>
@@ -312,8 +315,8 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -340,12 +343,11 @@
         let markersLayer = null;
         let userLocation = null;
 
-        // --- AUDIO NOTIFIKASI KONSUMEN (Ting-Tung-Ting 3 detik) ---
+        // --- AUDIO NOTIFIKASI KONSUMEN ---
         let audioCtxKonsumen = null;
         function putarNotifikasiKonsumen() {
             try {
                 if (!audioCtxKonsumen) audioCtxKonsumen = new (window.AudioContext || window.webkitAudioContext)();
-                
                 const playTone = (freq, startDelay, duration) => {
                     setTimeout(() => {
                         const osc = audioCtxKonsumen.createOscillator();
@@ -360,37 +362,46 @@
                         osc.stop(audioCtxKonsumen.currentTime + duration);
                     }, startDelay);
                 };
-
-                // Ting (880Hz), Tung (1046Hz), Ting (880Hz)
                 playTone(880, 0, 0.8); 
                 playTone(1046.50, 800, 1.4); 
                 playTone(880, 2200, 0.8); 
-
             } catch (e) { console.warn("Audio diblokir", e); }
         }
 
-        const unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
+        // --- DETEKSI LOGIN ---
+        onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserId = user.uid;
                 const isOwner = user.providerData.length > 0 && user.providerData[0].providerId === 'password';
+                
+                // Hanya ubah teks, jangan pindahkan halaman
                 if (isOwner) {
                     document.getElementById('text-nav-akun').textContent = "Dasbor";
-                    document.getElementById('nav-akun-owner').onclick = () => window.location.href = "owner.html";
-                    const btnOwner = document.getElementById('btn-owner-link');
-                    if(btnOwner) btnOwner.textContent = "Buka Dasbor Owner";
                 } else {
                     document.getElementById('text-nav-akun').textContent = "Akun";
                 }
+
                 await loadNamaPengguna();
                 await muatFavorit();
                 if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
                 
-                cekBadgeTransaksiSaja(); // Cek badge saat pertama buka
+                cekBadgeTransaksiSaja();
             } else {
-                try { await signInAnonymously(auth); } 
-                catch (error) { if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; } }
+                try { 
+                    await signInAnonymously(auth); 
+                } catch (error) {
+                    console.warn("Login anonim gagal:", error);
+                    if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
+                }
             }
         });
+
+        window.logoutDariKonsumen = async function() {
+            if (confirm("Keluar dari akun Owner dan kembali sebagai Konsumen?")) {
+                await signOut(auth);
+                window.location.reload();
+            }
+        };
 
         function initDarkMode() {
             const isDark = localStorage.getItem('darkMode') === 'true';
@@ -462,9 +473,23 @@
                 if (pageTarget) pageTarget.style.display = 'block';
             }
             
-            // Load transaksi jika menu transaksi diklik
-            if (menu === 'transaksi') {
-                muatRiwayatPesanan();
+            if (menu === 'transaksi') { muatRiwayatPesanan(); }
+
+            // Cek owner untuk halaman akun
+            const isOwner = auth.currentUser && auth.currentUser.providerData.length > 0 && auth.currentUser.providerData[0].providerId === 'password';
+            const btnOwner = document.getElementById('btn-owner-link');
+            const btnLogoutOwner = document.getElementById('btn-logout-owner');
+
+            if (menu === 'akun' && btnOwner) {
+                if (isOwner) {
+                    btnOwner.textContent = "Buka Dasbor Owner";
+                    btnOwner.href = "owner.html";
+                    if(btnLogoutOwner) btnLogoutOwner.style.display = 'block';
+                } else {
+                    btnOwner.textContent = "Daftarkan Kedai Es Teh Anda";
+                    btnOwner.href = "owner.html";
+                    if(btnLogoutOwner) btnLogoutOwner.style.display = 'none';
+                }
             }
 
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
@@ -472,122 +497,6 @@
             window.scrollTo(0, 0);
         };
 
-        // --- RIWAYAT PESANAN KONSUMEN (Hanya load saat diklik) ---
-        let transaksiSebelumnya = {}; 
-        window.muatRiwayatPesanan = async function() {
-            const container = document.getElementById('transaksi-konten');
-            const loadingEl = document.getElementById('transaksi-loading');
-            if (!currentUserId) return;
-
-            loadingEl.style.display = 'block';
-            container.innerHTML = '';
-            
-            try {
-                const kedaiSnapshot = await getDocs(collection(db, "kedai"));
-                const mapNamaKedai = {};
-                kedaiSnapshot.forEach(d => { mapNamaKedai[d.id] = d.data().nama; });
-                
-                let html = '';
-                let adaPesanan = false;
-                let adaPesananAktif = false;
-
-                // Array untuk menampung semua pesanan agar bisa di-sort
-                let semuaPesanan = [];
-
-                for (const kedaiDoc of kedaiSnapshot.docs) {
-                    const kedaiId = kedaiDoc.id;
-                    const q = query(collection(db, "kedai", kedaiId, "pesanan"), where("konsumenUid", "==", currentUserId));
-                    const pesananSnap = await getDocs(q);
-                    
-                    if (!pesananSnap.empty) {
-                        adaPesanan = true;
-                        pesananSnap.forEach(p => {
-                            const data = p.data();
-                            // Cek perubahan status untuk suara
-                            if (transaksiSebelumnya[p.id] && transaksiSebelumnya[p.id] !== data.status) {
-                                putarNotifikasiKonsumen();
-                            }
-                            transaksiSebelumnya[p.id] = data.status;
-                            
-                            semuaPesanan.push({ id: p.id, kedaiId, ...data });
-                        });
-                    }
-                }
-                
-                // Urutkan: Pesanan terbaru di atas
-                semuaPesanan.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-
-                semuaPesanan.forEach(data => {
-                    let statusTeks = ""; let warnaStatus = "";
-                    if (data.status === 'pending') { statusTeks = "Menunggu Konfirmasi"; warnaStatus = "#f59e0b"; adaPesananAktif = true; }
-                    else if (data.status === 'diproses') { statusTeks = "Sedang Dibuat"; warnaStatus = "#3b82f6"; adaPesananAktif = true; }
-                    else if (data.status === 'siap_diambil') { statusTeks = "Siap Diambil!"; warnaStatus = "#10b981"; adaPesananAktif = true; }
-                    else if (data.status === 'selesai') { statusTeks = "Selesai"; warnaStatus = "#6b7280"; }
-                    
-                    let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
-                    
-                    let tgl = "-";
-                    try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
-
-                    // KODE PENGAMBILAN DI BAWAH
-                    let kodeHtml = data.kodePengambilan ? 
-                        `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
-
-                    html += `
-                        <div class="settings-list" style="padding: 15px; margin-bottom: 15px; border-left: 4px solid ${warnaStatus};">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
-                                <b>${mapNamaKedai[data.kedaiId] || 'Kedai'}</b>
-                                <span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span>
-                            </div>
-                            <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">${tgl}</div>
-                            <div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;">${itemsHtml}</div>
-                            <div style="font-size: 13px; color: #6b7280;">Jam Ambil: <b>${data.jamAmbil}</b></div>
-                            <div style="font-weight: bold; margin-top: 5px; text-align: right;">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
-                            ${kodeHtml}
-                        </div>
-                    `;
-                });
-                
-                loadingEl.style.display = 'none';
-                if (!adaPesanan) {
-                    container.innerHTML = '<div class="account-page" style="text-align:center; padding-top:40px;"><div style="font-size:60px; margin-bottom:15px;">🧾</div><h2>Belum Ada Pesanan</h2><p>Pesanan Anda akan muncul di sini.</p></div>';
-                } else {
-                    container.innerHTML = '<div class="section-title">🧾 Riwayat Pesanan Anda</div>' + html;
-                }
-                
-                // Update Badge Berdenyut
-                const badge = document.getElementById('badge-transaksi-konsumen');
-                if (adaPesananAktif) badge.classList.add('show');
-                else badge.classList.remove('show');
-
-            } catch(e) {
-                console.error(e);
-                loadingEl.style.display = 'none';
-                container.innerHTML = '<div class="error-box">Gagal memuat riwayat pesanan.</div>';
-            }
-        };
-        
-        async function cekBadgeTransaksiSaja() {
-            if (!currentUserId) return;
-            try {
-                const kedaiSnapshot = await getDocs(collection(db, "kedai"));
-                let adaAktif = false;
-                for (const kedaiDoc of kedaiSnapshot.docs) {
-                    const q = query(collection(db, "kedai", kedaiDoc.id, "pesanan"), where("konsumenUid", "==", currentUserId));
-                    const snap = await getDocs(q);
-                    snap.forEach(p => {
-                        const status = p.data().status;
-                        if (status === 'pending' || status === 'diproses' || status === 'siap_diambil') adaAktif = true;
-                    });
-                    if(adaAktif) break;
-                }
-                const badge = document.getElementById('badge-transaksi-konsumen');
-                if (adaAktif) badge.classList.add('show');
-                else badge.classList.remove('show');
-            } catch(e) {}
-        }
-
-        // Fungsi Lainnya (Peta, Favorit, dll)
         function initPeta() {
             mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapInstance);
@@ -836,6 +745,111 @@
                     { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
                 );
             }
+        }
+
+        let transaksiSebelumnya = {}; 
+        window.muatRiwayatPesanan = async function() {
+            const container = document.getElementById('transaksi-konten');
+            const loadingEl = document.getElementById('transaksi-loading');
+            if (!currentUserId) return;
+
+            loadingEl.style.display = 'block';
+            container.innerHTML = '';
+            
+            try {
+                const kedaiSnapshot = await getDocs(collection(db, "kedai"));
+                const mapNamaKedai = {};
+                kedaiSnapshot.forEach(d => { mapNamaKedai[d.id] = d.data().nama; });
+                
+                let html = '';
+                let adaPesanan = false;
+                let adaPesananAktif = false;
+                let semuaPesanan = [];
+
+                for (const kedaiDoc of kedaiSnapshot.docs) {
+                    const kedaiId = kedaiDoc.id;
+                    const q = query(collection(db, "kedai", kedaiId, "pesanan"), where("konsumenUid", "==", currentUserId));
+                    const pesananSnap = await getDocs(q);
+                    
+                    if (!pesananSnap.empty) {
+                        adaPesanan = true;
+                        pesananSnap.forEach(p => {
+                            const data = p.data();
+                            if (transaksiSebelumnya[p.id] && transaksiSebelumnya[p.id] !== data.status) {
+                                putarNotifikasiKonsumen();
+                            }
+                            transaksiSebelumnya[p.id] = data.status;
+                            semuaPesanan.push({ id: p.id, kedaiId, ...data });
+                        });
+                    }
+                }
+                
+                semuaPesanan.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+
+                semuaPesanan.forEach(data => {
+                    let statusTeks = ""; let warnaStatus = "";
+                    if (data.status === 'pending') { statusTeks = "Menunggu Konfirmasi"; warnaStatus = "#f59e0b"; adaPesananAktif = true; }
+                    else if (data.status === 'diproses') { statusTeks = "Sedang Dibuat"; warnaStatus = "#3b82f6"; adaPesananAktif = true; }
+                    else if (data.status === 'siap_diambil') { statusTeks = "Siap Diambil!"; warnaStatus = "#10b981"; adaPesananAktif = true; }
+                    else if (data.status === 'selesai') { statusTeks = "Selesai"; warnaStatus = "#6b7280"; }
+                    
+                    let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
+                    let tgl = "-";
+                    try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
+                    let kodeHtml = data.kodePengambilan ? 
+                        `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
+
+                    html += `
+                        <div class="settings-list" style="padding: 15px; margin-bottom: 15px; border-left: 4px solid ${warnaStatus};">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                                <b>${mapNamaKedai[data.kedaiId] || 'Kedai'}</b>
+                                <span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span>
+                            </div>
+                            <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">${tgl}</div>
+                            <div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;">${itemsHtml}</div>
+                            <div style="font-size: 13px; color: #6b7280;">Jam Ambil: <b>${data.jamAmbil}</b></div>
+                            <div style="font-weight: bold; margin-top: 5px; text-align: right;">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
+                            ${kodeHtml}
+                        </div>
+                    `;
+                });
+                
+                loadingEl.style.display = 'none';
+                if (!adaPesanan) {
+                    container.innerHTML = '<div class="account-page" style="text-align:center; padding-top:40px;"><div style="font-size:60px; margin-bottom:15px;">🧾</div><h2>Belum Ada Pesanan</h2><p>Pesanan Anda akan muncul di sini.</p></div>';
+                } else {
+                    container.innerHTML = '<div class="section-title">🧾 Riwayat Pesanan Anda</div>' + html;
+                }
+                
+                const badge = document.getElementById('badge-transaksi-konsumen');
+                if (adaPesananAktif) badge.classList.add('show');
+                else badge.classList.remove('show');
+
+            } catch(e) {
+                console.error(e);
+                loadingEl.style.display = 'none';
+                container.innerHTML = '<div class="error-box">Gagal memuat riwayat pesanan.</div>';
+            }
+        };
+        
+        async function cekBadgeTransaksiSaja() {
+            if (!currentUserId) return;
+            try {
+                const kedaiSnapshot = await getDocs(collection(db, "kedai"));
+                let adaAktif = false;
+                for (const kedaiDoc of kedaiSnapshot.docs) {
+                    const q = query(collection(db, "kedai", kedaiDoc.id, "pesanan"), where("konsumenUid", "==", currentUserId));
+                    const snap = await getDocs(q);
+                    snap.forEach(p => {
+                        const status = p.data().status;
+                        if (status === 'pending' || status === 'diproses' || status === 'siap_diambil') adaAktif = true;
+                    });
+                    if(adaAktif) break;
+                }
+                const badge = document.getElementById('badge-transaksi-konsumen');
+                if (adaAktif) badge.classList.add('show');
+                else badge.classList.remove('show');
+            } catch(e) {}
         }
     </script>
 </body>
