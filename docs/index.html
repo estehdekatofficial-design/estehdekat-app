@@ -342,7 +342,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -371,6 +371,37 @@
         let markersLayer = null;
         let userLocation = null;
 
+        // --- PERBAIKAN: Cek Sesi Login Sebelum Anonim ---
+        // Jangan panggil signInAnonymously jika user sudah login sebagai owner
+        const unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUserId = user.uid;
+                const isOwner = user.providerData.length > 0 && user.providerData[0].providerId === 'password';
+                
+                if (isOwner) {
+                    document.getElementById('text-nav-akun').textContent = "Dasbor";
+                    document.getElementById('nav-akun-owner').onclick = () => window.location.href = "owner.html";
+                    // Sembunyikan tombol owner di halaman akun
+                    const btnOwner = document.getElementById('btn-owner-link');
+                    if(btnOwner) btnOwner.textContent = "Buka Dasbor Owner";
+                } else {
+                    document.getElementById('text-nav-akun').textContent = "Akun";
+                }
+
+                await loadNamaPengguna();
+                await muatFavorit();
+                if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
+            } else {
+                // Jika belum ada user sama sekali, baru login anonim
+                try {
+                    await signInAnonymously(auth);
+                } catch (error) {
+                    console.warn("Login anonim gagal:", error);
+                    if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
+                }
+            }
+        });
+
         // --- DARK MODE LOGIC ---
         function initDarkMode() {
             const isDark = localStorage.getItem('darkMode') === 'true';
@@ -391,7 +422,6 @@
         };
         initDarkMode();
 
-        // --- NAMA PENGGUNA ---
         async function loadNamaPengguna() {
             let nama = 'Pengguna EsTehDekat';
             if (currentUserId) {
@@ -421,68 +451,33 @@
 
         window.simpanNamaBaru = async function() {
             const namaBaru = document.getElementById('input-nama-baru').value.trim();
-            if (namaBaru === '') {
-                alert("Nama tidak boleh kosong!");
-                return;
-            }
+            if (namaBaru === '') { alert("Nama tidak boleh kosong!"); return; }
 
             const btnSimpan = document.querySelector('.btn-modal-simpan');
             btnSimpan.textContent = "Menyimpan...";
             btnSimpan.disabled = true;
 
-            // Paksa login jika UID belum ada
             if (!currentUserId) {
                 try {
                     const userCred = await signInAnonymously(auth);
                     currentUserId = userCred.user.uid;
                 } catch (error) {
                     alert("Koneksi gagal. Pastikan internet stabil dan coba lagi.");
-                    btnSimpan.textContent = "Simpan";
-                    btnSimpan.disabled = false;
-                    return;
+                    btnSimpan.textContent = "Simpan"; btnSimpan.disabled = false; return;
                 }
             }
 
             try {
-                await setDoc(doc(db, "users", currentUserId), {
-                    namaPanggilan: namaBaru,
-                    updatedAt: serverTimestamp()
-                }, { merge: true });
-                
+                await setDoc(doc(db, "users", currentUserId), { namaPanggilan: namaBaru, updatedAt: serverTimestamp() }, { merge: true });
                 document.getElementById('nama-pengguna').textContent = namaBaru;
                 document.getElementById('avatar-inisial').textContent = namaBaru.charAt(0).toUpperCase();
-                tutupModalNama();
-                alert("Nama panggilan berhasil disimpan!");
+                tutupModalNama(); alert("Nama panggilan berhasil disimpan!");
             } catch (error) {
-                console.error(error);
-                alert("Gagal menyimpan nama: " + error.message);
+                console.error(error); alert("Gagal menyimpan nama: " + error.message);
             } finally {
-                btnSimpan.textContent = "Simpan";
-                btnSimpan.disabled = false;
+                btnSimpan.textContent = "Simpan"; btnSimpan.disabled = false;
             }
         };
-
-        signInAnonymously(auth).catch((error) => {
-            console.warn("Auto-login gagal:", error);
-            if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
-        });
-
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                currentUserId = user.uid;
-                const isOwner = user.providerData.length > 0 && user.providerData[0].providerId === 'password';
-                if (isOwner) {
-                    document.getElementById('text-nav-akun').textContent = "Dasbor";
-                    document.getElementById('nav-akun-owner').onclick = () => window.location.href = "owner.html";
-                } else {
-                    document.getElementById('text-nav-akun').textContent = "Akun";
-                }
-
-                await loadNamaPengguna();
-                await muatFavorit();
-                if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
-            }
-        });
 
         window.gantiMenu = function(menu, element) {
             document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
@@ -512,6 +507,11 @@
                 if (pageTarget) pageTarget.style.display = 'block';
             }
             
+            // Load data transaksi jika menu transaksi diklik
+            if(menu === 'transaksi') {
+                muatRiwayatPesanan();
+            }
+            
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
             if (element) element.classList.add('active');
             window.scrollTo(0, 0);
@@ -519,16 +519,10 @@
 
         function initPeta() {
             mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19, attribution: '© OpenStreetMap'
-            }).addTo(mapInstance);
-            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapInstance);
             markersLayer = L.layerGroup().addTo(mapInstance);
-            
             if (userLocation) {
-                L.circleMarker([userLocation.lat, userLocation.lng], {
-                    color: '#0f766e', fillColor: '#0f766e', fillOpacity: 0.5, radius: 8
-                }).addTo(mapInstance).bindPopup("Lokasi Anda");
+                L.circleMarker([userLocation.lat, userLocation.lng], { color: '#0f766e', fillColor: '#0f766e', fillOpacity: 0.5, radius: 8 }).addTo(mapInstance).bindPopup("Lokasi Anda");
                 mapInstance.setView([userLocation.lat, userLocation.lng], 14);
             }
         }
@@ -547,41 +541,22 @@
                 if (filterAktif === 'buka' && !k.isOpen) return false;
                 if (filterAktif === 'promo' && !k.promo) return false;
                 if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
-                if (kategoriAktif !== 'semua') {
-                    if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false;
-                }
+                if (kategoriAktif !== 'semua') { if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false; }
                 return true;
             });
 
             hasil.forEach(k => {
                 if (!k.latitude || !k.longitude) return;
-
                 let customIcon;
                 if (k.isPremium) {
-                    customIcon = L.divIcon({
-                        className: '', 
-                        html: `<div class="pin-premium-wrapper"><div class="pin-premium-body"></div><div class="pin-premium-star">⭐</div></div>`,
-                        iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -36]
-                    });
+                    customIcon = L.divIcon({ className: '', html: `<div class="pin-premium-wrapper"><div class="pin-premium-body"></div><div class="pin-premium-star">⭐</div></div>`, iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -36] });
                 } else {
-                    customIcon = L.icon({
-                        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
-                        shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-                        iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
-                    });
+                    customIcon = L.icon({ iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png', shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41] });
                 }
-
                 const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
                 const jarakTeks = k.jarak && k.jarak !== 99999 ? (k.jarak < 1 ? `${Math.round(k.jarak*1000)} m` : `${k.jarak.toFixed(1)} km`) : '';
                 const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">MITRA</span>' : '';
-                
-                const popupContent = `
-                    <div class="map-popup-card">
-                        <h4>${k.nama} ${badgeMitra}</h4>
-                        <p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p>
-                        <a href="detail.html?id=${k.id}">Lihat Detail</a>
-                    </div>
-                `;
+                const popupContent = `<div class="map-popup-card"><h4>${k.nama} ${badgeMitra}</h4><p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p><a href="detail.html?id=${k.id}">Lihat Detail</a></div>`;
                 marker.bindPopup(popupContent);
                 markersLayer.addLayer(marker);
             });
@@ -606,7 +581,6 @@
             document.getElementById('overlay').classList.add('show');
             document.getElementById('bottom-sheet').classList.add('show');
             tempKategori = kategoriAktif;
-            
             document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
             if(kategoriAktif === 'semua') document.getElementById('btn-kat-semua').classList.add('active');
             if(kategoriAktif === 'es_teh') document.getElementById('btn-kat-esteh').classList.add('active');
@@ -616,13 +590,11 @@
 
         window.tutupSheet = function() {
             kategoriAktif = tempKategori;
-            
             let teksIndikator = "Semua";
             if (kategoriAktif === 'es_teh') teksIndikator = "Es Teh";
             if (kategoriAktif === 'jus') teksIndikator = "Jus";
             if (kategoriAktif === 'keduanya') teksIndikator = "Es Teh & Jus";
             document.getElementById('indikator-kategori').textContent = teksIndikator;
-
             document.getElementById('overlay').classList.remove('show');
             document.getElementById('bottom-sheet').classList.remove('show');
             terapkanFilterDanRender();
@@ -676,14 +648,10 @@
                     const cariKota = (k.kota || '').toLowerCase().includes(keywordSearch);
                     if (!cariNama && !cariAlamat && !cariKota) return false;
                 }
-                
                 if (filterAktif === 'buka' && !k.isOpen) return false;
                 if (filterAktif === 'promo' && !k.promo) return false;
                 if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
-
-                if (kategoriAktif !== 'semua') {
-                    if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false;
-                }
+                if (kategoriAktif !== 'semua') { if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false; }
                 return true;
             });
 
@@ -748,9 +716,7 @@
             if (data.kategori === 'keduanya') iconKategori = '🥤';
 
             let teksMenuLainnya = "";
-            if (data._totalProduk > 3) {
-                teksMenuLainnya = `<span class="teks-menu-lainnya">Menu Lainnya ></span>`;
-            }
+            if (data._totalProduk > 3) { teksMenuLainnya = `<span class="teks-menu-lainnya">Menu Lainnya ></span>`; }
 
             if (isMitraBlok && data.isPremium) {
                 let etalaseHtml = data._etalaseHtml || '';
@@ -769,11 +735,8 @@
                             </div>
                         </div>
                         ${data.promo ? `<div class="promo-tag">🎉 ${data.promo}</div>` : ''}
-                        
                         <div class="etalase-wrapper">
-                            <div class="etalase-row">
-                                ${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}
-                            </div>
+                            <div class="etalase-row">${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:12px; color:#9ca3af; padding:10px;">Belum ada menu unggulan</div>'}</div>
                             ${teksMenuLainnya}
                         </div>
                     </a>`;
@@ -797,7 +760,6 @@
         async function muatDataDanLokasi() {
             const container = document.getElementById('daftar-kedai');
             container.innerHTML = '<div class="loading">Memuat data lapak...</div>';
-            
             let daftarKedai = [];
             try {
                 const querySnapshot = await getDocs(collection(db, "kedai"));
@@ -808,7 +770,6 @@
                             const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
                             let count = 0; let html = '';
                             data._totalProduk = menuSnapshot.size; 
-                            
                             menuSnapshot.forEach(menuDoc => {
                                 if (count < 3) {
                                     const menu = menuDoc.data();
@@ -849,6 +810,67 @@
                     (error) => { daftarKedai.forEach(k => k.jarak = 99999); terapkanFilterDanRender(); },
                     { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
                 );
+            }
+        }
+
+        // --- FUNGSI RIWAYAT PESANAN KONSUMEN ---
+        async function muatRiwayatPesanan() {
+            const container = document.getElementById('page-transaksi');
+            if (!currentUserId) return;
+            
+            container.innerHTML = '<div class="loading">Memuat pesanan Anda...</div>';
+            
+            try {
+                const kedaiSnapshot = await getDocs(collection(db, "kedai"));
+                const mapNamaKedai = {};
+                kedaiSnapshot.forEach(d => { mapNamaKedai[d.id] = d.data().nama; });
+                
+                let html = '';
+                let adaPesanan = false;
+                
+                for (const kedaiDoc of kedaiSnapshot.docs) {
+                    const kedaiId = kedaiDoc.id;
+                    const q = query(collection(db, "kedai", kedaiId, "pesanan"), where("konsumenUid", "==", currentUserId));
+                    const pesananSnap = await getDocs(q);
+                    
+                    if (!pesananSnap.empty) {
+                        adaPesanan = true;
+                        pesananSnap.forEach(p => {
+                            const data = p.data();
+                            let statusTeks = "";
+                            let warnaStatus = "";
+                            
+                            if (data.status === 'pending') { statusTeks = "Menunggu Konfirmasi"; warnaStatus = "#f59e0b"; }
+                            else if (data.status === 'diproses') { statusTeks = "Sedang Dibuat"; warnaStatus = "#3b82f6"; }
+                            else if (data.status === 'siap_diambil') { statusTeks = "Siap Diambil!"; warnaStatus = "#10b981"; }
+                            else if (data.status === 'selesai') { statusTeks = "Selesai"; warnaStatus = "#6b7280"; }
+                            
+                            let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
+                            
+                            html += `
+                                <div class="settings-list" style="padding: 15px; margin-bottom: 15px; border-left: 4px solid ${warnaStatus};">
+                                    <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                                        <b>${mapNamaKedai[kedaiId] || 'Kedai'}</b>
+                                        <span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span>
+                                    </div>
+                                    <div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;">${itemsHtml}</div>
+                                    <div style="font-size: 13px; color: #6b7280;">Jam Ambil: <b>${data.jamAmbil}</b></div>
+                                    <div style="font-weight: bold; margin-top: 5px; text-align: right;">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
+                                </div>
+                            `;
+                        });
+                    }
+                }
+                
+                if (!adaPesanan) {
+                    container.innerHTML = '<div class="account-page" style="text-align:center; padding-top:40px;"><div style="font-size:60px; margin-bottom:15px;">🧾</div><h2>Belum Ada Pesanan</h2><p>Pesanan Anda akan muncul di sini.</p></div>';
+                } else {
+                    container.innerHTML = '<div class="section-title">🧾 Riwayat Pesanan Anda</div>' + html;
+                }
+
+            } catch(e) {
+                console.error(e);
+                container.innerHTML = '<div class="error-box">Gagal memuat riwayat pesanan.</div>';
             }
         }
     </script>
