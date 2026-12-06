@@ -406,11 +406,10 @@
         let pendingLat = null, pendingLng = null;
         let geocodeTimeout = null;
         
-        let unsubscribePesananAktif = null;
-        let unsubscribePesananRiwayat = null;
         let tabPesananAktif = 'aktif';
         let jumlahPesananPendingSebelumnya = 0;
 
+        // --- AUDIO NOTIFIKASI OWNER (Ting-Tung-Ting) ---
         let audioCtx = null;
         function putarSuaraNotifikasi() {
             try {
@@ -686,120 +685,112 @@
             }
         });
 
+        // ================= PERBAIKAN PESANAN =================
         window.gantiTabPesanan = function(tab) {
             tabPesananAktif = tab;
             document.getElementById('tab-aktif').classList.toggle('active', tab === 'aktif');
             document.getElementById('tab-riwayat').classList.toggle('active', tab === 'riwayat');
             
-            if (unsubscribePesananAktif) { unsubscribePesananAktif(); unsubscribePesananAktif = null; }
-            if (unsubscribePesananRiwayat) { unsubscribePesananRiwayat(); unsubscribePesananRiwayat = null; }
-
             const container = document.getElementById('daftar-pesanan-container');
             container.innerHTML = '<div class="empty-state">Memuat pesanan...</div>';
-
-            if (tab === 'aktif') {
-                const q = query(collection(db, "kedai", currentUserUid, "pesanan"), where("status", "in", ["pending", "diproses", "siap_diambil"]));
-                unsubscribePesananAktif = onSnapshot(q, (snapshot) => {
-                    const jumlahPending = snapshot.docs.filter(d => d.data().status === "pending").length;
-                    
-                    if (jumlahPending > jumlahPesananPendingSebelumnya) {
-                        putarSuaraNotifikasi();
-                        document.getElementById('badge-order-baru').classList.remove('hidden');
-                        document.getElementById('badge-transaksi-owner').classList.add('show');
-                    }
-                    jumlahPesananPendingSebelumnya = jumlahPending;
-                    
-                    renderDaftarPesanan(snapshot, true);
-                }, (error) => { console.error(error); });
-            } else {
-                const q = query(collection(db, "kedai", currentUserUid, "pesanan"), where("status", "in", ["selesai"]));
-                unsubscribePesananRiwayat = onSnapshot(q, (snapshot) => {
-                    renderDaftarPesanan(snapshot, false);
-                }, (error) => { console.error(error); });
-            }
+            
+            muatDataPesanan(tab);
         };
 
-        function renderDaftarPesanan(snapshot, isAktif) {
+        async function muatDataPesanan(tab) {
             const container = document.getElementById('daftar-pesanan-container');
-            if (snapshot.empty) {
-                container.innerHTML = `<div class="empty-state">Belum ada pesanan ${isAktif ? 'aktif' : 'dalam riwayat'}.</div>`;
-                if (isAktif) document.getElementById('badge-order-baru').classList.add('hidden');
-                return;
-            }
-
-            let docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            docs.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-
-            let html = '';
-            docs.forEach(data => {
-                let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
-                let badge = ''; let tombolAksi = '';
+            
+            try {
+                // Ambil SEMUA pesanan tanpa filter query rumit (Hindari Index Error)
+                const querySnapshot = await getDocs(collection(db, "kedai", currentUserUid, "pesanan"));
                 
-                if (data.status === 'pending') {
-                    badge = '<span class="badge-pending">MENUNGGU KONFIRMASI</span>';
-                    tombolAksi = `<button class="btn-proses" onclick="ubahStatusPesanan('${data.id}', 'diproses')">Proses Pesanan</button>`;
-                } else if (data.status === 'diproses') {
-                    badge = '<span class="badge-diproses">SEDANG DIBUAT</span>';
-                    tombolAksi = `<button class="btn-siap" onclick="ubahStatusPesanan('${data.id}', 'siap_diambil')">Tandai Siap Diambil</button>`;
-                } else if (data.status === 'siap_diambil') {
-                    badge = '<span class="badge-siap">SIAP DIAMBIL</span>';
-                    tombolAksi = `<button class="btn-selesai" onclick="ubahStatusPesanan('${data.id}', 'selesai')">Tandai Selesai</button>`;
-                } else if (data.status === 'selesai') {
-                    badge = '<span style="background:#f3f4f6; color:#6b7280; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:bold;">SELESAI</span>';
+                if (querySnapshot.empty) {
+                    container.innerHTML = `<div class="empty-state">Belum ada pesanan ${tab === 'aktif' ? 'aktif' : 'dalam riwayat'}.</div>`;
+                    return;
                 }
 
-                let tgl = "-";
-                try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
+                let docs = querySnapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                
+                // Filter secara manual di JavaScript (Client-side)
+                if (tab === 'aktif') {
+                    docs = docs.filter(d => ['pending', 'diproses', 'siap_diambil'].includes(d.status));
+                } else {
+                    docs = docs.filter(d => d.status === 'selesai');
+                }
 
-                let kodeHtml = data.kodePengambilan ? 
-                    `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
+                // Urutkan berdasarkan tanggal terbaru
+                docs.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
 
-                html += `
-                    <div class="order-card" style="border-left-color: ${data.status === 'selesai' ? '#6b7280' : '#f59e0b'};">
-                        <div class="order-header">
-                            <div>
-                                <div class="order-name">${data.namaKonsumen}</div>
-                                <div class="order-time">${tgl}</div>
+                if (docs.length === 0) {
+                    container.innerHTML = `<div class="empty-state">Tidak ada pesanan ${tab === 'aktif' ? 'aktif' : 'dalam riwayat'}.</div>`;
+                    return;
+                }
+
+                // Render
+                let html = '';
+                docs.forEach(data => {
+                    let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
+                    let badge = ''; let tombolAksi = '';
+                    
+                    if (data.status === 'pending') {
+                        badge = '<span class="badge-pending">MENUNGGU KONFIRMASI</span>';
+                        tombolAksi = `<button class="btn-proses" onclick="ubahStatusPesanan('${data.id}', 'diproses')">Proses Pesanan</button>`;
+                    } else if (data.status === 'diproses') {
+                        badge = '<span class="badge-diproses">SEDANG DIBUAT</span>';
+                        tombolAksi = `<button class="btn-siap" onclick="ubahStatusPesanan('${data.id}', 'siap_diambil')">Tandai Siap Diambil</button>`;
+                    } else if (data.status === 'siap_diambil') {
+                        badge = '<span class="badge-siap">SIAP DIAMBIL</span>';
+                        tombolAksi = `<button class="btn-selesai" onclick="ubahStatusPesanan('${data.id}', 'selesai')">Tandai Selesai</button>`;
+                    } else if (data.status === 'selesai') {
+                        badge = '<span style="background:#f3f4f6; color:#6b7280; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:bold;">SELESAI</span>';
+                    }
+
+                    let tgl = "-";
+                    try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
+
+                    let kodeHtml = data.kodePengambilan ? 
+                        `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
+
+                    html += `
+                        <div class="order-card" style="border-left-color: ${data.status === 'selesai' ? '#6b7280' : '#f59e0b'};">
+                            <div class="order-header">
+                                <div>
+                                    <div class="order-name">${data.namaKonsumen}</div>
+                                    <div class="order-time">${tgl}</div>
+                                </div>
+                                ${badge}
                             </div>
-                            ${badge}
+                            <div class="order-items">
+                                <b>Pesanan:</b> ${itemsHtml}<br>
+                                <b>Jam Ambil:</b> ${data.jamAmbil}<br>
+                                ${data.catatan ? `<b>Catatan:</b> <i>${data.catatan}</i>` : ''}
+                            </div>
+                            <div class="order-total">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
+                            <div class="order-actions">${tombolAksi}</div>
+                            ${kodeHtml}
                         </div>
-                        <div class="order-items">
-                            <b>Pesanan:</b> ${itemsHtml}<br>
-                            <b>Jam Ambil:</b> ${data.jamAmbil}<br>
-                            ${data.catatan ? `<b>Catatan:</b> <i>${data.catatan}</i>` : ''}
-                        </div>
-                        <div class="order-total">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
-                        <div class="order-actions">${tombolAksi}</div>
-                        ${kodeHtml}
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
+                    `;
+                });
+                container.innerHTML = html;
+
+            } catch (error) {
+                console.error(error);
+                container.innerHTML = `<div class="error-box">Gagal memuat pesanan. Pastikan koneksi internet stabil.</div>`;
+            }
         }
 
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
             try {
                 await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), { status: statusBaru });
+                // Langsung refresh tampilan setelah update
+                muatDataPesanan(tabPesananAktif); 
             } catch(e) { alert("Gagal mengubah status pesanan."); }
         };
 
-        // --- LOGIKA UTAMA SAAT HALAMAN DIBUKA ---
+        // ================= PANTAU STATUS LOGIN & RENDER UI =================
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserUid = user.uid;
-                
-                // Cek apakah ini user anonim (konsumen) atau owner (email/password)
-                const isOwner = user.providerData.length > 0 && user.providerData[0].providerId === 'password';
-                
-                if (!isOwner) {
-                    // JIKA USER ANONIM MENCoba DAFTAR: Tampilkan form Login
-                    document.getElementById('login-view').classList.remove('hidden');
-                    document.getElementById('dashboard-view').classList.add('hidden');
-                    document.getElementById('nav-owner').classList.add('hidden');
-                    return;
-                }
-
-                // JIKA OWNER: Tampilkan Dasbor
                 document.getElementById('login-view').classList.add('hidden');
                 document.getElementById('dashboard-view').classList.remove('hidden');
                 document.getElementById('nav-owner').classList.remove('hidden');
@@ -843,19 +834,16 @@
                             document.getElementById('menu-google').classList.add('locked');
                         }
                         
-                        gantiTabPesanan('aktif');
+                        // Initial load for pesanan tab
+                        muatDataPesanan('aktif');
 
                     } else {
-                        // Jika owner belum punya data kedai, langsung minta edit profil
                         document.getElementById('header-nama-kedai').textContent = "Lengkapi Profil";
                         bukaModalProfil();
                     }
                 } catch (error) { console.error("Error:", error); }
             } else {
-                // JIKA BELUM LOGIN SAMA SEKALI (ANONIM)
                 currentUserUid = null;
-                if (unsubscribePesananAktif) unsubscribePesananAktif();
-                if (unsubscribePesananRiwayat) unsubscribePesananRiwayat();
                 document.getElementById('login-view').classList.remove('hidden');
                 document.getElementById('dashboard-view').classList.add('hidden');
                 document.getElementById('nav-owner').classList.add('hidden');
