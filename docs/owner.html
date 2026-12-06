@@ -410,7 +410,7 @@
         let tabPesananAktif = 'aktif';
         let jumlahPesananPendingSebelumnya = 0;
 
-        // --- AUDIO NOTIFIKASI OWNER (6 Nada Cepat & Agresif) ---
+        // --- AUDIO NOTIFIKASI OWNER ---
         let audioCtx = null;
         function putarSuaraNotifikasi() {
             try {
@@ -420,7 +420,7 @@
                     setTimeout(() => {
                         const osc = audioCtx.createOscillator();
                         const gain = audioCtx.createGain();
-                        osc.type = 'square'; // Gelombang kotak lebih agresif
+                        osc.type = 'square';
                         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
                         gain.gain.setValueAtTime(1, audioCtx.currentTime);
                         gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
@@ -431,7 +431,6 @@
                     }, startDelay);
                 };
 
-                // Ritme cepat: Ting - Tung - Ting - Tung - Ting - Tung (Total 3 detik)
                 playTone(1200, 0, 0.2);     
                 playTone(800, 400, 0.2);    
                 playTone(1200, 800, 0.2);   
@@ -496,7 +495,6 @@
                 document.getElementById('badge-transaksi-owner').classList.remove('show');
                 document.getElementById('badge-order-baru').classList.add('hidden');
             }
-            if (menu === 'akun') { /* Bisa diisi profil owner */ }
             
             window.scrollTo(0, 0);
         };
@@ -693,7 +691,7 @@
             }
         });
 
-        // ================= PESANAN REAL-TIME (TANPA INDEX RUMIT) =================
+        // ================= PESANAN REAL-TIME =================
         window.gantiTabPesanan = function(tab) {
             tabPesananAktif = tab;
             document.getElementById('tab-aktif').classList.toggle('active', tab === 'aktif');
@@ -708,10 +706,13 @@
         function mulaiListenerPesanan() {
             if (unsubscribePesanan) unsubscribePesanan();
             
-            // Kita pantau SELURUH koleksi pesanan tanpa filter WHERE (Anti Index Error)
-            unsubscribePesanan = onSnapshot(collection(db, "kedai", currentUserUid, "pesanan"), (snapshot) => {
-                
-                // Cek pesanan baru untuk suara notifikasi
+            // PERBAIKAN: Tambahkan where untuk memancing evaluasi izin Firebase
+            const q = query(
+                collection(db, "kedai", currentUserUid, "pesanan"),
+                where("status", "!=", "dibatalkan")
+            );
+
+            unsubscribePesanan = onSnapshot(q, (snapshot) => {
                 const pendingBaru = snapshot.docs.filter(d => d.data().status === 'pending').length;
                 if (pendingBaru > jumlahPesananPendingSebelumnya) {
                     putarSuaraNotifikasi();
@@ -720,7 +721,6 @@
                 }
                 jumlahPesananPendingSebelumnya = pendingBaru;
 
-                // Filter data di sisi client berdasarkan tab yang aktif
                 let docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
                 
                 if (tabPesananAktif === 'aktif') {
@@ -729,13 +729,12 @@
                     docs = docs.filter(d => d.status === 'selesai');
                 }
 
-                // Urutkan berdasarkan tanggal terbaru
                 docs.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
 
                 renderDaftarPesanan(docs);
             }, (error) => {
-                console.error(error);
-                document.getElementById('daftar-pesanan-container').innerHTML = '<div class="error-box">Gagal memuat pesanan.</div>';
+                console.error("Error Transaksi:", error);
+                document.getElementById('daftar-pesanan-container').innerHTML = `<div class="error-box">Gagal memuat: ${error.message}</div>`;
             });
         }
 
@@ -797,11 +796,10 @@
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
             try {
                 await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), { status: statusBaru });
-                // Tampilan akan otomatis ter-update oleh onSnapshot, tidak perlu render manual
             } catch(e) { alert("Gagal mengubah status pesanan."); }
         };
 
-        // ================= PANTAU STATUS LOGIN & RENDER UI =================
+        // ================= PANTAU STATUS LOGIN =================
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserUid = user.uid;
@@ -848,7 +846,6 @@
                             document.getElementById('menu-google').classList.add('locked');
                         }
                         
-                        // Mulai listener pesanan real-time
                         mulaiListenerPesanan();
 
                     } else {
