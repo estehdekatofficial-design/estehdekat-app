@@ -114,7 +114,66 @@
     </style>
 </head>
 <body>
-                    <div class="menu-item-right">›</div>
+
+    <div id="login-view" class="login-container hidden">
+        <h1>🧊 EsTehDekat</h1>
+        <h2>Login Owner</h2>
+        <div id="login-section">
+            <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="owner@email.com"></div>
+            <div class="form-group"><label>Password</label><input type="password" id="login-password" placeholder="••••••••"></div>
+            <button class="btn-primary-login" onclick="login()">Masuk</button>
+            <div id="login-status" class="status"></div>
+            <div class="text-link" onclick="tampilkanLupaPassword()">Lupa Password?</div>
+            <div class="text-link" onclick="tampilkanRegistrasi()">Belum punya akun? Daftar di sini</div>
+        </div>
+        <div id="register-section" class="hidden">
+            <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="owner@email.com"></div>
+            <div class="form-group"><label>Password (Min. 6 karakter)</label><input type="password" id="reg-password" placeholder="••••••••"></div>
+            <button class="btn-primary-login" onclick="registrasi()">Daftar Sekarang</button>
+            <div id="reg-status" class="status"></div>
+            <button class="btn-close" onclick="tampilkanLogin()" style="margin-top: 15px;">Kembali ke Login</button>
+        </div>
+        <div id="forgot-section" class="hidden">
+            <p style="font-size: 15px; color: #4b5563; text-align: center;">Masukkan email Anda untuk mereset password.</p>
+            <div class="form-group"><label>Email Terdaftar</label><input type="email" id="reset-email" placeholder="owner@email.com"></div>
+            <button class="btn-primary-login" onclick="resetPassword()">Kirim Tautan Reset</button>
+            <div id="reset-status" class="status"></div>
+            <button class="btn-close" onclick="tampilkanLogin()" style="margin-top: 15px;">Kembali ke Login</button>
+        </div>
+    </div>
+
+    <div id="dashboard-view" class="hidden">
+        <header>
+            <div class="header-info">
+                <h1 id="header-nama-kedai">Dasbor Owner</h1>
+                <p id="header-email">-</p>
+            </div>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </header>
+
+        <div class="container">
+            <div id="view-utama" class="page-view active">
+                <div class="status-card">
+                    <div class="status-info">
+                        <h2 id="label-status">Status Kedai</h2>
+                        <p id="desc-status">Sedang Tutup</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggle-buka" onchange="ubahStatus()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box"><h3 id="stat-views">0</h3><p>Dilihat</p></div>
+                    <div class="stat-box"><h3 id="stat-wa">0</h3><p>Klik WhatsApp</p></div>
+                </div>
+
+                <div class="menu-section">
+                    <h2>Pengaturan Lapak</h2>
+                    <a href="#" class="menu-item" onclick="bukaModalProfil()">
+                        <div class="menu-item-left"><span class="menu-icon">🏪</span> Edit Profil Kedai</div>
+                        <div class="menu-item-right">›</div>
                     </a>
                     <a href="#" class="menu-item" onclick="bukaHalamanMenu()">
                         <div class="menu-item-left"><span class="menu-icon">📋</span> Kelola Menu & Harga</div>
@@ -159,7 +218,7 @@
                     <button class="tab-btn active" id="tab-aktif" onclick="gantiTabPesanan('aktif')">Aktif</button>
                     <button class="tab-btn" id="tab-riwayat" onclick="gantiTabPesanan('riwayat')">Riwayat</button>
                 </div>
-                <div id="daftar-pesanan-container"><div class="empty-state">Memuat pesanan...</div></div>
+                                <div id="daftar-pesanan-container"><div class="empty-state">Memuat pesanan...</div></div>
             </div>
 
             <div id="view-upgrade" class="page-view">
@@ -289,7 +348,7 @@
 
             <div style="background:#f3f4f6; border-left:4px solid #6b7280; padding:10px; margin-bottom:15px;">
                 <strong style="color:#374151;">Langkah 4: Tempel Place ID</strong>
-                                <p style="margin:5px 0 0 0; font-size:13px;">Kembali ke aplikasi EsTehDekat, buka menu <strong>Edit Profil</strong>, dan tempelkan kode Place ID (dimulai dengan <i>ChIJ...</i>) ke kolom yang tersedia.</p>
+                <p style="margin:5px 0 0 0; font-size:13px;">Kembali ke aplikasi EsTehDekat, buka menu <strong>Edit Profil</strong>, dan tempelkan kode Place ID (dimulai dengan <i>ChIJ...</i>) ke kolom yang tersedia.</p>
             </div>
 
             <button class="btn-close" onclick="tutupPanduanGoogle()" style="margin-top: 10px;">Tutup Panduan</button>
@@ -326,7 +385,7 @@
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
+            apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mQxY7FLf0g",
             authDomain: "estehdekat.firebaseapp.com",
             projectId: "estehdekat",
             storageBucket: "estehdekat.firebasestorage.app",
@@ -379,8 +438,7 @@
                 playTone(800, 1200, 0.2);   
                 playTone(1200, 1600, 0.2);  
                 playTone(800, 2000, 0.6);   
-
-            } catch (e) { console.warn("Audio diblokir browser", e); }
+                        } catch (e) { console.warn("Audio diblokir browser", e); }
         }
 
         window.formatRupiah = function(input) {
@@ -423,7 +481,44 @@
             catch (error) { statusDiv.textContent = "Gagal mengirim."; statusDiv.className = "status error"; }
         };
         window.logout = async function() { await signOut(auth); };
-                function updateCoordInfo(lat, lng) {
+
+        window.gantiOwnerMenu = function(menu, element) {
+            document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
+            document.getElementById('view-' + menu).classList.add('active');
+
+            document.querySelectorAll('.nav-item-owner').forEach(item => item.classList.remove('active'));
+            if(element) element.classList.add('active');
+
+            if (menu === 'menu') muatDaftarMenu();
+            if (menu === 'pesanan') {
+                gantiTabPesanan('aktif'); 
+                document.getElementById('badge-transaksi-owner').classList.remove('show');
+            }
+            if (menu === 'akun') { /* Bisa diisi profil owner */ }
+
+            window.scrollTo(0, 0);
+        };
+
+        window.ubahStatus = async function() {
+            const isOpen = document.getElementById('toggle-buka').checked;
+            const desc = document.getElementById('desc-status');
+            desc.textContent = isOpen ? "Sedang Buka" : "Sedang Tutup";
+            desc.style.color = isOpen ? "#16a34a" : "#6b7280";
+            if(currentUserUid) { try { await updateDoc(doc(db, "kedai", currentUserUid), { isOpen: isOpen }); } catch(e) {} }
+        };
+
+        function initMapPin(lat, lng) {
+            const defaultLat = lat || -6.2615; const defaultLng = lng || 106.8106;
+            if (mapPin) { mapPin.remove(); mapPin = null; }
+            mapPin = L.map('map-pin').setView([defaultLat, defaultLng], 15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapPin);
+            markerPin = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(mapPin);
+            updateCoordInfo(defaultLat, defaultLng);
+            markerPin.on('dragend', function(e) { const p = e.target.getLatLng(); updateCoordInfo(p.lat, p.lng); });
+            mapPin.on('click', function(e) { markerPin.setLatLng(e.latlng); updateCoordInfo(e.latlng.lat, e.latlng.lng); });
+        }
+
+        function updateCoordInfo(lat, lng) {
             pendingLat = lat; pendingLng = lng;
             document.getElementById('coord-lat').textContent = lat.toFixed(6);
             document.getElementById('coord-lng').textContent = lng.toFixed(6);
@@ -562,7 +657,7 @@
         window.simpanMenu = async function() {
             const nama = document.getElementById('menu-nama').value.trim();
             const hargaFormatted = document.getElementById('menu-harga').value;
-            const statusDiv = document.getElementById('modal-menu-status');
+                        const statusDiv = document.getElementById('modal-menu-status');
             if (!nama || !hargaFormatted) { statusDiv.textContent = "Nama dan Harga wajib!"; statusDiv.className = "status error"; return; }
             const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
             try {
@@ -601,7 +696,8 @@
             tabPesananAktif = tab;
             document.getElementById('tab-aktif').classList.toggle('active', tab === 'aktif');
             document.getElementById('tab-riwayat').classList.toggle('active', tab === 'riwayat');
-                        const container = document.getElementById('daftar-pesanan-container');
+
+            const container = document.getElementById('daftar-pesanan-container');
             container.innerHTML = '<div class="empty-state">Memuat pesanan...</div>';
 
             mulaiListenerPesanan();
@@ -610,50 +706,34 @@
         function mulaiListenerPesanan() {
             if (unsubscribePesanan) unsubscribePesanan();
 
-            unsubscribePesanan = onSnapshot(
-                collection(db, "kedai", currentUserUid, "pesanan"),
-                (snapshot) => {
+            // Kita pantau SELURUH koleksi pesanan tanpa filter WHERE (Anti Index Error)
+            unsubscribePesanan = onSnapshot(collection(db, "kedai", currentUserUid, "pesanan"), (snapshot) => {
 
-                    // Cek pesanan baru untuk suara notifikasi
-                    const pendingBaru = snapshot.docs.filter(
-                        d => d.data().status === 'pending'
-                    ).length;
-
-                    if (pendingBaru > jumlahPesananPendingSebelumnya) {
-                        putarSuaraNotifikasi();
-                        document.getElementById('badge-transaksi-owner').classList.add('show');
-                    }
-
-                    jumlahPesananPendingSebelumnya = pendingBaru;
-
-                    // Filter data berdasarkan tab aktif
-                    let docs = snapshot.docs.map(d => ({
-                        id: d.id,
-                        ...d.data()
-                    }));
-
-                    if (tabPesananAktif === 'aktif') {
-                        docs = docs.filter(d =>
-                            ['pending', 'diproses', 'siap_diambil'].includes(d.status)
-                        );
-                    } else {
-                        docs = docs.filter(d => d.status === 'selesai');
-                    }
-
-                    // Urutkan berdasarkan tanggal terbaru
-                    docs.sort((a, b) =>
-                        (b.createdAt?.toMillis() || 0) -
-                        (a.createdAt?.toMillis() || 0)
-                    );
-
-                    renderDaftarPesanan(docs);
-                },
-                (error) => {
-                    console.error(error);
-                    document.getElementById('daftar-pesanan-container').innerHTML =
-                        '<div class="error-box">Gagal memuat pesanan.</div>';
+                // Cek pesanan baru untuk suara notifikasi
+                const pendingBaru = snapshot.docs.filter(d => d.data().status === 'pending').length;
+                if (pendingBaru > jumlahPesananPendingSebelumnya) {
+                    putarSuaraNotifikasi();
+                    document.getElementById('badge-transaksi-owner').classList.add('show');
                 }
-            );
+                jumlahPesananPendingSebelumnya = pendingBaru;
+
+                // Filter data di sisi client berdasarkan tab yang aktif
+                let docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                if (tabPesananAktif === 'aktif') {
+                    docs = docs.filter(d => ['pending', 'diproses', 'siap_diambil'].includes(d.status));
+                } else {
+                    docs = docs.filter(d => d.status === 'selesai');
+                }
+
+                // Urutkan berdasarkan tanggal terbaru
+                docs.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+
+                renderDaftarPesanan(docs);
+            }, (error) => {
+                console.error(error);
+                document.getElementById('daftar-pesanan-container').innerHTML = '<div class="error-box">Gagal memuat pesanan.</div>';
+            });
         }
 
         function renderDaftarPesanan(docs) {
@@ -665,11 +745,9 @@
             }
 
             let html = '';
-
             docs.forEach(data => {
                 let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
-                let badge = '';
-                let tombolAksi = '';
+                let badge = ''; let tombolAksi = '';
 
                 if (data.status === 'pending') {
                     badge = '<span class="badge-pending">MENUNGGU KONFIRMASI</span>';
@@ -685,18 +763,10 @@
                 }
 
                 let tgl = "-";
-                try {
-                    tgl = data.createdAt
-                        ? data.createdAt.toDate().toLocaleString('id-ID', {
-                            dateStyle: 'medium',
-                            timeStyle: 'short'
-                        })
-                        : '-';
-                } catch(e) {}
+                try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
 
-                let kodeHtml = data.kodePengambilan
-                    ? `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>`
-                    : '';
+                let kodeHtml = data.kodePengambilan ? 
+                    `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
 
                 html += `
                     <div class="order-card" style="border-left-color: ${data.status === 'selesai' ? '#6b7280' : '#f59e0b'};">
@@ -718,26 +788,20 @@
                     </div>
                 `;
             });
-
             container.innerHTML = html;
         }
 
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
             try {
-                await updateDoc(
-                    doc(db, "kedai", currentUserUid, "pesanan", pesananId),
-                    { status: statusBaru }
-                );
-            } catch(e) {
-                alert("Gagal mengubah status pesanan.");
-            }
+                await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), { status: statusBaru });
+                // Tampilan akan otomatis ter-update oleh onSnapshot, tidak perlu render manual
+            } catch(e) { alert("Gagal mengubah status pesanan."); }
         };
 
         // ================= PANTAU STATUS LOGIN & RENDER UI =================
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserUid = user.uid;
-
                 document.getElementById('login-view').classList.add('hidden');
                 document.getElementById('dashboard-view').classList.remove('hidden');
                 document.getElementById('nav-owner').classList.remove('hidden');
@@ -746,47 +810,28 @@
                 try {
                     const docRef = doc(db, "kedai", user.uid);
                     const docSnap = await getDoc(docRef);
-
                     if (docSnap.exists()) {
                         dataKedaiSekarang = docSnap.data();
-
-                        document.getElementById('header-nama-kedai').textContent =
-                            dataKedaiSekarang.nama || 'Nama Kedai';
-
+                        document.getElementById('header-nama-kedai').textContent = dataKedaiSekarang.nama || 'Nama Kedai';
                         const toggle = document.getElementById('toggle-buka');
                         const desc = document.getElementById('desc-status');
-
                         toggle.checked = dataKedaiSekarang.isOpen || false;
                         desc.textContent = toggle.checked ? "Sedang Buka" : "Sedang Tutup";
                         desc.style.color = toggle.checked ? "#16a34a" : "#6b7280";
 
-                        const st = dataKedaiSekarang.stats || {
-                            views: 0,
-                            waClicks: 0
-                        };
-
+                        const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0 };
                         document.getElementById('stat-views').textContent = st.views || 0;
                         document.getElementById('stat-wa').textContent = st.waClicks || 0;
 
                         const premiumUntil = dataKedaiSekarang.premiumUntil;
-
                         if (dataKedaiSekarang.isPremium && premiumUntil) {
-                            const untilDate = premiumUntil.toDate
-                                ? premiumUntil.toDate()
-                                : new Date(premiumUntil);
-
-                            if (untilDate > new Date()) {
-                                isPremiumActive = true;
-                            }
+                            const untilDate = premiumUntil.toDate ? premiumUntil.toDate() : new Date(premiumUntil);
+                            if (untilDate > new Date()) { isPremiumActive = true; }
                         }
 
                         if (isPremiumActive) {
-                            document.getElementById('lock-promo').textContent = "Aktif";
-                            document.getElementById('lock-promo').style.color = "#16a34a";
-
-                            document.getElementById('lock-ramadan').textContent = "Aktif";
-                            document.getElementById('lock-ramadan').style.color = "#16a34a";
-
+                            document.getElementById('lock-promo').textContent = "Aktif"; document.getElementById('lock-promo').style.color = "#16a34a";
+                            document.getElementById('lock-ramadan').textContent = "Aktif"; document.getElementById('lock-ramadan').style.color = "#16a34a";
                             document.getElementById('badge-promo').classList.remove('hidden');
                             document.getElementById('badge-ramadan').classList.remove('hidden');
                             document.getElementById('btn-upgrade-action').classList.add('hidden');
@@ -807,25 +852,16 @@
                         document.getElementById('header-nama-kedai').textContent = "Lengkapi Profil";
                         bukaModalProfil();
                     }
-                } catch (error) {
-                    console.error("Error:", error);
-                }
-
+                } catch (error) { console.error("Error:", error); }
             } else {
                 currentUserUid = null;
-
                 if (unsubscribePesanan) unsubscribePesanan();
-
                 document.getElementById('login-view').classList.remove('hidden');
                 document.getElementById('dashboard-view').classList.add('hidden');
                 document.getElementById('nav-owner').classList.add('hidden');
                 document.getElementById('login-email').value = '';
                 document.getElementById('login-password').value = '';
-
-                gantiOwnerMenu(
-                    'utama',
-                    document.querySelector('[data-owner-menu=utama]')
-                );
+                gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'));
             }
         });
     </script>
