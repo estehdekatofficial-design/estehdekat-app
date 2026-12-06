@@ -372,7 +372,6 @@
         let userLocation = null;
 
         // --- PERBAIKAN: Cek Sesi Login Sebelum Anonim ---
-        // Jangan panggil signInAnonymously jika user sudah login sebagai owner
         const unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserId = user.uid;
@@ -381,7 +380,6 @@
                 if (isOwner) {
                     document.getElementById('text-nav-akun').textContent = "Dasbor";
                     document.getElementById('nav-akun-owner').onclick = () => window.location.href = "owner.html";
-                    // Sembunyikan tombol owner di halaman akun
                     const btnOwner = document.getElementById('btn-owner-link');
                     if(btnOwner) btnOwner.textContent = "Buka Dasbor Owner";
                 } else {
@@ -392,7 +390,6 @@
                 await muatFavorit();
                 if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
             } else {
-                // Jika belum ada user sama sekali, baru login anonim
                 try {
                     await signInAnonymously(auth);
                 } catch (error) {
@@ -507,7 +504,6 @@
                 if (pageTarget) pageTarget.style.display = 'block';
             }
             
-            // Load data transaksi jika menu transaksi diklik
             if(menu === 'transaksi') {
                 muatRiwayatPesanan();
             }
