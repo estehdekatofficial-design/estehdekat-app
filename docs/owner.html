@@ -97,6 +97,7 @@
         .btn-selesai { background: #10b981; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
         .badge-pending { background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-diproses { background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+        .badge-siap { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -673,7 +674,7 @@
         function listenPesananMasuk() {
             if (unsubscribePesanan) unsubscribePesanan();
             
-            const q = query(collection(db, "kedai", currentUserUid, "pesanan"), where("status", "in", ["pending", "diproses"]));
+            const q = query(collection(db, "kedai", currentUserUid, "pesanan"), where("status", "in", ["pending", "diproses", "siap_diambil"]));
             
             unsubscribePesanan = onSnapshot(q, (snapshot) => {
                 const jumlahPending = snapshot.docs.filter(d => d.data().status === "pending").length;
@@ -697,7 +698,7 @@
         async function muatDaftarPesanan(manual) {
             if (manual && unsubscribePesanan) {
                 // Jika dibuka manual, kita bisa panggil data sekali
-                const q = query(collection(db, "kedai", currentUserUid, "pesanan"), where("status", "in", ["pending", "diproses"]));
+                const q = query(collection(db, "kedai", currentUserUid, "pesanan"), where("status", "in", ["pending", "diproses", "siap_diambil"]));
                 const snapshot = await getDocs(q);
                 renderDaftarPesanan(snapshot);
             }
@@ -711,24 +712,32 @@
                 return;
             }
 
-            // Urutkan: Pending dulu, lalu diproses
+            // Urutkan: Pending dulu, lalu diproses, lalu siap diambil
             let docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
             docs.sort((a, b) => {
-                if (a.status === 'pending' && b.status !== 'pending') return -1;
-                if (a.status !== 'pending' && b.status === 'pending') return 1;
+                const rank = { 'pending': 1, 'diproses': 2, 'siap_diambil': 3 };
+                const rankA = rank[a.status] || 4;
+                const rankB = rank[b.status] || 4;
+                if (rankA !== rankB) return rankA - rankB;
                 return (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0);
             });
 
             let html = '';
             docs.forEach(data => {
                 let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
-                let badge = data.status === 'pending' ? '<span class="badge-pending">PENDING</span>' : '<span class="badge-diproses">DIPROSES</span>';
                 
+                let badge = '';
                 let tombolAksi = '';
+                
                 if (data.status === 'pending') {
-                    tombolAksi = `<button class="btn-proses" onclick="ubahStatusPesanan('${data.id}', 'diproses')">Proses Pesanan</button>`;
-                } else {
-                    tombolAksi = `<button class="btn-selesai" onclick="ubahStatusPesanan('${data.id}', 'selesai')">Tandai Selesai</button>`;
+                    badge = '<span class="badge-pending" style="background:#fef3c7; color:#92400e; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:bold;">MENUNGGU KONFIRMASI</span>';
+                    tombolAksi = `<button class="btn-proses" style="background:#3b82f6; color:white; border:none; padding:10px; border-radius:8px; flex:1; font-weight:bold; cursor:pointer;" onclick="ubahStatusPesanan('${data.id}', 'diproses')">Proses Pesanan</button>`;
+                } else if (data.status === 'diproses') {
+                    badge = '<span class="badge-diproses" style="background:#dbeafe; color:#1e40af; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:bold;">SEDANG DIBUAT</span>';
+                    tombolAksi = `<button class="btn-siap" style="background:#f59e0b; color:white; border:none; padding:10px; border-radius:8px; flex:1; font-weight:bold; cursor:pointer;" onclick="ubahStatusPesanan('${data.id}', 'siap_diambil')">Tandai Siap Diambil</button>`;
+                } else if (data.status === 'siap_diambil') {
+                    badge = '<span class="badge-siap" style="background:#dcfce7; color:#166534; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:bold;">SIAP DIAMBIL</span>';
+                    tombolAksi = `<button class="btn-selesai" style="background:#10b981; color:white; border:none; padding:10px; border-radius:8px; flex:1; font-weight:bold; cursor:pointer;" onclick="ubahStatusPesanan('${data.id}', 'selesai')">Tandai Selesai</button>`;
                 }
 
                 html += `
