@@ -139,10 +139,21 @@
         .pin-wrapper.premium.pin-jus::after { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border-radius: 50%; z-index: -1; animation: pulse-jus 1.2s infinite ease-out; }
         .pin-wrapper.premium.pin-keduanya::after { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border-radius: 50%; z-index: -1; animation: pulse-keduanya 1.2s infinite ease-out; }
 
-        /* CSS IKON POSISI KONSUMEN */
+        /* CSS IKON POSISI KONSUMEN (GAMBAR ORANG) */
         .pin-user-wrapper { position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
-        .pin-user-body { background-color: #3b82f6; width: 32px; height: 32px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; }
-        .pin-user-icon { font-size: 18px; color: white; }
+        .pin-user-body { 
+            background-color: #3b82f6; /* Biru */ 
+            width: 32px; height: 32px; 
+            border-radius: 50%; 
+            border: 3px solid white; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3); 
+            display: flex; align-items: center; justify-content: center;
+        }
+        .pin-user-icon { 
+            width: 18px; 
+            height: 18px; 
+            fill: white; 
+        }
 
         .map-popup-card { font-family: system-ui; font-size: 14px; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 5px;}
@@ -531,11 +542,16 @@
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapInstance);
             markersLayer = L.layerGroup().addTo(mapInstance);
             
-            // REVISI: Ikon User diganti & ada Pop-up
             if (userLocation) {
                 let iconUser = L.divIcon({
                     className: '',
-                    html: `<div class="pin-user-wrapper"><div class="pin-user-body"><span class="pin-user-icon">👤</span></div></div>`,
+                    html: `<div class="pin-user-wrapper">
+                             <div class="pin-user-body">
+                               <svg class="pin-user-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                               </svg>
+                             </div>
+                           </div>`,
                     iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -18]
                 });
                 
@@ -550,7 +566,6 @@
                 muatPinBoundingBox();
             });
 
-            // REVISI: Panggil data pin segera setelah peta dibuat, tanpa harus digeser
             muatPinBoundingBox();
         }
 
