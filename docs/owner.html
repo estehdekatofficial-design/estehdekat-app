@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dasbor Owner - EsTehDekat</title>
+    <title>Dasbor Owner - TehJusDekat</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -115,8 +115,9 @@
 </head>
 <body>
 
+    <!-- LAYAR LOGIN -->
     <div id="login-view" class="login-container hidden">
-        <h1>🧊 EsTehDekat</h1>
+        <h1>🧊 TehJusDekat</h1>
         <h2>Login Owner</h2>
         <div id="login-section">
             <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="owner@email.com"></div>
@@ -142,6 +143,7 @@
         </div>
     </div>
 
+    <!-- LAYAR DASBOR -->
     <div id="dashboard-view" class="hidden">
         <header>
             <div class="header-info">
@@ -218,7 +220,7 @@
                     <button class="tab-btn active" id="tab-aktif" onclick="gantiTabPesanan('aktif')">Aktif</button>
                     <button class="tab-btn" id="tab-riwayat" onclick="gantiTabPesanan('riwayat')">Riwayat</button>
                 </div>
-                                <div id="daftar-pesanan-container"><div class="empty-state">Memuat pesanan...</div></div>
+                <div id="daftar-pesanan-container"><div class="empty-state">Memuat pesanan...</div></div>
             </div>
 
             <div id="view-upgrade" class="page-view">
@@ -228,7 +230,7 @@
                 </div>
                 <div class="menu-section" style="text-align: center;">
                     <div style="font-size: 50px; margin-bottom: 10px;">⭐</div>
-                    <h3>Jadi Mitra EsTehDekat</h3>
+                    <h3>Jadi Mitra TehJusDekat</h3>
                     <p style="color:#6b7280; font-size:14px; line-height:1.5;">Dapatkan prioritas pencarian, banner promo, etalase menu, dan fitur eksklusif lainnya.</p>
                     <div style="background:#fef3c7; padding:15px; border-radius:10px; margin:20px 0;">
                         <h2 style="margin:0; color:#92400e;">Rp 75.000 <span style="font-size:14px; font-weight:normal;">/ bulan</span></h2>
@@ -348,7 +350,7 @@
 
             <div style="background:#f3f4f6; border-left:4px solid #6b7280; padding:10px; margin-bottom:15px;">
                 <strong style="color:#374151;">Langkah 4: Tempel Place ID</strong>
-                <p style="margin:5px 0 0 0; font-size:13px;">Kembali ke aplikasi EsTehDekat, buka menu <strong>Edit Profil</strong>, dan tempelkan kode Place ID (dimulai dengan <i>ChIJ...</i>) ke kolom yang tersedia.</p>
+                <p style="margin:5px 0 0 0; font-size:13px;">Kembali ke aplikasi TehJusDekat, buka menu <strong>Edit Profil</strong>, dan tempelkan kode Place ID (dimulai dengan <i>ChIJ...</i>) ke kolom yang tersedia.</p>
             </div>
 
             <button class="btn-close" onclick="tutupPanduanGoogle()" style="margin-top: 10px;">Tutup Panduan</button>
@@ -438,7 +440,8 @@
                 playTone(800, 1200, 0.2);   
                 playTone(1200, 1600, 0.2);  
                 playTone(800, 2000, 0.6);   
-                        } catch (e) { console.warn("Audio diblokir browser", e); }
+
+            } catch (e) { console.warn("Audio diblokir browser", e); }
         }
 
         window.formatRupiah = function(input) {
@@ -657,7 +660,7 @@
         window.simpanMenu = async function() {
             const nama = document.getElementById('menu-nama').value.trim();
             const hargaFormatted = document.getElementById('menu-harga').value;
-                        const statusDiv = document.getElementById('modal-menu-status');
+            const statusDiv = document.getElementById('modal-menu-status');
             if (!nama || !hargaFormatted) { statusDiv.textContent = "Nama dan Harga wajib!"; statusDiv.className = "status error"; return; }
             const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
             try {
@@ -801,59 +804,71 @@
         // ================= PANTAU STATUS LOGIN & RENDER UI =================
         onAuthStateChanged(auth, async (user) => {
             if (user) {
-                currentUserUid = user.uid;
-                document.getElementById('login-view').classList.add('hidden');
-                document.getElementById('dashboard-view').classList.remove('hidden');
-                document.getElementById('nav-owner').classList.remove('hidden');
-                document.getElementById('header-email').textContent = user.email;
+                // CEK APAKAH USER ADALAH ANONIM
+                const isAnonim = user.isAnonymous;
 
-                try {
-                    const docRef = doc(db, "kedai", user.uid);
-                    const docSnap = await getDoc(docRef);
-                    if (docSnap.exists()) {
-                        dataKedaiSekarang = docSnap.data();
-                        document.getElementById('header-nama-kedai').textContent = dataKedaiSekarang.nama || 'Nama Kedai';
-                        const toggle = document.getElementById('toggle-buka');
-                        const desc = document.getElementById('desc-status');
-                        toggle.checked = dataKedaiSekarang.isOpen || false;
-                        desc.textContent = toggle.checked ? "Sedang Buka" : "Sedang Tutup";
-                        desc.style.color = toggle.checked ? "#16a34a" : "#6b7280";
+                if (isAnonim) {
+                    // JIKA ANONIM (KONSUMEN), TAMPILKAN FORM LOGIN
+                    document.getElementById('login-view').classList.remove('hidden');
+                    document.getElementById('dashboard-view').classList.add('hidden');
+                    document.getElementById('nav-owner').classList.add('hidden');
+                } else {
+                    // JIKA BUKAN ANONIM (OWNER), TAMPILKAN DASBOR
+                    currentUserUid = user.uid;
+                    document.getElementById('login-view').classList.add('hidden');
+                    document.getElementById('dashboard-view').classList.remove('hidden');
+                    document.getElementById('nav-owner').classList.remove('hidden');
+                    document.getElementById('header-email').textContent = user.email;
 
-                        const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0 };
-                        document.getElementById('stat-views').textContent = st.views || 0;
-                        document.getElementById('stat-wa').textContent = st.waClicks || 0;
+                    try {
+                        const docRef = doc(db, "kedai", user.uid);
+                        const docSnap = await getDoc(docRef);
+                        if (docSnap.exists()) {
+                            dataKedaiSekarang = docSnap.data();
+                            document.getElementById('header-nama-kedai').textContent = dataKedaiSekarang.nama || 'Nama Kedai';
+                            const toggle = document.getElementById('toggle-buka');
+                            const desc = document.getElementById('desc-status');
+                            toggle.checked = dataKedaiSekarang.isOpen || false;
+                            desc.textContent = toggle.checked ? "Sedang Buka" : "Sedang Tutup";
+                            desc.style.color = toggle.checked ? "#16a34a" : "#6b7280";
 
-                        const premiumUntil = dataKedaiSekarang.premiumUntil;
-                        if (dataKedaiSekarang.isPremium && premiumUntil) {
-                            const untilDate = premiumUntil.toDate ? premiumUntil.toDate() : new Date(premiumUntil);
-                            if (untilDate > new Date()) { isPremiumActive = true; }
-                        }
+                            const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0 };
+                            document.getElementById('stat-views').textContent = st.views || 0;
+                            document.getElementById('stat-wa').textContent = st.waClicks || 0;
 
-                        if (isPremiumActive) {
-                            document.getElementById('lock-promo').textContent = "Aktif"; document.getElementById('lock-promo').style.color = "#16a34a";
-                            document.getElementById('lock-ramadan').textContent = "Aktif"; document.getElementById('lock-ramadan').style.color = "#16a34a";
-                            document.getElementById('badge-promo').classList.remove('hidden');
-                            document.getElementById('badge-ramadan').classList.remove('hidden');
-                            document.getElementById('btn-upgrade-action').classList.add('hidden');
+                            const premiumUntil = dataKedaiSekarang.premiumUntil;
+                            if (dataKedaiSekarang.isPremium && premiumUntil) {
+                                const untilDate = premiumUntil.toDate ? premiumUntil.toDate() : new Date(premiumUntil);
+                                if (untilDate > new Date()) { isPremiumActive = true; }
+                            }
 
-                            document.getElementById('lock-google').textContent = "Aktif";
-                            document.getElementById('lock-google').style.color = "#16a34a";
-                            document.getElementById('badge-google').classList.remove('hidden');
+                            if (isPremiumActive) {
+                                document.getElementById('lock-promo').textContent = "Aktif"; document.getElementById('lock-promo').style.color = "#16a34a";
+                                document.getElementById('lock-ramadan').textContent = "Aktif"; document.getElementById('lock-ramadan').style.color = "#16a34a";
+                                document.getElementById('badge-promo').classList.remove('hidden');
+                                document.getElementById('badge-ramadan').classList.remove('hidden');
+                                document.getElementById('btn-upgrade-action').classList.add('hidden');
+
+                                document.getElementById('lock-google').textContent = "Aktif";
+                                document.getElementById('lock-google').style.color = "#16a34a";
+                                document.getElementById('badge-google').classList.remove('hidden');
+                            } else {
+                                document.getElementById('menu-promo').classList.add('locked');
+                                document.getElementById('menu-ramadan').classList.add('locked');
+                                document.getElementById('menu-google').classList.add('locked');
+                            }
+
+                            // Mulai listener pesanan real-time
+                            mulaiListenerPesanan();
+
                         } else {
-                            document.getElementById('menu-promo').classList.add('locked');
-                            document.getElementById('menu-ramadan').classList.add('locked');
-                            document.getElementById('menu-google').classList.add('locked');
+                            document.getElementById('header-nama-kedai').textContent = "Lengkapi Profil";
+                            bukaModalProfil();
                         }
-
-                        // Mulai listener pesanan real-time
-                        mulaiListenerPesanan();
-
-                    } else {
-                        document.getElementById('header-nama-kedai').textContent = "Lengkapi Profil";
-                        bukaModalProfil();
-                    }
-                } catch (error) { console.error("Error:", error); }
+                    } catch (error) { console.error("Error:", error); }
+                }
             } else {
+                // JIKA BELUM LOGIN SAMA SEKALI
                 currentUserUid = null;
                 if (unsubscribePesanan) unsubscribePesanan();
                 document.getElementById('login-view').classList.remove('hidden');
