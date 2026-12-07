@@ -27,7 +27,7 @@
         .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
         .brand-title { display: flex; align-items: center; gap: 10px; }
         .brand-title h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
-        /* Revisi Branding Warna */
+        
         .teks-teh-jus { color: #ffffff; }
         .teks-dekat { color: #fbbf24; }
         .tagline { font-size: 13px; opacity: 0.9; margin-top: 2px; }
@@ -61,10 +61,9 @@
         .card:active { transform: scale(0.98); }
         .card-thumb { width: 70px; height: 70px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
         
-        /* Revisi Warna Thumbnail Kartu */
-        .thumb-teh { background: #ccfbf1; } /* Hijau Muda */
-        .thumb-jus { background: #ffedd5; } /* Oranye Muda */
-        .thumb-keduanya { background: #ecfccb; } /* Lime Muda */
+        .thumb-teh { background: #ccfbf1; }
+        .thumb-jus { background: #ffedd5; }
+        .thumb-keduanya { background: #ecfccb; }
 
         .card-body { flex: 1; padding-right: 30px; }
         .card-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #1e293b; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -114,7 +113,7 @@
         #peta-wrapper { display: none; position: fixed; top: 155px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
-        /* --- CSS PIN PETA KUSTOM (REVISI FINAL) --- */
+        /* --- CSS PIN PETA KUSTOM --- */
         .pin-wrapper { position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
         .pin-body { width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid white; position: absolute; top: 2px; box-shadow: 0 3px 6px rgba(0,0,0,0.3); }
         
@@ -139,6 +138,11 @@
         .pin-wrapper.premium.pin-teh::after { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border-radius: 50%; z-index: -1; animation: pulse-teh 1.2s infinite ease-out; }
         .pin-wrapper.premium.pin-jus::after { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border-radius: 50%; z-index: -1; animation: pulse-jus 1.2s infinite ease-out; }
         .pin-wrapper.premium.pin-keduanya::after { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border-radius: 50%; z-index: -1; animation: pulse-keduanya 1.2s infinite ease-out; }
+
+        /* CSS IKON POSISI KONSUMEN */
+        .pin-user-wrapper { position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
+        .pin-user-body { background-color: #3b82f6; width: 32px; height: 32px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; }
+        .pin-user-icon { font-size: 18px; color: white; }
 
         .map-popup-card { font-family: system-ui; font-size: 14px; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 5px;}
@@ -343,7 +347,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -370,7 +374,6 @@
         let markersLayer = null;
         let userLocation = null;
 
-        // REVISI BOUNDING BOX: Cache memori & instance query
         let cacheKedaiPeta = {};
         let isMemuatPin = false;
 
@@ -494,8 +497,7 @@
             }
             if (menu === 'peta') {
                 document.getElementById('peta-wrapper').style.display = 'block';
-                if (!mapInstance) { initPeta(); } else { setTimeout(() => { mapInstance.invalidateSize(); }, 100); }
-                renderMarkers();
+                if (!mapInstance) { initPeta(); } else { setTimeout(() => { mapInstance.invalidateSize(); }, 100); muatPinBoundingBox(); }
             } else {
                 const pageTarget = document.getElementById('page-' + menu);
                 if (pageTarget) pageTarget.style.display = 'block';
@@ -524,21 +526,32 @@
             window.scrollTo(0, 0);
         };
 
-        // ============ REVISI PETA: BOUNDING BOX & CACHE ============
         function initPeta() {
             mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapInstance);
             markersLayer = L.layerGroup().addTo(mapInstance);
             
+            // REVISI: Ikon User diganti & ada Pop-up
             if (userLocation) {
-                L.circleMarker([userLocation.lat, userLocation.lng], { color: '#0f766e', fillColor: '#0f766e', fillOpacity: 0.5, radius: 8 }).addTo(mapInstance).bindPopup("Lokasi Anda");
+                let iconUser = L.divIcon({
+                    className: '',
+                    html: `<div class="pin-user-wrapper"><div class="pin-user-body"><span class="pin-user-icon">👤</span></div></div>`,
+                    iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -18]
+                });
+                
+                L.marker([userLocation.lat, userLocation.lng], { icon: iconUser })
+                 .addTo(mapInstance)
+                 .bindPopup("Posisi Anda saat ini");
+                 
                 mapInstance.setView([userLocation.lat, userLocation.lng], 14);
             }
 
-            // Event saat peta selesai digeser/di-zoom
             mapInstance.on('moveend', function() {
                 muatPinBoundingBox();
             });
+
+            // REVISI: Panggil data pin segera setelah peta dibuat, tanpa harus digeser
+            muatPinBoundingBox();
         }
 
         async function muatPinBoundingBox() {
@@ -548,27 +561,24 @@
             const sw = bounds.getSouthWest();
             const ne = bounds.getNorthEast();
 
-            // Kunci unik area peta (dibulatkan agar tidak terlalu spesifik)
             const cacheKey = `${sw.lat.toFixed(2)}_${sw.lng.toFixed(2)}_${ne.lat.toFixed(2)}_${ne.lng.toFixed(2)}`;
 
-            // Jika area ini sudah ada di cache, langsung gambar tanpa memanggil Firebase
             if (cacheKedaiPeta[cacheKey]) {
                 gambarPinDariData(cacheKedaiPeta[cacheKey]);
                 return;
             }
 
             isMemuatPin = true;
-            markersLayer.clearLayers(); // Bersihkan pin lama
+            markersLayer.clearLayers();
 
             try {
-                // Query Bounding Box (Maksimal 100 data)
                 const q = query(
                     collection(db, "kedai"),
                     where("latitude", ">=", sw.lat),
                     where("latitude", "<=", ne.lat),
                     where("longitude", ">=", sw.lng),
                     where("longitude", "<=", ne.lng),
-                    limit(100) // Tambahkan limit agar aman
+                    limit(100)
                 );
                 
                 const snapshot = await getDocs(q);
@@ -578,15 +588,11 @@
                     dataDitemukan.push(data);
                 });
 
-                // Simpan ke cache
                 cacheKedaiPeta[cacheKey] = dataDitemukan;
-                
-                // Gambar pin
                 gambarPinDariData(dataDitemukan);
 
             } catch (error) {
                 console.error("Gagal memuat pin:", error);
-                // Fallback: Jika error (misal index belum jadi), tampilkan semua dari global
                 const fallbackData = daftarKedaiGlobal.filter(k => k.latitude && k.longitude);
                 gambarPinDariData(fallbackData);
             } finally {
@@ -600,7 +606,6 @@
             dataArray.forEach(k => {
                 if (!k.latitude || !k.longitude) return;
 
-                // Tentukan kategori (fallback ke 'teh' jika kosong)
                 let kat = k.kategori || 'teh';
                 if (kat === 'es_teh') kat = 'teh';
 
@@ -620,7 +625,6 @@
 
                 const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
                 
-                // Hitung jarak jika userLocation tersedia
                 let jarakTeks = "";
                 if (userLocation) {
                     const jarak = hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude);
@@ -635,13 +639,10 @@
             });
         }
 
-        // Fungsi Lama renderMarkers() dihapus/diganti karena sudah pakai bounding box.
-
         window.setFilter = function(filter, element) {
             filterAktif = filter;
             document.querySelectorAll('.filter-main-container .filter-chip').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active'); terapkanFilterDanRender();
-            // Peta tidak perlu di-render ulang manual karena sudah ada bounding box listener
         };
 
         window.filterKedai = function(keyword) {
@@ -757,17 +758,10 @@
             }
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
             
-            // REVISI WARNA KATEGORI THUMBNAIL
             let iconKategori = '🧊';
-            let thumbClass = 'thumb-teh'; // Default Hijau
-            
-            if (data.kategori === 'jus') { 
-                iconKategori = '🍹'; 
-                thumbClass = 'thumb-jus'; // Oranye
-            } else if (data.kategori === 'keduanya') { 
-                iconKategori = '🥤'; 
-                thumbClass = 'thumb-keduanya'; // Lime
-            }
+            let thumbClass = 'thumb-teh'; 
+            if (data.kategori === 'jus') { iconKategori = '🍹'; thumbClass = 'thumb-jus'; } 
+            else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
 
             let teksMenuLainnya = "";
             if (data._totalProduk > 3) { teksMenuLainnya = `<span class="teks-menu-lainnya">Menu Lainnya ></span>`; }
