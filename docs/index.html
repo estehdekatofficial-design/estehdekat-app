@@ -384,15 +384,17 @@
         let cacheKedaiPeta = {};
         let isMemuatPin = false;
 
+        // ============ AUDIO NOTIFIKASI KONSUMEN (NYARING & CEPAT) ============
         let audioCtxKonsumen = null;
         function putarNotifikasiKonsumen() {
             try {
                 if (!audioCtxKonsumen) audioCtxKonsumen = new (window.AudioContext || window.webkitAudioContext)();
+                
                 const playTone = (freq, startDelay, duration) => {
                     setTimeout(() => {
                         const osc = audioCtxKonsumen.createOscillator();
                         const gain = audioCtxKonsumen.createGain();
-                        osc.type = 'sine';
+                        osc.type = 'square'; // Gelombang kotak lebih nyaring
                         osc.frequency.setValueAtTime(freq, audioCtxKonsumen.currentTime);
                         gain.gain.setValueAtTime(1, audioCtxKonsumen.currentTime);
                         gain.gain.exponentialRampToValueAtTime(0.01, audioCtxKonsumen.currentTime + duration);
@@ -402,9 +404,16 @@
                         osc.stop(audioCtxKonsumen.currentTime + duration);
                     }, startDelay);
                 };
-                playTone(880, 0, 0.8); 
-                playTone(1046.50, 800, 1.4); 
-                playTone(880, 2200, 0.8); 
+
+                // Ritme cepat: Ting - Tung - Ting - Tung (Total ~2 detik)
+                playTone(1500, 0, 0.15);     
+                playTone(1000, 200, 0.15);    
+                playTone(1500, 400, 0.15);   
+                playTone(1000, 600, 0.15);   
+                playTone(1500, 800, 0.15);  
+                playTone(1000, 1000, 0.15);   
+                playTone(1500, 1200, 0.8);   // Nada penutup panjang
+
             } catch (e) { console.warn("Audio diblokir", e); }
         }
 
@@ -860,8 +869,9 @@
             }
         }
 
-        // ============ REVISI ON SNAPSHOT RIWAYAT PESANAN ============
+        // ============ REVISI ON SNAPSHOT RIWAYAT PESANAN + NOTIFIKASI ============
         let unsubscribeRiwayat = null;
+        let statusPesananTerakhir = {}; // Menyimpan status terakhir untuk deteksi perubahan
 
         window.muatRiwayatPesanan = function() {
             const container = document.getElementById('transaksi-konten');
@@ -869,16 +879,12 @@
             
             if (!currentUserId) return;
 
-            // Hentikan listener lama jika ada
             if (unsubscribeRiwayat) unsubscribeRiwayat();
+            statusPesananTerakhir = {}; // Reset cache status saat pertama kali dimuat
 
             loadingEl.style.display = 'block';
             container.innerHTML = '';
 
-            // Listener untuk semua kedai (mendengarkan perubahan di semua subkoleksi pesanan)
-            // Trik: Kita dengarkan perubahan pada kedai, tapi kita butuh mendengarkan pesanan.
-            // Karena tidak bisa query lintas koleksi, kita gunakan trik "cache nama kedai" + listener per kedai.
-            
             getDocs(collection(db, "kedai")).then((kedaiSnapshot) => {
                 const mapNamaKedai = {};
                 const kedaiIds = [];
@@ -887,12 +893,7 @@
                     kedaiIds.push(d.id);
                 });
 
-                // Karena Firestore tidak mendukung query lintas subkoleksi secara langsung,
-                // kita dengarkan satu per satu subkoleksi pesanan dari setiap kedai.
-                // (Ini masih efisien karena biasanya user hanya punya sedikit kedai)
-                
                 let semuaPesananCache = {};
-                let listenerCount = 0;
                 
                 if (kedaiIds.length === 0) {
                     loadingEl.style.display = 'none';
@@ -903,22 +904,28 @@
                 kedaiIds.forEach(kedaiId => {
                     const q = query(collection(db, "kedai", kedaiId, "pesanan"), where("konsumenUid", "==", currentUserId));
                     
-                    const unsub = onSnapshot(q, (snapshot) => {
-                        // Simpan data terbaru dari kedai ini ke cache
+                    onSnapshot(q, (snapshot) => {
                         semuaPesananCache[kedaiId] = [];
+                        
                         snapshot.forEach(p => {
-                            semuaPesananCache[kedaiId].push({ id: p.id, kedaiId, ...p.data() });
+                            const dataPesanan = p.data();
+                            const idPesanan = p.id;
+                            
+                            // LOGIKA NOTIFIKASI: Cek apakah status berubah dari sebelumnya
+                            if (statusPesananTerakhir[idPesanan] !== undefined && statusPesananTerakhir[idPesanan] !== dataPesanan.status) {
+                                putarNotifikasiKonsumen();
+                            }
+                            // Simpan status terbaru
+                            statusPesananTerakhir[idPesanan] = dataPesanan.status;
+
+                            semuaPesananCache[kedaiId].push({ id: idPesanan, kedaiId, ...dataPesanan });
                         });
 
-                        // Render ulang gabungan pesanan dari semua kedai
                         renderGabunganPesanan(semuaPesananCache, mapNamaKedai, loadingEl, container);
 
                     }, (error) => {
                         console.error("Error listener pesanan:", error);
                     });
-                    
-                    // Simpan fungsi unsubscribe (jika perlu cleanup nanti)
-                    // Untuk kesederhanaan, kita biarkan listener berjalan selama halaman terbuka.
                 });
 
             }).catch(err => {
