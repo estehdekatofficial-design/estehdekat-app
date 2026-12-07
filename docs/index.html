@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EsTehDekat - Cari Es Teh Jumbo & Jus Terdekat</title>
+    <title>TehJusDekat - Es Teh & Jus Terdekat</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -27,7 +27,9 @@
         .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
         .brand-title { display: flex; align-items: center; gap: 10px; }
         .brand-title h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
-        .brand-title span { color: #fbbf24; }
+        /* Revisi Branding Warna */
+        .teks-teh-jus { color: #ffffff; }
+        .teks-dekat { color: #fbbf24; }
         .tagline { font-size: 13px; opacity: 0.9; margin-top: 2px; }
 
         .search-box { display: flex; gap: 8px; background: white; border-radius: 12px; padding: 5px; width: 100%; }
@@ -57,7 +59,13 @@
         
         .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; cursor: pointer; transition: transform 0.1s; border: 1px solid #e5e7eb; text-decoration: none; color: inherit; }
         .card:active { transform: scale(0.98); }
-        .card-thumb { width: 70px; height: 70px; border-radius: 12px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
+        .card-thumb { width: 70px; height: 70px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
+        
+        /* Revisi Warna Thumbnail Kartu */
+        .thumb-teh { background: #ccfbf1; } /* Hijau Muda */
+        .thumb-jus { background: #ffedd5; } /* Oranye Muda */
+        .thumb-keduanya { background: #ecfccb; } /* Lime Muda */
+
         .card-body { flex: 1; padding-right: 30px; }
         .card-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #1e293b; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
         .card-meta { font-size: 13px; color: #6b7280; margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
@@ -106,17 +114,37 @@
         #peta-wrapper { display: none; position: fixed; top: 155px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
+        /* --- CSS PIN PETA KUSTOM (REVISI FINAL) --- */
+        .pin-wrapper { position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+        .pin-body { width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid white; position: absolute; top: 2px; box-shadow: 0 3px 6px rgba(0,0,0,0.3); }
+        
+        .pin-center-white { position: absolute; top: 35%; left: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; background-color: white; border-radius: 50%; z-index: 3; box-shadow: inset 0 1px 3px rgba(0,0,0,0.2); }
+        .pin-star { position: absolute; top: 35%; left: 50%; transform: translate(-50%, -50%); font-size: 15px; font-weight: bold; z-index: 4; pointer-events: none; line-height: 1; }
+
+        /* Warna Dasar Pin */
+        .pin-teh .pin-body { background-color: #0f766e; }
+        .pin-jus .pin-body { background-color: #f97316; }
+        .pin-keduanya .pin-body { background-color: #84cc16; }
+
+        /* Warna Bintang */
+        .pin-teh .pin-star { color: #6ee7b7; } 
+        .pin-jus .pin-star { color: #fdba74; } 
+        .pin-keduanya .pin-star { color: #d9f99d; } 
+
+        /* Animasi Pulse */
+        @keyframes pulse-teh { 0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 1); } 70% { box-shadow: 0 0 0 18px rgba(13, 148, 136, 0); } 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); } }
+        @keyframes pulse-jus { 0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 1); } 70% { box-shadow: 0 0 0 18px rgba(234, 88, 12, 0); } 100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); } }
+        @keyframes pulse-keduanya { 0% { box-shadow: 0 0 0 0 rgba(101, 163, 13, 1); } 70% { box-shadow: 0 0 0 18px rgba(101, 163, 13, 0); } 100% { box-shadow: 0 0 0 0 rgba(101, 163, 13, 0); } }
+
+        .pin-wrapper.premium.pin-teh::after { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border-radius: 50%; z-index: -1; animation: pulse-teh 1.2s infinite ease-out; }
+        .pin-wrapper.premium.pin-jus::after { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border-radius: 50%; z-index: -1; animation: pulse-jus 1.2s infinite ease-out; }
+        .pin-wrapper.premium.pin-keduanya::after { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border-radius: 50%; z-index: -1; animation: pulse-keduanya 1.2s infinite ease-out; }
+
         .map-popup-card { font-family: system-ui; font-size: 14px; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 5px;}
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 12px; }
         .map-popup-card a { background: #0f766e; color: white; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; display: inline-block;}
         .popup-badge-mitra { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 3px; text-transform: uppercase; }
-
-        @keyframes pulse-neon { 0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8); } 70% { box-shadow: 0 0 0 20px rgba(245, 158, 11, 0); } 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } }
-        .pin-premium-wrapper { position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
-        .pin-premium-body { background-color: #f59e0b; width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid white; position: absolute; top: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
-        .pin-premium-star { position: absolute; top: 8px; font-size: 14px; z-index: 2; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
-        .pin-premium-wrapper::after { content: ''; position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px; background-color: rgba(245, 158, 11, 0.6); border-radius: 50%; z-index: -1; animation: pulse-neon 1.5s infinite ease-out; }
 
         .account-page { padding: 10px 0; }
         .profile-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding: 15px; background: white; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
@@ -159,10 +187,10 @@
     <header id="main-header">
         <div class="brand-row">
             <div class="brand-title">
-                <span style="font-size: 28px;">🧊</span>
+                <span style="font-size: 28px;">🥤</span>
                 <div>
-                    <h1>EsTeh<span>Dekat</span></h1>
-                    <div class="tagline">Es teh & jus segar favoritmu, selalu dekat.</div>
+                    <h1><span class="teks-teh-jus">TehJus</span><span class="teks-dekat">Dekat</span></h1>
+                    <div class="tagline">Es Teh & Jus Terdekat, Dalam Satu Ketukan</div>
                 </div>
             </div>
         </div>
@@ -213,7 +241,7 @@
             <div class="profile-header">
                 <div class="avatar-circle" id="avatar-inisial">P</div>
                 <div class="profile-info">
-                    <h2 id="nama-pengguna">Pengguna EsTehDekat</h2>
+                    <h2 id="nama-pengguna">Pengguna TehJusDekat</h2>
                     <button class="btn-edit-nama" onclick="ubahNama()">Ubah Nama</button>
                 </div>
             </div>
@@ -258,9 +286,9 @@
                 </a>
             </div>
 
-            <a href="owner.html" class="btn-owner-cta" id="btn-owner-link">Daftarkan Kedai Es Teh Anda</a>
+            <a href="owner.html" class="btn-owner-cta" id="btn-owner-link">Daftarkan Kedai Teh/Jus Anda</a>
             <button class="btn-logout-owner" id="btn-logout-owner" onclick="logoutDariKonsumen()">Logout Akun Owner</button>
-            <div class="footer-text">EsTehDekat v1.0.0 - PT SURYA INDO RASA</div>
+            <div class="footer-text">TehJusDekat v1.0.0 - PT SURYA INDO RASA</div>
         </div>
     </div>
 
@@ -342,6 +370,10 @@
         let markersLayer = null;
         let userLocation = null;
 
+        // REVISI BOUNDING BOX: Cache memori & instance query
+        let cacheKedaiPeta = {};
+        let isMemuatPin = false;
+
         let audioCtxKonsumen = null;
         function putarNotifikasiKonsumen() {
             try {
@@ -411,7 +443,7 @@
         initDarkMode();
 
         async function loadNamaPengguna() {
-            let nama = 'Pengguna EsTehDekat';
+            let nama = 'Pengguna TehJusDekat';
             if (currentUserId) {
                 try {
                     const userSnap = await getDoc(doc(db, "users", currentUserId));
@@ -424,7 +456,7 @@
         
         window.ubahNama = function() {
             const namaSekarang = document.getElementById('nama-pengguna').textContent;
-            document.getElementById('input-nama-baru').value = (namaSekarang === 'Pengguna EsTehDekat') ? '' : namaSekarang;
+            document.getElementById('input-nama-baru').value = (namaSekarang === 'Pengguna TehJusDekat') ? '' : namaSekarang;
             document.getElementById('modal-ubah-nama').classList.add('show');
             setTimeout(() => document.getElementById('input-nama-baru').focus(), 100);
         };
@@ -481,7 +513,7 @@
                     btnOwner.href = "owner.html";
                     if(btnLogoutOwner) btnLogoutOwner.style.display = 'block';
                 } else {
-                    btnOwner.textContent = "Daftarkan Kedai Es Teh Anda";
+                    btnOwner.textContent = "Daftarkan Kedai Teh/Jus Anda";
                     btnOwner.href = "owner.html";
                     if(btnLogoutOwner) btnLogoutOwner.style.display = 'none';
                 }
@@ -492,59 +524,128 @@
             window.scrollTo(0, 0);
         };
 
+        // ============ REVISI PETA: BOUNDING BOX & CACHE ============
         function initPeta() {
             mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapInstance);
             markersLayer = L.layerGroup().addTo(mapInstance);
+            
             if (userLocation) {
                 L.circleMarker([userLocation.lat, userLocation.lng], { color: '#0f766e', fillColor: '#0f766e', fillOpacity: 0.5, radius: 8 }).addTo(mapInstance).bindPopup("Lokasi Anda");
                 mapInstance.setView([userLocation.lat, userLocation.lng], 14);
             }
+
+            // Event saat peta selesai digeser/di-zoom
+            mapInstance.on('moveend', function() {
+                muatPinBoundingBox();
+            });
         }
 
-        function renderMarkers() {
-            if (!mapInstance || !markersLayer) return;
+        async function muatPinBoundingBox() {
+            if (!mapInstance || isMemuatPin) return;
+            
+            const bounds = mapInstance.getBounds();
+            const sw = bounds.getSouthWest();
+            const ne = bounds.getNorthEast();
+
+            // Kunci unik area peta (dibulatkan agar tidak terlalu spesifik)
+            const cacheKey = `${sw.lat.toFixed(2)}_${sw.lng.toFixed(2)}_${ne.lat.toFixed(2)}_${ne.lng.toFixed(2)}`;
+
+            // Jika area ini sudah ada di cache, langsung gambar tanpa memanggil Firebase
+            if (cacheKedaiPeta[cacheKey]) {
+                gambarPinDariData(cacheKedaiPeta[cacheKey]);
+                return;
+            }
+
+            isMemuatPin = true;
+            markersLayer.clearLayers(); // Bersihkan pin lama
+
+            try {
+                // Query Bounding Box (Maksimal 100 data)
+                const q = query(
+                    collection(db, "kedai"),
+                    where("latitude", ">=", sw.lat),
+                    where("latitude", "<=", ne.lat),
+                    where("longitude", ">=", sw.lng),
+                    where("longitude", "<=", ne.lng),
+                    limit(100) // Tambahkan limit agar aman
+                );
+                
+                const snapshot = await getDocs(q);
+                let dataDitemukan = [];
+                snapshot.forEach(doc => {
+                    let data = doc.data(); data.id = doc.id;
+                    dataDitemukan.push(data);
+                });
+
+                // Simpan ke cache
+                cacheKedaiPeta[cacheKey] = dataDitemukan;
+                
+                // Gambar pin
+                gambarPinDariData(dataDitemukan);
+
+            } catch (error) {
+                console.error("Gagal memuat pin:", error);
+                // Fallback: Jika error (misal index belum jadi), tampilkan semua dari global
+                const fallbackData = daftarKedaiGlobal.filter(k => k.latitude && k.longitude);
+                gambarPinDariData(fallbackData);
+            } finally {
+                isMemuatPin = false;
+            }
+        }
+
+        function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
-            let hasil = daftarKedaiGlobal.filter(k => {
-                if (keywordSearch) {
-                    const cariNama = (k.nama || '').toLowerCase().includes(keywordSearch);
-                    const cariAlamat = (k.alamat || '').toLowerCase().includes(keywordSearch);
-                    const cariKota = (k.kota || '').toLowerCase().includes(keywordSearch);
-                    if (!cariNama && !cariAlamat && !cariKota) return false;
-                }
-                if (filterAktif === 'buka' && !k.isOpen) return false;
-                if (filterAktif === 'promo' && !k.promo) return false;
-                if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
-                if (kategoriAktif !== 'semua') { if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false; }
-                return true;
-            });
-            hasil.forEach(k => {
+            
+            dataArray.forEach(k => {
                 if (!k.latitude || !k.longitude) return;
-                let customIcon;
-                if (k.isPremium) {
-                    customIcon = L.divIcon({ className: '', html: `<div class="pin-premium-wrapper"><div class="pin-premium-body"></div><div class="pin-premium-star">⭐</div></div>`, iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -36] });
-                } else {
-                    customIcon = L.icon({ iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png', shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41] });
-                }
+
+                // Tentukan kategori (fallback ke 'teh' jika kosong)
+                let kat = k.kategori || 'teh';
+                if (kat === 'es_teh') kat = 'teh';
+
+                let colorClass = `pin-${kat}`;
+                let premiumClass = k.isPremium ? 'premium' : '';
+
+                let customIcon = L.divIcon({
+                    className: '', 
+                    html: `
+                        <div class="pin-wrapper ${colorClass} ${premiumClass}">
+                            <div class="pin-body"></div>
+                            ${k.isPremium ? '<div class="pin-star">★</div>' : '<div class="pin-center-white"></div>'}
+                        </div>
+                    `,
+                    iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
+                });
+
                 const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
-                const jarakTeks = k.jarak && k.jarak !== 99999 ? (k.jarak < 1 ? `${Math.round(k.jarak*1000)} m` : `${k.jarak.toFixed(1)} km`) : '';
+                
+                // Hitung jarak jika userLocation tersedia
+                let jarakTeks = "";
+                if (userLocation) {
+                    const jarak = hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude);
+                    jarakTeks = jarak < 1 ? `${Math.round(jarak*1000)} m` : `${jarak.toFixed(1)} km`;
+                }
+
                 const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">MITRA</span>' : '';
                 const popupContent = `<div class="map-popup-card"><h4>${k.nama} ${badgeMitra}</h4><p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p><a href="detail.html?id=${k.id}">Lihat Detail</a></div>`;
+                
                 marker.bindPopup(popupContent);
                 markersLayer.addLayer(marker);
             });
         }
 
+        // Fungsi Lama renderMarkers() dihapus/diganti karena sudah pakai bounding box.
+
         window.setFilter = function(filter, element) {
             filterAktif = filter;
             document.querySelectorAll('.filter-main-container .filter-chip').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active'); terapkanFilterDanRender();
-            if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta') renderMarkers();
+            // Peta tidak perlu di-render ulang manual karena sudah ada bounding box listener
         };
 
         window.filterKedai = function(keyword) {
             keywordSearch = keyword.toLowerCase().trim(); terapkanFilterDanRender();
-            if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta') renderMarkers();
         };
 
         let tempKategori = 'semua';
@@ -569,7 +670,6 @@
             document.getElementById('overlay').classList.remove('show');
             document.getElementById('bottom-sheet').classList.remove('show');
             terapkanFilterDanRender();
-            if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta') renderMarkers();
         };
 
         window.pilihKategoriSheet = function(kat, element) {
@@ -656,13 +756,22 @@
                 infoJam = `<div style="font-size:11px; color:#6b7280; margin-top:2px;">Buka: ${data.jamOperasional}</div>`;
             }
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
+            
+            // REVISI WARNA KATEGORI THUMBNAIL
             let iconKategori = '🧊';
-            if (data.kategori === 'jus') iconKategori = '🍹';
-            if (data.kategori === 'keduanya') iconKategori = '🥤';
+            let thumbClass = 'thumb-teh'; // Default Hijau
+            
+            if (data.kategori === 'jus') { 
+                iconKategori = '🍹'; 
+                thumbClass = 'thumb-jus'; // Oranye
+            } else if (data.kategori === 'keduanya') { 
+                iconKategori = '🥤'; 
+                thumbClass = 'thumb-keduanya'; // Lime
+            }
+
             let teksMenuLainnya = "";
             if (data._totalProduk > 3) { teksMenuLainnya = `<span class="teks-menu-lainnya">Menu Lainnya ></span>`; }
             
-            // PERBAIKAN: href dibuat eksplisit dan dipastikan menuju detail.html
             const linkDetail = `detail.html?id=${data.id}`;
 
             if (isMitraBlok && data.isPremium) {
@@ -671,7 +780,7 @@
                     <a href="${linkDetail}" class="card premium">
                         <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
                         <div class="card-top">
-                            <div class="card-thumb">${iconKategori}</div>
+                            <div class="card-thumb ${thumbClass}">${iconKategori}</div>
                             <div class="card-body">
                                 <div class="card-name">${data.nama} <span class="badge-mitra">MITRA</span> ${statusBadge}</div>
                                 <div class="card-meta" style="flex-direction: row; gap: 10px; margin-top: 5px;">
@@ -691,7 +800,7 @@
             return `
                 <a href="${linkDetail}" class="card">
                     <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
-                    <div class="card-thumb">${iconKategori}</div>
+                    <div class="card-thumb ${thumbClass}">${iconKategori}</div>
                     <div class="card-body">
                         <div class="card-name">${data.nama} ${data.isPremium ? '<span class="badge-mitra" style="font-size:8px;">MITRA</span>' : ''}</div>
                         <div class="card-meta">
@@ -738,7 +847,7 @@
                         daftarKedai.forEach(k => { k.jarak = (k.latitude && k.longitude) ? hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude) : 99999; });
                         daftarKedai.sort((a, b) => { if (a.isPremium === b.isPremium) { return a.jarak - b.jarak; } return a.isPremium ? -1 : 1; });
                         daftarKedaiGlobal = daftarKedai; terapkanFilterDanRender();
-                        if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta' && mapInstance) { mapInstance.setView([userLocation.lat, userLocation.lng], 14); renderMarkers(); }
+                        if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta' && mapInstance) { mapInstance.setView([userLocation.lat, userLocation.lng], 14); muatPinBoundingBox(); }
                     },
                     (error) => { daftarKedai.forEach(k => k.jarak = 99999); terapkanFilterDanRender(); },
                     { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
