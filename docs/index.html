@@ -714,14 +714,29 @@
         }
 
         window.toggleFavorit = async function(event, kedaiId) {
-            event.preventDefault(); event.stopPropagation();
-            if (!currentUserId) { alert("Sistem sedang menyiapkan koneksi."); return; }
-            const favRef = doc(db, "users", currentUserId, "favorit", kedaiId);
-            if (userFavoritIds.includes(kedaiId)) { await deleteDoc(favRef); userFavoritIds = userFavoritIds.filter(id => id !== kedaiId); } 
-            else { await setDoc(favRef, { savedAt: new Date() }); userFavoritIds.push(kedaiId); }
-            terapkanFilterDanRender();
-            if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
-        };
+    event.preventDefault(); event.stopPropagation();
+    if (!currentUserId) { alert("Sistem sedang menyiapkan koneksi."); return; }
+    
+    const favRef = doc(db, "users", currentUserId, "favorit", kedaiId);
+    const kedaiRef = doc(db, "kedai", kedaiId);
+
+    if (userFavoritIds.includes(kedaiId)) {
+        // Batal Favorit
+        await deleteDoc(favRef); 
+        userFavoritIds = userFavoritIds.filter(id => id !== kedaiId);
+        // Kurangi counter di kedai
+        try { await updateDoc(kedaiRef, { "stats.favorit": increment(-1) }); } catch(e) { console.log("Gagal update counter", e); }
+    } else {
+        // Tambah Favorit
+        await setDoc(favRef, { savedAt: new Date() }); 
+        userFavoritIds.push(kedaiId);
+        // Tambah counter di kedai
+        try { await updateDoc(kedaiRef, { "stats.favorit": increment(1) }); } catch(e) { console.log("Gagal update counter", e); }
+    }
+    
+    terapkanFilterDanRender();
+    if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
+};
 
         function terapkanFilterDanRender() {
             let hasil = daftarKedaiGlobal.filter(k => {
