@@ -31,9 +31,16 @@
         input:checked + .slider:before { transform: translateX(26px); }
 
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
-        .stat-box { background: white; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        /* CSS REVISI: Grid 3 kolom jika premium */
+        .stats-grid.premium-grid { grid-template-columns: repeat(3, 1fr); }
+        
+        .stat-box { background: white; border-radius: 14px; padding: 20px 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         .stat-box h3 { font-size: 28px; margin: 0; color: #0f766e; font-weight: 800; }
-        .stat-box p { font-size: 13px; margin: 5px 0 0 0; color: #6b7280; font-weight: 600; }
+        .stat-box p { font-size: 12px; margin: 5px 0 0 0; color: #6b7280; font-weight: 600; }
+        
+        /* CSS REVISI: Kotak Favorit Oranye Emas */
+        .stat-box.premium-stat { border: 3px solid #f59e0b; }
+        .stat-box.premium-stat h3 { color: #d97706; }
 
         .menu-section { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;}
         .menu-section h2 { font-size: 16px; margin: 0 0 15px 0; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
@@ -115,7 +122,6 @@
 </head>
 <body>
 
-    <!-- LAYAR LOGIN -->
     <div id="login-view" class="login-container hidden">
         <h1>🧊 TehJusDekat</h1>
         <h2>Login Owner</h2>
@@ -143,7 +149,6 @@
         </div>
     </div>
 
-    <!-- LAYAR DASBOR -->
     <div id="dashboard-view" class="hidden">
         <header>
             <div class="header-info">
@@ -166,9 +171,15 @@
                     </label>
                 </div>
 
-                <div class="stats-grid">
+                <!-- REVISI 1: Tambah ID pada grid dan kotak ke-3 -->
+                <div class="stats-grid" id="grid-statistik">
                     <div class="stat-box"><h3 id="stat-views">0</h3><p>Dilihat</p></div>
                     <div class="stat-box"><h3 id="stat-wa">0</h3><p>Klik WhatsApp</p></div>
+                    
+                    <!-- Kotak Favorit (Hanya muncul jika premium) -->
+                    <div class="stat-box premium-stat hidden" id="stat-favorit-box">
+                        <h3 id="stat-favorit">0</h3><p>Disukai</p>
+                    </div>
                 </div>
 
                 <div class="menu-section">
@@ -193,7 +204,9 @@
                         <div class="menu-item-left"><span class="menu-icon">📍</span> Daftar Google Maps <span id="badge-google" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-google">🔒 Premium</div>
                     </a>
-                    <a href="#" class="menu-item" onclick="bukaHalamanUpgrade()">
+                    
+                    <!-- REVISI 2: Tambah ID pada menu upgrade -->
+                    <a href="#" class="menu-item" id="menu-upgrade-premium" onclick="bukaHalamanUpgrade()">
                         <div class="menu-item-left"><span class="menu-icon">⭐</span> Upgrade Premium</div>
                         <div class="menu-item-right">›</div>
                     </a>
@@ -412,17 +425,16 @@
         let tabPesananAktif = 'aktif';
         let jumlahPesananPendingSebelumnya = 0;
 
-        // --- AUDIO NOTIFIKASI OWNER (6 Nada Cepat & Agresif) ---
+        // --- AUDIO NOTIFIKASI OWNER ---
         let audioCtx = null;
         function putarSuaraNotifikasi() {
             try {
                 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
                 const playTone = (freq, startDelay, duration) => {
                     setTimeout(() => {
                         const osc = audioCtx.createOscillator();
                         const gain = audioCtx.createGain();
-                        osc.type = 'square'; // Gelombang kotak lebih agresif
+                        osc.type = 'square';
                         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
                         gain.gain.setValueAtTime(1, audioCtx.currentTime);
                         gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
@@ -432,15 +444,12 @@
                         osc.stop(audioCtx.currentTime + duration);
                     }, startDelay);
                 };
-
-                // Ritme cepat: Ting - Tung - Ting - Tung - Ting - Tung (Total 3 detik)
                 playTone(1200, 0, 0.2);     
                 playTone(800, 400, 0.2);    
                 playTone(1200, 800, 0.2);   
                 playTone(800, 1200, 0.2);   
                 playTone(1200, 1600, 0.2);  
                 playTone(800, 2000, 0.6);   
-
             } catch (e) { console.warn("Audio diblokir browser", e); }
         }
 
@@ -694,7 +703,7 @@
             }
         });
 
-        // ================= PESANAN REAL-TIME (TANPA INDEX RUMIT) =================
+        // ================= PESANAN REAL-TIME =================
         window.gantiTabPesanan = function(tab) {
             tabPesananAktif = tab;
             document.getElementById('tab-aktif').classList.toggle('active', tab === 'aktif');
@@ -709,10 +718,8 @@
         function mulaiListenerPesanan() {
             if (unsubscribePesanan) unsubscribePesanan();
 
-            // Kita pantau SELURUH koleksi pesanan tanpa filter WHERE (Anti Index Error)
             unsubscribePesanan = onSnapshot(collection(db, "kedai", currentUserUid, "pesanan"), (snapshot) => {
 
-                // Cek pesanan baru untuk suara notifikasi
                 const pendingBaru = snapshot.docs.filter(d => d.data().status === 'pending').length;
                 if (pendingBaru > jumlahPesananPendingSebelumnya) {
                     putarSuaraNotifikasi();
@@ -720,7 +727,6 @@
                 }
                 jumlahPesananPendingSebelumnya = pendingBaru;
 
-                // Filter data di sisi client berdasarkan tab yang aktif
                 let docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
 
                 if (tabPesananAktif === 'aktif') {
@@ -729,7 +735,6 @@
                     docs = docs.filter(d => d.status === 'selesai');
                 }
 
-                // Urutkan berdasarkan tanggal terbaru
                 docs.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
 
                 renderDaftarPesanan(docs);
@@ -797,23 +802,19 @@
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
             try {
                 await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), { status: statusBaru });
-                // Tampilan akan otomatis ter-update oleh onSnapshot, tidak perlu render manual
             } catch(e) { alert("Gagal mengubah status pesanan."); }
         };
 
         // ================= PANTAU STATUS LOGIN & RENDER UI =================
         onAuthStateChanged(auth, async (user) => {
             if (user) {
-                // CEK APAKAH USER ADALAH ANONIM
                 const isAnonim = user.isAnonymous;
 
                 if (isAnonim) {
-                    // JIKA ANONIM (KONSUMEN), TAMPILKAN FORM LOGIN
                     document.getElementById('login-view').classList.remove('hidden');
                     document.getElementById('dashboard-view').classList.add('hidden');
                     document.getElementById('nav-owner').classList.add('hidden');
                 } else {
-                    // JIKA BUKAN ANONIM (OWNER), TAMPILKAN DASBOR
                     currentUserUid = user.uid;
                     document.getElementById('login-view').classList.add('hidden');
                     document.getElementById('dashboard-view').classList.remove('hidden');
@@ -832,7 +833,7 @@
                             desc.textContent = toggle.checked ? "Sedang Buka" : "Sedang Tutup";
                             desc.style.color = toggle.checked ? "#16a34a" : "#6b7280";
 
-                            const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0 };
+                            const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0, favorit: 0 };
                             document.getElementById('stat-views').textContent = st.views || 0;
                             document.getElementById('stat-wa').textContent = st.waClicks || 0;
 
@@ -852,13 +853,31 @@
                                 document.getElementById('lock-google').textContent = "Aktif";
                                 document.getElementById('lock-google').style.color = "#16a34a";
                                 document.getElementById('badge-google').classList.remove('hidden');
+
+                                // --- REVISI 1: TAMPILKAN STATISTIK FAVORIT ---
+                                document.getElementById('grid-statistik').classList.add('premium-grid');
+                                document.getElementById('stat-favorit-box').classList.remove('hidden');
+                                document.getElementById('stat-favorit').textContent = st.favorit || 0;
+
+                                // --- REVISI 2: UBAH MENU UPGRADE MENJADI TANGGAL KEDALUWARSA ---
+                                const menuUpgrade = document.getElementById('menu-upgrade-premium');
+                                const untilDateObj = dataKedaiSekarang.premiumUntil.toDate ? dataKedaiSekarang.premiumUntil.toDate() : new Date(dataKedaiSekarang.premiumUntil);
+                                const opsiTanggal = { day: 'numeric', month: 'short', year: 'numeric' };
+                                const tglBerakhir = untilDateObj.toLocaleDateString('id-ID', opsiTanggal);
+
+                                menuUpgrade.innerHTML = `
+                                    <div class="menu-item-left"><span class="menu-icon">⭐</span> Premium Aktif</div>
+                                    <div class="menu-item-right" style="color: #16a34a; font-weight: bold; font-size: 13px;">s/d ${tglBerakhir}</div>
+                                `;
+                                menuUpgrade.onclick = null; // Matikan fungsi klik
+                                menuUpgrade.style.cursor = 'default';
+
                             } else {
                                 document.getElementById('menu-promo').classList.add('locked');
                                 document.getElementById('menu-ramadan').classList.add('locked');
                                 document.getElementById('menu-google').classList.add('locked');
                             }
 
-                            // Mulai listener pesanan real-time
                             mulaiListenerPesanan();
 
                         } else {
@@ -868,7 +887,6 @@
                     } catch (error) { console.error("Error:", error); }
                 }
             } else {
-                // JIKA BELUM LOGIN SAMA SEKALI
                 currentUserUid = null;
                 if (unsubscribePesanan) unsubscribePesanan();
                 document.getElementById('login-view').classList.remove('hidden');
