@@ -412,11 +412,12 @@
             } catch (e) { console.warn("Audio diblokir", e); }
         }
 
+        // REVISI SESSION PERSISTENCE
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUserId = user.uid;
-                const isOwner = user.providerData.length > 0 && user.providerData[0].providerId === 'password';
-                
+                const isOwner = !user.isAnonymous;
+
                 if (isOwner) {
                     document.getElementById('text-nav-akun').textContent = "Dasbor";
                 } else {
@@ -429,6 +430,7 @@
                 
                 cekBadgeTransaksiSaja();
             } else {
+                // Hanya panggil anonim JIKA benar-benar tidak ada user sama sekali
                 try { 
                     await signInAnonymously(auth); 
                 } catch (error) {
@@ -516,7 +518,7 @@
             
             if (menu === 'transaksi') { muatRiwayatPesanan(); }
 
-            const isOwner = auth.currentUser && auth.currentUser.providerData.length > 0 && auth.currentUser.providerData[0].providerId === 'password';
+            const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
             const btnOwner = document.getElementById('btn-owner-link');
             const btnLogoutOwner = document.getElementById('btn-logout-owner');
 
