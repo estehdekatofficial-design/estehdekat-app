@@ -31,14 +31,12 @@
         input:checked + .slider:before { transform: translateX(26px); }
 
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
-        /* CSS REVISI: Grid 3 kolom jika premium */
         .stats-grid.premium-grid { grid-template-columns: repeat(3, 1fr); }
         
         .stat-box { background: white; border-radius: 14px; padding: 20px 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         .stat-box h3 { font-size: 28px; margin: 0; color: #0f766e; font-weight: 800; }
         .stat-box p { font-size: 12px; margin: 5px 0 0 0; color: #6b7280; font-weight: 600; }
         
-        /* CSS REVISI: Kotak Favorit Oranye Emas */
         .stat-box.premium-stat { border: 3px solid #f59e0b; }
         .stat-box.premium-stat h3 { color: #d97706; }
 
@@ -118,6 +116,9 @@
         .badge-transaksi-owner { position: absolute; top: -2px; right: 5px; width: 10px; height: 10px; background: #10b981; border-radius: 50%; display: none; }
         .badge-transaksi-owner.show { display: block; animation: pulse-green 1.5s infinite; }
         @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+
+        /* CSS UNTUK BANNER INFO PREMIUM */
+        .info-premium-banner { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; color: #92400e; text-align: center; }
     </style>
 </head>
 <body>
@@ -171,18 +172,21 @@
                     </label>
                 </div>
 
-                <!-- REVISI 1: Tambah ID pada grid dan kotak ke-3 -->
                 <div class="stats-grid" id="grid-statistik">
                     <div class="stat-box"><h3 id="stat-views">0</h3><p>Dilihat</p></div>
                     <div class="stat-box"><h3 id="stat-wa">0</h3><p>Klik WhatsApp</p></div>
                     
-                    <!-- Kotak Favorit (Hanya muncul jika premium) -->
                     <div class="stat-box premium-stat hidden" id="stat-favorit-box">
                         <h3 id="stat-favorit">0</h3><p>Disukai</p>
                     </div>
                 </div>
 
                 <div class="menu-section">
+                    <!-- REVISI: BANNER INFO PREMIUM -->
+                    <div class="info-premium-banner">
+                        ⭐ <b>Satu Paket Premium, Semua Fitur Terbuka.</b><br>Tidak ada biaya tambahan per fitur.
+                    </div>
+
                     <h2>Pengaturan Lapak</h2>
                     <a href="#" class="menu-item" onclick="bukaModalProfil()">
                         <div class="menu-item-left"><span class="menu-icon">🏪</span> Edit Profil Kedai</div>
@@ -205,7 +209,6 @@
                         <div class="menu-item-right" id="lock-google">🔒 Premium</div>
                     </a>
                     
-                    <!-- REVISI 2: Tambah ID pada menu upgrade -->
                     <a href="#" class="menu-item" id="menu-upgrade-premium" onclick="bukaHalamanUpgrade()">
                         <div class="menu-item-left"><span class="menu-icon">⭐</span> Upgrade Premium</div>
                         <div class="menu-item-right">›</div>
@@ -271,6 +274,7 @@
         </a>
     </div>
 
+    <!-- Modal-modal tetap sama seperti sebelumnya -->
     <div id="modal-profil" class="modal">
         <div class="modal-content">
             <h2>Edit Profil Kedai</h2>
@@ -425,7 +429,6 @@
         let tabPesananAktif = 'aktif';
         let jumlahPesananPendingSebelumnya = 0;
 
-        // --- AUDIO NOTIFIKASI OWNER ---
         let audioCtx = null;
         function putarSuaraNotifikasi() {
             try {
@@ -703,7 +706,6 @@
             }
         });
 
-        // ================= PESANAN REAL-TIME =================
         window.gantiTabPesanan = function(tab) {
             tabPesananAktif = tab;
             document.getElementById('tab-aktif').classList.toggle('active', tab === 'aktif');
@@ -805,7 +807,6 @@
             } catch(e) { alert("Gagal mengubah status pesanan."); }
         };
 
-        // ================= PANTAU STATUS LOGIN & RENDER UI =================
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 const isAnonim = user.isAnonymous;
@@ -854,12 +855,10 @@
                                 document.getElementById('lock-google').style.color = "#16a34a";
                                 document.getElementById('badge-google').classList.remove('hidden');
 
-                                // --- REVISI 1: TAMPILKAN STATISTIK FAVORIT ---
                                 document.getElementById('grid-statistik').classList.add('premium-grid');
                                 document.getElementById('stat-favorit-box').classList.remove('hidden');
                                 document.getElementById('stat-favorit').textContent = st.favorit || 0;
 
-                                // --- REVISI 2: UBAH MENU UPGRADE MENJADI TANGGAL KEDALUWARSA ---
                                 const menuUpgrade = document.getElementById('menu-upgrade-premium');
                                 const untilDateObj = dataKedaiSekarang.premiumUntil.toDate ? dataKedaiSekarang.premiumUntil.toDate() : new Date(dataKedaiSekarang.premiumUntil);
                                 const opsiTanggal = { day: 'numeric', month: 'short', year: 'numeric' };
@@ -869,7 +868,7 @@
                                     <div class="menu-item-left"><span class="menu-icon">⭐</span> Premium Aktif</div>
                                     <div class="menu-item-right" style="color: #16a34a; font-weight: bold; font-size: 13px;">s/d ${tglBerakhir}</div>
                                 `;
-                                menuUpgrade.onclick = null; // Matikan fungsi klik
+                                menuUpgrade.onclick = null; 
                                 menuUpgrade.style.cursor = 'default';
 
                             } else {
