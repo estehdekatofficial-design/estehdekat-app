@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Lapak - EsTehDekat</title>
+    <title>Detail Lapak - TehJusDekat</title>
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 100px; }
@@ -181,7 +181,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, orderBy, limit, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -214,7 +214,8 @@
             muatUlasan();
             document.getElementById('form-ulasan-container').style.display = 'block';
 
-            signInAnonymously(auth).catch((error) => { console.warn("Login anonim gagal:", error); });
+            // REVISI: Baris signInAnonymously dihapus dari sini.
+            // Halaman detail mengandalkan session yang sudah dibuat oleh index.html
 
             onAuthStateChanged(auth, async (user) => {
                 if (user) {
@@ -225,6 +226,8 @@
                             namaPenggunaSekarang = userSnap.data().namaPanggilan;
                         }
                     } catch(e) { console.log("Gagal load nama user"); }
+                } else {
+                    console.log("User tidak login. Beberapa fitur mungkin terbatas.");
                 }
             });
         }
