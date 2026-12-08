@@ -10,7 +10,8 @@
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 75px; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
         
         body.dark-mode { background: #111827; color: #f3f4f6; }
-        body.dark-mode header { background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); }
+        /* Dark mode header disesuaikan karena sekarang ada gambar */
+        body.dark-mode header { background: #1f2937; }
         body.dark-mode .search-box, body.dark-mode .filter-main-container, body.dark-mode .bottom-nav, body.dark-mode .card, body.dark-mode .menu-section, body.dark-mode .status-card, body.dark-mode .stat-box, body.dark-mode .modal-content, body.dark-mode .bottom-sheet, body.dark-mode .profile-header, body.dark-mode .settings-list, body.dark-mode .modal-box { background: #1f2937; border-color: #374151; color: #f3f4f6; }
         body.dark-mode .card-name, body.dark-mode .account-page h2, body.dark-mode .section-title, body.dark-mode .modal-content h2, body.dark-mode .profile-info h2, body.dark-mode .modal-box h3 { color: #f3f4f6; }
         body.dark-mode .card-meta, body.dark-mode .account-page p, body.dark-mode .settings-item, body.dark-mode .modal-box p { color: #9ca3af; }
@@ -23,17 +24,14 @@
         body.dark-mode .modal-box input { background: #374151; border-color: #4b5563; color: white; }
         body.dark-mode .btn-modal-batal { background: #374151; color: #d1d5db; }
         
-        header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
-        .brand-title { display: flex; align-items: center; gap: 10px; }
-        .brand-title h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+        /* --- REVISI HEADER: Menggunakan Gambar Logo --- */
+        header { background: white; padding: 10px 20px 15px 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         
-        .teks-teh-jus { color: #ffffff; }
-        .teks-dekat { color: #fbbf24; }
-        .tagline { font-size: 13px; opacity: 0.9; margin-top: 2px; }
+        .brand-row { display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
+        .brand-logo-img { width: 100%; max-width: 350px; height: auto; display: block; }
 
-        .search-box { display: flex; gap: 8px; background: white; border-radius: 12px; padding: 5px; width: 100%; }
-        .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; background: transparent; }
+        .search-box { display: flex; gap: 8px; background: #f3f4f6; border-radius: 12px; padding: 5px; width: 100%; border: 1px solid #e5e7eb; }
+        .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; background: transparent; color: #1a1a1a; }
         .search-box button { background: #0f766e; color: white; border: none; padding: 0 20px; border-radius: 8px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
 
         .filter-main-container { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 12px 20px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02); scrollbar-width: none; }
@@ -196,15 +194,11 @@
 <body>
 
     <header id="main-header">
+        <!-- REVISI: Menggunakan Gambar Logo -->
         <div class="brand-row">
-            <div class="brand-title">
-                <span style="font-size: 28px;">🥤</span>
-                <div>
-                    <h1><span class="teks-teh-jus">TehJus</span><span class="teks-dekat">Dekat</span></h1>
-                    <div class="tagline">Es Teh & Jus Terdekat, Dalam Satu Ketukan</div>
-                </div>
-            </div>
+            <img src="logotehjus.jpg" alt="TehJusDekat" class="brand-logo-img">
         </div>
+        
         <div class="search-box" id="search-container">
             <input type="text" id="input-search" class="input-search" placeholder="Cari kedai, es teh, jus, wilayah..." oninput="filterKedai(this.value)">
             <button>🔍</button>
@@ -384,7 +378,6 @@
         let cacheKedaiPeta = {};
         let isMemuatPin = false;
 
-        // ============ AUDIO NOTIFIKASI KONSUMEN (NYARING & CEPAT) ============
         let audioCtxKonsumen = null;
         function putarNotifikasiKonsumen() {
             try {
@@ -394,7 +387,7 @@
                     setTimeout(() => {
                         const osc = audioCtxKonsumen.createOscillator();
                         const gain = audioCtxKonsumen.createGain();
-                        osc.type = 'square'; // Gelombang kotak lebih nyaring
+                        osc.type = 'square'; 
                         osc.frequency.setValueAtTime(freq, audioCtxKonsumen.currentTime);
                         gain.gain.setValueAtTime(1, audioCtxKonsumen.currentTime);
                         gain.gain.exponentialRampToValueAtTime(0.01, audioCtxKonsumen.currentTime + duration);
@@ -405,14 +398,13 @@
                     }, startDelay);
                 };
 
-                // Ritme cepat: Ting - Tung - Ting - Tung (Total ~2 detik)
                 playTone(1500, 0, 0.15);     
                 playTone(1000, 200, 0.15);    
                 playTone(1500, 400, 0.15);   
                 playTone(1000, 600, 0.15);   
                 playTone(1500, 800, 0.15);  
                 playTone(1000, 1000, 0.15);   
-                playTone(1500, 1200, 0.8);   // Nada penutup panjang
+                playTone(1500, 1200, 0.8);   
 
             } catch (e) { console.warn("Audio diblokir", e); }
         }
@@ -508,7 +500,7 @@
             const searchContainer = document.getElementById('search-container');
             
             if (filterBar && searchContainer) {
-                if (menu === 'akun' || menu === 'transaksi') { filterBar.style.display = 'none'; searchContainer.style.display = 'none'; } 
+                if (menu === 'akun' || menu === 'transaksi') { filterBar.style.display = 'none'; searchContainer.style.display = 'none'; }
                 else { filterBar.style.display = 'flex'; searchContainer.style.display = 'flex'; }
             }
             if (menu === 'peta') {
@@ -714,29 +706,29 @@
         }
 
         window.toggleFavorit = async function(event, kedaiId) {
-    event.preventDefault(); event.stopPropagation();
-    if (!currentUserId) { alert("Sistem sedang menyiapkan koneksi."); return; }
-    
-    const favRef = doc(db, "users", currentUserId, "favorit", kedaiId);
-    const kedaiRef = doc(db, "kedai", kedaiId);
+            event.preventDefault(); event.stopPropagation();
+            if (!currentUserId) { alert("Sistem sedang menyiapkan koneksi."); return; }
+            
+            const favRef = doc(db, "users", currentUserId, "favorit", kedaiId);
+            const kedaiRef = doc(db, "kedai", kedaiId);
 
-    if (userFavoritIds.includes(kedaiId)) {
-        // Batal Favorit
-        await deleteDoc(favRef); 
-        userFavoritIds = userFavoritIds.filter(id => id !== kedaiId);
-        // Kurangi counter di kedai
-        try { await updateDoc(kedaiRef, { "stats.favorit": increment(-1) }); } catch(e) { console.log("Gagal update counter", e); }
-    } else {
-        // Tambah Favorit
-        await setDoc(favRef, { savedAt: new Date() }); 
-        userFavoritIds.push(kedaiId);
-        // Tambah counter di kedai
-        try { await updateDoc(kedaiRef, { "stats.favorit": increment(1) }); } catch(e) { console.log("Gagal update counter", e); }
-    }
-    
-    terapkanFilterDanRender();
-    if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
-};
+            if (userFavoritIds.includes(kedaiId)) {
+                // Batal Favorit
+                await deleteDoc(favRef); 
+                userFavoritIds = userFavoritIds.filter(id => id !== kedaiId);
+                // Kurangi counter di kedai
+                try { await updateDoc(kedaiRef, { "stats.favorit": increment(-1) }); } catch(e) { console.log("Gagal update counter", e); }
+            } else {
+                // Tambah Favorit
+                await setDoc(favRef, { savedAt: new Date() }); 
+                userFavoritIds.push(kedaiId);
+                // Tambah counter di kedai
+                try { await updateDoc(kedaiRef, { "stats.favorit": increment(1) }); } catch(e) { console.log("Gagal update counter", e); }
+            }
+            
+            terapkanFilterDanRender();
+            if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
+        };
 
         function terapkanFilterDanRender() {
             let hasil = daftarKedaiGlobal.filter(k => {
@@ -884,9 +876,8 @@
             }
         }
 
-        // ============ REVISI ON SNAPSHOT RIWAYAT PESANAN + NOTIFIKASI ============
         let unsubscribeRiwayat = null;
-        let statusPesananTerakhir = {}; // Menyimpan status terakhir untuk deteksi perubahan
+        let statusPesananTerakhir = {}; 
 
         window.muatRiwayatPesanan = function() {
             const container = document.getElementById('transaksi-konten');
@@ -895,7 +886,7 @@
             if (!currentUserId) return;
 
             if (unsubscribeRiwayat) unsubscribeRiwayat();
-            statusPesananTerakhir = {}; // Reset cache status saat pertama kali dimuat
+            statusPesananTerakhir = {}; 
 
             loadingEl.style.display = 'block';
             container.innerHTML = '';
@@ -926,11 +917,9 @@
                             const dataPesanan = p.data();
                             const idPesanan = p.id;
                             
-                            // LOGIKA NOTIFIKASI: Cek apakah status berubah dari sebelumnya
                             if (statusPesananTerakhir[idPesanan] !== undefined && statusPesananTerakhir[idPesanan] !== dataPesanan.status) {
                                 putarNotifikasiKonsumen();
                             }
-                            // Simpan status terbaru
                             statusPesananTerakhir[idPesanan] = dataPesanan.status;
 
                             semuaPesananCache[kedaiId].push({ id: idPesanan, kedaiId, ...dataPesanan });
