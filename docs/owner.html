@@ -96,10 +96,17 @@
         .order-time { font-size: 12px; color: #6b7280; }
         .order-items { font-size: 14px; color: #4b5563; margin-bottom: 10px; }
         .order-total { font-weight: bold; color: #0f766e; font-size: 16px; text-align: right; margin-bottom: 10px; }
-        .order-actions { display: flex; gap: 10px; }
+        
+        /* REVISI: Tombol Aksi */
+        .order-actions { display: flex; gap: 10px; align-items: center; }
         .btn-proses { background: #3b82f6; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
         .btn-siap { background: #f59e0b; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
         .btn-selesai { background: #10b981; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
+        
+        /* REVISI: Tombol WA Hijau Tua */
+        .btn-wa-konsumen { background: #0f766e; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; font-size: 14px;}
+        .btn-wa-konsumen svg { width: 16px; height: 16px; fill: white; }
+
         .badge-pending { background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-diproses { background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-siap { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
@@ -117,7 +124,6 @@
         .badge-transaksi-owner.show { display: block; animation: pulse-green 1.5s infinite; }
         @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
 
-        /* CSS UNTUK BANNER INFO PREMIUM */
         .info-premium-banner { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; color: #92400e; text-align: center; }
     </style>
 </head>
@@ -182,7 +188,6 @@
                 </div>
 
                 <div class="menu-section">
-                    <!-- REVISI: BANNER INFO PREMIUM -->
                     <div class="info-premium-banner">
                         ⭐ <b>Satu Paket Premium, Semua Fitur Terbuka.</b><br>Tidak ada biaya tambahan per fitur.
                     </div>
@@ -274,7 +279,7 @@
         </a>
     </div>
 
-    <!-- Modal-modal tetap sama seperti sebelumnya -->
+    <!-- Modal-modal -->
     <div id="modal-profil" class="modal">
         <div class="modal-content">
             <h2>Edit Profil Kedai</h2>
@@ -759,15 +764,30 @@
                 let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
                 let badge = ''; let tombolAksi = '';
 
+                // REVISI: Tombol WA dipindah ke KIRI tombol status
+                let tombolWA = '';
+                if (data.nomorWAKonsumen) {
+                    let wa = data.nomorWAKonsumen;
+                    if (wa.startsWith("0")) wa = "62" + wa.substring(1);
+                    tombolWA = `
+                        <button class="btn-wa-konsumen" onclick="window.open('https://wa.me/${wa}?text=Halo%20${encodeURIComponent(data.namaKonsumen)}%2C%20saya%20dari%20${encodeURIComponent(dataKedaiSekarang.nama)}.%20Konfirmasi%20pesanan%20Anda%3A', '_blank')">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326z"/></svg>
+                            Hubungi
+                        </button>
+                    `;
+                } else {
+                    tombolWA = `<div style="font-size:10px; color:#9ca3af; text-align:center;">Tanpa WA</div>`;
+                }
+
                 if (data.status === 'pending') {
                     badge = '<span class="badge-pending">MENUNGGU KONFIRMASI</span>';
-                    tombolAksi = `<button class="btn-proses" onclick="ubahStatusPesanan('${data.id}', 'diproses')">Proses Pesanan</button>`;
+                    tombolAksi = `<button class="btn-proses" onclick="ubahStatusPesanan('${data.id}', 'diproses')">Proses</button>`;
                 } else if (data.status === 'diproses') {
                     badge = '<span class="badge-diproses">SEDANG DIBUAT</span>';
-                    tombolAksi = `<button class="btn-siap" onclick="ubahStatusPesanan('${data.id}', 'siap_diambil')">Tandai Siap Diambil</button>`;
+                    tombolAksi = `<button class="btn-siap" onclick="ubahStatusPesanan('${data.id}', 'siap_diambil')">Siap</button>`;
                 } else if (data.status === 'siap_diambil') {
                     badge = '<span class="badge-siap">SIAP DIAMBIL</span>';
-                    tombolAksi = `<button class="btn-selesai" onclick="ubahStatusPesanan('${data.id}', 'selesai')">Tandai Selesai</button>`;
+                    tombolAksi = `<button class="btn-selesai" onclick="ubahStatusPesanan('${data.id}', 'selesai')">Selesai</button>`;
                 } else if (data.status === 'selesai') {
                     badge = '<span style="background:#f3f4f6; color:#6b7280; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:bold;">SELESAI</span>';
                 }
@@ -793,7 +813,11 @@
                             ${data.catatan ? `<b>Catatan:</b> <i>${data.catatan}</i>` : ''}
                         </div>
                         <div class="order-total">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
-                        <div class="order-actions">${tombolAksi}</div>
+                        
+                        <div class="order-actions">
+                            ${tombolWA}
+                            ${tombolAksi}
+                        </div>
                         ${kodeHtml}
                     </div>
                 `;
