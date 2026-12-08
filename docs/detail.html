@@ -49,7 +49,8 @@
         .btn-submit-ulasan { background: #0f766e; color: white; border: none; padding: 12px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 15px; }
         
         .loading { text-align: center; color: #6b7280; font-style: italic; padding: 20px; }
-        .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; text-align: center; }
+        .error-box { background: #fee2e2; color: #991b1b; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+        .btn-kembali-error { display: inline-block; background: #0f766e; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 15px; }
 
         .floating-cart { position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 760px; margin: 0 auto; background: #0f766e; color: white; padding: 15px 20px; border-radius: 12px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 10px 25px rgba(15,118,110,0.4); z-index: 50; cursor: pointer; }
         .floating-cart.show { display: flex; animation: slideUp 0.3s ease-out; }
@@ -87,51 +88,61 @@
     </div>
 
     <div class="container">
-        <div class="detail-hero">
-            <div class="thumb">🥤</div>
-            <h1 id="detail-nama">Memuat...</h1>
-            <div class="meta">
-                <div id="detail-alamat">-</div>
-                <div id="detail-jarak" style="margin-top: 5px; font-weight: bold; color: #0369a1;">-</div>
-                <div id="detail-rating" style="margin-top: 5px; font-weight: bold; color: #f59e0b;">-</div>
+        <!-- TAMPILAN ERROR JIKA ID TIDAK ADA -->
+        <div id="tampilan-error" class="error-box" style="display: none;">
+            <h2>Lapak Tidak Ditemukan</h2>
+            <p>Maaf, ID lapak tidak ditemukan atau tidak valid. Silakan kembali ke halaman utama.</p>
+            <a href="index.html" class="btn-kembali-error">Kembali ke Beranda</a>
+        </div>
+
+        <!-- KONTEN DETAIL (Hanya muncul jika ID valid) -->
+        <div id="konten-detail" style="display: none;">
+            <div class="detail-hero">
+                <div class="thumb">🥤</div>
+                <h1 id="detail-nama">Memuat...</h1>
+                <div class="meta">
+                    <div id="detail-alamat">-</div>
+                    <div id="detail-jarak" style="margin-top: 5px; font-weight: bold; color: #0369a1;">-</div>
+                    <div id="detail-rating" style="margin-top: 5px; font-weight: bold; color: #f59e0b;">-</div>
+                </div>
+                
+                <button id="detail-wa" class="wa-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                    </svg>
+                    Pesan via WhatsApp
+                </button>
+                
+                <button id="detail-rute" class="route-btn">🧭 Buka Rute</button>
             </div>
-            
-            <button id="detail-wa" class="wa-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-                </svg>
-                Pesan via WhatsApp
-            </button>
-            
-            <button id="detail-rute" class="route-btn">🧭 Buka Rute</button>
-        </div>
 
-        <div class="section-box">
-            <h3>📋 Daftar Menu</h3>
-            <div id="detail-daftar-menu"><div class="loading">Memuat menu...</div></div>
-        </div>
+            <div class="section-box">
+                <h3>📋 Daftar Menu</h3>
+                <div id="detail-daftar-menu"><div class="loading">Memuat menu...</div></div>
+            </div>
 
-        <div class="section-box">
-            <h3>⭐ Ulasan Konsumen</h3>
-            <div id="review-summary" class="rating-summary"></div>
-            <div id="daftar-ulasan"></div>
-        </div>
+            <div class="section-box">
+                <h3>⭐ Ulasan Konsumen</h3>
+                <div id="review-summary" class="rating-summary"></div>
+                <div id="daftar-ulasan"></div>
+            </div>
 
-        <div class="form-ulasan-box" id="form-ulasan-container" style="display:none;">
-            <h3>✍️ Beri Ulasan Anda</h3>
-            <div class="form-ulasan">
-                <label>Rating Bintang</label>
-                <select id="input-rating">
-                    <option value="5">⭐⭐⭐⭐⭐ (Sangat Baik)</option>
-                    <option value="4">⭐⭐⭐⭐ (Baik)</option>
-                    <option value="3">⭐⭐⭐ (Cukup)</option>
-                    <option value="2">⭐⭐ (Kurang)</option>
-                    <option value="1">⭐ (Buruk)</option>
-                </select>
-                <label>Komentar (Opsional)</label>
-                <textarea id="input-komentar" rows="3" placeholder="Es tehnya enak, jumbo, dan murah..."></textarea>
-                <button class="btn-submit-ulasan" onclick="kirimUlasan()">Kirim Ulasan</button>
-                <div id="status-ulasan" style="font-size:13px; margin-top:10px; text-align:center; font-weight:bold;"></div>
+            <div class="form-ulasan-box" id="form-ulasan-container" style="display:none;">
+                <h3>✍️ Beri Ulasan Anda</h3>
+                <div class="form-ulasan">
+                    <label>Rating Bintang</label>
+                    <select id="input-rating">
+                        <option value="5">⭐⭐⭐⭐⭐ (Sangat Baik)</option>
+                        <option value="4">⭐⭐⭐⭐ (Baik)</option>
+                        <option value="3">⭐⭐⭐ (Cukup)</option>
+                        <option value="2">⭐⭐ (Kurang)</option>
+                        <option value="1">⭐ (Buruk)</option>
+                    </select>
+                    <label>Komentar (Opsional)</label>
+                    <textarea id="input-komentar" rows="3" placeholder="Es tehnya enak, jumbo, dan murah..."></textarea>
+                    <button class="btn-submit-ulasan" onclick="kirimUlasan()">Kirim Ulasan</button>
+                    <div id="status-ulasan" style="font-size:13px; margin-top:10px; text-align:center; font-weight:bold;"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -154,11 +165,18 @@
             <div id="checkout-items-list" style="margin-bottom: 20px;"></div>
 
             <div class="form-group">
-                <label>Nama Pemesan</label>
+                <label>Nama Pemesan *</label>
                 <input type="text" id="order-nama" placeholder="Cth: Budi">
             </div>
+
             <div class="form-group">
-                <label>Jam Ambil</label>
+                <label>Nomor WhatsApp (Opsional)</label>
+                <input type="tel" id="order-wa" placeholder="Cth: 08123456789" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                <div style="font-size: 11px; color: #6b7280; margin-top: 5px;">💡 Kosongkan jika tidak ingin dihubungi owner.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Jam Ambil *</label>
                 <input type="time" id="order-jam">
             </div>
             <div class="form-group">
@@ -205,17 +223,18 @@
         let daftarMenuLengkap = [];
         let keranjang = {}; 
 
+        // REVISI: Cek apakah ID ada. Jika tidak, tampilkan pesan error yang ramah.
         if (!kedaiId) {
-            document.getElementById('detail-nama').textContent = "Error";
-            document.getElementById('detail-alamat').innerHTML = "<div class='error-box'>ID Lapak tidak ditemukan di URL.</div>";
+            document.getElementById('tampilan-error').style.display = 'block';
+            document.getElementById('konten-detail').style.display = 'none';
         } else {
+            document.getElementById('tampilan-error').style.display = 'none';
+            document.getElementById('konten-detail').style.display = 'block';
+            
             muatDetailKedai();
             muatMenu();
             muatUlasan();
             document.getElementById('form-ulasan-container').style.display = 'block';
-
-            // REVISI: Baris signInAnonymously dihapus dari sini.
-            // Halaman detail mengandalkan session yang sudah dibuat oleh index.html
 
             onAuthStateChanged(auth, async (user) => {
                 if (user) {
@@ -226,8 +245,6 @@
                             namaPenggunaSekarang = userSnap.data().namaPanggilan;
                         }
                     } catch(e) { console.log("Gagal load nama user"); }
-                } else {
-                    console.log("User tidak login. Beberapa fitur mungkin terbatas.");
                 }
             });
         }
@@ -238,7 +255,8 @@
                 const docSnap = await getDoc(docRef);
                 
                 if (!docSnap.exists()) {
-                    document.getElementById('detail-nama').textContent = "Lapak Tidak Ditemukan";
+                    document.getElementById('tampilan-error').style.display = 'block';
+                    document.getElementById('konten-detail').style.display = 'none';
                     return;
                 }
 
@@ -388,6 +406,7 @@
 
         window.prosesPesanan = async function() {
             const nama = document.getElementById('order-nama').value.trim();
+            const wa = document.getElementById('order-wa').value.trim();
             const jam = document.getElementById('order-jam').value;
             const catatan = document.getElementById('order-catatan').value.trim();
             const statusDiv = document.getElementById('status-pesanan');
@@ -426,6 +445,7 @@
                 await addDoc(collection(db, "kedai", kedaiId, "pesanan"), {
                     konsumenUid: currentUserId,
                     namaKonsumen: nama,
+                    nomorWAKonsumen: wa,
                     kodePengambilan: kodeAmbil,
                     items: itemsPesanan,
                     total: totalHarga,
@@ -447,6 +467,7 @@
                 
                 keranjang = {};
                 updateKeranjangUI();
+                document.getElementById('order-wa').value = '';
                 document.getElementById('order-jam').value = '';
                 document.getElementById('order-catatan').value = '';
 
