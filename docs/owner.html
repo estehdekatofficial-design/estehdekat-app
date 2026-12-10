@@ -362,6 +362,64 @@
                 <div id="daftar-pesanan-container"><div class="empty-state">Memuat pesanan...</div></div>
             </div>
 
+            <!-- HALAMAN AKUN OWNER YANG BARU -->
+            <div id="view-akun" class="page-view">
+                <div class="page-header">
+                    <h2>Pengaturan Akun</h2>
+                </div>
+                
+                <!-- Profil Singkat -->
+                <div class="status-card" style="align-items: flex-start; gap: 15px;">
+                    <div style="width: 60px; height: 60px; border-radius: 50%; background: #ccfbf1; color: #0f766e; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; flex-shrink: 0;" id="avatar-owner">O</div>
+                    <div class="status-info" style="flex: 1;">
+                        <h2 id="nama-owner-display" style="margin-bottom: 4px;">Owner</h2>
+                        <p id="email-owner-display">-</p>
+                        <div id="badge-status-akun" style="margin-top: 8px; display: inline-block; background: #e5e7eb; color: #4b5563; font-size: 11px; font-weight: bold; padding: 4px 8px; border-radius: 6px;">Akun Gratis</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <h2>Pengaturan</h2>
+                    <div class="menu-item" onclick="toggleNotifikasiSuara(this)">
+                        <div class="menu-item-left"><span class="menu-icon">🔔</span> Notifikasi Suara Pesanan</div>
+                        <div class="menu-item-right">
+                            <label class="toggle-switch" style="width: 44px; height: 24px; pointer-events: none;">
+                                <input type="checkbox" id="toggle-notif" checked>
+                                <span class="slider" style="border-radius: 24px;"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="menu-item" onclick="bukaModalUbahNomorWA()">
+                        <div class="menu-item-left"><span class="menu-icon">📱</span> Ubah Nomor WhatsApp</div>
+                        <div class="menu-item-right">›</div>
+                    </div>
+                    <div class="menu-item" onclick="bukaModalUbahPassword()">
+                        <div class="menu-item-left"><span class="menu-icon">🔒</span> Ubah Password</div>
+                        <div class="menu-item-right">›</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <h2>Bantuan & Informasi</h2>
+                    <div class="menu-item" onclick="bukaModal('info', 'Panduan Penggunaan', 'Silakan hubungi admin untuk panduan lengkap penggunaan aplikasi.')">
+                        <div class="menu-item-left"><span class="menu-icon">❓</span> Panduan Penggunaan</div>
+                        <div class="menu-item-right">›</div>
+                    </div>
+                    <div class="menu-item" onclick="window.open('https://wa.me/6281234567890?text=Halo%20Admin%20LapakSegar', '_blank')">
+                        <div class="menu-item-left"><span class="menu-icon">💬</span> Hubungi Admin</div>
+                        <div class="menu-item-right">›</div>
+                    </div>
+                    <div class="menu-item" onclick="bukaModal('info', 'Syarat & Ketentuan', 'Halaman Syarat & Ketentuan akan segera hadir.')">
+                        <div class="menu-item-left"><span class="menu-icon">📄</span> Syarat & Ketentuan</div>
+                        <div class="menu-item-right">›</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; color: #9ca3af; font-size: 12px; margin-top: 20px;">
+                    LapakSegar Owner v1.0.0<br>© PT SURYA INDO RASA
+                </div>
+            </div>
+
             <div id="view-upgrade" class="page-view">
                 <div class="page-header">
                     <a href="#" class="btn-back" onclick="kembaliKeDasbor()">←</a>
@@ -769,21 +827,74 @@
         };
         window.logout = async function() { await signOut(auth); };
 
+        // NAVIGASI OWNER & HIGHLIGHT
         window.gantiOwnerMenu = function(menu, element) {
             document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
             document.getElementById('view-' + menu).classList.add('active');
 
+            // Highlight navigasi bawah
             document.querySelectorAll('.nav-item-owner').forEach(item => item.classList.remove('active'));
-            if(element) element.classList.add('active');
+            if(element) {
+                element.classList.add('active');
+            } else {
+                // Fallback jika elemen tidak dikirim
+                const navItem = document.querySelector(`.nav-item-owner[data-owner-menu="${menu}"]`);
+                if(navItem) navItem.classList.add('active');
+            }
 
             if (menu === 'menu') muatDaftarMenu();
             if (menu === 'pesanan') {
                 gantiTabPesanan('aktif'); 
                 document.getElementById('badge-transaksi-owner').classList.remove('show');
             }
-            if (menu === 'akun') { /* Bisa diisi profil owner */ }
+            if (menu === 'akun') { 
+                // Isi data akun saat tab Akun dibuka
+                if (auth.currentUser) {
+                    const email = auth.currentUser.email || '-';
+                    document.getElementById('email-owner-display').textContent = email;
+                    document.getElementById('nama-owner-display').textContent = dataKedaiSekarang.nama || 'Owner';
+                    document.getElementById('avatar-owner').textContent = (dataKedaiSekarang.nama || 'O').charAt(0).toUpperCase();
+                    
+                    const badge = document.getElementById('badge-status-akun');
+                    if (isPremiumActive) {
+                        badge.textContent = 'Mitra Premium';
+                        badge.style.background = '#fef3c7';
+                        badge.style.color = '#92400e';
+                    } else {
+                        badge.textContent = 'Akun Gratis';
+                        badge.style.background = '#e5e7eb';
+                        badge.style.color = '#4b5563';
+                    }
+                }
+            }
 
             window.scrollTo(0, 0);
+        };
+
+        window.toggleNotifikasiSuara = function(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            if (checkbox.checked) {
+                putarSuaraNotifikasi();
+            }
+        };
+
+        window.bukaModalUbahNomorWA = function() {
+            bukaModal('prompt', 'Ubah Nomor WhatsApp', 'Masukkan nomor WhatsApp aktif Anda (contoh: 08123456789)', 'Simpan', 'btn-universal-utama', dataKedaiSekarang.nomorWA || '', (nilai) => {
+                if (nilai) {
+                    updateDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), { nomorWA: nilai });
+                    dataKedaiSekarang.nomorWA = nilai;
+                    bukaModal('info', 'Berhasil', 'Nomor WhatsApp berhasil diperbarui.');
+                }
+            });
+        };
+
+        window.bukaModalUbahPassword = function() {
+            if (auth.currentUser && auth.currentUser.providerData[0].providerId === 'google.com') {
+                bukaModal('info', 'Info', 'Anda login menggunakan Google. Silakan ubah password melalui akun Google Anda.');
+            } else {
+                bukaModal('info', 'Ubah Password', 'Fitur ubah password akan segera hadir.');
+            }
         };
 
         window.ubahStatus = async function() {
