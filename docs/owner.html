@@ -74,8 +74,8 @@
         #map-pin { height: 220px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #d1d5db; }
         .coord-info { font-size: 12px; color: #6b7280; margin-bottom: 10px; background: #f9fafb; padding: 8px; border-radius: 6px; }
         .coord-info b { color: #0f766e; }
-        .btn-save { background: #0f766e; color: white; border: none; padding: 14px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
-        .btn-close { background: #e5e7eb; color: #1e293b; border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .btn-save { background: #0f766e; color: white; border: none; padding: 14px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 10px; transition: transform 0.1s, opacity 0.1s; }
+        .btn-close { background: #e5e7eb; color: #1e293b; border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.1s, opacity 0.1s; }
         .modal-actions { display: flex; gap: 10px; margin-top: 10px; }
         .btn-danger { background: #dc2626; color: white; border: none; padding: 14px; flex: 1; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
         .btn-batal { background: #f3f4f6; color: #1e293b; border: none; padding: 14px; flex: 1; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
@@ -172,14 +172,21 @@
         .universal-modal-box input { width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; margin-bottom: 20px; outline: none; transition: border 0.2s; text-align: center; font-weight: bold; color: #1e293b; background: #f8fafc; }
         .universal-modal-box input:focus { border-color: #0f766e; background: white; }
         .universal-modal-actions { display: flex; gap: 10px; }
-        .btn-universal { flex: 1; padding: 14px; border: none; border-radius: 12px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
+        .btn-universal { flex: 1; padding: 14px; border: none; border-radius: 12px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+        .btn-universal:active { transform: scale(0.96); }
         .btn-universal-batal { background: #f1f5f9; color: #475569; }
         .btn-universal-utama { background: #0f766e; color: white; }
         .btn-universal-merah { background: #dc2626; color: white; }
         .universal-modal-actions.single .btn-universal-batal { display: none; }
 
         /* Tombol Lokasi Saat Ini */
-        .btn-current-loc { display: block; width: 100%; background: #e0f2fe; color: #0369a1; border: 1px dashed #7dd3fc; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-bottom: 10px; cursor: pointer; text-align: center; }
+        .btn-current-loc { display: block; width: 100%; background: #e0f2fe; color: #0369a1; border: 1px dashed #7dd3fc; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-bottom: 10px; cursor: pointer; text-align: center; transition: transform 0.1s, opacity 0.1s; }
+
+        /* Efek Tombol Ditekan */
+        .btn-save:active, .btn-current-loc:active, .btn-close:active, .btn-add-menu:active, .btn-primary-login:active, .btn-google-login:active, .btn-proses:active, .btn-siap:active, .btn-selesai:active, .btn-hapus:active {
+            transform: scale(0.96);
+            opacity: 0.9;
+        }
     </style>
 </head>
 <body>
@@ -565,9 +572,10 @@
         let currentMode = 'info';
         let isModalClosing = false; 
 
-        window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '') {
+        window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '', callback = null) {
             if (isModalClosing) return; 
             currentMode = mode;
+            modalCallback = callback; // Simpan callback untuk dieksekusi
             
             const iconEl = document.getElementById('universalModalIcon');
             if (mode === 'info') { iconEl.textContent = '✅'; iconEl.style.color = '#16a34a'; }
@@ -641,7 +649,6 @@
             document.getElementById('bsKategori').classList.add('show');
             document.getElementById('categoryTrigger').classList.add('active');
             
-            // Set selected state
             const currentVal = document.getElementById('edit-kategori').value;
             document.querySelectorAll('.bs-option').forEach(opt => {
                 opt.classList.remove('selected');
@@ -838,17 +845,29 @@
         }
 
         window.gunakanLokasiSaatIni = function() {
+            const btn = document.querySelector('.btn-current-loc');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = "⏳ Mencari Lokasi...";
+            btn.disabled = true;
+
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition((pos) => {
                     const lat = pos.coords.latitude; const lng = pos.coords.longitude;
                     if(markerPin) markerPin.setLatLng([lat, lng]);
                     if(mapPin) mapPin.setView([lat, lng], 16);
                     updateCoordInfo(lat, lng);
+                    
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
                 }, () => {
                     bukaModal('info', 'Gagal', 'Gagal mendapatkan lokasi. Pastikan GPS aktif dan izin diberikan.');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
                 });
             } else {
                 bukaModal('info', 'Tidak Didukung', 'Browser Anda tidak mendukung Geolocation.');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
             }
         };
 
@@ -864,7 +883,6 @@
             document.getElementById('edit-kabupaten').value = dataKedaiSekarang.kabupaten || '';
             document.getElementById('edit-wa').value = dataKedaiSekarang.nomorWA || '';
             
-            // Set Kategori
             const currentKat = dataKedaiSekarang.kategori || 'es_teh';
             document.getElementById('edit-kategori').value = currentKat;
             let icon = '🧊', label = 'Es Teh';
@@ -905,13 +923,11 @@
             const statusDiv = document.getElementById('modal-status');
 
             if (!nama || !alamat || !kecamatan || !kabupaten) { 
-                statusDiv.textContent = "Nama, Alamat, Kecamatan, dan Kabupaten wajib!"; 
-                statusDiv.className = "status error"; 
+                bukaModal('info', 'Data Belum Lengkap', 'Nama Kedai, Alamat Lengkap, Kecamatan, dan Kabupaten wajib diisi.'); 
                 return; 
             }
             if (pendingLat === null || pendingLng === null) { 
-                statusDiv.textContent = "Tentukan lokasi di peta!"; 
-                statusDiv.className = "status error"; 
+                bukaModal('info', 'Lokasi Belum Ditentukan', 'Silakan tentukan lokasi lapak Anda di peta dengan menggeser pin atau mengklik peta.'); 
                 return; 
             }
 
@@ -921,11 +937,18 @@
             try {
                 await setDoc(doc(db, "kedai", currentUserUid), payload, { merge: true });
                 if (wa) { await setDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), { nomorWA: wa }, { merge: true }); }
-                statusDiv.textContent = "Berhasil disimpan!"; statusDiv.className = "status success";
+                
                 document.getElementById('header-nama-kedai').textContent = nama;
                 Object.assign(dataKedaiSekarang, payload);
-                setTimeout(() => { tutupModalProfil(); statusDiv.textContent=""; }, 1200);
-            } catch(e) { statusDiv.textContent = "Gagal: " + e.message; statusDiv.className = "status error"; }
+                
+                // TAMPILKAN POPUP SUKSES
+                bukaModal('info', 'Berhasil Disimpan!', 'Data profil kedai Anda telah berhasil diperbarui di sistem LapakSegar.', 'Selesai', 'btn-universal-utama', '', () => {
+                    tutupModalProfil(); // Tutup modal profil SETELAH popup diklik
+                });
+                
+            } catch(e) { 
+                bukaModal('info', 'Gagal Menyimpan', 'Terjadi kesalahan saat menyimpan data: ' + e.message); 
+            }
         };
 
         window.bukaFormPremium = function(tipe) {
@@ -975,13 +998,12 @@
         };
 
         window.aktifkanPremiumSimulasi = function() {
-            bukaModal('confirm', 'Aktifkan Premium?', 'Aktifkan simulasi Premium selama 30 hari?', 'Ya, Aktifkan', 'btn-universal-utama', () => {
-                // Callback eksekusi
+            bukaModal('confirm', 'Aktifkan Premium?', 'Aktifkan simulasi Premium selama 30 hari?', 'Ya, Aktifkan', 'btn-universal-utama', '', () => {
                 (async () => {
                     try {
                         const premiumUntil = new Date(); premiumUntil.setDate(premiumUntil.getDate() + 30);
                         await updateDoc(doc(db, "kedai", currentUserUid), { isPremium: true, premiumUntil: premiumUntil });
-                        bukaModal('info', 'Berhasil', 'Selamat! Akun Anda sekarang Premium.', 'OK', 'btn-universal-utama', () => location.reload());
+                        bukaModal('info', 'Berhasil', 'Selamat! Akun Anda sekarang Premium.', 'OK', 'btn-universal-utama', '', () => location.reload());
                     } catch(e) { bukaModal('info', 'Gagal', 'Gagal mengaktifkan premium.'); }
                 })();
             });
