@@ -575,10 +575,11 @@
         window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '', callback = null) {
             if (isModalClosing) return; 
             currentMode = mode;
-            modalCallback = callback; // Simpan callback untuk dieksekusi
+            modalCallback = callback;
             
             const iconEl = document.getElementById('universalModalIcon');
             if (mode === 'info') { iconEl.textContent = '✅'; iconEl.style.color = '#16a34a'; }
+            else if (mode === 'error') { iconEl.textContent = '❌'; iconEl.style.color = '#dc2626'; }
             else if (mode === 'confirm') { iconEl.textContent = '⚠️'; iconEl.style.color = '#dc2626'; }
             else if (mode === 'prompt') { iconEl.textContent = '✏️'; iconEl.style.color = '#f59e0b'; }
 
@@ -590,7 +591,7 @@
             btnUtama.className = 'btn-universal ' + btnClass;
 
             const actionsDiv = document.getElementById('universalModalActions');
-            if (mode === 'info') { actionsDiv.classList.add('single'); } 
+            if (mode === 'info' || mode === 'error') { actionsDiv.classList.add('single'); } 
             else { actionsDiv.classList.remove('single'); }
 
             const inputEl = document.getElementById('universalModalInput');
@@ -631,7 +632,7 @@
             if (currentMode === 'prompt') {
                 nilaiInput = document.getElementById('universalModalInput').value.trim();
                 if (nilaiInput === '') {
-                    bukaModal('info', 'Peringatan', 'Input tidak boleh kosong!');
+                    bukaModal('error', 'Peringatan', 'Input tidak boleh kosong!');
                     return;
                 }
             }
@@ -860,12 +861,12 @@
                     btn.innerHTML = originalText;
                     btn.disabled = false;
                 }, () => {
-                    bukaModal('info', 'Gagal', 'Gagal mendapatkan lokasi. Pastikan GPS aktif dan izin diberikan.');
+                    bukaModal('error', 'Gagal', 'Gagal mendapatkan lokasi. Pastikan GPS aktif dan izin diberikan.');
                     btn.innerHTML = originalText;
                     btn.disabled = false;
                 });
             } else {
-                bukaModal('info', 'Tidak Didukung', 'Browser Anda tidak mendukung Geolocation.');
+                bukaModal('error', 'Tidak Didukung', 'Browser Anda tidak mendukung Geolocation.');
                 btn.innerHTML = originalText;
                 btn.disabled = false;
             }
@@ -923,11 +924,11 @@
             const statusDiv = document.getElementById('modal-status');
 
             if (!nama || !alamat || !kecamatan || !kabupaten) { 
-                bukaModal('info', 'Data Belum Lengkap', 'Nama Kedai, Alamat Lengkap, Kecamatan, dan Kabupaten wajib diisi.'); 
+                bukaModal('error', 'Data Belum Lengkap', 'Nama Kedai, Alamat Lengkap, Kecamatan, dan Kabupaten wajib diisi.'); 
                 return; 
             }
             if (pendingLat === null || pendingLng === null) { 
-                bukaModal('info', 'Lokasi Belum Ditentukan', 'Silakan tentukan lokasi lapak Anda di peta dengan menggeser pin atau mengklik peta.'); 
+                bukaModal('error', 'Lokasi Belum Ditentukan', 'Silakan tentukan lokasi lapak Anda di peta dengan menggeser pin atau mengklik peta.'); 
                 return; 
             }
 
@@ -941,19 +942,18 @@
                 document.getElementById('header-nama-kedai').textContent = nama;
                 Object.assign(dataKedaiSekarang, payload);
                 
-                // TAMPILKAN POPUP SUKSES
                 bukaModal('info', 'Berhasil Disimpan!', 'Data profil kedai Anda telah berhasil diperbarui di sistem LapakSegar.', 'Selesai', 'btn-universal-utama', '', () => {
-                    tutupModalProfil(); // Tutup modal profil SETELAH popup diklik
+                    tutupModalProfil(); 
                 });
                 
             } catch(e) { 
-                bukaModal('info', 'Gagal Menyimpan', 'Terjadi kesalahan saat menyimpan data: ' + e.message); 
+                bukaModal('error', 'Gagal Menyimpan', 'Terjadi kesalahan saat menyimpan data: ' + e.message); 
             }
         };
 
         window.bukaFormPremium = function(tipe) {
             if (!isPremiumActive) { 
-                bukaModal('info', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); 
+                bukaModal('error', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); 
                 gantiOwnerMenu('akun', document.querySelector('[data-owner-menu=akun]')); 
                 return; 
             }
@@ -1004,14 +1004,14 @@
                         const premiumUntil = new Date(); premiumUntil.setDate(premiumUntil.getDate() + 30);
                         await updateDoc(doc(db, "kedai", currentUserUid), { isPremium: true, premiumUntil: premiumUntil });
                         bukaModal('info', 'Berhasil', 'Selamat! Akun Anda sekarang Premium.', 'OK', 'btn-universal-utama', '', () => location.reload());
-                    } catch(e) { bukaModal('info', 'Gagal', 'Gagal mengaktifkan premium.'); }
+                    } catch(e) { bukaModal('error', 'Gagal', 'Gagal mengaktifkan premium.'); }
                 })();
             });
         };
 
         window.bukaPanduanGoogle = function() {
             if (!isPremiumActive) { 
-                bukaModal('info', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); 
+                bukaModal('error', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); 
                 gantiOwnerMenu('akun', document.querySelector('[data-owner-menu=akun]')); 
                 return; 
             }
@@ -1068,7 +1068,7 @@
                     tutupModalHapus(); 
                     muatDaftarMenu(); 
                 }
-                catch(e) { bukaModal('info', 'Gagal', 'Gagal menghapus menu.'); }
+                catch(e) { bukaModal('error', 'Gagal', 'Gagal menghapus menu.'); }
             }
         });
 
@@ -1188,7 +1188,7 @@
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
             try {
                 await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), { status: statusBaru });
-            } catch(e) { bukaModal('info', 'Gagal', 'Gagal mengubah status pesanan.'); }
+            } catch(e) { bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.'); }
         };
 
         onAuthStateChanged(auth, async (user) => {
