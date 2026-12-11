@@ -19,7 +19,6 @@
         .detail-hero h1 { margin: 0 0 5px 0; font-size: 22px; color: #1e293b; }
         .detail-hero .meta { color: #6b7280; font-size: 14px; margin-bottom: 15px; line-height: 1.5; }
         
-        /* REVISI: Tombol WA Hijau */
         .detail-hero .wa-btn { 
             display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 8px; 
             padding: 12px; background: #25D366; color: white; text-decoration: none; 
@@ -53,6 +52,7 @@
             flex-direction: column;
             position: relative;
             transition: transform 0.2s;
+            cursor: pointer;
         }
         .menu-card-premium:active { transform: scale(0.98); }
 
@@ -122,6 +122,7 @@
             gap: 15px; 
             padding: 12px 0; 
             border-bottom: 1px solid #f3f4f6; 
+            cursor: pointer;
         }
         .menu-item-gratis:last-child { border-bottom: none; padding-bottom: 0; }
         .menu-item-gratis:first-child { padding-top: 0; }
@@ -139,8 +140,94 @@
             width: 30px; height: 30px; border-radius: 50%; font-size: 18px; 
             display: flex; align-items: center; justify-content: center; cursor: pointer; 
         }
-        /* ========================================= */
+        
+        /* =========================================
+           BOTTOM SHEET DETAIL MENU PREMIUM
+           ========================================= */
+        .bs-detail-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+            z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .bs-detail-overlay.show { opacity: 1; visibility: visible; }
 
+        .bs-detail-content {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: white; border-radius: 24px 24px 0 0;
+            padding: 20px; max-width: 500px; margin: 0 auto;
+            transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1001; max-height: 85vh; overflow-y: auto;
+        }
+        .bs-detail-content.show { transform: translateY(0); }
+
+        .bs-detail-handle {
+            width: 40px; height: 5px; background: #d1d5db;
+            border-radius: 5px; margin: 0 auto 20px auto;
+        }
+
+        .detail-img {
+            width: 100%; height: 200px; background: #ccfbf1; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 80px; margin-bottom: 20px; position: relative;
+        }
+        
+        .badge-group {
+            position: absolute; top: 15px; left: 15px;
+            display: flex; flex-direction: column; gap: 5px;
+        }
+
+        .badge-premium-menu {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white; font-size: 11px; font-weight: 800; padding: 5px 10px;
+            border-radius: 6px; box-shadow: 0 2px 5px rgba(245,158,11,0.4);
+            letter-spacing: 0.5px; width: fit-content;
+        }
+
+        .badge-best-seller {
+            background: #dc2626; color: white; font-size: 10px; font-weight: 800; 
+            padding: 4px 8px; border-radius: 6px; box-shadow: 0 2px 5px rgba(220,38,38,0.3);
+            width: fit-content;
+        }
+
+        .btn-close-detail {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(255,255,255,0.8); backdrop-filter: blur(4px);
+            border: none; width: 30px; height: 30px; border-radius: 50%;
+            font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: #1e293b; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* REVISI: Nama Hijau Tua, Harga Hitam (-2px) */
+        .detail-title { margin: 0 0 8px 0; font-size: 22px; font-weight: 800; color: #0f766e; }
+        .detail-price { font-size: 18px; font-weight: 800; color: #1e293b; margin-bottom: 15px; }
+        
+        .divider-line { border: none; border-top: 2px dashed #e2e8f0; margin: 15px 0; }
+
+        .detail-desc { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 25px; }
+
+        .action-row { display: flex; gap: 15px; align-items: center; margin-bottom: 10px; }
+        
+        .qty-control {
+            display: flex; align-items: center; gap: 15px;
+            background: #f1f5f9; padding: 10px 15px; border-radius: 12px;
+        }
+        .btn-qty {
+            background: white; border: 1px solid #cbd5e1; width: 30px; height: 30px;
+            border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .qty-text { font-weight: 800; font-size: 16px; color: #1e293b; width: 20px; text-align: center; }
+
+        .btn-add-to-cart {
+            flex: 1; background: #0f766e; color: white; border: none;
+            padding: 15px; border-radius: 12px; font-weight: bold; font-size: 16px;
+            cursor: pointer; box-shadow: 0 6px 15px rgba(15,118,110,0.4);
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+        .btn-add-to-cart:active { transform: scale(0.96); box-shadow: 0 3px 8px rgba(15,118,110,0.4); }
+
+        /* ========================================= */
+        
         .rating-summary { text-align: center; margin-bottom: 20px; background: #f9fafb; padding: 15px; border-radius: 10px;}
         .rating-big { font-size: 36px; font-weight: 800; color: #f59e0b; }
         .rating-stars { color: #f59e0b; font-size: 18px; margin: 5px 0; }
@@ -220,6 +307,40 @@
                 <button class="btn-universal btn-universal-batal" id="universalModalBtnBatal" onclick="tutupModal()">Batal</button>
                 <button class="btn-universal btn-universal-utama" id="universalModalBtnUtama" onclick="eksekusiModal()">OK</button>
             </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM SHEET DETAIL MENU PREMIUM -->
+    <div class="bs-detail-overlay" id="bsDetailOverlay" onclick="tutupDetailMenu()"></div>
+    <div class="bs-detail-content" id="bsDetailContent">
+        <div class="bs-detail-handle"></div>
+        <div class="detail-img">
+            <span id="detailMenuIcon">🧊</span>
+            <div class="badge-group">
+                <div class="badge-premium-menu">MITRA</div>
+                <div class="badge-best-seller" id="badgeBestSellerMenu" style="display:none;">BEST SELLER</div>
+            </div>
+            <button class="btn-close-detail" onclick="tutupDetailMenu()">✕</button>
+        </div>
+        
+        <h2 class="detail-title" id="detailMenuNama">Nama Menu</h2>
+        <div class="detail-price" id="detailMenuHarga">Rp 0</div>
+        
+        <hr class="divider-line">
+        
+        <div class="detail-desc" id="detailMenuDesk">
+            Deskripsi menu akan muncul di sini.
+        </div>
+
+        <div class="action-row">
+            <div class="qty-control">
+                <button class="btn-qty" onclick="ubahQtyDetail(-1)">-</button>
+                <span class="qty-text" id="detailMenuQty">1</span>
+                <button class="btn-qty" onclick="ubahQtyDetail(1)">+</button>
+            </div>
+            <button class="btn-add-to-cart" onclick="tambahDariDetail()">
+                Tambah ke Pesanan
+            </button>
         </div>
     </div>
 
@@ -364,6 +485,8 @@
         let daftarMenuLengkap = [];
         let keranjang = {}; 
         let isPremium = false;
+        let menuDetailAktif = null;
+        let qtyDetail = 1;
 
         // --- LOGIKA UNIVERSAL MODAL ---
         let modalCallback = null;
@@ -448,7 +571,6 @@
                 const totalUlasan = kedaiData.totalUlasan || 0;
                 document.getElementById('detail-rating').textContent = `⭐ ${rating.toFixed(1)} (${totalUlasan} ulasan)`;
 
-                // Set Ikon Thumbnail Hero sesuai Kategori
                 let iconHero = '🧊';
                 if (kedaiData.kategori === 'jus') iconHero = '🍹';
                 else if (kedaiData.kategori === 'sop_buah') iconHero = '🍧';
@@ -491,40 +613,38 @@
                 let html = '';
                 
                 if (premiumStatus) {
-                    // DESAIN PREMIUM (GRID CARD)
                     html = '<div class="menu-grid-premium">';
                     menuSnapshot.forEach(doc => {
                         const menu = doc.data();
                         daftarMenuLengkap.push({ id: doc.id, ...menu });
                         
                         html += `
-                            <div class="menu-card-premium">
+                            <div class="menu-card-premium" onclick="bukaDetailMenu('${doc.id}')">
                                 <div class="img-wrapper-premium">🧊</div>
                                 <div class="info-premium">
                                     <div class="menu-name-premium">${menu.nama}</div>
                                     <div class="bottom-row">
                                         <div class="menu-price-premium">Rp ${menu.harga.toLocaleString('id-ID')}</div>
-                                        <button class="btn-plus-premium" onclick="tambahKeKeranjang('${doc.id}')">+</button>
+                                        <button class="btn-plus-premium" onclick="event.stopPropagation(); tambahKeKeranjang('${doc.id}')">+</button>
                                     </div>
                                 </div>
                             </div>`;
                     });
                     html += '</div>';
                 } else {
-                    // DESAIN GRATIS (LIST MEMANJANG)
                     html = '<div class="menu-list-gratis">';
                     menuSnapshot.forEach(doc => {
                         const menu = doc.data();
                         daftarMenuLengkap.push({ id: doc.id, ...menu });
                         
                         html += `
-                            <div class="menu-item-gratis">
+                            <div class="menu-item-gratis" onclick="tambahKeKeranjang('${doc.id}')">
                                 <div class="menu-foto-gratis">🧊</div>
                                 <div class="menu-info-gratis">
                                     <div class="menu-name-gratis">${menu.nama}</div>
                                     <div class="menu-price-gratis">Rp ${menu.harga.toLocaleString('id-ID')}</div>
                                 </div>
-                                <button class="btn-plus-gratis" onclick="tambahKeKeranjang('${doc.id}')">+</button>
+                                <button class="btn-plus-gratis">+</button>
                             </div>`;
                     });
                     html += '</div>';
@@ -535,6 +655,55 @@
                 container.innerHTML = '<div style="text-align:center; color:#dc2626;">Gagal memuat menu.</div>';
             }
         }
+
+        window.bukaDetailMenu = function(menuId) {
+            const menu = daftarMenuLengkap.find(m => m.id === menuId);
+            if (!menu) return;
+
+            menuDetailAktif = menu;
+            qtyDetail = 1;
+
+            document.getElementById('detailMenuIcon').textContent = '🧊';
+            document.getElementById('detailMenuNama').textContent = menu.nama;
+            document.getElementById('detailMenuHarga').textContent = `Rp ${menu.harga.toLocaleString('id-ID')}`;
+            document.getElementById('detailMenuDesk').textContent = menu.deskripsi || "Belum ada deskripsi untuk menu ini.";
+            document.getElementById('detailMenuQty').textContent = qtyDetail;
+            
+            if (menu.isBestSeller) {
+                document.getElementById('badgeBestSellerMenu').style.display = 'block';
+            } else {
+                document.getElementById('badgeBestSellerMenu').style.display = 'none';
+            }
+
+            document.getElementById('bsDetailOverlay').classList.add('show');
+            document.getElementById('bsDetailContent').classList.add('show');
+        };
+
+        window.tutupDetailMenu = function() {
+            document.getElementById('bsDetailOverlay').classList.remove('show');
+            document.getElementById('bsDetailContent').classList.remove('show');
+            menuDetailAktif = null;
+        };
+
+        window.ubahQtyDetail = function(perubahan) {
+            qtyDetail += perubahan;
+            if (qtyDetail < 1) qtyDetail = 1;
+            document.getElementById('detailMenuQty').textContent = qtyDetail;
+        };
+
+        window.tambahDariDetail = function() {
+            if (!menuDetailAktif) return;
+            
+            const id = menuDetailAktif.id;
+            if (keranjang[id]) {
+                keranjang[id].qty += qtyDetail;
+            } else {
+                keranjang[id] = { nama: menuDetailAktif.nama, harga: menuDetailAktif.harga, qty: qtyDetail };
+            }
+            
+            tutupDetailMenu();
+            updateKeranjangUI();
+        };
 
         window.tambahKeKeranjang = function(menuId) {
             const menu = daftarMenuLengkap.find(m => m.id === menuId);
