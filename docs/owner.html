@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dasbor Owner - LapakSegar</title>
+    <title>Dasbor Owner - SegarDekat</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -30,6 +30,30 @@
         input:checked + .slider { background-color: #16a34a; }
         input:checked + .slider:before { transform: translateX(26px); }
 
+        /* VALUE PROPOSITION BANNER */
+        .value-proposition-banner {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            color: white;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(15, 118, 110, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .value-proposition-banner::before {
+            content: '🏆';
+            position: absolute;
+            font-size: 100px;
+            right: -20px;
+            bottom: -20px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+        .value-proposition-banner h3 { margin: 0 0 8px 0; font-size: 18px; font-weight: 800; line-height: 1.3; }
+        .value-proposition-banner p { margin: 0; font-size: 13px; line-height: 1.5; opacity: 0.9; }
+        .value-proposition-banner .highlight-text { color: #fcd34d; font-weight: bold; }
+
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
         .stats-grid.premium-grid { grid-template-columns: repeat(3, 1fr); }
         
@@ -52,16 +76,22 @@
         .menu-item.locked .menu-item-right { color: #ef4444; font-weight: bold; font-size: 14px; }
         .badge-premium-active { background: #f59e0b; color: white; font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: bold; margin-left: 10px; }
 
-        .badge-order-baru { background: #dc2626; color: white; font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: bold; margin-left: 10px; animation: pulse-red 1.5s infinite; }
-        @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); } 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); } }
-
         .product-card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #0f766e; }
         .product-info h4 { margin: 0 0 4px 0; font-size: 16px; color: #1e293b; }
         .product-info p { margin: 0; font-size: 15px; font-weight: bold; color: #0f766e; }
         .btn-hapus { background: #fee2e2; color: #dc2626; border: none; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .btn-edit-menu { background: #e0f2fe; color: #0369a1; border: none; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
 
         .btn-add-menu { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; border: none; cursor: pointer; }
         .empty-state { text-align: center; color: #9ca3af; padding: 30px 10px; font-style: italic; background: white; border-radius: 12px; }
+
+        /* Tombol Kembali ke Konsumen (Gaya Tombol) */
+        .btn-kembali-konsumen { 
+            display: block; width: 100%; text-align: center; background: #f1f5f9; color: #0f766e; 
+            padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 15px; 
+            margin-top: 30px; border: 1px solid #cbd5e1; transition: background 0.2s, transform 0.1s;
+        }
+        .btn-kembali-konsumen:active { background: #e2e8f0; transform: scale(0.98); }
 
         .modal { display: none; position: fixed; z-index: 50; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
         .modal-content { background-color: white; margin: 5% auto; padding: 20px; border-radius: 14px; width: 92%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); animation: slideDown 0.3s ease-out; }
@@ -183,7 +213,7 @@
         .btn-current-loc { display: block; width: 100%; background: #e0f2fe; color: #0369a1; border: 1px dashed #7dd3fc; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-bottom: 10px; cursor: pointer; text-align: center; transition: transform 0.1s, opacity 0.1s; }
 
         /* Efek Tombol Ditekan */
-        .btn-save:active, .btn-current-loc:active, .btn-close:active, .btn-add-menu:active, .btn-primary-login:active, .btn-google-login:active, .btn-proses:active, .btn-siap:active, .btn-selesai:active, .btn-hapus:active {
+        .btn-save:active, .btn-current-loc:active, .btn-close:active, .btn-add-menu:active, .btn-primary-login:active, .btn-google-login:active, .btn-proses:active, .btn-siap:active, .btn-selesai:active, .btn-hapus:active, .btn-edit-menu:active, .btn-kembali-konsumen:active {
             transform: scale(0.96);
             opacity: 0.9;
         }
@@ -229,7 +259,7 @@
     </div>
 
     <div id="login-view" class="login-container hidden">
-        <h1>🧊 LapakSegar</h1>
+        <h1>🧊 SegarDekat</h1>
         <h2>Login Owner</h2>
         <div id="login-section">
             <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="owner@email.com"></div>
@@ -296,6 +326,13 @@
                     </label>
                 </div>
 
+                <!-- VALUE PROPOSITION BANNER -->
+                <div class="value-proposition-banner">
+                    <h3>Aplikasi Besar Memberi Pesanan, <br>SegarDekat Memberi <span class="highlight-text">Pelanggan Setia.</span></h3>
+                    <p>Di sini, Anda memegang <b>100% data pelanggan</b>, bebas dari potongan komisi, dan bisa membangun brand lapak Anda sendiri tanpa bergantung pada algoritma.</p>
+                </div>
+                <!-- END VALUE PROPOSITION BANNER -->
+
                 <div class="stats-grid" id="grid-statistik">
                     <div class="stat-box"><h3 id="stat-views">0</h3><p>Dilihat</p></div>
                     <div class="stat-box"><h3 id="stat-wa">0</h3><p>Klik WhatsApp</p></div>
@@ -315,10 +352,8 @@
                         <div class="menu-item-left"><span class="menu-icon">🏪</span> Edit Profil Kedai</div>
                         <div class="menu-item-right">›</div>
                     </a>
-                    <a href="#" class="menu-item" onclick="bukaHalamanMenu()">
-                        <div class="menu-item-left"><span class="menu-icon">📋</span> Kelola Menu & Harga</div>
-                        <div class="menu-item-right">›</div>
-                    </a>
+                    <!-- Menu Kelola Menu & Harga DIHAPUS DARI SINI (pindah ke navigasi bawah) -->
+                    
                     <a href="#" class="menu-item" id="menu-promo" onclick="bukaFormPremium('promo')">
                         <div class="menu-item-left"><span class="menu-icon">🎉</span> Promo Hari Ini <span id="badge-promo" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-promo">🔒 Premium</div>
@@ -338,13 +373,14 @@
                     </a>
                 </div>
 
-                <a href="index.html" style="display: block; text-align: center; color: #0f766e; text-decoration: none; font-weight: bold; margin-top: 30px;">← Kembali ke Halaman Konsumen</a>
+                <!-- TOMBOL KEMBALI KE KONSUMEN -->
+                <a href="index.html" class="btn-kembali-konsumen">← Kembali ke Halaman Konsumen</a>
             </div>
 
             <div id="view-menu" class="page-view">
                 <div class="page-header">
-                    <a href="#" class="btn-back" onclick="kembaliKeDasbor()">←</a>
-                    <h2>Kelola Menu</h2>
+                    <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
+                    <h2>Kelola Menu & Harga</h2>
                 </div>
                 <button class="btn-add-menu" onclick="bukaModalMenu()">+ Tambah Menu Baru</button>
                 <div id="daftar-menu-container"><div class="empty-state">Memuat menu...</div></div>
@@ -352,7 +388,7 @@
 
             <div id="view-pesanan" class="page-view">
                 <div class="page-header">
-                    <a href="#" class="btn-back" onclick="kembaliKeDasbor()">←</a>
+                    <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
                     <h2>Transaksi</h2>
                 </div>
                 <div class="tabs-container">
@@ -362,13 +398,12 @@
                 <div id="daftar-pesanan-container"><div class="empty-state">Memuat pesanan...</div></div>
             </div>
 
-            <!-- HALAMAN AKUN OWNER YANG BARU -->
+            <!-- HALAMAN AKUN OWNER -->
             <div id="view-akun" class="page-view">
                 <div class="page-header">
                     <h2>Pengaturan Akun</h2>
                 </div>
                 
-                <!-- Profil Singkat -->
                 <div class="status-card" style="align-items: flex-start; gap: 15px;">
                     <div style="width: 60px; height: 60px; border-radius: 50%; background: #ccfbf1; color: #0f766e; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; flex-shrink: 0;" id="avatar-owner">O</div>
                     <div class="status-info" style="flex: 1;">
@@ -405,7 +440,7 @@
                         <div class="menu-item-left"><span class="menu-icon">❓</span> Panduan Penggunaan</div>
                         <div class="menu-item-right">›</div>
                     </div>
-                    <div class="menu-item" onclick="window.open('https://wa.me/6281234567890?text=Halo%20Admin%20LapakSegar', '_blank')">
+                    <div class="menu-item" onclick="window.open('https://wa.me/6281234567890?text=Halo%20Admin%20SegarDekat', '_blank')">
                         <div class="menu-item-left"><span class="menu-icon">💬</span> Hubungi Admin</div>
                         <div class="menu-item-right">›</div>
                     </div>
@@ -416,18 +451,18 @@
                 </div>
                 
                 <div style="text-align: center; color: #9ca3af; font-size: 12px; margin-top: 20px;">
-                    LapakSegar Owner v1.0.0<br>© PT SURYA INDO RASA
+                    SegarDekat Owner v1.0.0<br>© PT SURYA INDO RASA
                 </div>
             </div>
 
             <div id="view-upgrade" class="page-view">
                 <div class="page-header">
-                    <a href="#" class="btn-back" onclick="kembaliKeDasbor()">←</a>
+                    <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
                     <h2>Upgrade Premium</h2>
                 </div>
                 <div class="menu-section" style="text-align: center;">
                     <div style="font-size: 50px; margin-bottom: 10px;">⭐</div>
-                    <h3>Jadi Mitra LapakSegar</h3>
+                    <h3>Jadi Mitra SegarDekat</h3>
                     <p style="color:#6b7280; font-size:14px; line-height:1.5;">Dapatkan prioritas pencarian, banner promo, etalase menu, dan fitur eksklusif lainnya.</p>
                     <div style="background:#fef3c7; padding:15px; border-radius:10px; margin:20px 0;">
                         <h2 style="margin:0; color:#92400e;">Rp 75.000 <span style="font-size:14px; font-weight:normal;">/ bulan</span></h2>
@@ -444,7 +479,7 @@
             <span class="nav-icon-owner">🏠</span> Dasbor
         </a>
         <a href="#" class="nav-item-owner" data-owner-menu="menu" onclick="gantiOwnerMenu('menu', this)">
-            <span class="nav-icon-owner">📋</span> Menu
+            <span class="nav-icon-owner">📋</span> Menu & Harga
         </a>
         <a href="#" class="nav-item-owner" data-owner-menu="pesanan" onclick="gantiOwnerMenu('pesanan', this)">
             <span class="nav-icon-owner">🛍️</span> Transaksi
@@ -563,7 +598,7 @@
 
             <div style="background:#f3f4f6; border-left:4px solid #6b7280; padding:10px; margin-bottom:15px;">
                 <strong style="color:#374151;">Langkah 4: Tempel Place ID</strong>
-                <p style="margin:5px 0 0 0; font-size:13px;">Kembali ke aplikasi LapakSegar, buka menu <strong>Edit Profil</strong>, dan tempelkan kode Place ID (dimulai dengan <i>ChIJ...</i>) ke kolom yang tersedia.</p>
+                <p style="margin:5px 0 0 0; font-size:13px;">Kembali ke aplikasi SegarDekat, buka menu <strong>Edit Profil</strong>, dan tempelkan kode Place ID (dimulai dengan <i>ChIJ...</i>) ke kolom yang tersedia.</p>
             </div>
 
             <button class="btn-close" onclick="tutupPanduanGoogle()" style="margin-top: 10px;">Tutup Panduan</button>
@@ -572,8 +607,9 @@
 
     <div id="modal-menu" class="modal">
         <div class="modal-content">
-            <h2>Tambah Menu Baru</h2>
+            <h2 id="modal-menu-title">Tambah Menu Baru</h2>
             <div id="modal-menu-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
+            <input type="hidden" id="menu-id-edit">
             <div class="form-group"><label>Nama Menu</label><input type="text" id="menu-nama" placeholder="Cth: Es Teh Jumbo Original"></div>
             <div class="form-group"><label>Harga (Rp)</label><input type="text" id="menu-harga" placeholder="Cth: 8.000" oninput="formatRupiah(this)"></div>
             <button class="btn-save" onclick="simpanMenu()">Simpan Menu</button>
@@ -702,7 +738,6 @@
         };
 
         // --- LOGIKA DROPDOWN KATEGORI KUSTOM ---
-        let tempKategori = 'es_teh';
         window.bukaSheetKategori = function() {
             document.getElementById('bsOverlay').classList.add('show');
             document.getElementById('bsKategori').classList.add('show');
@@ -832,12 +867,10 @@
             document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
             document.getElementById('view-' + menu).classList.add('active');
 
-            // Highlight navigasi bawah
             document.querySelectorAll('.nav-item-owner').forEach(item => item.classList.remove('active'));
             if(element) {
                 element.classList.add('active');
             } else {
-                // Fallback jika elemen tidak dikirim
                 const navItem = document.querySelector(`.nav-item-owner[data-owner-menu="${menu}"]`);
                 if(navItem) navItem.classList.add('active');
             }
@@ -848,7 +881,6 @@
                 document.getElementById('badge-transaksi-owner').classList.remove('show');
             }
             if (menu === 'akun') { 
-                // Isi data akun saat tab Akun dibuka
                 if (auth.currentUser) {
                     const email = auth.currentUser.email || '-';
                     document.getElementById('email-owner-display').textContent = email;
@@ -1053,7 +1085,7 @@
                 document.getElementById('header-nama-kedai').textContent = nama;
                 Object.assign(dataKedaiSekarang, payload);
                 
-                bukaModal('info', 'Berhasil Disimpan!', 'Data profil kedai Anda telah berhasil diperbarui di sistem LapakSegar.', 'Selesai', 'btn-universal-utama', '', () => {
+                bukaModal('info', 'Berhasil Disimpan!', 'Data profil kedai Anda telah berhasil diperbarui di sistem SegarDekat.', 'Selesai', 'btn-universal-utama', '', () => {
                     tutupModalProfil(); 
                 });
                 
@@ -1130,18 +1162,44 @@
         };
         window.tutupPanduanGoogle = function() { document.getElementById('modal-google').style.display = 'none'; };
 
-        window.bukaModalMenu = function() { document.getElementById('menu-nama').value = ''; document.getElementById('menu-harga').value = ''; document.getElementById('modal-menu').style.display = 'block'; };
+        // --- LOGIKA MENU (TAMBAH, EDIT, HAPUS) ---
+        window.bukaModalMenu = function() { 
+            document.getElementById('modal-menu-title').textContent = "Tambah Menu Baru";
+            document.getElementById('menu-id-edit').value = '';
+            document.getElementById('menu-nama').value = ''; 
+            document.getElementById('menu-harga').value = ''; 
+            document.getElementById('modal-menu').style.display = 'block'; 
+        };
+        
+        window.bukaModalEditMenu = function(id, nama, harga) {
+            document.getElementById('modal-menu-title').textContent = "Edit Menu";
+            document.getElementById('menu-id-edit').value = id;
+            document.getElementById('menu-nama').value = nama;
+            document.getElementById('menu-harga').value = harga.toLocaleString('id-ID');
+            document.getElementById('modal-menu').style.display = 'block';
+        };
+
         window.tutupModalMenu = function() { document.getElementById('modal-menu').style.display = 'none'; };
 
         window.simpanMenu = async function() {
+            const idEdit = document.getElementById('menu-id-edit').value;
             const nama = document.getElementById('menu-nama').value.trim();
             const hargaFormatted = document.getElementById('menu-harga').value;
             const statusDiv = document.getElementById('modal-menu-status');
+            
             if (!nama || !hargaFormatted) { statusDiv.textContent = "Nama dan Harga wajib!"; statusDiv.className = "status error"; return; }
             const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
+            
             try {
-                await addDoc(collection(db, "kedai", currentUserUid, "produk"), { nama, harga: hargaAsli, createdAt: serverTimestamp() });
-                statusDiv.textContent = "Menu ditambahkan!"; statusDiv.className = "status success";
+                if (idEdit) {
+                    // Mode Edit
+                    await updateDoc(doc(db, "kedai", currentUserUid, "produk", idEdit), { nama, harga: hargaAsli });
+                    statusDiv.textContent = "Menu berhasil diperbarui!"; statusDiv.className = "status success";
+                } else {
+                    // Mode Tambah
+                    await addDoc(collection(db, "kedai", currentUserUid, "produk"), { nama, harga: hargaAsli, createdAt: serverTimestamp() });
+                    statusDiv.textContent = "Menu ditambahkan!"; statusDiv.className = "status success";
+                }
                 setTimeout(() => { tutupModalMenu(); statusDiv.textContent=""; muatDaftarMenu(); }, 1200);
             } catch(e) { statusDiv.textContent = "Gagal menyimpan."; statusDiv.className = "status error"; }
         };
@@ -1155,7 +1213,18 @@
                 let html = '';
                 querySnapshot.forEach((doc) => {
                     const data = doc.data();
-                    html += `<div class="product-card"><div class="product-info"><h4>${data.nama}</h4><p>Rp ${data.harga.toLocaleString('id-ID')}</p></div><button class="btn-hapus" onclick="konfirmasiHapus('${doc.id}', '${data.nama}')">Hapus</button></div>`;
+                    html += `
+                        <div class="product-card">
+                            <div class="product-info">
+                                <h4>${data.nama}</h4>
+                                <p>Rp ${data.harga.toLocaleString('id-ID')}</p>
+                            </div>
+                            <div style="display: flex; gap: 5px;">
+                                <button class="btn-edit-menu" onclick="bukaModalEditMenu('${doc.id}', '${data.nama}', ${data.harga})">Edit</button>
+                                <button class="btn-hapus" onclick="konfirmasiHapus('${doc.id}', '${data.nama}')">Hapus</button>
+                            </div>
+                        </div>
+                    `;
                 });
                 container.innerHTML = html;
             } catch (error) { container.innerHTML = '<div class="empty-state">Gagal memuat menu.</div>'; }
@@ -1183,6 +1252,7 @@
             }
         });
 
+        // --- LOGIKA TRANSAKSI ---
         window.gantiTabPesanan = function(tab) {
             tabPesananAktif = tab;
             document.getElementById('tab-aktif').classList.toggle('active', tab === 'aktif');
