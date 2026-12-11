@@ -366,6 +366,7 @@
                     <div id="detail-alamat">-</div>
                     <div id="detail-jarak" style="margin-top: 5px; font-weight: bold; color: #0369a1;">-</div>
                     <div id="detail-rating" style="margin-top: 5px; font-weight: bold; color: #f59e0b;">-</div>
+                    <div id="detail-info-kurir" style="margin-top: 5px; font-size: 12px; color: #0f766e; font-weight: bold; display: none;">🚚 Layanan Antar Tersedia</div>
                 </div>
                 
                 <button id="detail-wa" class="wa-btn">
@@ -433,8 +434,29 @@
 
             <div class="form-group">
                 <label>Nomor WhatsApp (Opsional)</label>
-                <input type="tel" id="order-wa" placeholder="Cth: 08123456789" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-                <div style="font-size: 11px; color: #6b7280; margin-top: 5px;">💡 Kosongkan jika tidak ingin dihubungi owner.</div>
+                <input type="tel" id="order-wa" inputmode="numeric" placeholder="Cth: 08123456789" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                <div style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
+                    <input type="checkbox" id="setuju-privasi" style="width: auto; margin-top: 3px;">
+                    <label for="setuju-privasi" style="font-size: 11px; color: #6b7280; line-height: 1.4; cursor: pointer;">
+                        Saya setuju nomor ini disimpan oleh lapak untuk keperluan konfirmasi pesanan dan info promo.
+                    </label>
+                </div>
+            </div>
+
+            <div id="container-metode-antar" style="display: none; background: #f0fdf4; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px dashed #86efac;">
+                <label style="font-size: 14px; font-weight: 600; display: block; margin-bottom: 10px; color: #166534;">Metode Pengambilan</label>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; margin: 0;">
+                        <input type="radio" name="metode_antar" value="ambil" checked onchange="toggleAlamatAntar()"> Ambil di Tempat (Gratis)
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; margin: 0;">
+                        <input type="radio" name="metode_antar" value="antar" onchange="toggleAlamatAntar()"> Diantar Kurir Lapak <span id="teks-ongkir" style="font-weight: bold; color: #0f766e;"></span>
+                    </label>
+                </div>
+                <div id="input-alamat-antars" style="display: none; margin-top: 12px;">
+                    <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 5px; color: #4b5563;">Alamat Pengiriman *</label>
+                    <textarea id="order-alamat-antar" rows="2" placeholder="Cth: Perum Griya Asri Blok C No. 5"></textarea>
+                </div>
             </div>
 
             <div class="form-group">
@@ -487,6 +509,9 @@
         let isPremium = false;
         let menuDetailAktif = null;
         let qtyDetail = 1;
+        
+        // Variabel Data Kedai
+        let dataKedaiLengkap = {};
 
         // --- LOGIKA UNIVERSAL MODAL ---
         let modalCallback = null;
@@ -560,35 +585,41 @@
                     return;
                 }
 
-                const kedaiData = docSnap.data();
-                isPremium = kedaiData.isPremium || false;
+                dataKedaiLengkap = docSnap.data();
+                isPremium = dataKedaiLengkap.isPremium || false;
                 try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) {}
                 
-                document.getElementById('detail-nama').textContent = kedaiData.nama || "Tanpa Nama";
-                document.getElementById('detail-alamat').textContent = `🗺️ ${kedaiData.alamat || '-'}`;
+                document.getElementById('detail-nama').textContent = dataKedaiLengkap.nama || "Tanpa Nama";
+                document.getElementById('detail-alamat').textContent = `🗺️ ${dataKedaiLengkap.alamat || '-'}`;
                 
-                const rating = kedaiData.ratingRataRata || 0;
-                const totalUlasan = kedaiData.totalUlasan || 0;
+                const rating = dataKedaiLengkap.ratingRataRata || 0;
+                const totalUlasan = dataKedaiLengkap.totalUlasan || 0;
                 document.getElementById('detail-rating').textContent = `⭐ ${rating.toFixed(1)} (${totalUlasan} ulasan)`;
 
+                // Tampilkan Info Kurir
+                if (dataKedaiLengkap.hasKurir) {
+                    document.getElementById('detail-info-kurir').style.display = 'block';
+                    document.getElementById('detail-info-kurir').textContent = `🚚 Antar ke Radius ${dataKedaiLengkap.radiusKurir}km (Ongkir: Rp ${parseInt(dataKedaiLengkap.ongkirKurir).toLocaleString('id-ID')})`;
+                }
+
                 let iconHero = '🧊';
-                if (kedaiData.kategori === 'jus') iconHero = '🍹';
-                else if (kedaiData.kategori === 'sop_buah') iconHero = '🍧';
-                else if (kedaiData.kategori === 'es_kekinian') iconHero = '🧋';
-                else if (kedaiData.kategori === 'lainnya') iconHero = '🥤';
+                if (dataKedaiLengkap.kategori === 'jus') iconHero = '🍹';
+                else if (dataKedaiLengkap.kategori === 'sop_buah') iconHero = '🍧';
+                else if (dataKedaiLengkap.kategori === 'es_kekinian') iconHero = '🧋';
+                else if (dataKedaiLengkap.kategori === 'lainnya') iconHero = '🥤';
                 document.getElementById('detail-thumb').textContent = iconHero;
 
                 document.getElementById('detail-wa').onclick = () => klikWA(kedaiId);
                 
                 document.getElementById('detail-rute').onclick = () => {
-                    if (kedaiData.placeId) {
-                        const url = `https://www.google.com/maps/place/?q=place_id:${kedaiData.placeId}`;
+                    if (dataKedaiLengkap.placeId) {
+                        const url = `https://www.google.com/maps/place/?q=place_id:${dataKedaiLengkap.placeId}`;
                         window.open(url, '_blank');
                     } else {
-                        const lat = kedaiData.latitude;
-                        const lng = kedaiData.longitude;
+                        const lat = dataKedaiLengkap.latitude;
+                        const lng = dataKedaiLengkap.longitude;
                         if (!lat || !lng) return bukaModal('error', 'Gagal', 'Lokasi belum tersedia');
-                        const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&q=${encodeURIComponent(kedaiData.nama)}`;
+                        const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&q=${encodeURIComponent(dataKedaiLengkap.nama)}`;
                         window.open(url, '_blank');
                     }
                 };
@@ -781,18 +812,43 @@
             if (!namaInput.value) {
                 namaInput.value = (namaPenggunaSekarang !== "Pengguna Anonim") ? namaPenggunaSekarang : "";
             }
+
+            // Setup Opsi Kurir
+            if (dataKedaiLengkap.hasKurir) {
+                document.getElementById('container-metode-antar').style.display = 'block';
+                document.getElementById('teks-ongkir').textContent = `(Ongkir: Rp ${parseInt(dataKedaiLengkap.ongkirKurir).toLocaleString('id-ID')})`;
+            } else {
+                document.getElementById('container-metode-antar').style.display = 'none';
+            }
         };
 
         window.tutupCheckout = function() {
             document.getElementById('modal-checkout').classList.remove('show');
         };
 
+        window.toggleAlamatAntar = function() {
+            const metode = document.querySelector('input[name="metode_antar"]:checked').value;
+            const containerAlamat = document.getElementById('input-alamat-antars');
+            if (metode === 'antar') {
+                containerAlamat.style.display = 'block';
+            } else {
+                containerAlamat.style.display = 'none';
+            }
+        };
+
         window.prosesPesanan = async function() {
             const nama = document.getElementById('order-nama').value.trim();
             const wa = document.getElementById('order-wa').value.trim();
+            const setujuPrivasi = document.getElementById('setuju-privasi').checked;
             const jam = document.getElementById('order-jam').value;
             const catatan = document.getElementById('order-catatan').value.trim();
             const statusDiv = document.getElementById('status-pesanan');
+
+            // Validasi WA & Privasi
+            if (wa && !setujuPrivasi) {
+                bukaModal('error', 'Persetujuan Diperlukan', 'Anda mengisi nomor WhatsApp, mohon centang kotak persetujuan privasi data.');
+                return;
+            }
 
             if (!nama || !jam) {
                 bukaModal('error', 'Data Belum Lengkap', 'Nama dan Jam Ambil wajib diisi!');
@@ -802,6 +858,24 @@
             if (!currentUserId) {
                 bukaModal('error', 'Koneksi Gagal', 'Sistem sedang menyiapkan koneksi. Coba lagi.');
                 return;
+            }
+
+            // Data Kurir
+            let metodeAmbil = 'tempat';
+            let alamatAntar = '';
+            let ongkir = 0;
+
+            if (dataKedaiLengkap.hasKurir) {
+                const metodeRad = document.querySelector('input[name="metode_antar"]:checked').value;
+                if (metodeRad === 'antar') {
+                    alamatAntar = document.getElementById('order-alamat-antar').value.trim();
+                    if (!alamatAntar) {
+                        bukaModal('error', 'Alamat Kosong', 'Silakan isi alamat pengiriman Anda.');
+                        return;
+                    }
+                    metodeAmbil = 'antar';
+                    ongkir = parseInt(dataKedaiLengkap.ongkirKurir) || 0;
+                }
             }
 
             statusDiv.textContent = "Memproses pesanan...";
@@ -822,6 +896,8 @@
                 totalHarga += item.harga * item.qty;
             }
 
+            totalHarga += ongkir;
+
             try {
                 await addDoc(collection(db, "kedai", kedaiId, "pesanan"), {
                     konsumenUid: currentUserId,
@@ -834,6 +910,9 @@
                     catatan: catatan,
                     status: "pending",
                     metodePembayaran: "tempat",
+                    metodePengambilan: metodeAmbil,
+                    alamatAntar: alamatAntar,
+                    ongkir: ongkir,
                     createdAt: serverTimestamp()
                 });
 
@@ -849,6 +928,7 @@
                 keranjang = {};
                 updateKeranjangUI();
                 document.getElementById('order-wa').value = '';
+                document.getElementById('setuju-privasi').checked = false;
                 document.getElementById('order-jam').value = '';
                 document.getElementById('order-catatan').value = '';
 
