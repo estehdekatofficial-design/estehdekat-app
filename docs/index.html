@@ -537,10 +537,8 @@
         window.handleNavTransaksi = function(element) {
             const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
             if (isOwner) {
-                // Jika owner, langsung arahkan ke dasbor owner (halaman transaksi ada di sana)
-                window.location.href = "owner.html";
+                window.location.href = "owner.html?tab=transaksi";
             } else {
-                // Jika konsumen, tampilkan riwayat transaksi seperti biasa
                 gantiMenu('transaksi', element);
             }
         };
