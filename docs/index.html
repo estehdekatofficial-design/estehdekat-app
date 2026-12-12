@@ -320,7 +320,8 @@
             <div class="nav-fab-inner">🗺️</div>
         </a>
 
-        <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)">
+        <!-- DIUBAH: Navigasi Transaksi -->
+        <a href="#" class="nav-item" data-menu="transaksi" onclick="handleNavTransaksi(this)">
             <span class="nav-icon">🧾</span> Transaksi
             <div class="badge-transaksi" id="badge-transaksi-konsumen"></div>
         </a>
@@ -529,6 +530,18 @@
                 window.location.href = "owner.html";
             } else {
                 gantiMenu('akun', element);
+            }
+        };
+
+        // --- LOGIKA NAVIGASI TRANSAKSI (BARU) ---
+        window.handleNavTransaksi = function(element) {
+            const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
+            if (isOwner) {
+                // Jika owner, langsung arahkan ke dasbor owner (halaman transaksi ada di sana)
+                window.location.href = "owner.html";
+            } else {
+                // Jika konsumen, tampilkan riwayat transaksi seperti biasa
+                gantiMenu('transaksi', element);
             }
         };
 
