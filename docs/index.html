@@ -320,9 +320,9 @@
             <div class="nav-fab-inner">🗺️</div>
         </a>
 
-        <!-- DIUBAH: Navigasi Transaksi -->
-        <a href="#" class="nav-item" data-menu="transaksi" onclick="handleNavTransaksi(this)">
-            <span class="nav-icon">🧾</span> Transaksi
+        <!-- DIUBAH: Navigasi Transaksi & Ikon/teks dinamis -->
+        <a href="#" class="nav-item" data-menu="transaksi" onclick="handleNavTransaksi(this)" id="nav-transaksi-item">
+            <span class="nav-icon" id="icon-nav-transaksi">🧾</span> <span id="text-nav-transaksi">Transaksi</span>
             <div class="badge-transaksi" id="badge-transaksi-konsumen"></div>
         </a>
         
@@ -457,8 +457,12 @@
 
                 if (isOwner) {
                     document.getElementById('text-nav-akun').textContent = "Dasbor";
+                    document.getElementById('text-nav-transaksi').textContent = "Pesanan";
+                    document.getElementById('icon-nav-transaksi').textContent = "📦";
                 } else {
                     document.getElementById('text-nav-akun').textContent = "Akun";
+                    document.getElementById('text-nav-transaksi').textContent = "Transaksi";
+                    document.getElementById('icon-nav-transaksi').textContent = "🧾";
                 }
 
                 await loadNamaPengguna();
@@ -537,8 +541,10 @@
         window.handleNavTransaksi = function(element) {
             const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
             if (isOwner) {
+                // Jika owner, langsung arahkan ke dasbor owner dengan parameter tab=transaksi
                 window.location.href = "owner.html?tab=transaksi";
             } else {
+                // Jika konsumen, tampilkan riwayat transaksi seperti biasa
                 gantiMenu('transaksi', element);
             }
         };
