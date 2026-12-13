@@ -156,7 +156,38 @@
         input:checked + .slider { background-color: #0f766e; }
         input:checked + .slider:before { transform: translateX(20px); }
 
-        .btn-owner-cta { display: block; text-align: center; background: #0f766e; color: white; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(15, 118, 110, 0.2); margin-top: 20px; }
+        /* --- BANNER CTA OWNER BARU --- */
+        .banner-owner-cta {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .banner-owner-cta::before {
+            content: '🏪'; position: absolute; font-size: 120px; right: -30px; bottom: -30px; opacity: 0.1; transform: rotate(-15deg);
+        }
+        .banner-owner-cta h3 { margin: 0 0 8px 0; font-size: 20px; font-weight: 800; position: relative; z-index: 1; }
+        .banner-owner-cta p { margin: 0 0 15px 0; font-size: 14px; opacity: 0.9; line-height: 1.5; position: relative; z-index: 1; }
+        .benefit-list { text-align: left; margin-bottom: 15px; position: relative; z-index: 1; display: inline-block; }
+        .benefit-item { font-size: 13px; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        .benefit-item span { font-weight: bold; color: #fcd34d; }
+        .btn-banner-cta {
+            display: inline-block;
+            background: white; color: #0f766e; padding: 12px 30px; border-radius: 10px;
+            font-weight: bold; font-size: 16px; text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            position: relative; z-index: 1; transition: transform 0.1s;
+        }
+        .btn-banner-cta:active { transform: scale(0.96); }
+
+        /* Hapus kelas btn-owner-cta lama karena sudah diganti banner */
+        .btn-owner-cta { display: none; }
+
         .btn-logout-owner { display: none; text-align: center; background: #dc2626; color: white; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-top: 10px; border: none; width: 100%; cursor: pointer; }
         .footer-text { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 30px; margin-bottom: 20px; }
 
@@ -207,7 +238,8 @@
     </div>
         
         <div class="search-box" id="search-container">
-            <input type="text" id="input-search" class="input-search" placeholder="Cari kedai, es teh, jus, wilayah..." oninput="filterKedai(this.value)">
+            <!-- REVISI: Placeholder "kedai" menjadi "lapak" -->
+            <input type="text" id="input-search" class="input-search" placeholder="Cari lapak, es teh, jus, wilayah..." oninput="filterKedai(this.value)">
             <button>
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
@@ -275,6 +307,19 @@
                 </div>
             </div>
 
+            <!-- BANNER CTA OWNER BARU -->
+            <div class="banner-owner-cta">
+                <h3>Punya Lapak Minuman?</h3>
+                <p>Daftarkan lapak Anda sekarang dan raih pelanggan setia tanpa potongan komisi!</p>
+                <div class="benefit-list">
+                    <div class="benefit-item"><span>✓</span> 100% Pendapatan Milik Anda</div>
+                    <div class="benefit-item"><span>✓</span> Bebas Biaya Komisi</div>
+                    <div class="benefit-item"><span>✓</span> Ditemukan Pelanggan Terdekat</div>
+                </div>
+                <br>
+                <a href="owner.html" class="btn-banner-cta" id="btn-owner-link">Daftar Sekarang</a>
+            </div>
+
             <div class="settings-list">
                 <a href="#" class="settings-item" onclick="gantiMenu('transaksi', document.querySelector('[data-menu=transaksi]'))">
                     <div class="settings-item-left"><span class="settings-icon">🧾</span> Transaksi Saya</div>
@@ -315,7 +360,6 @@
                 </a>
             </div>
 
-            <a href="owner.html" class="btn-owner-cta" id="btn-owner-link">Daftarkan Kedai Minuman Anda</a>
             <button class="btn-logout-owner" id="btn-logout-owner" onclick="logoutDariKonsumen()">Logout Akun Owner</button>
             <div class="footer-text">SegarDekat v1.0.0 - PT SURYA INDO RASA</div>
         </div>
@@ -333,13 +377,11 @@
             <div class="nav-fab-inner">🗺️</div>
         </a>
 
-        <!-- DIKEMBALIKAN: Navigasi Transaksi -->
         <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)">
             <span class="nav-icon">🧾</span> Transaksi
             <div class="badge-transaksi" id="badge-transaksi-konsumen"></div>
         </a>
         
-        <!-- DIUBAH: Navigasi Akun/Dasbor langsung ke owner.html jika owner -->
         <a href="#" class="nav-item" data-menu="akun" onclick="handleNavAkun(this)" id="nav-akun-owner">
             <span class="nav-icon">👤</span> <span id="text-nav-akun">Akun</span>
         </a>
@@ -546,9 +588,6 @@
             }
         };
 
-        // --- LOGIKA NAVIGASI TRANSAKSI (DIKEMBALIKAN) ---
-        // Fungsi handleNavTransaksi dihapus karena sudah kembali ke gantiMenu biasa
-
         function initDarkMode() {
             const isDark = localStorage.getItem('darkMode') === 'true';
             if (isDark) { document.body.classList.add('dark-mode'); document.getElementById('toggle-dark').checked = true; }
@@ -621,12 +660,10 @@
             if (menu === 'transaksi') { 
                 const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
                 if (isOwner) {
-                    // Jika owner, sembunyikan konten konsumen dan tampilkan pesan
                     document.getElementById('transaksi-konten').style.display = 'none';
                     document.getElementById('transaksi-pesan-owner').style.display = 'block';
                     document.getElementById('transaksi-loading').style.display = 'none';
                 } else {
-                    // Jika konsumen, jalankan fungsi memuat riwayat
                     document.getElementById('transaksi-konten').style.display = 'block';
                     document.getElementById('transaksi-pesan-owner').style.display = 'none';
                     muatRiwayatPesanan();
@@ -643,7 +680,7 @@
                     btnOwner.href = "owner.html";
                     if(btnLogoutOwner) btnLogoutOwner.style.display = 'block';
                 } else {
-                    btnOwner.textContent = "Daftarkan Kedai Minuman Anda";
+                    btnOwner.textContent = "Daftar Sekarang";
                     btnOwner.href = "owner.html";
                     if(btnLogoutOwner) btnLogoutOwner.style.display = 'none';
                 }
@@ -1089,7 +1126,7 @@
                 html += `
                     <div class="settings-list" style="padding: 15px; margin-bottom: 15px; border-left: 4px solid ${warnaStatus};">
                         <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
-                            <b>${mapNama[data.kedaiId] || 'Kedai'}</b>
+                            <b>${mapNama[data.kedaiId] || 'Lapak'}</b>
                             <span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span>
                         </div>
                         <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">${tgl}</div>
