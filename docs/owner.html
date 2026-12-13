@@ -27,18 +27,46 @@
         input:checked + .slider { background-color: #16a34a; }
         input:checked + .slider:before { transform: translateX(26px); }
 
+        /* --- BANNER PREMIUM (GAYA BARU) --- */
         .value-proposition-banner {
-            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
             color: white; border-radius: 14px; padding: 20px; margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(15, 118, 110, 0.3); position: relative; overflow: hidden;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+            border: 2px solid #f59e0b;
+            position: relative; overflow: hidden;
         }
         .value-proposition-banner::before {
-            content: '🏆'; position: absolute; font-size: 100px; right: -20px; bottom: -20px;
+            content: '👑'; position: absolute; font-size: 120px; right: -20px; bottom: -30px;
             opacity: 0.1; transform: rotate(-15deg);
         }
-        .value-proposition-banner h3 { margin: 0 0 8px 0; font-size: 18px; font-weight: 800; line-height: 1.3; }
-        .value-proposition-banner p { margin: 0; font-size: 13px; line-height: 1.5; opacity: 0.9; }
-        .value-proposition-banner .highlight-text { color: #fcd34d; font-weight: bold; }
+        .badge-mahkota {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: #f59e0b; color: #1e293b; 
+            font-size: 11px; font-weight: 800; 
+            padding: 4px 10px; border-radius: 20px; 
+            margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .value-proposition-banner h3 { 
+            margin: 0 0 8px 0; font-size: 18px; font-weight: 800; line-height: 1.3; text-align: left; 
+        }
+        .value-proposition-banner p { margin: 0; font-size: 13px; line-height: 1.5; opacity: 0.9; color: #d1d5db; }
+        
+        .value-proposition-banner .highlight-text { 
+            color: #fbbf24;
+            font-weight: bold; 
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-klik-disini {
+            display: inline-block; margin-top: 15px;
+            background: #f59e0b; color: #1e293b;
+            padding: 8px 16px; border-radius: 8px;
+            font-weight: bold; font-size: 13px; text-decoration: none;
+            transition: transform 0.1s; border: none; cursor: pointer;
+        }
+        .btn-klik-disini:active { transform: scale(0.96); }
 
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
         .stats-grid.premium-grid { grid-template-columns: repeat(3, 1fr); }
@@ -194,12 +222,11 @@
 
         .btn-current-loc { display: block; width: 100%; background: #e0f2fe; color: #0369a1; border: 1px dashed #7dd3fc; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-bottom: 10px; cursor: pointer; text-align: center; transition: transform 0.1s, opacity 0.1s; }
 
-        .btn-save:active, .btn-current-loc:active, .btn-close:active, .btn-add-menu:active, .btn-primary-login:active, .btn-google-login:active, .btn-proses:active, .btn-siap:active, .btn-selesai:active, .btn-hapus:active, .btn-edit-menu:active, .btn-kembali-konsumen:active {
+        .btn-save:active, .btn-current-loc:active, .btn-close:active, .btn-add-menu:active, .btn-primary-login:active, .btn-google-login:active, .btn-proses:active, .btn-siap:active, .btn-selesai:active, .btn-hapus:active, .btn-edit-menu:active, .btn-kembali-konsumen:active, .btn-klik-disini:active {
             transform: scale(0.96);
             opacity: 0.9;
         }
 
-        /* Tombol Logout di Halaman Akun */
         .btn-logout-akun {
             width: 100%; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;
             padding: 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer;
@@ -296,8 +323,6 @@
     </div>
 
     <div id="dashboard-view" class="hidden">
-        <!-- HEADER DIHAPUS -->
-
         <div class="container">
             <div id="view-utama" class="page-view active">
                 <div class="status-card">
@@ -311,9 +336,12 @@
                     </label>
                 </div>
 
-                <div class="value-proposition-banner">
-                    <h3>Aplikasi Besar Memberi Pesanan, <br>SegarDekat Memberi <span class="highlight-text">Pelanggan Setia.</span></h3>
-                    <p>Di sini, Anda memegang <b>100% data pelanggan</b>, bebas dari potongan komisi, dan bisa membangun brand lapak Anda sendiri tanpa bergantung pada algoritma.</p>
+                <!-- BANNER PREMIUM GAYA BARU -->
+                <div class="value-proposition-banner" style="display: none; cursor: pointer;" onclick="gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">
+                    <div class="badge-mahkota">👑 Premium</div>
+                    <h3 style="color: #d1d5db;">Tingkatkan Lapak Anda ke <span class="highlight-text">Premium!</span></h3>
+                    <p>Dapatkan prioritas pencarian, banner promo, dan etalase menu eksklusif.</p>
+                    <button class="btn-klik-disini" onclick="event.stopPropagation(); gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">Upgrade Sekarang</button>
                 </div>
 
                 <div class="stats-grid" id="grid-statistik">
@@ -379,7 +407,6 @@
                 <div id="daftar-pesanan-container"><div class="empty-state">Memuat pesanan...</div></div>
             </div>
 
-            <!-- HALAMAN AKUN OWNER -->
             <div id="view-akun" class="page-view">
                 <div class="page-header">
                     <h2>Pengaturan Akun</h2>
@@ -392,12 +419,6 @@
                         <p id="email-owner-display">-</p>
                         <div id="badge-status-akun" style="margin-top: 8px; display: inline-block; background: #e5e7eb; color: #4b5563; font-size: 11px; font-weight: bold; padding: 4px 8px; border-radius: 6px;">Akun Gratis</div>
                     </div>
-                </div>
-
-                <!-- CTA UPGRADE PREMIUM -->
-                <div id="cta-upgrade-akun" class="value-proposition-banner" style="display: none; cursor: pointer;" onclick="bukaHalamanUpgrade()">
-                    <h3>Tingkatkan Lapak Anda ke <span class="highlight-text">Premium!</span></h3>
-                    <p>Dapatkan prioritas pencarian, banner promo, dan etalase menu eksklusif. Klik di sini untuk upgrade.</p>
                 </div>
 
                 <div class="menu-section">
@@ -437,7 +458,6 @@
                     </div>
                 </div>
                 
-                <!-- Tombol Logout Pindah ke Sini -->
                 <button class="btn-logout-akun" onclick="logout()">Logout dari Akun Ini</button>
 
                 <div style="text-align: center; color: #9ca3af; font-size: 12px; margin-top: 20px;">
@@ -882,18 +902,18 @@
                     document.getElementById('avatar-owner').textContent = (dataKedaiSekarang.nama || 'O').charAt(0).toUpperCase();
                     
                     const badge = document.getElementById('badge-status-akun');
-                    const ctaUpgrade = document.getElementById('cta-upgrade-akun');
+                    const bannerPremium = document.querySelector('.value-proposition-banner');
                     
                     if (isPremiumActive) {
                         badge.textContent = 'Mitra Premium';
                         badge.style.background = '#fef3c7';
                         badge.style.color = '#92400e';
-                        ctaUpgrade.style.display = 'none'; // Sembunyikan CTA jika sudah premium
+                        if(bannerPremium) bannerPremium.style.display = 'none';
                     } else {
                         badge.textContent = 'Akun Gratis';
                         badge.style.background = '#e5e7eb';
                         badge.style.color = '#4b5563';
-                        ctaUpgrade.style.display = 'block'; // Tampilkan CTA jika gratis
+                        if(bannerPremium) bannerPremium.style.display = 'block';
                     }
                 }
             }
@@ -921,10 +941,8 @@
 
         window.bukaModalUbahPassword = function() {
             if (auth.currentUser && auth.currentUser.providerData[0].providerId === 'google.com') {
-                // Jika login dengan Google, tampilkan notifikasi
                 bukaModal('info', 'Akun Google Terdeteksi', 'Anda login menggunakan akun Google. Untuk mengubah password, silakan kunjungi pengaturan akun Google Anda (myaccount.google.com).');
             } else {
-                // Jika login dengan Email/Password, tampilkan form ubah password
                 bukaModal('prompt', 'Ubah Password', 'Masukkan password baru Anda (minimal 6 karakter).', 'Simpan', 'btn-universal-utama', '', (passwordBaru) => {
                     if (passwordBaru && passwordBaru.length >= 6) {
                         updatePassword(auth.currentUser, passwordBaru).then(() => {
@@ -1118,7 +1136,6 @@
                 await setDoc(doc(db, "kedai", currentUserUid), payload, { merge: true });
                 if (wa) { await setDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), { nomorWA: wa }, { merge: true }); }
                 
-                document.getElementById('header-nama-kedai').textContent = nama; // Akan error jika header dihapus, tapi elemen ini sudah tidak ada. Ganti logikanya.
                 Object.assign(dataKedaiSekarang, payload);
                 
                 bukaModal('info', 'Berhasil Disimpan!', 'Data profil kedai Anda telah berhasil diperbarui di sistem SegarDekat.', 'Selesai', 'btn-universal-utama', '', () => {
@@ -1469,14 +1486,12 @@
                     document.getElementById('login-view').classList.add('hidden');
                     document.getElementById('dashboard-view').classList.remove('hidden');
                     document.getElementById('nav-owner').classList.remove('hidden');
-                    // header-email sudah dipindah ke halaman akun, jadi tidak perlu di-set di sini.
 
                     try {
                         const docRef = doc(db, "kedai", user.uid);
                         const docSnap = await getDoc(docRef);
                         if (docSnap.exists()) {
                             dataKedaiSekarang = docSnap.data();
-                            // header-nama-kedai sudah dipindah ke halaman akun.
                             
                             const toggle = document.getElementById('toggle-buka');
                             const desc = document.getElementById('desc-status');
@@ -1530,7 +1545,6 @@
                             mulaiListenerPesanan();
 
                         } else {
-                            // Jika user belum punya data kedai
                             bukaModalProfil();
                         }
                     } catch (error) { console.error("Error:", error); }
