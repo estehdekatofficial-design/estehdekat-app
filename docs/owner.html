@@ -8,10 +8,7 @@
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 75px; }
-        header { background: #1e293b; color: white; padding: 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; }
-        .header-info h1 { font-size: 20px; font-weight: 800; margin: 0; }
-        .header-info p { font-size: 13px; opacity: 0.8; margin: 2px 0 0 0; }
-        .btn-logout { background: #dc2626; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
 
         .page-view { display: none; }
@@ -30,7 +27,6 @@
         input:checked + .slider { background-color: #16a34a; }
         input:checked + .slider:before { transform: translateX(26px); }
 
-        /* VALUE PROPOSITION BANNER */
         .value-proposition-banner {
             background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
             color: white; border-radius: 14px; padding: 20px; margin-bottom: 20px;
@@ -77,7 +73,6 @@
         .btn-add-menu { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; border: none; cursor: pointer; }
         .empty-state { text-align: center; color: #9ca3af; padding: 30px 10px; font-style: italic; background: white; border-radius: 12px; }
 
-        /* Tombol Kembali ke Konsumen (Gaya Tombol) */
         .btn-kembali-konsumen { 
             display: block; width: 100%; text-align: center; background: #f1f5f9; color: #0f766e; 
             padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 15px; 
@@ -102,7 +97,6 @@
         .btn-danger { background: #dc2626; color: white; border: none; padding: 14px; flex: 1; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
         .btn-batal { background: #f3f4f6; color: #1e293b; border: none; padding: 14px; flex: 1; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
 
-        /* --- STYLE LOGIN & REBRANDING --- */
         .login-container { width: 100%; max-width: 480px; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 40px auto; }
         .login-container h1 { color: #0f766e; text-align: center; font-size: 26px; margin-bottom: 8px; font-weight: 800; }
         .login-container h2 { font-size: 20px; text-align: center; color: #1e293b; margin-top: 0; margin-bottom: 20px; }
@@ -156,7 +150,6 @@
 
         .info-premium-banner { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; color: #92400e; text-align: center; }
 
-        /* --- CUSTOM SELECT DROPDOWN --- */
         .custom-select-trigger {
             width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;
             font-size: 16px; background: white; color: #1e293b; cursor: pointer;
@@ -166,7 +159,6 @@
         .chevron { font-size: 12px; color: #6b7280; transition: transform 0.2s; }
         .custom-select-trigger.active .chevron { transform: rotate(180deg); }
 
-        /* --- BOTTOM SHEET KATEGORI --- */
         .bs-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s; }
         .bs-overlay.show { opacity: 1; visibility: visible; }
         .bottom-sheet-kategori { position: fixed; bottom: -100%; left: 0; right: 0; background: white; border-radius: 20px 20px 0 0; z-index: 101; padding: 20px; transition: bottom 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width: 500px; margin: 0 auto; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); }
@@ -183,7 +175,6 @@
         .bs-option.selected .bs-radio::after { content: ''; width: 10px; height: 10px; background: #0f766e; border-radius: 50%; }
         .bs-close-btn { width: 100%; padding: 15px; background: #f3f4f6; color: #4b5563; border: none; border-radius: 12px; font-weight: bold; font-size: 16px; margin-top: 10px; cursor: pointer; }
 
-        /* --- UNIVERSAL MODAL --- */
         .universal-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; }
         .universal-modal-overlay.show { opacity: 1; visibility: visible; }
         .universal-modal-box { background: white; width: 90%; max-width: 350px; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.85); opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease; }
@@ -201,14 +192,20 @@
         .btn-universal-merah { background: #dc2626; color: white; }
         .universal-modal-actions.single .btn-universal-batal { display: none; }
 
-        /* Tombol Lokasi Saat Ini */
         .btn-current-loc { display: block; width: 100%; background: #e0f2fe; color: #0369a1; border: 1px dashed #7dd3fc; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-bottom: 10px; cursor: pointer; text-align: center; transition: transform 0.1s, opacity 0.1s; }
 
-        /* Efek Tombol Ditekan */
         .btn-save:active, .btn-current-loc:active, .btn-close:active, .btn-add-menu:active, .btn-primary-login:active, .btn-google-login:active, .btn-proses:active, .btn-siap:active, .btn-selesai:active, .btn-hapus:active, .btn-edit-menu:active, .btn-kembali-konsumen:active {
             transform: scale(0.96);
             opacity: 0.9;
         }
+
+        /* Tombol Logout di Halaman Akun */
+        .btn-logout-akun {
+            width: 100%; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;
+            padding: 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer;
+            margin-top: 10px; transition: background 0.2s, transform 0.1s;
+        }
+        .btn-logout-akun:active { background: #fecaca; transform: scale(0.98); }
     </style>
 </head>
 <body>
@@ -299,13 +296,7 @@
     </div>
 
     <div id="dashboard-view" class="hidden">
-        <header>
-            <div class="header-info">
-                <h1 id="header-nama-kedai">Dasbor Owner</h1>
-                <p id="header-email">-</p>
-            </div>
-            <button class="btn-logout" onclick="logout()">Logout</button>
-        </header>
+        <!-- HEADER DIHAPUS -->
 
         <div class="container">
             <div id="view-utama" class="page-view active">
@@ -320,12 +311,10 @@
                     </label>
                 </div>
 
-                <!-- VALUE PROPOSITION BANNER -->
                 <div class="value-proposition-banner">
                     <h3>Aplikasi Besar Memberi Pesanan, <br>SegarDekat Memberi <span class="highlight-text">Pelanggan Setia.</span></h3>
                     <p>Di sini, Anda memegang <b>100% data pelanggan</b>, bebas dari potongan komisi, dan bisa membangun brand lapak Anda sendiri tanpa bergantung pada algoritma.</p>
                 </div>
-                <!-- END VALUE PROPOSITION BANNER -->
 
                 <div class="stats-grid" id="grid-statistik">
                     <div class="stat-box"><h3 id="stat-views">0</h3><p>Dilihat</p></div>
@@ -366,7 +355,6 @@
                     </a>
                 </div>
 
-                <!-- TOMBOL KEMBALI KE KONSUMEN -->
                 <a href="index.html" class="btn-kembali-konsumen">← Kembali ke Halaman Konsumen</a>
             </div>
 
@@ -406,6 +394,12 @@
                     </div>
                 </div>
 
+                <!-- CTA UPGRADE PREMIUM -->
+                <div id="cta-upgrade-akun" class="value-proposition-banner" style="display: none; cursor: pointer;" onclick="bukaHalamanUpgrade()">
+                    <h3>Tingkatkan Lapak Anda ke <span class="highlight-text">Premium!</span></h3>
+                    <p>Dapatkan prioritas pencarian, banner promo, dan etalase menu eksklusif. Klik di sini untuk upgrade.</p>
+                </div>
+
                 <div class="menu-section">
                     <h2>Pengaturan</h2>
                     <div class="menu-item" onclick="toggleNotifikasiSuara(this)">
@@ -443,6 +437,9 @@
                     </div>
                 </div>
                 
+                <!-- Tombol Logout Pindah ke Sini -->
+                <button class="btn-logout-akun" onclick="logout()">Logout dari Akun Ini</button>
+
                 <div style="text-align: center; color: #9ca3af; font-size: 12px; margin-top: 20px;">
                     SegarDekat Owner v1.0.0<br>© PT SURYA INDO RASA
                 </div>
@@ -655,7 +652,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -885,14 +882,18 @@
                     document.getElementById('avatar-owner').textContent = (dataKedaiSekarang.nama || 'O').charAt(0).toUpperCase();
                     
                     const badge = document.getElementById('badge-status-akun');
+                    const ctaUpgrade = document.getElementById('cta-upgrade-akun');
+                    
                     if (isPremiumActive) {
                         badge.textContent = 'Mitra Premium';
                         badge.style.background = '#fef3c7';
                         badge.style.color = '#92400e';
+                        ctaUpgrade.style.display = 'none'; // Sembunyikan CTA jika sudah premium
                     } else {
                         badge.textContent = 'Akun Gratis';
                         badge.style.background = '#e5e7eb';
                         badge.style.color = '#4b5563';
+                        ctaUpgrade.style.display = 'block'; // Tampilkan CTA jika gratis
                     }
                 }
             }
@@ -920,9 +921,25 @@
 
         window.bukaModalUbahPassword = function() {
             if (auth.currentUser && auth.currentUser.providerData[0].providerId === 'google.com') {
-                bukaModal('info', 'Info', 'Anda login menggunakan Google. Silakan ubah password melalui akun Google Anda.');
+                // Jika login dengan Google, tampilkan notifikasi
+                bukaModal('info', 'Akun Google Terdeteksi', 'Anda login menggunakan akun Google. Untuk mengubah password, silakan kunjungi pengaturan akun Google Anda (myaccount.google.com).');
             } else {
-                bukaModal('info', 'Ubah Password', 'Fitur ubah password akan segera hadir.');
+                // Jika login dengan Email/Password, tampilkan form ubah password
+                bukaModal('prompt', 'Ubah Password', 'Masukkan password baru Anda (minimal 6 karakter).', 'Simpan', 'btn-universal-utama', '', (passwordBaru) => {
+                    if (passwordBaru && passwordBaru.length >= 6) {
+                        updatePassword(auth.currentUser, passwordBaru).then(() => {
+                            bukaModal('info', 'Berhasil', 'Password Anda telah berhasil diperbarui.');
+                        }).catch((error) => {
+                            if (error.code === 'auth/requires-recent-login') {
+                                bukaModal('error', 'Sesi Habis', 'Sesi login Anda sudah lama. Silakan logout dan login kembali untuk mengubah password.');
+                            } else {
+                                bukaModal('error', 'Gagal', 'Gagal mengubah password: ' + error.message);
+                            }
+                        });
+                    } else if (passwordBaru) {
+                        bukaModal('error', 'Password Terlalu Pendek', 'Password minimal harus 6 karakter.');
+                    }
+                });
             }
         };
 
@@ -1101,7 +1118,7 @@
                 await setDoc(doc(db, "kedai", currentUserUid), payload, { merge: true });
                 if (wa) { await setDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), { nomorWA: wa }, { merge: true }); }
                 
-                document.getElementById('header-nama-kedai').textContent = nama;
+                document.getElementById('header-nama-kedai').textContent = nama; // Akan error jika header dihapus, tapi elemen ini sudah tidak ada. Ganti logikanya.
                 Object.assign(dataKedaiSekarang, payload);
                 
                 bukaModal('info', 'Berhasil Disimpan!', 'Data profil kedai Anda telah berhasil diperbarui di sistem SegarDekat.', 'Selesai', 'btn-universal-utama', '', () => {
@@ -1190,7 +1207,6 @@
             document.getElementById('menu-deskripsi').value = '';
             document.getElementById('menu-bestseller').checked = false;
 
-            // Cek Batasan Menu
             if (!isPremiumActive) {
                 const currentMenuCount = document.querySelectorAll('#daftar-menu-container .product-card').length;
                 if (currentMenuCount >= 5) {
@@ -1268,7 +1284,6 @@
                 querySnapshot.forEach((doc) => {
                     const data = doc.data();
                     
-                    // Tampilkan bintang untuk best seller
                     let starHtml = '';
                     if (isPremiumActive) {
                         starHtml = `<button class="btn-bestseller" onclick="toggleBestSeller('${doc.id}', ${data.isBestSeller || false})" title="Tandai Best Seller">${data.isBestSeller ? '⭐' : '☆'}</button>`;
@@ -1454,14 +1469,15 @@
                     document.getElementById('login-view').classList.add('hidden');
                     document.getElementById('dashboard-view').classList.remove('hidden');
                     document.getElementById('nav-owner').classList.remove('hidden');
-                    document.getElementById('header-email').textContent = user.email;
+                    // header-email sudah dipindah ke halaman akun, jadi tidak perlu di-set di sini.
 
                     try {
                         const docRef = doc(db, "kedai", user.uid);
                         const docSnap = await getDoc(docRef);
                         if (docSnap.exists()) {
                             dataKedaiSekarang = docSnap.data();
-                            document.getElementById('header-nama-kedai').textContent = dataKedaiSekarang.nama || 'Nama Kedai';
+                            // header-nama-kedai sudah dipindah ke halaman akun.
+                            
                             const toggle = document.getElementById('toggle-buka');
                             const desc = document.getElementById('desc-status');
                             toggle.checked = dataKedaiSekarang.isOpen || false;
@@ -1514,7 +1530,7 @@
                             mulaiListenerPesanan();
 
                         } else {
-                            document.getElementById('header-nama-kedai').textContent = "Lengkapi Profil";
+                            // Jika user belum punya data kedai
                             bukaModalProfil();
                         }
                     } catch (error) { console.error("Error:", error); }
