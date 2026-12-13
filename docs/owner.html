@@ -20,12 +20,14 @@
         .status-card { background: white; border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
         .status-info h2 { font-size: 18px; margin: 0 0 5px 0; color: #1e293b; }
         .status-info p { font-size: 13px; margin: 0; color: #6b7280; }
-        .toggle-switch { position: relative; display: inline-block; width: 60px; height: 34px; }
+        
+        /* PERBAIKAN 2: Toggle Switch Proporsional */
+        .toggle-switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
-        .slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 28px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
         input:checked + .slider { background-color: #16a34a; }
-        input:checked + .slider:before { transform: translateX(26px); }
+        input:checked + .slider:before { transform: translateX(22px); }
 
         /* --- BANNER PREMIUM (GAYA BARU) --- */
         .value-proposition-banner {
@@ -417,7 +419,8 @@
                     <div class="status-info" style="flex: 1;">
                         <h2 id="nama-owner-display" style="margin-bottom: 4px;">Owner</h2>
                         <p id="email-owner-display">-</p>
-                        <div id="badge-status-akun" style="margin-top: 8px; display: inline-block; background: #e5e7eb; color: #4b5563; font-size: 11px; font-weight: bold; padding: 4px 8px; border-radius: 6px;">Akun Gratis</div>
+                        <!-- PERBAIKAN 1: Badge status akan diubah via JS -->
+                        <div id="badge-status-akun" style="margin-top: 8px; display: inline-block; background: #e5e7eb; color: #4b5563; font-size: 11px; font-weight: bold; padding: 4px 8px; border-radius: 6px;">REGULER</div>
                     </div>
                 </div>
 
@@ -426,9 +429,10 @@
                     <div class="menu-item" onclick="toggleNotifikasiSuara(this)">
                         <div class="menu-item-left"><span class="menu-icon">🔔</span> Notifikasi Suara Pesanan</div>
                         <div class="menu-item-right">
-                            <label class="toggle-switch" style="width: 44px; height: 24px; pointer-events: none;">
+                            <!-- PERBAIKAN 2: Toggle proporsional -->
+                            <label class="toggle-switch" style="pointer-events: none;">
                                 <input type="checkbox" id="toggle-notif" checked>
-                                <span class="slider" style="border-radius: 24px;"></span>
+                                <span class="slider"></span>
                             </label>
                         </div>
                     </div>
@@ -701,6 +705,35 @@
         let tabPesananAktif = 'aktif';
         let jumlahPesananPendingSebelumnya = 0;
 
+        // --- PERBAIKAN 5: Nada Notifikasi Owner (Beda dengan Konsumen) ---
+        let audioCtx = null;
+        function putarSuaraNotifikasi() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const playTone = (freq, startDelay, duration) => {
+                    setTimeout(() => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'square'; // Sama dengan konsumen (kotak)
+                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                        gain.gain.setValueAtTime(1, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + duration);
+                    }, startDelay);
+                };
+                
+                // Ritme: Naik-Turun Cepat lalu diakhiri nada Tinggi (Mendesak)
+                playTone(800, 0, 0.2);
+                playTone(1200, 250, 0.2);
+                playTone(800, 500, 0.2);
+                playTone(1200, 750, 0.2);
+                playTone(1600, 1000, 0.6); 
+            } catch (e) { console.warn("Audio diblokir browser", e); }
+        }
+
         // --- LOGIKA UNIVERSAL MODAL ---
         let modalCallback = null;
         window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '', callback = null) {
@@ -808,33 +841,6 @@
             }
         };
 
-        let audioCtx = null;
-        function putarSuaraNotifikasi() {
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const playTone = (freq, startDelay, duration) => {
-                    setTimeout(() => {
-                        const osc = audioCtx.createOscillator();
-                        const gain = audioCtx.createGain();
-                        osc.type = 'square';
-                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                        gain.gain.setValueAtTime(1, audioCtx.currentTime);
-                        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-                        osc.connect(gain);
-                        gain.connect(audioCtx.destination);
-                        osc.start();
-                        osc.stop(audioCtx.currentTime + duration);
-                    }, startDelay);
-                };
-                playTone(1200, 0, 0.2);     
-                playTone(800, 400, 0.2);    
-                playTone(1200, 800, 0.2);   
-                playTone(800, 1200, 0.2);   
-                playTone(1200, 1600, 0.2);  
-                playTone(800, 2000, 0.6);   
-            } catch (e) { console.warn("Audio diblokir browser", e); }
-        }
-
         window.formatRupiah = function(input) {
             let angka = input.value.replace(/[^,\d]/g, '').toString();
             let split = angka.split(',');
@@ -904,13 +910,14 @@
                     const badge = document.getElementById('badge-status-akun');
                     const bannerPremium = document.querySelector('.value-proposition-banner');
                     
+                    // PERBAIKAN 1: Ubah Logika Badge
                     if (isPremiumActive) {
-                        badge.textContent = 'Mitra Premium';
+                        badge.innerHTML = '👑 PREMIUM';
                         badge.style.background = '#fef3c7';
                         badge.style.color = '#92400e';
                         if(bannerPremium) bannerPremium.style.display = 'none';
                     } else {
-                        badge.textContent = 'Akun Gratis';
+                        badge.textContent = 'REGULER';
                         badge.style.background = '#e5e7eb';
                         badge.style.color = '#4b5563';
                         if(bannerPremium) bannerPremium.style.display = 'block';
@@ -929,36 +936,87 @@
             }
         };
 
+        // PERBAIKAN 4: Input WA hanya angka & validasi
         window.bukaModalUbahNomorWA = function() {
             bukaModal('prompt', 'Ubah Nomor WhatsApp', 'Masukkan nomor WhatsApp aktif Anda (contoh: 08123456789)', 'Simpan', 'btn-universal-utama', dataKedaiSekarang.nomorWA || '', (nilai) => {
                 if (nilai) {
+                    if (!/^\d+$/.test(nilai)) {
+                        bukaModal('error', 'Format Salah', 'Nomor WhatsApp hanya boleh berisi angka.');
+                        return;
+                    }
                     updateDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), { nomorWA: nilai });
                     dataKedaiSekarang.nomorWA = nilai;
                     bukaModal('info', 'Berhasil', 'Nomor WhatsApp berhasil diperbarui.');
                 }
             });
+            
+            // Set input type agar keyboard HP memunculkan angka
+            setTimeout(() => {
+                const inputEl = document.getElementById('universalModalInput');
+                if (inputEl) {
+                    inputEl.type = 'tel'; 
+                    inputEl.setAttribute('inputmode', 'numeric');
+                }
+            }, 100);
         };
 
+        // PERBAIKAN 3: Ubah Password dengan validasi Password Lama
         window.bukaModalUbahPassword = function() {
             if (auth.currentUser && auth.currentUser.providerData[0].providerId === 'google.com') {
                 bukaModal('info', 'Akun Google Terdeteksi', 'Anda login menggunakan akun Google. Untuk mengubah password, silakan kunjungi pengaturan akun Google Anda (myaccount.google.com).');
-            } else {
-                bukaModal('prompt', 'Ubah Password', 'Masukkan password baru Anda (minimal 6 karakter).', 'Simpan', 'btn-universal-utama', '', (passwordBaru) => {
-                    if (passwordBaru && passwordBaru.length >= 6) {
-                        updatePassword(auth.currentUser, passwordBaru).then(() => {
-                            bukaModal('info', 'Berhasil', 'Password Anda telah berhasil diperbarui.');
-                        }).catch((error) => {
-                            if (error.code === 'auth/requires-recent-login') {
-                                bukaModal('error', 'Sesi Habis', 'Sesi login Anda sudah lama. Silakan logout dan login kembali untuk mengubah password.');
-                            } else {
-                                bukaModal('error', 'Gagal', 'Gagal mengubah password: ' + error.message);
-                            }
-                        });
-                    } else if (passwordBaru) {
-                        bukaModal('error', 'Password Terlalu Pendek', 'Password minimal harus 6 karakter.');
-                    }
-                });
+                return;
             }
+
+            const modalContent = `
+                <div class="form-group" style="text-align:left; margin-bottom:10px;">
+                    <label style="font-size:12px; font-weight:bold;">Password Lama</label>
+                    <input type="password" id="pass-lama-input" placeholder="Masukkan password lama" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px;">
+                </div>
+                <div class="form-group" style="text-align:left;">
+                    <label style="font-size:12px; font-weight:bold;">Password Baru (Min. 6 Karakter)</label>
+                    <input type="password" id="pass-baru-input" placeholder="Masukkan password baru" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px;">
+                </div>
+            `;
+
+            document.getElementById('universalModalTitle').textContent = 'Ubah Password';
+            document.getElementById('universalModalIcon').textContent = '🔒';
+            document.getElementById('universalModalDesc').innerHTML = modalContent;
+            document.getElementById('universalModalInput').style.display = 'none';
+            
+            const btnUtama = document.getElementById('universalModalBtnUtama');
+            btnUtama.textContent = 'Simpan Password';
+            btnUtama.className = 'btn-universal btn-universal-utama';
+            
+            document.getElementById('universalModalActions').classList.remove('single');
+            document.getElementById('universalModal').classList.add('show');
+
+            window.eksekusiModal = async function() {
+                const passLama = document.getElementById('pass-lama-input').value;
+                const passBaru = document.getElementById('pass-baru-input').value;
+                
+                if (!passLama || !passBaru) {
+                    bukaModal('error', 'Gagal', 'Password lama dan baru wajib diisi.');
+                    return;
+                }
+                if (passBaru.length < 6) {
+                    bukaModal('error', 'Gagal', 'Password baru minimal 6 karakter.');
+                    return;
+                }
+
+                try {
+                    const credential = EmailAuthProvider.credential(auth.currentUser.email, passLama);
+                    await reauthenticateWithCredential(auth.currentUser, credential);
+                    await updatePassword(auth.currentUser, passBaru);
+                    tutupModal();
+                    bukaModal('info', 'Berhasil', 'Password Anda berhasil diperbarui.');
+                } catch (error) {
+                    if (error.code === 'auth/wrong-password') {
+                        bukaModal('error', 'Password Lama Salah', 'Password lama yang Anda masukkan tidak sesuai. Silakan coba lagi.');
+                    } else {
+                        bukaModal('error', 'Gagal', 'Terjadi kesalahan: ' + error.message);
+                    }
+                }
+            };
         };
 
         window.ubahStatus = async function() {
