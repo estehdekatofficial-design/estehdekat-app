@@ -185,7 +185,7 @@
         }
         .btn-banner-cta:active { transform: scale(0.96); }
 
-        /* Hapus kelas btn-owner-cta lama karena sudah diganti banner */
+        /* Sembunyikan btn-owner-cta lama */
         .btn-owner-cta { display: none; }
 
         .btn-logout-owner { display: none; text-align: center; background: #dc2626; color: white; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-top: 10px; border: none; width: 100%; cursor: pointer; }
@@ -238,7 +238,6 @@
     </div>
         
         <div class="search-box" id="search-container">
-            <!-- REVISI: Placeholder "kedai" menjadi "lapak" -->
             <input type="text" id="input-search" class="input-search" placeholder="Cari lapak, es teh, jus, wilayah..." oninput="filterKedai(this.value)">
             <button>
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -279,7 +278,7 @@
         <div id="daftar-favorit"><div class="loading">Memuat favorit...</div></div>
     </div>
 
-    <!-- HALAMAN TRANSAKSI (Direvisi) -->
+    <!-- HALAMAN TRANSAKSI -->
     <div id="page-transaksi" class="container page-content">
         <div id="transaksi-loading" class="loading" style="display:none;">Memuat pesanan Anda...</div>
         
@@ -308,7 +307,7 @@
             </div>
 
             <!-- BANNER CTA OWNER BARU -->
-            <div class="banner-owner-cta">
+            <div class="banner-owner-cta" id="banner-owner-container">
                 <h3>Punya Lapak Minuman?</h3>
                 <p>Daftarkan lapak Anda sekarang dan raih pelanggan setia tanpa potongan komisi!</p>
                 <div class="benefit-list">
@@ -512,8 +511,12 @@
 
                 if (isOwner) {
                     document.getElementById('text-nav-akun').textContent = "Dasbor";
+                    // Sembunyikan banner CTA owner jika sudah jadi owner
+                    document.getElementById('banner-owner-container').style.display = 'none';
                 } else {
                     document.getElementById('text-nav-akun').textContent = "Akun";
+                    // Tampilkan banner CTA owner jika masih konsumen
+                    document.getElementById('banner-owner-container').style.display = 'block';
                 }
 
                 await loadNamaPengguna();
