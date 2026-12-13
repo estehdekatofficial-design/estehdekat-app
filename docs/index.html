@@ -247,8 +247,21 @@
         <div id="daftar-favorit"><div class="loading">Memuat favorit...</div></div>
     </div>
 
+    <!-- HALAMAN TRANSAKSI (Direvisi) -->
     <div id="page-transaksi" class="container page-content">
         <div id="transaksi-loading" class="loading" style="display:none;">Memuat pesanan Anda...</div>
+        
+        <!-- Pesan Khusus Owner -->
+        <div id="transaksi-pesan-owner" style="display: none; text-align: center; padding: 40px 20px;">
+            <div style="font-size: 60px; margin-bottom: 15px;">🏪</div>
+            <h2 style="color: #1e293b; margin-bottom: 10px;">Halaman Khusus Konsumen</h2>
+            <p style="color: #6b7280; margin-bottom: 25px; font-size: 14px; line-height: 1.6;">Anda login sebagai Owner. Untuk mengelola pesanan dan melihat transaksi yang masuk ke lapak Anda, silakan masuk ke Dasbor Owner.</p>
+            <a href="owner.html?tab=transaksi" style="display: inline-block; background: #0f766e; color: white; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 10px rgba(15,118,110,0.3);">
+                Buka Dasbor Transaksi
+            </a>
+        </div>
+
+        <!-- Konten Transaksi Konsumen -->
         <div id="transaksi-konten"></div>
     </div>
 
@@ -320,9 +333,9 @@
             <div class="nav-fab-inner">🗺️</div>
         </a>
 
-        <!-- DIUBAH: Navigasi Transaksi & Ikon/teks dinamis -->
-        <a href="#" class="nav-item" data-menu="transaksi" onclick="handleNavTransaksi(this)" id="nav-transaksi-item">
-            <span class="nav-icon" id="icon-nav-transaksi">🧾</span> <span id="text-nav-transaksi">Transaksi</span>
+        <!-- DIKEMBALIKAN: Navigasi Transaksi -->
+        <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)">
+            <span class="nav-icon">🧾</span> Transaksi
             <div class="badge-transaksi" id="badge-transaksi-konsumen"></div>
         </a>
         
@@ -457,12 +470,8 @@
 
                 if (isOwner) {
                     document.getElementById('text-nav-akun').textContent = "Dasbor";
-                    document.getElementById('text-nav-transaksi').textContent = "Pesanan";
-                    document.getElementById('icon-nav-transaksi').textContent = "📦";
                 } else {
                     document.getElementById('text-nav-akun').textContent = "Akun";
-                    document.getElementById('text-nav-transaksi').textContent = "Transaksi";
-                    document.getElementById('icon-nav-transaksi').textContent = "🧾";
                 }
 
                 await loadNamaPengguna();
@@ -537,17 +546,8 @@
             }
         };
 
-        // --- LOGIKA NAVIGASI TRANSAKSI (BARU) ---
-        window.handleNavTransaksi = function(element) {
-            const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
-            if (isOwner) {
-                // Jika owner, langsung arahkan ke dasbor owner dengan parameter tab=transaksi
-                window.location.href = "owner.html?tab=transaksi";
-            } else {
-                // Jika konsumen, tampilkan riwayat transaksi seperti biasa
-                gantiMenu('transaksi', element);
-            }
-        };
+        // --- LOGIKA NAVIGASI TRANSAKSI (DIKEMBALIKAN) ---
+        // Fungsi handleNavTransaksi dihapus karena sudah kembali ke gantiMenu biasa
 
         function initDarkMode() {
             const isDark = localStorage.getItem('darkMode') === 'true';
@@ -618,7 +618,20 @@
                 if (pageTarget) pageTarget.style.display = 'block';
             }
             
-            if (menu === 'transaksi') { muatRiwayatPesanan(); }
+            if (menu === 'transaksi') { 
+                const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
+                if (isOwner) {
+                    // Jika owner, sembunyikan konten konsumen dan tampilkan pesan
+                    document.getElementById('transaksi-konten').style.display = 'none';
+                    document.getElementById('transaksi-pesan-owner').style.display = 'block';
+                    document.getElementById('transaksi-loading').style.display = 'none';
+                } else {
+                    // Jika konsumen, jalankan fungsi memuat riwayat
+                    document.getElementById('transaksi-konten').style.display = 'block';
+                    document.getElementById('transaksi-pesan-owner').style.display = 'none';
+                    muatRiwayatPesanan();
+                }
+            }
 
             const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
             const btnOwner = document.getElementById('btn-owner-link');
