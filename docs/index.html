@@ -23,13 +23,11 @@
         body.dark-mode .modal-box input { background: #374151; border-color: #4b5563; color: white; }
         body.dark-mode .btn-modal-batal { background: #374151; color: #d1d5db; }
         
-        /* REVISI HEADER: Padding lebih ringkas, logo tetap */
         header { background: white; padding: 8px 16px 10px 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         
         .brand-row { display: flex; justify-content: center; align-items: center; margin-bottom: 8px; }
         .brand-logo-img { width: 100%; max-width: 350px; height: auto; display: block; }
 
-        /* REVISI SEARCH BOX: Lebih ramping */
         .search-box { display: flex; gap: 6px; background: #f3f4f6; border-radius: 10px; padding: 4px; width: 100%; border: 1px solid #e5e7eb; }
         .search-box input { flex: 1; border: none; outline: none; padding: 9px 10px; font-size: 15px; border-radius: 7px; min-width: 0; background: transparent; color: #1a1a1a; }
         
@@ -99,7 +97,7 @@
 
         .btn-fav { background: none; border: none; font-size: 24px; cursor: pointer; padding: 0; position: absolute; top: 15px; right: 15px; z-index: 2;}
         
-        /* === KARTU PREMIUM SOLUSI 4: Tinggi 250px, Elemen Lebih Besar === */
+        /* === KARTU PREMIUM: Tinggi 270px, Peek 10% (lebar 90%) === */
         #daftar-mitra {
             display: flex;
             overflow-x: auto;
@@ -111,8 +109,8 @@
         }
         #daftar-mitra::-webkit-scrollbar { display: none; }
         #daftar-mitra .card-premium {
-            flex: 0 0 85%;
-            height: 250px;
+            flex: 0 0 90%;
+            height: 270px;
             background: white;
             border-radius: 14px;
             border: 2px solid #f59e0b;
@@ -363,8 +361,8 @@
     </div>
 
     <div id="page-beranda" class="container page-content">
+        <!-- Judul Mitra Rekomendasi dihapus sesuai permintaan -->
         <div id="section-mitra" style="display:none;">
-            <div class="section-title">👑 Mitra Rekomendasi</div>
             <div id="daftar-mitra"></div>
             <div class="carousel-dots" id="mitra-dots"></div>
         </div>
