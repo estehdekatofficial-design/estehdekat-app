@@ -14,10 +14,23 @@
         .detail-header h2 { margin: 0; font-size: 18px; color: #1e293b; }
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         
-        .detail-hero { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
+        /* HERO PROFIL LAPAK */
+        .detail-hero { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; transition: border 0.3s, box-shadow 0.3s; }
+        .detail-hero.premium-hero { border: 2px solid #f59e0b; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25); position: relative; }
+        .detail-hero.premium-hero::before { content: ''; position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px; border-radius: 16px; pointer-events: none; }
+        
         .detail-hero .thumb { width: 80px; height: 80px; border-radius: 20px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px; }
-        .detail-hero h1 { margin: 0 0 5px 0; font-size: 22px; color: #1e293b; }
+        .detail-hero h1 { margin: 0 0 5px 0; font-size: 22px; color: #1e293b; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
         .detail-hero .meta { color: #6b7280; font-size: 14px; margin-bottom: 15px; line-height: 1.5; }
+        
+        .badge-premium-hero {
+            background: #f59e0b; color: white; font-size: 10px; font-weight: 800;
+            padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+            display: inline-flex; align-items: center; gap: 3px;
+            box-shadow: 0 2px 5px rgba(245,158,11,0.3);
+        }
+
+        .jarak-info { font-weight: bold; color: #0369a1; margin-top: 5px; font-size: 13px; }
         
         .detail-hero .wa-btn { 
             display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 8px; 
@@ -30,24 +43,20 @@
         .detail-hero .route-btn { display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: #e5e7eb; color: #1e293b; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 16px; margin-top: 8px; border: none; cursor: pointer; transition: transform 0.1s;}
         .detail-hero .route-btn:active { transform: scale(0.98); }
         
-        .section-box { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        /* SECTION BOX */
+        .section-box { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; transition: border 0.3s, box-shadow 0.3s; }
+        .section-box.premium-section { border: 2px solid #f59e0b; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.15); }
         .section-box h3 { margin: 0 0 15px 0; font-size: 16px; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
         
-        /* =========================================
-           DESAIN MENU PREMIUM (GRID CARD)
-           ========================================= */
-        .menu-grid-premium {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
+        /* MENU PREMIUM GRID */
+        .menu-grid-premium { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
         .menu-card-premium {
             background: white;
             border-radius: 14px;
             padding: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            border: 1px solid #f3f4f6;
+            border: 2px solid #f59e0b;
             display: flex;
             flex-direction: column;
             position: relative;
@@ -69,135 +78,60 @@
             position: relative;
         }
 
+        .badge-best-seller-card {
+            position: absolute; top: 8px; left: 8px;
+            background: #dc2626; color: white; font-size: 9px; font-weight: 800;
+            padding: 3px 6px; border-radius: 4px; box-shadow: 0 2px 5px rgba(220,38,38,0.3);
+            text-transform: uppercase; letter-spacing: 0.3px;
+        }
+
         .info-premium { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
         
-        .menu-name-premium {
-            font-weight: 800;
-            color: #1e293b;
-            font-size: 14px;
-            line-height: 1.3;
-            margin-bottom: 8px;
-        }
+        .menu-name-premium { font-weight: 800; color: #1e293b; font-size: 14px; line-height: 1.3; margin-bottom: 8px; }
 
-        .bottom-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-        }
+        .bottom-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
 
-        .menu-price-premium {
-            font-weight: 800;
-            color: #0f766e;
-            font-size: 15px;
-        }
+        .menu-price-premium { font-weight: 800; color: #0f766e; font-size: 15px; }
 
         .btn-plus-premium {
-            background: #0f766e;
-            color: white;
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
+            background: #0f766e; color: white; border: none;
+            width: 30px; height: 30px; border-radius: 50%; font-size: 20px;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
             box-shadow: 0 3px 6px rgba(15,118,110,0.3);
         }
 
-        /* =========================================
-           DESAIN MENU GRATIS (LIST MEMANJANG)
-           ========================================= */
-        .menu-list-gratis {
-            background: white;
-            border-radius: 16px;
-            padding: 15px;
-        }
+        /* MENU GRATIS LIST */
+        .menu-list-gratis { background: white; border-radius: 16px; padding: 15px; }
 
-        .menu-item-gratis { 
-            display: flex; 
-            align-items: center; 
-            gap: 15px; 
-            padding: 12px 0; 
-            border-bottom: 1px solid #f3f4f6; 
-            cursor: pointer;
-        }
+        .menu-item-gratis { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px solid #f3f4f6; cursor: pointer; }
         .menu-item-gratis:last-child { border-bottom: none; padding-bottom: 0; }
         .menu-item-gratis:first-child { padding-top: 0; }
         
-        .menu-foto-gratis { 
-            width: 50px; height: 50px; border-radius: 8px; background: #f1f5f9; 
-            display: flex; align-items: center; justify-content: center; font-size: 20px; 
-            flex-shrink: 0; border: 1px solid #e2e8f0; 
-        }
+        .menu-foto-gratis { width: 50px; height: 50px; border-radius: 8px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; border: 1px solid #e2e8f0; }
         .menu-info-gratis { flex: 1; }
         .menu-name-gratis { font-weight: 600; color: #475569; margin-bottom: 4px; font-size: 15px; }
         .menu-price-gratis { font-weight: bold; color: #0f766e; font-size: 14px; }
-        .btn-plus-gratis { 
-            background: white; color: #0f766e; border: 2px solid #0f766e; 
-            width: 30px; height: 30px; border-radius: 50%; font-size: 18px; 
-            display: flex; align-items: center; justify-content: center; cursor: pointer; 
-        }
+        .btn-plus-gratis { background: white; color: #0f766e; border: 2px solid #0f766e; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
         
-        /* =========================================
-           BOTTOM SHEET DETAIL MENU PREMIUM
-           ========================================= */
-        .bs-detail-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
-            z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease;
-        }
+        /* BOTTOM SHEET DETAIL MENU PREMIUM */
+        .bs-detail-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
         .bs-detail-overlay.show { opacity: 1; visibility: visible; }
 
-        .bs-detail-content {
-            position: fixed; bottom: 0; left: 0; right: 0;
-            background: white; border-radius: 24px 24px 0 0;
-            padding: 20px; max-width: 500px; margin: 0 auto;
-            transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 1001; max-height: 85vh; overflow-y: auto;
-        }
+        .bs-detail-content { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-radius: 24px 24px 0 0; padding: 20px; max-width: 500px; margin: 0 auto; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 1001; max-height: 85vh; overflow-y: auto; }
         .bs-detail-content.show { transform: translateY(0); }
 
-        .bs-detail-handle {
-            width: 40px; height: 5px; background: #d1d5db;
-            border-radius: 5px; margin: 0 auto 20px auto;
-        }
+        .bs-detail-handle { width: 40px; height: 5px; background: #d1d5db; border-radius: 5px; margin: 0 auto 20px auto; }
 
-        .detail-img {
-            width: 100%; height: 200px; background: #ccfbf1; border-radius: 16px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 80px; margin-bottom: 20px; position: relative;
-        }
+        .detail-img { width: 100%; height: 200px; background: #ccfbf1; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 80px; margin-bottom: 20px; position: relative; }
         
-        .badge-group {
-            position: absolute; top: 15px; left: 15px;
-            display: flex; flex-direction: column; gap: 5px;
-        }
+        .badge-group { position: absolute; top: 15px; left: 15px; display: flex; flex-direction: column; gap: 5px; }
 
-        .badge-premium-menu {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: white; font-size: 11px; font-weight: 800; padding: 5px 10px;
-            border-radius: 6px; box-shadow: 0 2px 5px rgba(245,158,11,0.4);
-            letter-spacing: 0.5px; width: fit-content;
-        }
+        .badge-premium-menu { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 6px; box-shadow: 0 2px 5px rgba(245,158,11,0.4); letter-spacing: 0.5px; width: fit-content; }
 
-        .badge-best-seller {
-            background: #dc2626; color: white; font-size: 10px; font-weight: 800; 
-            padding: 4px 8px; border-radius: 6px; box-shadow: 0 2px 5px rgba(220,38,38,0.3);
-            width: fit-content;
-        }
+        .badge-best-seller { background: #dc2626; color: white; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; box-shadow: 0 2px 5px rgba(220,38,38,0.3); width: fit-content; }
 
-        .btn-close-detail {
-            position: absolute; top: 15px; right: 15px;
-            background: rgba(255,255,255,0.8); backdrop-filter: blur(4px);
-            border: none; width: 30px; height: 30px; border-radius: 50%;
-            font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-            color: #1e293b; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
+        .btn-close-detail { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.8); backdrop-filter: blur(4px); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1e293b; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 
-        /* REVISI: Nama Hijau Tua, Harga Hitam (-2px) */
         .detail-title { margin: 0 0 8px 0; font-size: 22px; font-weight: 800; color: #0f766e; }
         .detail-price { font-size: 18px; font-weight: 800; color: #1e293b; margin-bottom: 15px; }
         
@@ -207,27 +141,13 @@
 
         .action-row { display: flex; gap: 15px; align-items: center; margin-bottom: 10px; }
         
-        .qty-control {
-            display: flex; align-items: center; gap: 15px;
-            background: #f1f5f9; padding: 10px 15px; border-radius: 12px;
-        }
-        .btn-qty {
-            background: white; border: 1px solid #cbd5e1; width: 30px; height: 30px;
-            border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-        }
+        .qty-control { display: flex; align-items: center; gap: 15px; background: #f1f5f9; padding: 10px 15px; border-radius: 12px; }
+        .btn-qty { background: white; border: 1px solid #cbd5e1; width: 30px; height: 30px; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         .qty-text { font-weight: 800; font-size: 16px; color: #1e293b; width: 20px; text-align: center; }
 
-        .btn-add-to-cart {
-            flex: 1; background: #0f766e; color: white; border: none;
-            padding: 15px; border-radius: 12px; font-weight: bold; font-size: 16px;
-            cursor: pointer; box-shadow: 0 6px 15px rgba(15,118,110,0.4);
-            transition: transform 0.1s, box-shadow 0.2s;
-        }
+        .btn-add-to-cart { flex: 1; background: #0f766e; color: white; border: none; padding: 15px; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 6px 15px rgba(15,118,110,0.4); transition: transform 0.1s, box-shadow 0.2s; }
         .btn-add-to-cart:active { transform: scale(0.96); box-shadow: 0 3px 8px rgba(15,118,110,0.4); }
 
-        /* ========================================= */
-        
         .rating-summary { text-align: center; margin-bottom: 20px; background: #f9fafb; padding: 15px; border-radius: 10px;}
         .rating-big { font-size: 36px; font-weight: 800; color: #f59e0b; }
         .rating-stars { color: #f59e0b; font-size: 18px; margin: 5px 0; }
@@ -268,8 +188,6 @@
         .cart-item-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #f3f4f6; }
         .cart-item-name { font-weight: 600; font-size: 15px; }
         .cart-item-price { color: #0f766e; font-weight: bold; font-size: 14px; }
-        .qty-control { display: flex; align-items: center; gap: 10px; background: #f3f4f6; padding: 5px 10px; border-radius: 8px; }
-        .btn-qty { background: white; border: 1px solid #d1d5db; width: 24px; height: 24px; border-radius: 4px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         
         .form-group { margin-bottom: 15px; }
         .form-group label { font-size: 14px; font-weight: 600; display: block; margin-bottom: 5px; color: #4b5563; }
@@ -278,7 +196,7 @@
         .btn-submit-order { background: #0f766e; color: white; border: none; padding: 15px; border-radius: 10px; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: transform 0.1s;}
         .btn-submit-order:active { transform: scale(0.98); }
 
-        /* --- UNIVERSAL MODAL --- */
+        /* UNIVERSAL MODAL */
         .universal-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; }
         .universal-modal-overlay.show { opacity: 1; visibility: visible; }
         .universal-modal-box { background: white; width: 90%; max-width: 350px; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.85); opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease; }
@@ -350,21 +268,19 @@
     </div>
 
     <div class="container">
-        <!-- TAMPILAN ERROR JIKA ID TIDAK ADA -->
         <div id="tampilan-error" class="error-box" style="display: none;">
             <h2>Lapak Tidak Ditemukan</h2>
             <p>Maaf, ID lapak tidak ditemukan atau tidak valid. Silakan kembali ke halaman utama.</p>
             <a href="index.html" class="btn-kembali-error">Kembali ke Beranda</a>
         </div>
 
-        <!-- KONTEN DETAIL (Hanya muncul jika ID valid) -->
         <div id="konten-detail" style="display: none;">
-            <div class="detail-hero">
+            <div class="detail-hero" id="detail-hero-box">
                 <div class="thumb" id="detail-thumb">🥤</div>
                 <h1 id="detail-nama">Memuat...</h1>
                 <div class="meta">
                     <div id="detail-alamat">-</div>
-                    <div id="detail-jarak" style="margin-top: 5px; font-weight: bold; color: #0369a1;">-</div>
+                    <div id="detail-jarak" class="jarak-info">-</div>
                     <div id="detail-rating" style="margin-top: 5px; font-weight: bold; color: #f59e0b;">-</div>
                     <div id="detail-info-kurir" style="margin-top: 5px; font-size: 12px; color: #0f766e; font-weight: bold; display: none;">🚚 Layanan Antar Tersedia</div>
                 </div>
@@ -379,7 +295,7 @@
                 <button id="detail-rute" class="route-btn">🧭 Buka Rute</button>
             </div>
 
-            <div class="section-box">
+            <div class="section-box" id="section-menu-box">
                 <h3>📋 Daftar Menu</h3>
                 <div id="detail-daftar-menu"><div class="loading">Memuat menu...</div></div>
             </div>
@@ -509,11 +425,10 @@
         let isPremium = false;
         let menuDetailAktif = null;
         let qtyDetail = 1;
+        let userLocation = null;
         
-        // Variabel Data Kedai
         let dataKedaiLengkap = {};
 
-        // --- LOGIKA UNIVERSAL MODAL ---
         let modalCallback = null;
         window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', callback = null) {
             const iconEl = document.getElementById('universalModalIcon');
@@ -549,7 +464,40 @@
             tutupModal();
         };
 
-        // CEK APAKAH ID ADA
+        function hitungJarak(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        // Dapatkan lokasi user
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                    updateJarakTampilan();
+                },
+                () => { console.log("GPS tidak diizinkan"); },
+                { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+            );
+        }
+
+        function updateJarakTampilan() {
+            const el = document.getElementById('detail-jarak');
+            if (!el) return;
+            if (!userLocation || !dataKedaiLengkap.latitude || !dataKedaiLengkap.longitude) {
+                el.textContent = '';
+                return;
+            }
+            const jarak = hitungJarak(userLocation.lat, userLocation.lng, dataKedaiLengkap.latitude, dataKedaiLengkap.longitude);
+            el.textContent = jarak < 1 ? `📍 ${Math.round(jarak * 1000)} m dari lokasi Anda` : `📍 ${jarak.toFixed(1)} km dari lokasi Anda`;
+        }
+
         if (!kedaiId) {
             document.getElementById('tampilan-error').style.display = 'block';
             document.getElementById('konten-detail').style.display = 'none';
@@ -589,14 +537,16 @@
                 isPremium = dataKedaiLengkap.isPremium || false;
                 try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) {}
                 
-                document.getElementById('detail-nama').textContent = dataKedaiLengkap.nama || "Tanpa Nama";
+                // === REVISI: Nama + Badge MITRA untuk Premium ===
+                const namaEl = document.getElementById('detail-nama');
+                namaEl.innerHTML = `${dataKedaiLengkap.nama || "Tanpa Nama"} ${isPremium ? '<span class="badge-premium-hero">👑 MITRA</span>' : ''}`;
+                
                 document.getElementById('detail-alamat').textContent = `🗺️ ${dataKedaiLengkap.alamat || '-'}`;
                 
                 const rating = dataKedaiLengkap.ratingRataRata || 0;
                 const totalUlasan = dataKedaiLengkap.totalUlasan || 0;
                 document.getElementById('detail-rating').textContent = `⭐ ${rating.toFixed(1)} (${totalUlasan} ulasan)`;
 
-                // Tampilkan Info Kurir
                 if (dataKedaiLengkap.hasKurir) {
                     document.getElementById('detail-info-kurir').style.display = 'block';
                     document.getElementById('detail-info-kurir').textContent = `🚚 Antar ke Radius ${dataKedaiLengkap.radiusKurir}km (Ongkir: Rp ${parseInt(dataKedaiLengkap.ongkirKurir).toLocaleString('id-ID')})`;
@@ -608,6 +558,19 @@
                 else if (dataKedaiLengkap.kategori === 'es_kekinian') iconHero = '🧋';
                 else if (dataKedaiLengkap.kategori === 'lainnya') iconHero = '🥤';
                 document.getElementById('detail-thumb').textContent = iconHero;
+
+                // === REVISI: Tambah border oranye ke frame profil & etalase jika premium ===
+                const heroBox = document.getElementById('detail-hero-box');
+                const sectionMenuBox = document.getElementById('section-menu-box');
+                if (isPremium) {
+                    heroBox.classList.add('premium-hero');
+                    sectionMenuBox.classList.add('premium-section');
+                } else {
+                    heroBox.classList.remove('premium-hero');
+                    sectionMenuBox.classList.remove('premium-section');
+                }
+
+                updateJarakTampilan();
 
                 document.getElementById('detail-wa').onclick = () => klikWA(kedaiId);
                 
@@ -649,9 +612,14 @@
                         const menu = doc.data();
                         daftarMenuLengkap.push({ id: doc.id, ...menu });
                         
+                        let badgeBestSeller = menu.isBestSeller ? '<div class="badge-best-seller-card">BEST SELLER</div>' : '';
+                        
                         html += `
                             <div class="menu-card-premium" onclick="bukaDetailMenu('${doc.id}')">
-                                <div class="img-wrapper-premium">🧊</div>
+                                <div class="img-wrapper-premium">
+                                    ${badgeBestSeller}
+                                    🧊
+                                </div>
                                 <div class="info-premium">
                                     <div class="menu-name-premium">${menu.nama}</div>
                                     <div class="bottom-row">
@@ -813,7 +781,6 @@
                 namaInput.value = (namaPenggunaSekarang !== "Pengguna Anonim") ? namaPenggunaSekarang : "";
             }
 
-            // Setup Opsi Kurir
             if (dataKedaiLengkap.hasKurir) {
                 document.getElementById('container-metode-antar').style.display = 'block';
                 document.getElementById('teks-ongkir').textContent = `(Ongkir: Rp ${parseInt(dataKedaiLengkap.ongkirKurir).toLocaleString('id-ID')})`;
@@ -844,7 +811,6 @@
             const catatan = document.getElementById('order-catatan').value.trim();
             const statusDiv = document.getElementById('status-pesanan');
 
-            // Validasi WA & Privasi
             if (wa && !setujuPrivasi) {
                 bukaModal('error', 'Persetujuan Diperlukan', 'Anda mengisi nomor WhatsApp, mohon centang kotak persetujuan privasi data.');
                 return;
@@ -860,7 +826,6 @@
                 return;
             }
 
-            // Data Kurir
             let metodeAmbil = 'tempat';
             let alamatAntar = '';
             let ongkir = 0;
