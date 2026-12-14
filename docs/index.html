@@ -97,6 +97,7 @@
 
         .btn-fav { background: none; border: none; font-size: 24px; cursor: pointer; padding: 0; position: absolute; top: 15px; right: 15px; z-index: 2;}
         
+        /* === KARTU PREMIUM: Tinggi tetap 270px, Peek 10% === */
         #daftar-mitra {
             display: flex;
             overflow-x: auto;
@@ -161,24 +162,26 @@
             margin-top: 4px;
         }
 
+        /* PERBAIKAN: Etalase & avatar menu lebih tinggi, kartu tetap 270px */
         .cp-etalase {
             display: flex; gap: 8px;
-            border-top: 1px dashed #e5e7eb; padding-top: 8px;
+            border-top: 1px dashed #e5e7eb; padding-top: 10px;
         }
         .cp-menu-item {
             flex: 1; min-width: 0; text-align: center;
-            background: #f9fafb; padding: 6px; border-radius: 8px;
+            background: #f9fafb; padding: 8px 6px; border-radius: 8px;
             border: 1px solid #f3f4f6;
             display: flex; flex-direction: column; justify-content: space-between;
+            min-height: 100px;
         }
         .cp-menu-thumb {
-            width: 100%; height: 38px; border-radius: 6px; background: #ccfbf1;
+            width: 100%; height: 52px; border-radius: 6px; background: #ccfbf1;
             display: flex; align-items: center; justify-content: center;
-            font-size: 20px; margin-bottom: 4px;
+            font-size: 26px; margin-bottom: 5px;
         }
         .cp-menu-name {
             font-size: 10px; font-weight: 600; color: #1e293b;
-            line-height: 1.2; margin-bottom: 2px;
+            line-height: 1.2; margin-bottom: 3px;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
             min-height: 24px;
         }
@@ -1196,7 +1199,6 @@
             container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
         }
 
-        // PERBAIKAN: Badge BUKA/RAMADAN dipindah ke baris meta
         function buatHtmlKartuKompak(data) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
