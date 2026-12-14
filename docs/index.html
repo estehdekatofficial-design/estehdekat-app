@@ -97,7 +97,6 @@
 
         .btn-fav { background: none; border: none; font-size: 24px; cursor: pointer; padding: 0; position: absolute; top: 15px; right: 15px; z-index: 2;}
         
-        /* === KARTU PREMIUM: Tinggi 270px, Peek 10% (lebar 90%) === */
         #daftar-mitra {
             display: flex;
             overflow-x: auto;
@@ -318,7 +317,6 @@
 </head>
 <body>
 
-    <!-- UNIVERSAL MODAL -->
     <div class="universal-modal-overlay" id="universalModal">
         <div class="universal-modal-box" id="universalModalBox">
             <span class="universal-modal-icon" id="universalModalIcon">✅</span>
@@ -361,7 +359,6 @@
     </div>
 
     <div id="page-beranda" class="container page-content">
-        <!-- Judul Mitra Rekomendasi dihapus sesuai permintaan -->
         <div id="section-mitra" style="display:none;">
             <div id="daftar-mitra"></div>
             <div class="carousel-dots" id="mitra-dots"></div>
@@ -1199,6 +1196,7 @@
             container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
         }
 
+        // PERBAIKAN: Badge BUKA/RAMADAN dipindah ke baris meta
         function buatHtmlKartuKompak(data) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
@@ -1219,6 +1217,9 @@
             else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
 
             let statusBadge = data.isOpen ? '<span class="cp-badge-buka">BUKA</span>' : '<span class="badge-tutup" style="font-size:8px; padding:2px 5px;">TUTUP</span>';
+            if (data.modeRamadan && data.jamOperasionalRamadan) {
+                statusBadge = '<span class="cp-badge-buka" style="background:#fef3c7; color:#92400e;">🌙 RAMADAN</span>';
+            }
 
             let etalaseHtml = data._etalaseHtml || '';
             const linkDetail = `detail.html?id=${data.id}`;
@@ -1233,10 +1234,9 @@
                                 <div class="cp-name">
                                     ${data.nama}
                                     <span class="cp-badge-mitra">👑 MITRA</span>
-                                    ${statusBadge}
                                 </div>
                                 <div class="cp-meta">
-                                    <b>📍 ${jarakTeks}</b> • ${rating}
+                                    <b>📍 ${jarakTeks}</b> • ${rating} ${statusBadge}
                                 </div>
                             </div>
                         </div>
