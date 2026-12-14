@@ -23,29 +23,30 @@
         body.dark-mode .modal-box input { background: #374151; border-color: #4b5563; color: white; }
         body.dark-mode .btn-modal-batal { background: #374151; color: #d1d5db; }
         
-        header { background: white; padding: 10px 20px 15px 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        /* REVISI HEADER: Padding lebih ringkas, logo tetap */
+        header { background: white; padding: 8px 16px 10px 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         
-        .brand-row { display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
+        .brand-row { display: flex; justify-content: center; align-items: center; margin-bottom: 8px; }
         .brand-logo-img { width: 100%; max-width: 350px; height: auto; display: block; }
 
-        .search-box { display: flex; gap: 8px; background: #f3f4f6; border-radius: 12px; padding: 5px; width: 100%; border: 1px solid #e5e7eb; }
-        .search-box input { flex: 1; border: none; outline: none; padding: 12px; font-size: 16px; border-radius: 8px; min-width: 0; background: transparent; color: #1a1a1a; }
+        /* REVISI SEARCH BOX: Lebih ramping */
+        .search-box { display: flex; gap: 6px; background: #f3f4f6; border-radius: 10px; padding: 4px; width: 100%; border: 1px solid #e5e7eb; }
+        .search-box input { flex: 1; border: none; outline: none; padding: 9px 10px; font-size: 15px; border-radius: 7px; min-width: 0; background: transparent; color: #1a1a1a; }
         
-        /* PERBAIKAN FADE PLACEHOLDER: lebih jelas (murni opacity) */
         .search-box input::placeholder { transition: opacity 0.35s ease; }
         .search-box input.fade-out::placeholder { opacity: 0; }
 
         .search-box button { 
-            background: #0f766e; color: white; border: none; padding: 0 20px; border-radius: 8px; font-size: 18px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+            background: #0f766e; color: white; border: none; padding: 0 16px; border-radius: 7px; font-size: 16px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
         }
-        .search-box button svg { width: 20px; height: 20px; fill: white; }
+        .search-box button svg { width: 18px; height: 18px; fill: white; }
 
-        .filter-main-container { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 12px 20px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02); scrollbar-width: none; }
+        .filter-main-container { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 10px 16px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02); scrollbar-width: none; }
         .filter-main-container::-webkit-scrollbar { display: none; }
-        .filter-chip { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 0.2s; }
+        .filter-chip { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 0.2s; }
         .filter-chip.active { background: #0f766e; color: white; border-color: #0f766e; }
-        .btn-open-sheet { background: #f59e0b; color: white; border: 1px solid #d97706; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 5px; flex-shrink: 0; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.3); }
-        .separator { width: 1px; height: 24px; background-color: #d1d5db; margin: 0 4px; flex-shrink: 0; }
+        .btn-open-sheet { background: #f59e0b; color: white; border: 1px solid #d97706; padding: 7px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 5px; flex-shrink: 0; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.3); }
+        .separator { width: 1px; height: 22px; background-color: #d1d5db; margin: 0 4px; flex-shrink: 0; }
 
         .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s; }
         .overlay.show { opacity: 1; visibility: visible; }
@@ -58,8 +59,8 @@
         .category-btn.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
         .btn-apply { width: 100%; background: #0f766e; color: white; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
 
-        .container { padding: 20px; max-width: 800px; margin: 0 auto; }
-        .section-title { font-size: 14px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .container { padding: 16px 20px 20px; max-width: 800px; margin: 0 auto; }
+        .section-title { font-size: 13px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
         
         .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; cursor: pointer; transition: transform 0.1s; border: 1px solid #e5e7eb; text-decoration: none; color: inherit; }
         .card:active { transform: scale(0.98); }
@@ -98,7 +99,7 @@
 
         .btn-fav { background: none; border: none; font-size: 24px; cursor: pointer; padding: 0; position: absolute; top: 15px; right: 15px; z-index: 2;}
         
-        /* === PERBAIKAN 9: CSS Carousel Mitra Premium (Kompak 85% x 220px) === */
+        /* === KARTU PREMIUM SOLUSI 4: Tinggi 250px, Elemen Lebih Besar === */
         #daftar-mitra {
             display: flex;
             overflow-x: auto;
@@ -111,12 +112,12 @@
         #daftar-mitra::-webkit-scrollbar { display: none; }
         #daftar-mitra .card-premium {
             flex: 0 0 85%;
-            height: 220px;
+            height: 250px;
             background: white;
             border-radius: 14px;
             border: 2px solid #f59e0b;
             box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
-            padding: 10px 12px;
+            padding: 12px 14px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -128,70 +129,70 @@
         }
         #daftar-mitra .card-premium:active { transform: scale(0.98); }
         
-        .cp-header { display: flex; gap: 8px; align-items: center; }
+        .cp-header { display: flex; gap: 10px; align-items: center; }
         .cp-thumb {
-            width: 40px; height: 40px; border-radius: 10px;
+            width: 48px; height: 48px; border-radius: 10px;
             background: #ccfbf1; display: flex; align-items: center; justify-content: center;
-            font-size: 20px; flex-shrink: 0;
+            font-size: 24px; flex-shrink: 0;
         }
         .cp-info { flex: 1; min-width: 0; }
         .cp-name {
-            font-size: 14px; font-weight: 800; color: #1e293b;
+            font-size: 15px; font-weight: 800; color: #1e293b;
             display: flex; align-items: center; gap: 5px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .cp-badge-mitra {
-            background: #f59e0b; color: white; font-size: 8px; font-weight: 800;
-            padding: 2px 5px; border-radius: 4px; text-transform: uppercase;
+            background: #f59e0b; color: white; font-size: 9px; font-weight: 800;
+            padding: 2px 6px; border-radius: 4px; text-transform: uppercase;
             display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0;
         }
         .cp-badge-buka {
-            background: #dcfce7; color: #166534; font-size: 8px; font-weight: 800;
-            padding: 2px 5px; border-radius: 4px; flex-shrink: 0;
+            background: #dcfce7; color: #166534; font-size: 9px; font-weight: 800;
+            padding: 2px 6px; border-radius: 4px; flex-shrink: 0;
         }
         .cp-meta {
-            font-size: 10px; color: #6b7280; margin-top: 2px;
+            font-size: 11px; color: #6b7280; margin-top: 3px;
             display: flex; align-items: center; gap: 6px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .cp-meta b { color: #0369a1; }
 
         .cp-promo {
-            background: #fef3c7; color: #92400e; font-size: 9px; font-weight: 600;
-            padding: 3px 6px; border-radius: 5px;
+            background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 600;
+            padding: 4px 8px; border-radius: 6px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         .cp-etalase {
-            display: flex; gap: 6px; overflow-x: auto;
-            border-top: 1px dashed #e5e7eb; padding-top: 6px;
-            scrollbar-width: none;
+            display: flex; gap: 8px;
+            border-top: 1px dashed #e5e7eb; padding-top: 8px;
         }
-        .cp-etalase::-webkit-scrollbar { display: none; }
         .cp-menu-item {
-            flex: 1; min-width: 78px; text-align: center;
-            background: #f9fafb; padding: 5px; border-radius: 8px;
+            flex: 1; min-width: 0; text-align: center;
+            background: #f9fafb; padding: 6px; border-radius: 8px;
             border: 1px solid #f3f4f6;
+            display: flex; flex-direction: column; justify-content: space-between;
         }
         .cp-menu-thumb {
-            width: 100%; height: 28px; border-radius: 5px; background: #ccfbf1;
+            width: 100%; height: 38px; border-radius: 6px; background: #ccfbf1;
             display: flex; align-items: center; justify-content: center;
-            font-size: 15px; margin-bottom: 3px;
+            font-size: 20px; margin-bottom: 4px;
         }
         .cp-menu-name {
-            font-size: 9px; font-weight: 600; color: #1e293b;
-            line-height: 1.15; margin-bottom: 2px;
+            font-size: 10px; font-weight: 600; color: #1e293b;
+            line-height: 1.2; margin-bottom: 2px;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+            min-height: 24px;
         }
-        .cp-menu-price { font-size: 9px; font-weight: 800; color: #0f766e; }
+        .cp-menu-price { font-size: 11px; font-weight: 800; color: #0f766e; }
 
         .cp-footer {
-            text-align: right; font-size: 10px; font-weight: 700; color: #f59e0b;
-            margin-top: 2px;
+            text-align: right; font-size: 11px; font-weight: 700; color: #f59e0b;
+            margin-top: 4px;
         }
 
-        .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+        .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
         .carousel-dot {
             width: 7px; height: 7px; border-radius: 50%; background: #d1d5db; transition: all 0.3s;
         }
@@ -217,7 +218,7 @@
         .page-content { display: none; } 
         #page-beranda { display: block; }
         
-        #peta-wrapper { display: none; position: fixed; top: 190px; bottom: 65px; left: 0; right: 0; z-index: 5; }
+        #peta-wrapper { display: none; position: fixed; top: 170px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
         .pin-wrapper { position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
@@ -231,7 +232,6 @@
         .pin-user-body { background-color: #3b82f6; width: 32px; height: 32px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; }
         .pin-user-icon { width: 18px; height: 18px; fill: white; }
 
-        /* PERBAIKAN 7: Pop-up Peta Premium */
         .map-popup-card { font-family: system-ui; font-size: 14px; display: flex; align-items: center; gap: 10px; }
         .popup-foto-premium { width: 50px; height: 50px; border-radius: 8px; border: 3px solid #064e3b; object-fit: cover; flex-shrink: 0; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; }
         .map-popup-content { flex: 1; }
@@ -569,7 +569,6 @@
         let cacheKedaiPeta = {};
         let isMemuatPin = false;
 
-        // --- PERBAIKAN 6: Animated Placeholder ---
         const placeholderTexts = [
             "Cari Es Teh...",
             "Cari Jus Segar...",
@@ -611,7 +610,6 @@
             startPlaceholderAnimation();
         }
 
-        // --- PERBAIKAN 9: Carousel Mitra Premium (Auto-slide 3 detik, loop mulus) ---
         let mitraSlideInterval = null;
         let mitraDataSaatIni = [];
         let mitraIndexAktif = 0;
@@ -635,7 +633,6 @@
                     const cardWidth = card.offsetWidth + 15;
                     mitraIndexAktif = (mitraIndexAktif + 1) % mitraArray.length;
                     if (mitraIndexAktif === 0) {
-                        // Loop mulus: langsung kembali ke awal tanpa smooth scroll
                         cont.scrollTo({ left: 0, behavior: 'auto' });
                     } else {
                         cont.scrollTo({ left: mitraIndexAktif * cardWidth, behavior: 'smooth' });
@@ -744,7 +741,6 @@
             });
         };
 
-        // --- LOGIKA UNIVERSAL MODAL ---
         let modalCallback = null;
         window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '', callback = null) {
             const iconEl = document.getElementById('universalModalIcon');
@@ -784,7 +780,6 @@
             document.getElementById('modalSNK').classList.add('show');
         };
 
-        // --- LOGIKA NAVIGASI AKUN/DASBOR ---
         window.handleNavAkun = function(element) {
             const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
             if (isOwner) {
@@ -1014,7 +1009,6 @@
 
                 const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">👑 MITRA</span>' : '';
                 
-                // PERBAIKAN 7: Foto Border Hijau Tua untuk Premium
                 let fotoHtml = '';
                 if (k.isPremium) {
                     fotoHtml = `<div class="popup-foto-premium">${iconPin}</div>`;
@@ -1027,19 +1021,16 @@
             });
         }
 
-        // --- PERBAIKAN 8: Pencarian di Peta (Wilayah & Produk) - Hanya saat klik ikon search ---
         window.eksekusiPencarian = async function() {
             const input = document.getElementById('input-search');
             const keyword = input.value.trim();
             keywordSearch = keyword.toLowerCase();
             
             if (!isPetaMode) {
-                // Mode Beranda
                 terapkanFilterDanRender();
                 return;
             }
             
-            // Mode Peta
             if (keyword === '') {
                 markersLayer.clearLayers();
                 if (userLocation) mapInstance.setView([userLocation.lat, userLocation.lng], 14);
@@ -1047,7 +1038,6 @@
                 return;
             }
             
-            // Cari di semua kedai global dulu untuk wilayah
             const cocokWilayah = daftarKedaiGlobal.filter(k => {
                 const teks = `${k.nama || ''} ${k.alamat || ''} ${k.kecamatan || ''} ${k.kabupaten || ''} ${k.kota || ''}`.toLowerCase();
                 return teks.includes(keywordSearch);
@@ -1060,7 +1050,6 @@
                     mapInstance.fitBounds(group.getBounds().pad(0.2));
                 }
             } else {
-                // Cari berdasarkan nama produk
                 let kedaiDenganProduk = [];
                 for (const k of daftarKedaiGlobal) {
                     try {
@@ -1089,7 +1078,6 @@
                     }
                 } else {
                     markersLayer.clearLayers();
-                    // PERBAIKAN: Format pesan huruf besar, tanpa tanda kutip dan kata "Wilayah"
                     bukaModal('info', 'Tidak Ditemukan', `${keyword.toUpperCase()} saat ini belum ada data. Anda bisa cek secara berkala.`);
                 }
             }
@@ -1180,7 +1168,6 @@
                 if (kategoriAktif !== 'semua') { if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false; }
                 return true;
             });
-            // PERBAIKAN 9: Filter Mitra Premium Maks 5 km & Maks 10 di Carousel
             let mitra = hasil.filter(k => k.isPremium && (k.jarak === 99999 || k.jarak <= 5));
             const mitraUntukCarousel = mitra.slice(0, 10);
             const sisaMitra = mitra.slice(10);
@@ -1214,7 +1201,6 @@
             container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
         }
 
-        // --- KARTU PREMIUM KOMPAK (85% x 220px, 3 Menu, Badge 👑 Putih) ---
         function buatHtmlKartuKompak(data) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
