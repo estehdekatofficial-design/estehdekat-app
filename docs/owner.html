@@ -29,46 +29,122 @@
         input:checked + .slider { background-color: #16a34a; }
         input:checked + .slider:before { transform: translateX(22px); }
 
-        /* --- BANNER PREMIUM (GAYA BARU) --- */
-        .value-proposition-banner {
+        /* --- BANNER PREMIUM GABUNGAN & BERDENYUT --- */
+        .premium-banner {
             background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
-            color: white; border-radius: 14px; padding: 20px; margin-bottom: 20px;
-            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+            color: white; 
+            border-radius: 16px; 
+            padding: 24px 20px; 
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
             border: 2px solid #f59e0b;
-            position: relative; overflow: hidden;
+            position: relative; 
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
         }
-        .value-proposition-banner::before {
-            content: '👑'; position: absolute; font-size: 120px; right: -20px; bottom: -30px;
-            opacity: 0.1; transform: rotate(-15deg);
+        .premium-banner::before {
+            content: '👑'; 
+            position: absolute; 
+            font-size: 150px; 
+            right: -30px; 
+            bottom: -50px;
+            opacity: 0.08; 
+            transform: rotate(-15deg);
+            z-index: 0;
         }
-        .badge-mahkota {
-            display: inline-flex; align-items: center; gap: 5px;
-            background: #f59e0b; color: #1e293b; 
-            font-size: 11px; font-weight: 800; 
-            padding: 4px 10px; border-radius: 20px; 
-            margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+
+        .badge-premium {
+            display: inline-flex; 
+            align-items: center; 
+            gap: 5px;
+            background: #f59e0b; 
+            color: #1e293b; 
+            font-size: 11px; 
+            font-weight: 800; 
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            margin-bottom: 15px; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
         }
-        .value-proposition-banner h3 { 
-            margin: 0 0 8px 0; font-size: 18px; font-weight: 800; line-height: 1.3; text-align: left; 
+
+        .premium-banner h3 { 
+            margin: 0 0 10px 0; 
+            font-size: 20px; 
+            font-weight: 800; 
+            line-height: 1.3; 
+            position: relative;
+            z-index: 1;
         }
-        .value-proposition-banner p { margin: 0; font-size: 13px; line-height: 1.5; opacity: 0.9; color: #d1d5db; }
-        
-        .value-proposition-banner .highlight-text { 
+        .premium-banner h3 span { color: #fbbf24; }
+
+        .premium-banner p { 
+            margin: 0 0 15px 0; 
+            font-size: 13px; 
+            line-height: 1.5; 
+            opacity: 0.9; 
+            color: #d1d5db; 
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Daftar Fitur Premium */
+        .fitur-list {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .fitur-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13px;
+            color: #e2e8f0;
+        }
+        .fitur-item span {
             color: #fbbf24;
-            font-weight: bold; 
-            background: linear-gradient(to right, #fbbf24, #f59e0b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 1;
+            margin-top: 2px;
         }
-        .btn-klik-disini {
-            display: inline-block; margin-top: 15px;
-            background: #f59e0b; color: #1e293b;
-            padding: 8px 16px; border-radius: 8px;
-            font-weight: bold; font-size: 13px; text-decoration: none;
-            transition: transform 0.1s; border: none; cursor: pointer;
+
+        /* --- TOMBOL BERDENYUT (PULSE) --- */
+        .btn-upgrade-pulse {
+            display: inline-block;
+            background: #f59e0b; 
+            color: #1e293b;
+            padding: 14px 30px; 
+            border-radius: 10px;
+            font-weight: 800; 
+            font-size: 16px; 
+            text-decoration: none;
+            border: none; 
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.1s;
+            box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+            animation: pulse-button 1.5s infinite;
+            width: 100%;
+            text-align: center;
         }
-        .btn-klik-disini:active { transform: scale(0.96); }
+        .btn-upgrade-pulse:active { transform: scale(0.96); }
+
+        @keyframes pulse-button {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
 
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
         .stats-grid.premium-grid { grid-template-columns: repeat(3, 1fr); }
@@ -338,12 +414,21 @@
                     </label>
                 </div>
 
-                <!-- BANNER PREMIUM GAYA BARU -->
-                <div class="value-proposition-banner" style="display: none; cursor: pointer;" onclick="gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">
-                    <div class="badge-mahkota">👑 Premium</div>
-                    <h3 style="color: #d1d5db;">Tingkatkan Lapak Anda ke <span class="highlight-text">Premium!</span></h3>
-                    <p>Dapatkan prioritas pencarian, banner promo, dan etalase menu eksklusif.</p>
-                    <button class="btn-klik-disini" onclick="event.stopPropagation(); gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">Upgrade Sekarang</button>
+                <!-- BANNER PREMIUM FINAL -->
+                <div class="premium-banner" id="banner-premium-dasbor" style="display: none;" onclick="gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">
+                    <div class="badge-premium">👑 PREMIUM</div>
+                    <h3>Tingkatkan Lapak Anda ke <span>Premium!</span></h3>
+                    <p>Satu Paket Premium, Semua Fitur Terbuka:</p>
+                    
+                    <div class="fitur-list">
+                        <div class="fitur-item"><span>✓</span> Prioritas Pencarian & Banner Promo</div>
+                        <div class="fitur-item"><span>✓</span> Akademi SegarDekat (Tips & Trik Harian)</div>
+                        <div class="fitur-item"><span>✓</span> Statistik Penjualan & Analisis Bisnis</div>
+                        <div class="fitur-item"><span>✓</span> Sistem Broadcast Promo Terpusat</div>
+                        <div class="fitur-item"><span>✓</span> Etalase Menu & Foto Produk Eksklusif</div>
+                    </div>
+
+                    <button class="btn-upgrade-pulse" onclick="event.stopPropagation(); gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">Upgrade Sekarang</button>
                 </div>
 
                 <div class="stats-grid" id="grid-statistik">
@@ -356,10 +441,6 @@
                 </div>
 
                 <div class="menu-section">
-                    <div class="info-premium-banner">
-                        ⭐ <b>Satu Paket Premium, Semua Fitur Terbuka.</b><br>Tidak ada biaya tambahan per fitur.
-                    </div>
-
                     <h2>Pengaturan Lapak</h2>
                     <a href="#" class="menu-item" onclick="bukaModalProfil()">
                         <div class="menu-item-left"><span class="menu-icon">🏪</span> Edit Profil Kedai</div>
@@ -908,7 +989,7 @@
                     document.getElementById('avatar-owner').textContent = (dataKedaiSekarang.nama || 'O').charAt(0).toUpperCase();
                     
                     const badge = document.getElementById('badge-status-akun');
-                    const bannerPremium = document.querySelector('.value-proposition-banner');
+                    const bannerPremium = document.querySelector('.premium-banner');
                     
                     if (isPremiumActive) {
                         badge.innerHTML = '👑 PREMIUM';
@@ -919,7 +1000,7 @@
                         badge.textContent = 'REGULER';
                         badge.style.background = '#e5e7eb';
                         badge.style.color = '#4b5563';
-                        if(bannerPremium) bannerPremium.style.display = 'block';
+                        if(bannerPremium) bannerPremium.style.display = 'flex';
                     }
                 }
             }
@@ -996,7 +1077,6 @@
                 const passBaru = document.getElementById('pass-baru-input').value;
                 
                 if (!passLama || !passBaru) {
-                    // Kembalikan fungsi eksekusi ke aslinya SEBELUM menampilkan error
                     window.eksekusiModal = fungsiEksekusiAsli;
                     bukaModal('error', 'Gagal', 'Password lama dan baru wajib diisi.');
                     return;
@@ -1012,13 +1092,11 @@
                     await reauthenticateWithCredential(auth.currentUser, credential);
                     await updatePassword(auth.currentUser, passBaru);
                     
-                    // Kembalikan fungsi eksekusi ke aslinya
                     window.eksekusiModal = fungsiEksekusiAsli;
                     
                     tutupModal();
                     bukaModal('info', 'Berhasil', 'Password Anda berhasil diperbarui.');
                 } catch (error) {
-                    // Kembalikan fungsi eksekusi ke aslinya SEBELUM menampilkan error
                     window.eksekusiModal = fungsiEksekusiAsli;
                     
                     if (error.code === 'auth/wrong-password') {
@@ -1576,6 +1654,12 @@
                             if (dataKedaiSekarang.isPremium && premiumUntil) {
                                 const untilDate = premiumUntil.toDate ? premiumUntil.toDate() : new Date(premiumUntil);
                                 if (untilDate > new Date()) { isPremiumActive = true; }
+                            }
+
+                            // TAMPILKAN/SEMBUNYIKAN BANNER SAAT INI JUGA
+                            const bannerPremium = document.getElementById('banner-premium-dasbor');
+                            if (bannerPremium) {
+                                bannerPremium.style.display = isPremiumActive ? 'none' : 'flex';
                             }
 
                             if (isPremiumActive) {
