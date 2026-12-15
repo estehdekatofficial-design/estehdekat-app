@@ -21,7 +21,6 @@
         .status-info h2 { font-size: 18px; margin: 0 0 5px 0; color: #1e293b; }
         .status-info p { font-size: 13px; margin: 0; color: #6b7280; }
         
-        /* Toggle Switch Proporsional */
         .toggle-switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; }
         .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 28px; }
@@ -29,128 +28,48 @@
         input:checked + .slider { background-color: #16a34a; }
         input:checked + .slider:before { transform: translateX(22px); }
 
-        /* --- BANNER PREMIUM GABUNGAN & BERDENYUT --- */
         .premium-banner {
             background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
-            color: white; 
-            border-radius: 16px; 
-            padding: 24px 20px; 
-            margin-bottom: 20px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-            border: 2px solid #f59e0b;
-            position: relative; 
-            overflow: hidden;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+            color: white; border-radius: 16px; padding: 24px 20px; margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3); border: 2px solid #f59e0b;
+            position: relative; overflow: hidden; cursor: pointer;
+            display: flex; flex-direction: column; align-items: flex-start;
         }
         .premium-banner::before {
-            content: '👑'; 
-            position: absolute; 
-            font-size: 150px; 
-            right: -30px; 
-            bottom: -50px;
-            opacity: 0.08; 
-            transform: rotate(-15deg);
-            z-index: 0;
+            content: '👑'; position: absolute; font-size: 150px; right: -30px; bottom: -50px;
+            opacity: 0.08; transform: rotate(-15deg); z-index: 0;
         }
-
         .badge-premium {
-            display: inline-flex; 
-            align-items: center; 
-            gap: 5px;
-            background: #f59e0b; 
-            color: #1e293b; 
-            font-size: 11px; 
-            font-weight: 800; 
-            padding: 5px 12px; 
-            border-radius: 20px; 
-            margin-bottom: 15px; 
-            text-transform: uppercase; 
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            position: relative;
-            z-index: 1;
+            display: inline-flex; align-items: center; gap: 5px;
+            background: #f59e0b; color: #1e293b; font-size: 11px; font-weight: 800;
+            padding: 5px 12px; border-radius: 20px; margin-bottom: 15px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2); position: relative; z-index: 1;
         }
-
-        .premium-banner h3 { 
-            margin: 0 0 10px 0; 
-            font-size: 20px; 
-            font-weight: 800; 
-            line-height: 1.3; 
-            position: relative;
-            z-index: 1;
-        }
+        .premium-banner h3 { margin: 0 0 10px 0; font-size: 20px; font-weight: 800; line-height: 1.3; position: relative; z-index: 1; }
         .premium-banner h3 span { color: #fbbf24; }
-
-        .premium-banner p { 
-            margin: 0 0 15px 0; 
-            font-size: 13px; 
-            line-height: 1.5; 
-            opacity: 0.9; 
-            color: #d1d5db; 
-            position: relative;
-            z-index: 1;
-        }
-
-        .fitur-list {
-            position: relative;
-            z-index: 1;
-            margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .fitur-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            font-size: 13px;
-            color: #e2e8f0;
-        }
-        .fitur-item span {
-            color: #fbbf24;
-            font-weight: bold;
-            font-size: 14px;
-            line-height: 1;
-            margin-top: 2px;
-        }
-
+        .premium-banner p { margin: 0 0 15px 0; font-size: 13px; line-height: 1.5; opacity: 0.9; color: #d1d5db; position: relative; z-index: 1; }
+        .fitur-list { position: relative; z-index: 1; margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .fitur-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #e2e8f0; }
+        .fitur-item span { color: #fbbf24; font-weight: bold; font-size: 14px; line-height: 1; margin-top: 2px; }
         .btn-upgrade-pulse {
-            display: inline-block;
-            background: #f59e0b; 
-            color: #1e293b;
-            padding: 14px 30px; 
-            border-radius: 10px;
-            font-weight: 800; 
-            font-size: 16px; 
-            text-decoration: none;
-            border: none; 
-            cursor: pointer;
-            position: relative;
-            z-index: 1;
-            transition: transform 0.1s;
-            box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
-            animation: pulse-button 1.5s infinite;
-            width: 100%;
-            text-align: center;
+            display: inline-block; background: #f59e0b; color: #1e293b;
+            padding: 14px 30px; border-radius: 10px; font-weight: 800; font-size: 16px;
+            text-decoration: none; border: none; cursor: pointer; position: relative; z-index: 1;
+            transition: transform 0.1s; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+            animation: pulse-button 1.5s infinite; width: 100%; text-align: center;
         }
         .btn-upgrade-pulse:active { transform: scale(0.96); }
-
         @keyframes pulse-button {
             0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
             70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
             100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
         }
 
-        /* === PERBAIKAN: Grid Statistik 3 kolom untuk SEMUA LAPAK === */
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
-        
         .stat-box { background: white; border-radius: 14px; padding: 20px 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         .stat-box h3 { font-size: 28px; margin: 0; color: #0f766e; font-weight: 800; }
         .stat-box p { font-size: 12px; margin: 5px 0 0 0; color: #6b7280; font-weight: 600; }
-        
         .stat-box.premium-stat { border: none; }
         .stat-box.premium-stat h3 { color: #0f766e; }
 
@@ -161,7 +80,6 @@
         .menu-item-left { display: flex; align-items: center; gap: 12px; font-weight: 600; }
         .menu-icon { font-size: 20px; }
         .menu-item-right { color: #9ca3af; }
-
         .menu-item.locked { opacity: 0.6; }
         .menu-item.locked .menu-item-right { color: #ef4444; font-weight: bold; font-size: 14px; }
         .badge-premium-active { background: #f59e0b; color: white; font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: bold; margin-left: 10px; }
@@ -226,19 +144,15 @@
         .order-time { font-size: 12px; color: #6b7280; }
         .order-items { font-size: 14px; color: #4b5563; margin-bottom: 10px; }
         .order-total { font-weight: bold; color: #0f766e; font-size: 16px; text-align: right; margin-bottom: 10px; }
-        
         .order-actions { display: flex; gap: 10px; align-items: center; }
         .btn-proses { background: #3b82f6; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
         .btn-siap { background: #f59e0b; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
         .btn-selesai { background: #10b981; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
-        
         .btn-wa-konsumen { background: #0f766e; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; font-size: 14px;}
         .btn-wa-konsumen svg { width: 16px; height: 16px; fill: white; }
-
         .badge-pending { background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-diproses { background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-siap { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
-
         .tabs-container { display: flex; background: white; border-radius: 10px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .tab-btn { flex: 1; padding: 15px; text-align: center; font-weight: bold; color: #6b7280; cursor: pointer; border-bottom: 3px solid transparent; background: none; border: none; }
         .tab-btn.active { color: #0f766e; border-bottom: 3px solid #0f766e; background: #f0fdfa; }
@@ -247,18 +161,13 @@
         .nav-item-owner { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 11px; font-weight: 600; transition: color 0.2s; position: relative; }
         .nav-item-owner.active { color: #0f766e; }
         .nav-icon-owner { font-size: 22px; margin-bottom: 2px; }
-
         .badge-transaksi-owner { position: absolute; top: -2px; right: 5px; width: 10px; height: 10px; background: #10b981; border-radius: 50%; display: none; }
         .badge-transaksi-owner.show { display: block; animation: pulse-green 1.5s infinite; }
         @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
 
         .info-premium-banner { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; color: #92400e; text-align: center; }
 
-        .custom-select-trigger {
-            width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;
-            font-size: 16px; background: white; color: #1e293b; cursor: pointer;
-            display: flex; justify-content: space-between; align-items: center; text-align: left;
-        }
+        .custom-select-trigger { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; background: white; color: #1e293b; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; }
         .custom-select-trigger:focus, .custom-select-trigger.active { border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15,118,110,0.1); outline: none; }
         .chevron { font-size: 12px; color: #6b7280; transition: transform 0.2s; }
         .custom-select-trigger.active .chevron { transform: rotate(180deg); }
@@ -299,87 +208,50 @@
         .btn-current-loc { display: block; width: 100%; background: #e0f2fe; color: #0369a1; border: 1px dashed #7dd3fc; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-bottom: 10px; cursor: pointer; text-align: center; transition: transform 0.1s, opacity 0.1s; }
 
         .btn-save:active, .btn-current-loc:active, .btn-close:active, .btn-add-menu:active, .btn-primary-login:active, .btn-google-login:active, .btn-proses:active, .btn-siap:active, .btn-selesai:active, .btn-hapus:active, .btn-edit-menu:active, .btn-kembali-konsumen:active, .btn-klik-disini:active {
-            transform: scale(0.96);
-            opacity: 0.9;
+            transform: scale(0.96); opacity: 0.9;
         }
-
-        .btn-logout-akun {
-            width: 100%; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;
-            padding: 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer;
-            margin-top: 10px; transition: background 0.2s, transform 0.1s;
-        }
+        .btn-logout-akun { width: 100%; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: background 0.2s, transform 0.1s; }
         .btn-logout-akun:active { background: #fecaca; transform: scale(0.98); }
 
-        /* === CSS NOTIFIKASI & AKADEMI === */
-        .notif-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 15px;
-        }
-        .notif-bell-wrap {
-            position: relative; cursor: pointer;
-        }
+        /* === CSS NOTIFIKASI + FONT NAIK 1px === */
+        .notif-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .notif-bell-wrap { position: relative; cursor: pointer; }
         .notif-bell-wrap .bell-icon { font-size: 24px; }
         .notif-bell-wrap .bell-badge {
-            position: absolute; top: -6px; right: -6px;
-            background: #dc2626; color: white; font-size: 10px; font-weight: 800;
-            min-width: 18px; height: 18px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            padding: 0 4px; border: 2px solid white;
+            position: absolute; top: -6px; right: -6px; background: #dc2626; color: white;
+            font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 2px solid white;
         }
         .notif-card {
-            background: white; border-radius: 14px; padding: 16px;
-            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            display: flex; gap: 12px; position: relative;
-            border-left: 4px solid #e5e7eb;
+            background: white; border-radius: 14px; padding: 16px; margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 12px;
+            position: relative; border-left: 4px solid #e5e7eb;
         }
         .notif-card.unread { border-left-color: #0f766e; background: #f0fdfa; }
         .notif-card.type-challenge { border-left-color: #f59e0b; }
         .notif-card.type-achievement { border-left-color: #16a34a; }
         .notif-card.type-warning { border-left-color: #dc2626; }
         .notif-card.type-info { border-left-color: #3b82f6; }
-        .notif-icon-wrap {
-            width: 40px; height: 40px; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 20px; flex-shrink: 0;
-        }
+        .notif-icon-wrap { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
         .type-challenge .notif-icon-wrap { background: #fef3c7; }
         .type-achievement .notif-icon-wrap { background: #dcfce7; }
         .type-warning .notif-icon-wrap { background: #fee2e2; }
         .type-info .notif-icon-wrap { background: #dbeafe; }
         .notif-body { flex: 1; }
-        .notif-title { font-size: 14px; font-weight: 800; color: #1e293b; margin-bottom: 4px; }
-        .notif-desc { font-size: 12px; color: #6b7280; line-height: 1.5; margin-bottom: 8px; }
+        /* FONT NAIK 1px */
+        .notif-title { font-size: 15px; font-weight: 800; color: #1e293b; margin-bottom: 4px; }
+        .notif-desc { font-size: 13px; color: #6b7280; line-height: 1.5; margin-bottom: 8px; }
         .notif-progress { background: #f3f4f6; height: 6px; border-radius: 3px; margin-bottom: 6px; overflow: hidden; }
         .notif-progress-bar { height: 100%; background: #f59e0b; border-radius: 3px; }
-        .notif-progress-text { font-size: 11px; color: #92400e; font-weight: 700; margin-bottom: 8px; }
-        .notif-action-btn {
-            background: #0f766e; color: white; border: none;
-            padding: 7px 14px; border-radius: 8px;
-            font-size: 12px; font-weight: 700; cursor: pointer;
-        }
+        .notif-progress-text { font-size: 12px; color: #92400e; font-weight: 700; margin-bottom: 8px; }
+        .notif-action-btn { background: #0f766e; color: white; border: none; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
         .notif-action-btn.secondary { background: #f3f4f6; color: #4b5563; }
-        .notif-time { font-size: 10px; color: #9ca3af; margin-top: 6px; }
-        .notif-card .unread-dot {
-            position: absolute; top: 16px; right: 16px;
-            width: 8px; height: 8px; background: #dc2626;
-            border-radius: 50%;
-        }
-        .btn-mark-all {
-            width: 100%; background: #f3f4f6; color: #4b5563;
-            border: none; padding: 12px; border-radius: 10px;
-            font-weight: 700; font-size: 13px; cursor: pointer;
-            margin-top: 8px; margin-bottom: 20px;
-        }
-        .akademi-modul {
-            background: white; border-radius: 14px; padding: 15px;
-            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            display: flex; gap: 12px; align-items: center; cursor: pointer;
-        }
-        .akademi-icon {
-            width: 50px; height: 50px; border-radius: 12px;
-            background: #e0f2fe; display: flex; align-items: center; justify-content: center;
-            font-size: 24px; flex-shrink: 0;
-        }
+        .notif-time { font-size: 11px; color: #9ca3af; margin-top: 6px; }
+        .notif-card .unread-dot { position: absolute; top: 16px; right: 16px; width: 8px; height: 8px; background: #dc2626; border-radius: 50%; }
+        .btn-mark-all { width: 100%; background: #f3f4f6; color: #4b5563; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 8px; margin-bottom: 20px; }
+
+        .akademi-modul { background: white; border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 12px; align-items: center; cursor: pointer; }
+        .akademi-icon { width: 50px; height: 50px; border-radius: 12px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
         .akademi-info { flex: 1; }
         .akademi-title { font-size: 14px; font-weight: 800; color: #1e293b; margin-bottom: 3px; }
         .akademi-desc { font-size: 11px; color: #6b7280; line-height: 1.4; }
@@ -388,7 +260,6 @@
 </head>
 <body>
 
-    <!-- UNIVERSAL MODAL -->
     <div class="universal-modal-overlay" id="universalModal">
         <div class="universal-modal-box" id="universalModalBox">
             <span class="universal-modal-icon" id="universalModalIcon">✅</span>
@@ -402,7 +273,6 @@
         </div>
     </div>
 
-    <!-- BOTTOM SHEET KATEGORI -->
     <div class="bs-overlay" id="bsOverlay" onclick="tutupSheetKategori()"></div>
     <div class="bottom-sheet-kategori" id="bsKategori">
         <div class="bs-handle"></div>
@@ -440,9 +310,7 @@
                 </div>
             </div>
             <button class="btn-primary-login" onclick="login()">Masuk</button>
-            
             <div class="divider-text">atau</div>
-            
             <button class="btn-google-login" onclick="loginGoogle()">
                 <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                     <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -452,7 +320,6 @@
                 </svg>
                 Masuk dengan Google
             </button>
-
             <div id="login-status" class="status"></div>
             <div class="text-link" onclick="tampilkanLupaPassword()">Lupa Password?</div>
             <div class="text-link" onclick="tampilkanRegistrasi()">Belum punya akun? Daftar di sini</div>
@@ -476,12 +343,11 @@
     <div id="dashboard-view" class="hidden">
         <div class="container">
             <div id="view-utama" class="page-view active">
-                <!-- Tombol Lonceng Notifikasi -->
                 <div class="notif-header">
                     <div></div>
                     <div class="notif-bell-wrap" onclick="gantiOwnerMenu('notifikasi', document.querySelector('[data-owner-menu=utama]'))">
                         <span class="bell-icon">🔔</span>
-                        <span class="bell-badge" id="badge-notif-count">0</span>
+                        <span class="bell-badge" id="badge-notif-count" style="display:none;">0</span>
                     </div>
                 </div>
 
@@ -496,12 +362,10 @@
                     </label>
                 </div>
 
-                <!-- BANNER PREMIUM FINAL -->
                 <div class="premium-banner" id="banner-premium-dasbor" style="display: none;" onclick="gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">
                     <div class="badge-premium">👑 PREMIUM</div>
                     <h3>Tingkatkan Lapak Anda ke <span>Premium!</span></h3>
                     <p>Satu Paket Premium, Semua Fitur Terbuka:</p>
-                    
                     <div class="fitur-list">
                         <div class="fitur-item"><span>✓</span> Prioritas Pencarian & Banner Promo</div>
                         <div class="fitur-item"><span>✓</span> Akademi SegarDekat (Tips & Trik Harian)</div>
@@ -509,7 +373,6 @@
                         <div class="fitur-item"><span>✓</span> Sistem Broadcast Promo Terpusat</div>
                         <div class="fitur-item"><span>✓</span> Etalase Menu & Foto Produk Eksklusif</div>
                     </div>
-
                     <button class="btn-upgrade-pulse" onclick="event.stopPropagation(); gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">Upgrade Sekarang</button>
                 </div>
 
@@ -527,7 +390,6 @@
                         <div class="menu-item-left"><span class="menu-icon">🏪</span> Edit Profil Kedai</div>
                         <div class="menu-item-right">›</div>
                     </a>
-                    
                     <a href="#" class="menu-item" id="menu-promo" onclick="bukaFormPremium('promo')">
                         <div class="menu-item-left"><span class="menu-icon">🎉</span> Promo Hari Ini <span id="badge-promo" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-promo">🔒 Premium</div>
@@ -540,12 +402,10 @@
                         <div class="menu-item-left"><span class="menu-icon">📍</span> Daftar Google Maps <span id="badge-google" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-google">🔒 Premium</div>
                     </a>
-                    <!-- Menu Akademi SegarDekat (Khusus Premium) -->
                     <a href="#" class="menu-item" id="menu-akademi" onclick="bukaAkademi()">
                         <div class="menu-item-left"><span class="menu-icon">🎓</span> Akademi SegarDekat <span id="badge-akademi" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-akademi">🔒 Premium</div>
                     </a>
-                    
                     <a href="#" class="menu-item" id="menu-upgrade-premium" onclick="bukaHalamanUpgrade()">
                         <div class="menu-item-left"><span class="menu-icon">⭐</span> Upgrade Premium</div>
                         <div class="menu-item-right">›</div>
@@ -594,10 +454,7 @@
             </div>
 
             <div id="view-akun" class="page-view">
-                <div class="page-header">
-                    <h2>Pengaturan Akun</h2>
-                </div>
-                
+                <div class="page-header"><h2>Pengaturan Akun</h2></div>
                 <div class="status-card" style="align-items: flex-start; gap: 15px;">
                     <div style="width: 60px; height: 60px; border-radius: 50%; background: #ccfbf1; color: #0f766e; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; flex-shrink: 0;" id="avatar-owner">O</div>
                     <div class="status-info" style="flex: 1;">
@@ -606,7 +463,6 @@
                         <div id="badge-status-akun" style="margin-top: 8px; display: inline-block; background: #e5e7eb; color: #4b5563; font-size: 11px; font-weight: bold; padding: 4px 8px; border-radius: 6px;">REGULER</div>
                     </div>
                 </div>
-
                 <div class="menu-section">
                     <h2>Pengaturan</h2>
                     <div class="menu-item" onclick="toggleNotifikasiSuara(this)">
@@ -627,7 +483,6 @@
                         <div class="menu-item-right">›</div>
                     </div>
                 </div>
-
                 <div class="menu-section">
                     <h2>Bantuan & Informasi</h2>
                     <div class="menu-item" onclick="bukaModal('info', 'Panduan Penggunaan', 'Silakan hubungi admin untuk panduan lengkap penggunaan aplikasi.')">
@@ -643,9 +498,7 @@
                         <div class="menu-item-right">›</div>
                     </div>
                 </div>
-                
                 <button class="btn-logout-akun" onclick="logout()">Logout dari Akun Ini</button>
-
                 <div style="text-align: center; color: #9ca3af; font-size: 12px; margin-top: 20px;">
                     SegarDekat Owner v1.0.0<br>© PT SURYA INDO RASA
                 </div>
@@ -686,31 +539,19 @@
         </a>
     </div>
 
-    <!-- Modal-modal -->
     <div id="modal-profil" class="modal">
         <div class="modal-content">
             <h2>Edit Profil Kedai</h2>
             <div id="modal-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
             <div class="form-group"><label>Nama Kedai *</label><input type="text" id="edit-nama"></div>
-            
             <div class="form-group">
                 <label>Alamat Lengkap *</label>
                 <input type="text" id="edit-alamat" placeholder="Cth: Jl. Raya Condong No. 12">
                 <div style="font-size: 11px; color: #6b7280; margin-top: 5px;">💡 Geser pin di peta untuk mengisi alamat otomatis.</div>
             </div>
-            
-            <div class="form-group">
-                <label>Kecamatan *</label>
-                <input type="text" id="edit-kecamatan" placeholder="Cth: Nawangsari">
-            </div>
-
-            <div class="form-group">
-                <label>Kabupaten *</label>
-                <input type="text" id="edit-kabupaten" placeholder="Cth: Kendal">
-            </div>
-
+            <div class="form-group"><label>Kecamatan *</label><input type="text" id="edit-kecamatan" placeholder="Cth: Nawangsari"></div>
+            <div class="form-group"><label>Kabupaten *</label><input type="text" id="edit-kabupaten" placeholder="Cth: Kendal"></div>
             <div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="edit-wa" placeholder="08xxxxxxxxxx"></div>
-            
             <div class="form-group">
                 <label>Kategori</label>
                 <div class="custom-select-trigger" id="categoryTrigger" onclick="bukaSheetKategori()">
@@ -719,9 +560,7 @@
                 </div>
                 <input type="hidden" id="edit-kategori" value="es_teh">
             </div>
-
             <div class="form-group"><label>Jam Operasional Normal</label><input type="text" id="edit-jam" placeholder="Cth: 10.00 - 21.00"></div>
-
             <div class="form-group" style="background: #f0fdf4; padding: 12px; border-radius: 8px; border: 1px dashed #86efac;">
                 <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
                     <input type="checkbox" id="edit-kurir" onchange="toggleKurir()" style="width: auto; margin: 0;">
@@ -729,24 +568,16 @@
                 </label>
                 <div id="input-kurir-container" style="display:none; margin-top: 12px;">
                     <div style="display: flex; gap: 10px;">
-                        <div style="flex: 1;">
-                            <label style="font-size: 12px;">Radius (km)</label>
-                            <input type="number" id="edit-radius" placeholder="Cth: 3" style="padding: 8px;">
-                        </div>
-                        <div style="flex: 1;">
-                            <label style="font-size: 12px;">Ongkir (Rp)</label>
-                            <input type="number" id="edit-ongkir" placeholder="Cth: 5000" style="padding: 8px;">
-                        </div>
+                        <div style="flex: 1;"><label style="font-size: 12px;">Radius (km)</label><input type="number" id="edit-radius" placeholder="Cth: 3" style="padding: 8px;"></div>
+                        <div style="flex: 1;"><label style="font-size: 12px;">Ongkir (Rp)</label><input type="number" id="edit-ongkir" placeholder="Cth: 5000" style="padding: 8px;"></div>
                     </div>
                 </div>
             </div>
-
             <div class="form-group hidden" id="container-place-id">
                 <label>Place ID Google Maps (Khusus Premium)</label>
                 <input type="text" id="edit-place-id" placeholder="Cth: ChIJN1t_tDeuEmsRUsoyG83frY4">
                 <div style="font-size: 11px; color: #6b7280; margin-top: 5px;">💡 Dapatkan Place ID dari <a href="https://developers.google.com/maps/documentation/places/web-service/place-id" target="_blank">Google Place ID Finder</a>.</div>
             </div>
-
             <div class="form-group">
                 <label>Lokasi di Peta *</label>
                 <div id="map-pin"></div>
@@ -762,30 +593,20 @@
         <div class="modal-content">
             <h2 id="premium-modal-title">Fitur Premium</h2>
             <div id="premium-modal-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
-
             <div id="form-promo-container" class="hidden">
-                <div class="form-group">
-                    <label>Teks Promo (Tampil di Banner Kuning)</label>
-                    <textarea id="input-promo" rows="3" placeholder="Cth: Beli 2 Jumbo gratis topping!"></textarea>
-                </div>
+                <div class="form-group"><label>Teks Promo (Tampil di Banner Kuning)</label><textarea id="input-promo" rows="3" placeholder="Cth: Beli 2 Jumbo gratis topping!"></textarea></div>
                 <button class="btn-save" onclick="simpanPromo()">Simpan Promo</button>
             </div>
-
             <div id="form-ramadan-container" class="hidden">
-                <div class="form-group">
-                    <label>Status Mode Ramadan</label>
+                <div class="form-group"><label>Status Mode Ramadan</label>
                     <select id="input-ramadan-status">
                         <option value="false">Nonaktif (Gunakan Jam Normal)</option>
                         <option value="true">Aktifkan Mode Ramadan</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label>Jam Operasional Ramadan</label>
-                    <input type="text" id="input-ramadan-jam" placeholder="Cth: 15.00 - 22.00">
-                </div>
+                <div class="form-group"><label>Jam Operasional Ramadan</label><input type="text" id="input-ramadan-jam" placeholder="Cth: 15.00 - 22.00"></div>
                 <button class="btn-save" onclick="simpanRamadan()">Simpan Pengaturan Ramadan</button>
             </div>
-
             <button class="btn-close" onclick="tutupModalPremium()" style="margin-top: 10px;">Batal</button>
         </div>
     </div>
@@ -794,28 +615,23 @@
         <div class="modal-content">
             <h2>🚀 Daftarkan Kedai ke Google Maps</h2>
             <p style="font-size:14px; color:#6b7280; margin-bottom:15px;">Ikuti langkah mudah ini agar kedai Anda muncul di Google Maps dan mempermudah konsumen menemukan lokasi.</p>
-
             <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:10px; margin-bottom:15px;">
                 <strong style="color:#166534;">Langkah 1: Kunjungi Google Bisnis</strong>
                 <p style="margin:5px 0 0 0; font-size:13px;">Klik tombol di bawah untuk membuka halaman pendaftaran Google Business Profile (gratis).</p>
                 <a href="https://business.google.com/add" target="_blank" style="display:inline-block; margin-top:8px; background:#16a34a; color:white; padding:8px 15px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:13px;">Buka Google Bisnis ↗</a>
             </div>
-
             <div style="background:#f0f9ff; border-left:4px solid #0ea5e9; padding:10px; margin-bottom:15px;">
                 <strong style="color:#0369a1;">Langkah 2: Daftarkan & Verifikasi</strong>
                 <p style="margin:5px 0 0 0; font-size:13px;">Isi nama kedai, alamat, dan nomor WA. Google akan mengirim kartu verifikasi atau menelepon Anda untuk memastikan kedai benar-benar ada.</p>
             </div>
-
             <div style="background:#fef3c7; border-left:4px solid #f59e0b; padding:10px; margin-bottom:15px;">
                 <strong style="color:#92400e;">Langkah 3: Dapatkan Place ID</strong>
                 <p style="margin:5px 0 0 0; font-size:13px;">Setelah kedai muncul di Google Maps, cari Place ID Anda menggunakan situs <a href="https://developers.google.com/maps/documentation/places/web-service/place-id" target="_blank" style="font-weight:bold;">Place ID Finder</a>.</p>
             </div>
-
             <div style="background:#f3f4f6; border-left:4px solid #6b7280; padding:10px; margin-bottom:15px;">
                 <strong style="color:#374151;">Langkah 4: Tempel Place ID</strong>
                 <p style="margin:5px 0 0 0; font-size:13px;">Kembali ke aplikasi SegarDekat, buka menu <strong>Edit Profil</strong>, dan tempelkan kode Place ID (dimulai dengan <i>ChIJ...</i>) ke kolom yang tersedia.</p>
             </div>
-
             <button class="btn-close" onclick="tutupPanduanGoogle()" style="margin-top: 10px;">Tutup Panduan</button>
         </div>
     </div>
@@ -827,17 +643,14 @@
             <input type="hidden" id="menu-id-edit">
             <div class="form-group"><label>Nama Menu</label><input type="text" id="menu-nama" placeholder="Cth: Es Teh Jumbo Original"></div>
             <div class="form-group"><label>Harga (Rp)</label><input type="text" id="menu-harga" placeholder="Cth: 8.000" oninput="formatRupiah(this)"></div>
-            
             <div class="form-group" id="container-deskripsi">
                 <label>Deskripsi Menu (Khusus Premium)</label>
                 <textarea id="menu-deskripsi" rows="3" placeholder="Cth: Es teh jumbo dengan gula batu asli..."></textarea>
             </div>
-
             <div class="form-group" id="container-bestseller" style="display: flex; align-items: center; gap: 8px;">
                 <input type="checkbox" id="menu-bestseller" style="width: auto; margin: 0;">
                 <label for="menu-bestseller" style="margin: 0; cursor: pointer;">Tandai sebagai Best Seller (Khusus Premium)</label>
             </div>
-
             <button class="btn-save" onclick="simpanMenu()">Simpan Menu</button>
             <button class="btn-close" onclick="tutupModalMenu()">Batal</button>
         </div>
@@ -859,7 +672,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -888,7 +701,6 @@
         let jumlahPesananPendingSebelumnya = 0;
         let semuaPesananCache = [];
 
-        // --- Nada Notifikasi Owner ---
         let audioCtx = null;
         function putarSuaraNotifikasi() {
             try {
@@ -907,16 +719,14 @@
                         osc.stop(audioCtx.currentTime + duration);
                     }, startDelay);
                 };
-                
                 playTone(800, 0, 0.2);
                 playTone(1200, 250, 0.2);
                 playTone(800, 500, 0.2);
                 playTone(1200, 750, 0.2);
-                playTone(1600, 1000, 0.6); 
+                playTone(1600, 1000, 0.6);
             } catch (e) { console.warn("Audio diblokir browser", e); }
         }
 
-        // --- LOGIKA UNIVERSAL MODAL ---
         let modalCallback = null;
         window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '', callback = null) {
             const iconEl = document.getElementById('universalModalIcon');
@@ -924,26 +734,16 @@
             else if (mode === 'error') { iconEl.textContent = '❌'; iconEl.style.color = '#dc2626'; }
             else if (mode === 'confirm') { iconEl.textContent = '⚠️'; iconEl.style.color = '#dc2626'; }
             else if (mode === 'prompt') { iconEl.textContent = '✏️'; iconEl.style.color = '#f59e0b'; }
-
             document.getElementById('universalModalTitle').textContent = title;
             document.getElementById('universalModalDesc').textContent = desc;
-            
             const btnUtama = document.getElementById('universalModalBtnUtama');
             btnUtama.textContent = btnText;
             btnUtama.className = 'btn-universal ' + btnClass;
-
-            if (mode === 'info' || mode === 'error') { document.getElementById('universalModalActions').classList.add('single'); } 
+            if (mode === 'info' || mode === 'error') { document.getElementById('universalModalActions').classList.add('single'); }
             else { document.getElementById('universalModalActions').classList.remove('single'); }
-
             const inputEl = document.getElementById('universalModalInput');
-            if (mode === 'prompt') {
-                inputEl.style.display = 'block';
-                inputEl.value = defaultValue;
-                setTimeout(() => inputEl.focus(), 500);
-            } else {
-                inputEl.style.display = 'none';
-            }
-
+            if (mode === 'prompt') { inputEl.style.display = 'block'; inputEl.value = defaultValue; setTimeout(() => inputEl.focus(), 500); }
+            else { inputEl.style.display = 'none'; }
             modalCallback = callback;
             document.getElementById('universalModal').classList.add('show');
         }
@@ -968,61 +768,42 @@
 
         const eksekusiModalAsli = window.eksekusiModal;
 
-        // --- LOGIKA DROPDOWN KATEGORI KUSTOM ---
         window.bukaSheetKategori = function() {
             document.getElementById('bsOverlay').classList.add('show');
             document.getElementById('bsKategori').classList.add('show');
             document.getElementById('categoryTrigger').classList.add('active');
-            
             const currentVal = document.getElementById('edit-kategori').value;
             document.querySelectorAll('.bs-option').forEach(opt => {
                 opt.classList.remove('selected');
-                if(opt.getAttribute('onclick').includes(`'${currentVal}'`)) {
-                    opt.classList.add('selected');
-                }
+                if(opt.getAttribute('onclick').includes(`'${currentVal}'`)) { opt.classList.add('selected'); }
             });
         }
-
         window.tutupSheetKategori = function() {
             document.getElementById('bsOverlay').classList.remove('show');
             document.getElementById('bsKategori').classList.remove('show');
             document.getElementById('categoryTrigger').classList.remove('active');
         }
-
         window.pilihKategoriSheet = function(value, label, icon, element) {
             document.getElementById('edit-kategori').value = value;
             document.getElementById('selectedCategoryText').innerHTML = `<span style="margin-right:8px;">${icon}</span> ${label}`;
-            
             document.querySelectorAll('.bs-option').forEach(opt => opt.classList.remove('selected'));
             element.classList.add('selected');
-            
             tutupSheetKategori();
         }
 
-        // Toggle Password Visibility
         window.togglePassword = function() {
             const input = document.getElementById('login-password');
             const btn = document.getElementById('btn-toggle-pass');
-            if (input.type === 'password') {
-                input.type = 'text';
-                btn.textContent = '🙈';
-            } else {
-                input.type = 'password';
-                btn.textContent = '👁️';
-            }
+            if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+            else { input.type = 'password'; btn.textContent = '👁️'; }
         };
 
-        // Login Google
         window.loginGoogle = async function() {
             const provider = new GoogleAuthProvider();
             const statusDiv = document.getElementById('login-status');
             statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
-            try {
-                await signInWithPopup(auth, provider);
-            } catch (error) {
-                statusDiv.textContent = "Gagal login Google: " + error.message;
-                statusDiv.className = "status error";
-            }
+            try { await signInWithPopup(auth, provider); }
+            catch (error) { statusDiv.textContent = "Gagal login Google: " + error.message; statusDiv.className = "status error"; }
         };
 
         window.formatRupiah = function(input) {
@@ -1031,10 +812,7 @@
             let sisa = split[0].length % 3;
             let rupiah = split[0].substr(0, sisa);
             let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
-            if (ribuan) {
-                let separator = sisa ? '.' : '';
-                rupiah += separator + ribuan.join('.');
-            }
+            if (ribuan) { let separator = sisa ? '.' : ''; rupiah += separator + ribuan.join('.'); }
             rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
             input.value = rupiah;
         };
@@ -1066,22 +844,28 @@
         };
         window.logout = async function() { await signOut(auth); };
 
-        // --- LOGIKA NOTIFIKASI ---
-        function getNotifReadIds() {
-            try {
-                return JSON.parse(localStorage.getItem('notifReadIds_' + currentUserUid) || '[]');
-            } catch(e) { return []; }
-        }
-
-        function setNotifReadIds(ids) {
-            try {
-                localStorage.setItem('notifReadIds_' + currentUserUid, JSON.stringify(ids));
-            } catch(e) {}
+        // --- LOGIKA HYBRID: 7 HARI & SKOR KEAKTIFAN ---
+        function cekResetMingguan() {
+            const tujuhHari = 7 * 24 * 60 * 60 * 1000;
+            const lastReset = dataKedaiSekarang.ordersResetAt?.toDate
+                ? dataKedaiSekarang.ordersResetAt.toDate()
+                : (dataKedaiSekarang.ordersResetAt ? new Date(dataKedaiSekarang.ordersResetAt) : null);
+            if (lastReset && (new Date() - lastReset) > tujuhHari) {
+                updateDoc(doc(db, "kedai", currentUserUid), {
+                    ordersCompleted7d: 0,
+                    ordersResetAt: serverTimestamp()
+                }).then(() => {
+                    dataKedaiSekarang.ordersCompleted7d = 0;
+                    dataKedaiSekarang.ordersResetAt = new Date();
+                }).catch(() => {});
+            }
         }
 
         function hitungSkorKeaktifan() {
             let skor = 0;
-            const lastAct = dataKedaiSekarang.lastActivityAt?.toDate ? dataKedaiSekarang.lastActivityAt.toDate() : (dataKedaiSekarang.lastActivityAt ? new Date(dataKedaiSekarang.lastActivityAt) : null);
+            const lastAct = dataKedaiSekarang.lastActivityAt?.toDate
+                ? dataKedaiSekarang.lastActivityAt.toDate()
+                : (dataKedaiSekarang.lastActivityAt ? new Date(dataKedaiSekarang.lastActivityAt) : null);
             if (lastAct && (new Date() - lastAct) <= 7*24*60*60*1000) skor += 10;
             if (dataKedaiSekarang.hasBestSeller) skor += 15;
             const orders7d = dataKedaiSekarang.ordersCompleted7d || 0;
@@ -1099,7 +883,6 @@
             const orders7d = dataKedaiSekarang.ordersCompleted7d || 0;
             const skor = hitungSkorKeaktifan();
 
-            // 1. Challenge Pre Order (semua)
             if (orders7d < 5) {
                 notifs.push({
                     id: `challenge-preorder-${today}`,
@@ -1111,8 +894,6 @@
                     aksi: { label: 'Lihat Detail', target: 'pesanan' }
                 });
             }
-
-            // 2. Achievement Carousel (Premium)
             if (isPremiumActive && skor >= 80) {
                 notifs.push({
                     id: `achievement-carousel-${today}`,
@@ -1123,8 +904,6 @@
                     aksi: { label: 'Lihat Carousel', target: 'utama' }
                 });
             }
-
-            // 3. Warning Lapak Tutup (jika jam buka)
             if (!dataKedaiSekarang.isOpen) {
                 notifs.push({
                     id: `warning-tutup-${today}`,
@@ -1135,8 +914,6 @@
                     aksi: { label: 'Buka Lapak Sekarang', target: 'buka' }
                 });
             }
-
-            // 4. Challenge Skor (Premium)
             if (isPremiumActive && skor < 80) {
                 notifs.push({
                     id: `challenge-skor-${today}`,
@@ -1148,8 +925,6 @@
                     aksi: { label: 'Tambah Menu Best Seller', target: 'menu' }
                 });
             }
-
-            // 5. Warning Premium Berakhir
             if (isPremiumActive && dataKedaiSekarang.premiumUntil) {
                 const untilDate = dataKedaiSekarang.premiumUntil.toDate ? dataKedaiSekarang.premiumUntil.toDate() : new Date(dataKedaiSekarang.premiumUntil);
                 const sisaHari = Math.ceil((untilDate - new Date()) / (24*60*60*1000));
@@ -1164,8 +939,6 @@
                     });
                 }
             }
-
-            // 6. Info Kode Promo
             if (dataKedaiSekarang.promo) {
                 notifs.push({
                     id: `info-promo-${today}`,
@@ -1176,8 +949,6 @@
                     aksi: { label: 'Lihat Laporan', target: 'utama' }
                 });
             }
-
-            // 7. Info Reguler aktif
             if (!isPremiumActive && skor >= 40) {
                 notifs.push({
                     id: `info-reguler-aktif-${today}`,
@@ -1188,12 +959,20 @@
                     aksi: { label: 'Tambah Menu Best Seller', target: 'menu' }
                 });
             }
-
             return notifs;
+        }
+
+        function getNotifReadIds() {
+            try { return JSON.parse(localStorage.getItem('notifReadIds_' + currentUserUid) || '[]'); }
+            catch(e) { return []; }
+        }
+        function setNotifReadIds(ids) {
+            try { localStorage.setItem('notifReadIds_' + currentUserUid, JSON.stringify(ids)); } catch(e) {}
         }
 
         window.renderNotifikasi = function() {
             const container = document.getElementById('daftar-notifikasi-container');
+            if (!container) return;
             const notifs = generateNotifikasi();
             const readIds = getNotifReadIds();
             let unreadCount = 0;
@@ -1234,24 +1013,18 @@
         function updateBadgeNotif(count) {
             const badge = document.getElementById('badge-notif-count');
             if (badge) {
-                if (count > 0) {
-                    badge.textContent = count;
-                    badge.style.display = 'flex';
-                } else {
-                    badge.style.display = 'none';
-                }
+                if (count > 0) { badge.textContent = count; badge.style.display = 'flex'; }
+                else { badge.style.display = 'none'; }
             }
         }
 
         window.tandaiSemuaNotifDibaca = function() {
             const notifs = generateNotifikasi();
-            const ids = notifs.map(n => n.id);
-            setNotifReadIds(ids);
+            setNotifReadIds(notifs.map(n => n.id));
             renderNotifikasi();
         }
 
         window.jalankanAksiNotif = function(target) {
-            // Tandai semua dibaca dulu
             const notifs = generateNotifikasi();
             setNotifReadIds(notifs.map(n => n.id));
             if (target === 'buka') {
@@ -1269,7 +1042,7 @@
             }
         }
 
-        // --- AKADEMI SEGARDEKAT (KHUSUS PREMIUM) ---
+        // --- AKADEMI ---
         const akademiModul = [
             { id: 1, ikon: '📸', judul: 'Foto Produk Menarik', desc: 'Cara memotret minuman agar terlihat segar & menggoda.' },
             { id: 2, ikon: '✍️', judul: 'Deskripsi Menu yang Menjual', desc: 'Menulis deskripsi yang bikin pembeli penasaran.' },
@@ -1306,92 +1079,66 @@
             bukaModal('info', m.judul, `${m.desc}\n\n(Modul lengkap akan segera tersedia. Terus pantau Akademi SegarDekat untuk tips baru setiap minggu!)`);
         }
 
-        // NAVIGASI OWNER & HIGHLIGHT
         window.gantiOwnerMenu = function(menu, element) {
             document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
             document.getElementById('view-' + menu).classList.add('active');
 
             document.querySelectorAll('.nav-item-owner').forEach(item => item.classList.remove('active'));
-            if(element) {
-                element.classList.add('active');
-            } else {
+            if(element) { element.classList.add('active'); }
+            else {
                 const navItem = document.querySelector(`.nav-item-owner[data-owner-menu="${menu}"]`);
                 if(navItem) navItem.classList.add('active');
             }
 
             if (menu === 'menu') muatDaftarMenu();
-            if (menu === 'pesanan') {
-                gantiTabPesanan('aktif'); 
-                document.getElementById('badge-transaksi-owner').classList.remove('show');
-            }
-            if (menu === 'notifikasi') {
-                renderNotifikasi();
-            }
-            if (menu === 'akun') { 
+            if (menu === 'pesanan') { gantiTabPesanan('aktif'); document.getElementById('badge-transaksi-owner').classList.remove('show'); }
+            if (menu === 'notifikasi') { renderNotifikasi(); }
+            if (menu === 'akun') {
                 if (auth.currentUser) {
                     const email = auth.currentUser.email || '-';
                     document.getElementById('email-owner-display').textContent = email;
                     document.getElementById('nama-owner-display').textContent = dataKedaiSekarang.nama || 'Owner';
                     document.getElementById('avatar-owner').textContent = (dataKedaiSekarang.nama || 'O').charAt(0).toUpperCase();
-                    
                     const badge = document.getElementById('badge-status-akun');
                     const bannerPremium = document.querySelector('.premium-banner');
-                    
                     if (isPremiumActive) {
-                        badge.innerHTML = '👑 PREMIUM';
-                        badge.style.background = '#fef3c7';
-                        badge.style.color = '#92400e';
+                        badge.innerHTML = '👑 PREMIUM'; badge.style.background = '#fef3c7'; badge.style.color = '#92400e';
                         if(bannerPremium) bannerPremium.style.display = 'none';
                     } else {
-                        badge.textContent = 'REGULER';
-                        badge.style.background = '#e5e7eb';
-                        badge.style.color = '#4b5563';
+                        badge.textContent = 'REGULER'; badge.style.background = '#e5e7eb'; badge.style.color = '#4b5563';
                         if(bannerPremium) bannerPremium.style.display = 'flex';
                     }
                 }
             }
-
             window.scrollTo(0, 0);
         };
 
         window.toggleNotifikasiSuara = function(element) {
             const checkbox = element.querySelector('input[type="checkbox"]');
             checkbox.checked = !checkbox.checked;
-            if (checkbox.checked) {
-                putarSuaraNotifikasi();
-            }
+            if (checkbox.checked) { putarSuaraNotifikasi(); }
         };
 
-        // Input WA hanya angka & validasi
         window.bukaModalUbahNomorWA = function() {
             bukaModal('prompt', 'Ubah Nomor WhatsApp', 'Masukkan nomor WhatsApp aktif Anda (contoh: 08123456789)', 'Simpan', 'btn-universal-utama', dataKedaiSekarang.nomorWA || '', (nilai) => {
                 if (nilai) {
-                    if (!/^\d+$/.test(nilai)) {
-                        bukaModal('error', 'Format Salah', 'Nomor WhatsApp hanya boleh berisi angka.');
-                        return;
-                    }
+                    if (!/^\d+$/.test(nilai)) { bukaModal('error', 'Format Salah', 'Nomor WhatsApp hanya boleh berisi angka.'); return; }
                     updateDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), { nomorWA: nilai });
                     dataKedaiSekarang.nomorWA = nilai;
                     bukaModal('info', 'Berhasil', 'Nomor WhatsApp berhasil diperbarui.');
                 }
             });
-            
             setTimeout(() => {
                 const inputEl = document.getElementById('universalModalInput');
-                if (inputEl) {
-                    inputEl.type = 'tel'; 
-                    inputEl.setAttribute('inputmode', 'numeric');
-                }
+                if (inputEl) { inputEl.type = 'tel'; inputEl.setAttribute('inputmode', 'numeric'); }
             }, 100);
         };
 
-        // Ubah Password dengan validasi Password Lama
         window.bukaModalUbahPassword = function() {
             if (auth.currentUser && auth.currentUser.providerData[0].providerId === 'google.com') {
                 bukaModal('info', 'Akun Google Terdeteksi', 'Anda login menggunakan akun Google. Untuk mengubah password, silakan kunjungi pengaturan akun Google Anda (myaccount.google.com).');
                 return;
             }
-
             const modalContent = `
                 <div class="form-group" style="text-align:left; margin-bottom:10px;">
                     <label style="font-size:12px; font-weight:bold;">Password Lama</label>
@@ -1402,53 +1149,33 @@
                     <input type="password" id="pass-baru-input" placeholder="Masukkan password baru" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px;">
                 </div>
             `;
-
             document.getElementById('universalModalTitle').textContent = 'Ubah Password';
             document.getElementById('universalModalIcon').textContent = '🔒';
             document.getElementById('universalModalDesc').innerHTML = modalContent;
             document.getElementById('universalModalInput').style.display = 'none';
-            
             const btnUtama = document.getElementById('universalModalBtnUtama');
             btnUtama.textContent = 'Simpan Password';
             btnUtama.className = 'btn-universal btn-universal-utama';
-            
             document.getElementById('universalModalActions').classList.remove('single');
             document.getElementById('universalModal').classList.add('show');
 
             const fungsiEksekusiAsli = window.eksekusiModal;
-
             window.eksekusiModal = async function() {
                 const passLama = document.getElementById('pass-lama-input').value;
                 const passBaru = document.getElementById('pass-baru-input').value;
-                
-                if (!passLama || !passBaru) {
-                    window.eksekusiModal = fungsiEksekusiAsli;
-                    bukaModal('error', 'Gagal', 'Password lama dan baru wajib diisi.');
-                    return;
-                }
-                if (passBaru.length < 6) {
-                    window.eksekusiModal = fungsiEksekusiAsli;
-                    bukaModal('error', 'Gagal', 'Password baru minimal 6 karakter.');
-                    return;
-                }
-
+                if (!passLama || !passBaru) { window.eksekusiModal = fungsiEksekusiAsli; bukaModal('error', 'Gagal', 'Password lama dan baru wajib diisi.'); return; }
+                if (passBaru.length < 6) { window.eksekusiModal = fungsiEksekusiAsli; bukaModal('error', 'Gagal', 'Password baru minimal 6 karakter.'); return; }
                 try {
                     const credential = EmailAuthProvider.credential(auth.currentUser.email, passLama);
                     await reauthenticateWithCredential(auth.currentUser, credential);
                     await updatePassword(auth.currentUser, passBaru);
-                    
                     window.eksekusiModal = fungsiEksekusiAsli;
-                    
                     tutupModal();
                     bukaModal('info', 'Berhasil', 'Password Anda berhasil diperbarui.');
                 } catch (error) {
                     window.eksekusiModal = fungsiEksekusiAsli;
-                    
-                    if (error.code === 'auth/wrong-password') {
-                        bukaModal('error', 'Password Lama Salah', 'Password lama yang Anda masukkan tidak sesuai. Silakan coba lagi.');
-                    } else {
-                        bukaModal('error', 'Gagal', 'Terjadi kesalahan: ' + error.message);
-                    }
+                    if (error.code === 'auth/wrong-password') { bukaModal('error', 'Password Lama Salah', 'Password lama yang Anda masukkan tidak sesuai. Silakan coba lagi.'); }
+                    else { bukaModal('error', 'Gagal', 'Terjadi kesalahan: ' + error.message); }
                 }
             };
         };
@@ -1458,19 +1185,18 @@
             const desc = document.getElementById('desc-status');
             desc.textContent = isOpen ? "Sedang Buka" : "Sedang Tutup";
             desc.style.color = isOpen ? "#16a34a" : "#6b7280";
-            if(currentUserUid) { 
-                try { 
-                    await updateDoc(doc(db, "kedai", currentUserUid), { isOpen: isOpen, lastActivityAt: serverTimestamp() }); 
+            if(currentUserUid) {
+                try {
+                    await updateDoc(doc(db, "kedai", currentUserUid), { isOpen: isOpen, lastActivityAt: serverTimestamp() });
                     dataKedaiSekarang.isOpen = isOpen;
                     renderNotifikasi();
-                } catch(e) {} 
+                } catch(e) {}
             }
         };
 
         window.toggleKurir = function() {
             const isChecked = document.getElementById('edit-kurir').checked;
-            const container = document.getElementById('input-kurir-container');
-            container.style.display = isChecked ? 'block' : 'none';
+            document.getElementById('input-kurir-container').style.display = isChecked ? 'block' : 'none';
         };
 
         function initMapPin(lat, lng) {
@@ -1488,15 +1214,12 @@
             pendingLat = lat; pendingLng = lng;
             document.getElementById('coord-lat').textContent = lat.toFixed(6);
             document.getElementById('coord-lng').textContent = lng.toFixed(6);
-            
             const alamatInput = document.getElementById('edit-alamat');
             const kecamatanInput = document.getElementById('edit-kecamatan');
             const kabupatenInput = document.getElementById('edit-kabupaten');
-            
             alamatInput.placeholder = "Mencari alamat...";
             kecamatanInput.placeholder = "Mencari...";
             kabupatenInput.placeholder = "Mencari...";
-            
             if (geocodeTimeout) clearTimeout(geocodeTimeout);
             geocodeTimeout = setTimeout(() => {
                 fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`)
@@ -1506,21 +1229,12 @@
                             let addr = data.address;
                             let jalan = addr.road || addr.pedestrian || addr.suburb || "";
                             let desa = addr.village || addr.suburb || "";
-                            
                             alamatInput.value = jalan ? `${jalan}${desa ? ', ' + desa : ''}` : data.display_name.split(', ').slice(0, 3).join(', ');
                             kecamatanInput.value = addr.suburb || addr.city_district || addr.town || addr.village || "";
                             kabupatenInput.value = addr.city || addr.county || addr.state_district || "";
-                        } else { 
-                            alamatInput.placeholder = "Alamat tidak ditemukan."; 
-                            kecamatanInput.placeholder = "-";
-                            kabupatenInput.placeholder = "-";
-                        }
+                        } else { alamatInput.placeholder = "Alamat tidak ditemukan."; kecamatanInput.placeholder = "-"; kabupatenInput.placeholder = "-"; }
                     })
-                    .catch(() => { 
-                        alamatInput.placeholder = "Gagal memuat alamat."; 
-                        kecamatanInput.placeholder = "-";
-                        kabupatenInput.placeholder = "-";
-                    });
+                    .catch(() => { alamatInput.placeholder = "Gagal memuat alamat."; kecamatanInput.placeholder = "-"; kabupatenInput.placeholder = "-"; });
             }, 1000);
         }
 
@@ -1529,26 +1243,18 @@
             const originalText = btn.innerHTML;
             btn.innerHTML = "⏳ Mencari Lokasi...";
             btn.disabled = true;
-
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition((pos) => {
                     const lat = pos.coords.latitude; const lng = pos.coords.longitude;
                     if(markerPin) markerPin.setLatLng([lat, lng]);
                     if(mapPin) mapPin.setView([lat, lng], 16);
                     updateCoordInfo(lat, lng);
-                    
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
+                    btn.innerHTML = originalText; btn.disabled = false;
                 }, () => {
                     bukaModal('error', 'Gagal', 'Gagal mendapatkan lokasi. Pastikan GPS aktif dan izin diberikan.');
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
+                    btn.innerHTML = originalText; btn.disabled = false;
                 });
-            } else {
-                bukaModal('error', 'Tidak Didukung', 'Browser Anda tidak mendukung Geolocation.');
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            }
+            } else { bukaModal('error', 'Tidak Didukung', 'Browser Anda tidak mendukung Geolocation.'); btn.innerHTML = originalText; btn.disabled = false; }
         };
 
         function getLocationOnce() {
@@ -1562,7 +1268,6 @@
             document.getElementById('edit-kecamatan').value = dataKedaiSekarang.kecamatan || '';
             document.getElementById('edit-kabupaten').value = dataKedaiSekarang.kabupaten || '';
             document.getElementById('edit-wa').value = dataKedaiSekarang.nomorWA || '';
-            
             const currentKat = dataKedaiSekarang.kategori || 'es_teh';
             document.getElementById('edit-kategori').value = currentKat;
             let icon = '🧊', label = 'Es Teh';
@@ -1571,22 +1276,15 @@
             else if(currentKat === 'es_kekinian') { icon = '🧋'; label = 'Aneka Es Kekinian'; }
             else if(currentKat === 'lainnya') { icon = '🥤'; label = 'Lainnya'; }
             document.getElementById('selectedCategoryText').innerHTML = `<span style="margin-right:8px;">${icon}</span> ${label}`;
-
             document.getElementById('edit-jam').value = dataKedaiSekarang.jamOperasional || '';
-
-            // Kurir
             const isKurir = dataKedaiSekarang.hasKurir || false;
             document.getElementById('edit-kurir').checked = isKurir;
             document.getElementById('input-kurir-container').style.display = isKurir ? 'block' : 'none';
             document.getElementById('edit-radius').value = dataKedaiSekarang.radiusKurir || '';
             document.getElementById('edit-ongkir').value = dataKedaiSekarang.ongkirKurir || '';
-
             const containerPlaceId = document.getElementById('container-place-id');
-            if (isPremiumActive) {
-                containerPlaceId.classList.remove('hidden');
-                document.getElementById('edit-place-id').value = dataKedaiSekarang.placeId || '';
-            } else { containerPlaceId.classList.add('hidden'); }
-
+            if (isPremiumActive) { containerPlaceId.classList.remove('hidden'); document.getElementById('edit-place-id').value = dataKedaiSekarang.placeId || ''; }
+            else { containerPlaceId.classList.add('hidden'); }
             document.getElementById('modal-profil').style.display = 'block';
             const lat = dataKedaiSekarang.latitude || null; const lng = dataKedaiSekarang.longitude || null;
             if (lat && lng) {
@@ -1607,24 +1305,16 @@
             const kategori = document.getElementById('edit-kategori').value;
             const jam = document.getElementById('edit-jam').value.trim();
             const placeId = document.getElementById('edit-place-id').value.trim();
-            
             const hasKurir = document.getElementById('edit-kurir').checked;
             const radiusKurir = document.getElementById('edit-radius').value;
             const ongkirKurir = document.getElementById('edit-ongkir').value;
-
             const statusDiv = document.getElementById('modal-status');
 
-            if (!nama || !alamat || !kecamatan || !kabupaten) { 
-                bukaModal('error', 'Data Belum Lengkap', 'Nama Kedai, Alamat Lengkap, Kecamatan, dan Kabupaten wajib diisi.'); 
-                return; 
-            }
-            if (pendingLat === null || pendingLng === null) { 
-                bukaModal('error', 'Lokasi Belum Ditentukan', 'Silakan tentukan lokasi lapak Anda di peta dengan menggeser pin atau mengklik peta.'); 
-                return; 
-            }
+            if (!nama || !alamat || !kecamatan || !kabupaten) { bukaModal('error', 'Data Belum Lengkap', 'Nama Kedai, Alamat Lengkap, Kecamatan, dan Kabupaten wajib diisi.'); return; }
+            if (pendingLat === null || pendingLng === null) { bukaModal('error', 'Lokasi Belum Ditentukan', 'Silakan tentukan lokasi lapak Anda di peta dengan menggeser pin atau mengklik peta.'); return; }
 
-            const payload = { 
-                nama, alamat, kecamatan, kabupaten, kategori, jamOperasional: jam, 
+            const payload = {
+                nama, alamat, kecamatan, kabupaten, kategori, jamOperasional: jam,
                 latitude: pendingLat, longitude: pendingLng, ownerUid: currentUserUid,
                 hasKurir: hasKurir, radiusKurir: radiusKurir, ongkirKurir: ongkirKurir,
                 lastActivityAt: serverTimestamp()
@@ -1634,25 +1324,15 @@
             try {
                 await setDoc(doc(db, "kedai", currentUserUid), payload, { merge: true });
                 if (wa) { await setDoc(doc(db, "kedai", currentUserUid, "kontakPrivat", "dataKontak"), { nomorWA: wa }, { merge: true }); }
-                
                 Object.assign(dataKedaiSekarang, payload);
-                
                 bukaModal('info', 'Berhasil Disimpan!', 'Data profil kedai Anda telah berhasil diperbarui di sistem SegarDekat.', 'Selesai', 'btn-universal-utama', '', () => {
-                    tutupModalProfil(); 
-                    renderNotifikasi();
+                    tutupModalProfil(); renderNotifikasi();
                 });
-                
-            } catch(e) { 
-                bukaModal('error', 'Gagal Menyimpan', 'Terjadi kesalahan saat menyimpan data: ' + e.message); 
-            }
+            } catch(e) { bukaModal('error', 'Gagal Menyimpan', 'Terjadi kesalahan saat menyimpan data: ' + e.message); }
         };
 
         window.bukaFormPremium = function(tipe) {
-            if (!isPremiumActive) { 
-                bukaModal('error', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); 
-                gantiOwnerMenu('akun', document.querySelector('[data-owner-menu=akun]')); 
-                return; 
-            }
+            if (!isPremiumActive) { bukaModal('error', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); gantiOwnerMenu('akun', document.querySelector('[data-owner-menu=akun]')); return; }
             document.getElementById('modal-premium').style.display = 'block';
             document.getElementById('premium-modal-status').textContent = '';
             if (tipe === 'promo') {
@@ -1706,40 +1386,30 @@
         };
 
         window.bukaPanduanGoogle = function() {
-            if (!isPremiumActive) { 
-                bukaModal('error', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); 
-                gantiOwnerMenu('akun', document.querySelector('[data-owner-menu=akun]')); 
-                return; 
-            }
+            if (!isPremiumActive) { bukaModal('error', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); gantiOwnerMenu('akun', document.querySelector('[data-owner-menu=akun]')); return; }
             document.getElementById('modal-google').style.display = 'block';
         };
         window.tutupPanduanGoogle = function() { document.getElementById('modal-google').style.display = 'none'; };
 
-        // --- LOGIKA MENU ---
-        window.bukaModalMenu = function() { 
+        window.bukaModalMenu = function() {
             document.getElementById('modal-menu-title').textContent = "Tambah Menu Baru";
             document.getElementById('menu-id-edit').value = '';
-            document.getElementById('menu-nama').value = ''; 
-            document.getElementById('menu-harga').value = ''; 
+            document.getElementById('menu-nama').value = '';
+            document.getElementById('menu-harga').value = '';
             document.getElementById('menu-deskripsi').value = '';
             document.getElementById('menu-bestseller').checked = false;
-
             if (!isPremiumActive) {
                 const currentMenuCount = document.querySelectorAll('#daftar-menu-container .product-card').length;
-                if (currentMenuCount >= 5) {
-                    bukaModal('error', 'Batas Menu Tercapai', 'Akun Gratis hanya dapat menambahkan maksimal 5 menu. Upgrade ke Premium untuk menu tanpa batas.');
-                    return;
-                }
+                if (currentMenuCount >= 5) { bukaModal('error', 'Batas Menu Tercapai', 'Akun Gratis hanya dapat menambahkan maksimal 5 menu. Upgrade ke Premium untuk menu tanpa batas.'); return; }
                 document.getElementById('container-deskripsi').style.display = 'none';
                 document.getElementById('container-bestseller').style.display = 'none';
             } else {
                 document.getElementById('container-deskripsi').style.display = 'block';
                 document.getElementById('container-bestseller').style.display = 'flex';
             }
-
-            document.getElementById('modal-menu').style.display = 'block'; 
+            document.getElementById('modal-menu').style.display = 'block';
         };
-        
+
         window.bukaModalEditMenu = function(id, nama, harga, deskripsi, isBestSeller) {
             document.getElementById('modal-menu-title').textContent = "Edit Menu";
             document.getElementById('menu-id-edit').value = id;
@@ -1747,7 +1417,6 @@
             document.getElementById('menu-harga').value = harga.toLocaleString('id-ID');
             document.getElementById('menu-deskripsi').value = deskripsi || '';
             document.getElementById('menu-bestseller').checked = isBestSeller || false;
-
             if (!isPremiumActive) {
                 document.getElementById('container-deskripsi').style.display = 'none';
                 document.getElementById('container-bestseller').style.display = 'none';
@@ -1755,7 +1424,6 @@
                 document.getElementById('container-deskripsi').style.display = 'block';
                 document.getElementById('container-bestseller').style.display = 'flex';
             }
-
             document.getElementById('modal-menu').style.display = 'block';
         };
 
@@ -1768,16 +1436,10 @@
             const deskripsi = document.getElementById('menu-deskripsi').value.trim();
             const isBestSeller = document.getElementById('menu-bestseller').checked;
             const statusDiv = document.getElementById('modal-menu-status');
-            
             if (!nama || !hargaFormatted) { statusDiv.textContent = "Nama dan Harga wajib!"; statusDiv.className = "status error"; return; }
             const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
-            
             const payload = { nama, harga: hargaAsli };
-            if (isPremiumActive) {
-                payload.deskripsi = deskripsi;
-                payload.isBestSeller = isBestSeller;
-            }
-
+            if (isPremiumActive) { payload.deskripsi = deskripsi; payload.isBestSeller = isBestSeller; }
             try {
                 if (idEdit) {
                     await updateDoc(doc(db, "kedai", currentUserUid, "produk", idEdit), payload);
@@ -1788,9 +1450,27 @@
                     statusDiv.textContent = "Menu ditambahkan!"; statusDiv.className = "status success";
                 }
                 try { await updateDoc(doc(db, "kedai", currentUserUid), { lastActivityAt: serverTimestamp() }); } catch(e) {}
-                setTimeout(() => { tutupModalMenu(); statusDiv.textContent=""; muatDaftarMenu(); renderNotifikasi(); }, 1200);
+                setTimeout(async () => {
+                    tutupModalMenu(); statusDiv.textContent="";
+                    await muatDaftarMenu();
+                    // Update hasBestSeller di dokumen kedai
+                    if (isPremiumActive) await updateHasBestSeller();
+                    renderNotifikasi();
+                }, 1200);
             } catch(e) { statusDiv.textContent = "Gagal menyimpan."; statusDiv.className = "status error"; }
         };
+
+        async function updateHasBestSeller() {
+            try {
+                const snap = await getDocs(collection(db, "kedai", currentUserUid, "produk"));
+                let adaBestSeller = false;
+                snap.forEach(d => { if (d.data().isBestSeller) adaBestSeller = true; });
+                if (dataKedaiSekarang.hasBestSeller !== adaBestSeller) {
+                    await updateDoc(doc(db, "kedai", currentUserUid), { hasBestSeller: adaBestSeller });
+                    dataKedaiSekarang.hasBestSeller = adaBestSeller;
+                }
+            } catch(e) {}
+        }
 
         async function muatDaftarMenu() {
             const container = document.getElementById('daftar-menu-container');
@@ -1801,12 +1481,10 @@
                 let html = '';
                 querySnapshot.forEach((doc) => {
                     const data = doc.data();
-                    
                     let starHtml = '';
                     if (isPremiumActive) {
                         starHtml = `<button class="btn-bestseller" onclick="toggleBestSeller('${doc.id}', ${data.isBestSeller || false})" title="Tandai Best Seller">${data.isBestSeller ? '⭐' : '☆'}</button>`;
                     }
-
                     html += `
                         <div class="product-card">
                             <div class="product-info">
@@ -1828,67 +1506,57 @@
         window.toggleBestSeller = async function(id, currentStatus) {
             try {
                 await updateDoc(doc(db, "kedai", currentUserUid, "produk", id), { isBestSeller: !currentStatus });
-                muatDaftarMenu();
+                await muatDaftarMenu();
+                await updateHasBestSeller();
+                renderNotifikasi();
             } catch(e) { bukaModal('error', 'Gagal', 'Gagal mengubah status Best Seller.'); }
         };
 
-        window.konfirmasiHapus = function(id, nama) { 
-            idMenuYangAkanDihapus = id; 
-            document.getElementById('hapus-nama-menu').textContent = nama; 
-            document.getElementById('modal-hapus').style.display = 'block'; 
+        window.konfirmasiHapus = function(id, nama) {
+            idMenuYangAkanDihapus = id;
+            document.getElementById('hapus-nama-menu').textContent = nama;
+            document.getElementById('modal-hapus').style.display = 'block';
         };
-        
-        window.tutupModalHapus = function() { 
-            document.getElementById('modal-hapus').style.display = 'none'; 
-            idMenuYangAkanDihapus = null; 
+        window.tutupModalHapus = function() {
+            document.getElementById('modal-hapus').style.display = 'none';
+            idMenuYangAkanDihapus = null;
         };
-        
+
         document.getElementById('btn-konfirmasi-hapus').addEventListener('click', async () => {
             if (idMenuYangAkanDihapus) {
-                try { 
-                    await deleteDoc(doc(db, "kedai", currentUserUid, "produk", idMenuYangAkanDihapus)); 
-                    tutupModalHapus(); 
-                    muatDaftarMenu(); 
-                }
-                catch(e) { bukaModal('error', 'Gagal', 'Gagal menghapus menu.'); }
+                try {
+                    await deleteDoc(doc(db, "kedai", currentUserUid, "produk", idMenuYangAkanDihapus));
+                    tutupModalHapus();
+                    await muatDaftarMenu();
+                    if (isPremiumActive) await updateHasBestSeller();
+                    renderNotifikasi();
+                } catch(e) { bukaModal('error', 'Gagal', 'Gagal menghapus menu.'); }
             }
         });
 
-        // --- LOGIKA TRANSAKSI ---
         window.gantiTabPesanan = function(tab) {
             tabPesananAktif = tab;
             document.getElementById('tab-aktif').classList.toggle('active', tab === 'aktif');
             document.getElementById('tab-riwayat').classList.toggle('active', tab === 'riwayat');
-
             const container = document.getElementById('daftar-pesanan-container');
             container.innerHTML = '<div class="empty-state">Memuat pesanan...</div>';
-
             mulaiListenerPesanan();
         };
 
         function mulaiListenerPesanan() {
             if (unsubscribePesanan) unsubscribePesanan();
-
             unsubscribePesanan = onSnapshot(collection(db, "kedai", currentUserUid, "pesanan"), (snapshot) => {
-
                 const pendingBaru = snapshot.docs.filter(d => d.data().status === 'pending').length;
                 if (pendingBaru > jumlahPesananPendingSebelumnya) {
                     putarSuaraNotifikasi();
                     document.getElementById('badge-transaksi-owner').classList.add('show');
                 }
                 jumlahPesananPendingSebelumnya = pendingBaru;
-
                 let docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
                 semuaPesananCache = docs;
-
-                if (tabPesananAktif === 'aktif') {
-                    docs = docs.filter(d => ['pending', 'diproses', 'siap_diambil'].includes(d.status));
-                } else {
-                    docs = docs.filter(d => d.status === 'selesai');
-                }
-
+                if (tabPesananAktif === 'aktif') { docs = docs.filter(d => ['pending', 'diproses', 'siap_diambil'].includes(d.status)); }
+                else { docs = docs.filter(d => d.status === 'selesai'); }
                 docs.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-
                 renderDaftarPesanan(docs);
             }, (error) => {
                 console.error(error);
@@ -1898,17 +1566,14 @@
 
         function renderDaftarPesanan(docs) {
             const container = document.getElementById('daftar-pesanan-container');
-
             if (docs.length === 0) {
                 container.innerHTML = `<div class="empty-state">Tidak ada pesanan ${tabPesananAktif === 'aktif' ? 'aktif' : 'dalam riwayat'}.</div>`;
                 return;
             }
-
             let html = '';
             docs.forEach(data => {
                 let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
                 let badge = ''; let tombolAksi = '';
-
                 let tombolWA = '';
                 if (data.nomorWAKonsumen) {
                     let wa = data.nomorWAKonsumen;
@@ -1919,9 +1584,7 @@
                             Hubungi
                         </button>
                     `;
-                } else {
-                    tombolWA = `<div style="font-size:10px; color:#9ca3af; text-align:center;">Tanpa WA</div>`;
-                }
+                } else { tombolWA = `<div style="font-size:10px; color:#9ca3af; text-align:center;">Tanpa WA</div>`; }
 
                 if (data.status === 'pending') {
                     badge = '<span class="badge-pending">MENUNGGU KONFIRMASI</span>';
@@ -1938,8 +1601,7 @@
 
                 let tgl = "-";
                 try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
-
-                let kodeHtml = data.kodePengambilan ? 
+                let kodeHtml = data.kodePengambilan ?
                     `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
 
                 html += `
@@ -1957,7 +1619,6 @@
                             ${data.catatan ? `<b>Catatan:</b> <i>${data.catatan}</i>` : ''}
                         </div>
                         <div class="order-total">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
-                        
                         <div class="order-actions">
                             ${tombolWA}
                             ${tombolAksi}
@@ -1972,14 +1633,40 @@
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
             try {
                 await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), { status: statusBaru });
-                try { await updateDoc(doc(db, "kedai", currentUserUid), { lastActivityAt: serverTimestamp() }); } catch(e) {}
+
+                // HYBRID: saat order selesai, update counter ordersCompleted7d
+                if (statusBaru === 'selesai') {
+                    const tujuhHari = 7 * 24 * 60 * 60 * 1000;
+                    const kedaiRef = doc(db, "kedai", currentUserUid);
+                    const kedaiSnap = await getDoc(kedaiRef);
+                    const data = kedaiSnap.data() || {};
+                    const lastReset = data.ordersResetAt?.toDate
+                        ? data.ordersResetAt.toDate()
+                        : (data.ordersResetAt ? new Date(data.ordersResetAt) : new Date(0));
+
+                    if ((new Date() - lastReset) > tujuhHari) {
+                        await updateDoc(kedaiRef, {
+                            ordersCompleted7d: 1,
+                            ordersResetAt: serverTimestamp(),
+                            lastActivityAt: serverTimestamp()
+                        });
+                        dataKedaiSekarang.ordersCompleted7d = 1;
+                        dataKedaiSekarang.ordersResetAt = new Date();
+                    } else {
+                        await updateDoc(kedaiRef, {
+                            ordersCompleted7d: increment(1),
+                            lastActivityAt: serverTimestamp()
+                        });
+                        dataKedaiSekarang.ordersCompleted7d = (dataKedaiSekarang.ordersCompleted7d || 0) + 1;
+                    }
+                    renderNotifikasi();
+                }
             } catch(e) { bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.'); }
         };
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 const isAnonim = user.isAnonymous;
-
                 if (isAnonim) {
                     document.getElementById('login-view').classList.remove('hidden');
                     document.getElementById('dashboard-view').classList.add('hidden');
@@ -1995,7 +1682,10 @@
                         const docSnap = await getDoc(docRef);
                         if (docSnap.exists()) {
                             dataKedaiSekarang = docSnap.data();
-                            
+
+                            // Cek reset mingguan hybrid
+                            cekResetMingguan();
+
                             const toggle = document.getElementById('toggle-buka');
                             const desc = document.getElementById('desc-status');
                             toggle.checked = dataKedaiSekarang.isOpen || false;
@@ -2014,9 +1704,7 @@
                             }
 
                             const bannerPremium = document.getElementById('banner-premium-dasbor');
-                            if (bannerPremium) {
-                                bannerPremium.style.display = isPremiumActive ? 'none' : 'flex';
-                            }
+                            if (bannerPremium) { bannerPremium.style.display = isPremiumActive ? 'none' : 'flex'; }
 
                             if (isPremiumActive) {
                                 document.getElementById('lock-promo').textContent = "Aktif"; document.getElementById('lock-promo').style.color = "#16a34a";
@@ -2024,24 +1712,17 @@
                                 document.getElementById('badge-promo').classList.remove('hidden');
                                 document.getElementById('badge-ramadan').classList.remove('hidden');
                                 document.getElementById('btn-upgrade-action').classList.add('hidden');
-
-                                document.getElementById('lock-google').textContent = "Aktif";
-                                document.getElementById('lock-google').style.color = "#16a34a";
+                                document.getElementById('lock-google').textContent = "Aktif"; document.getElementById('lock-google').style.color = "#16a34a";
                                 document.getElementById('badge-google').classList.remove('hidden');
-
-                                document.getElementById('lock-akademi').textContent = "Buka";
-                                document.getElementById('lock-akademi').style.color = "#16a34a";
+                                document.getElementById('lock-akademi').textContent = "Buka"; document.getElementById('lock-akademi').style.color = "#16a34a";
                                 document.getElementById('badge-akademi').classList.remove('hidden');
-
                                 document.getElementById('menu-akademi').classList.remove('locked');
-
                                 document.getElementById('menu-upgrade-premium').innerHTML = `
                                     <div class="menu-item-left"><span class="menu-icon">⭐</span> Premium Aktif</div>
                                     <div class="menu-item-right" style="color: #16a34a; font-weight: bold; font-size: 13px;">s/d ${(dataKedaiSekarang.premiumUntil.toDate ? dataKedaiSekarang.premiumUntil.toDate() : new Date(dataKedaiSekarang.premiumUntil)).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
                                 `;
-                                document.getElementById('menu-upgrade-premium').onclick = null; 
+                                document.getElementById('menu-upgrade-premium').onclick = null;
                                 document.getElementById('menu-upgrade-premium').style.cursor = 'default';
-
                             } else {
                                 document.getElementById('menu-promo').classList.add('locked');
                                 document.getElementById('menu-ramadan').classList.add('locked');
@@ -2049,10 +1730,8 @@
                                 document.getElementById('menu-akademi').classList.add('locked');
                             }
 
-                            // Render notifikasi & badge
                             renderNotifikasi();
                             mulaiListenerPesanan();
-
                         } else {
                             bukaModalProfil();
                         }
