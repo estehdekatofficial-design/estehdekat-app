@@ -94,7 +94,6 @@
             z-index: 1;
         }
 
-        /* Daftar Fitur Premium */
         .fitur-list {
             position: relative;
             z-index: 1;
@@ -118,7 +117,6 @@
             margin-top: 2px;
         }
 
-        /* --- TOMBOL BERDENYUT (PULSE) --- */
         .btn-upgrade-pulse {
             display: inline-block;
             background: #f59e0b; 
@@ -146,15 +144,15 @@
             100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
         }
 
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
-        .stats-grid.premium-grid { grid-template-columns: repeat(3, 1fr); }
+        /* === PERBAIKAN: Grid Statistik 3 kolom untuk SEMUA LAPAK === */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
         
         .stat-box { background: white; border-radius: 14px; padding: 20px 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         .stat-box h3 { font-size: 28px; margin: 0; color: #0f766e; font-weight: 800; }
         .stat-box p { font-size: 12px; margin: 5px 0 0 0; color: #6b7280; font-weight: 600; }
         
-        .stat-box.premium-stat { border: 3px solid #f59e0b; }
-        .stat-box.premium-stat h3 { color: #d97706; }
+        .stat-box.premium-stat { border: none; }
+        .stat-box.premium-stat h3 { color: #0f766e; }
 
         .menu-section { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;}
         .menu-section h2 { font-size: 16px; margin: 0 0 15px 0; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
@@ -311,6 +309,81 @@
             margin-top: 10px; transition: background 0.2s, transform 0.1s;
         }
         .btn-logout-akun:active { background: #fecaca; transform: scale(0.98); }
+
+        /* === CSS NOTIFIKASI & AKADEMI === */
+        .notif-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px;
+        }
+        .notif-bell-wrap {
+            position: relative; cursor: pointer;
+        }
+        .notif-bell-wrap .bell-icon { font-size: 24px; }
+        .notif-bell-wrap .bell-badge {
+            position: absolute; top: -6px; right: -6px;
+            background: #dc2626; color: white; font-size: 10px; font-weight: 800;
+            min-width: 18px; height: 18px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 4px; border: 2px solid white;
+        }
+        .notif-card {
+            background: white; border-radius: 14px; padding: 16px;
+            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex; gap: 12px; position: relative;
+            border-left: 4px solid #e5e7eb;
+        }
+        .notif-card.unread { border-left-color: #0f766e; background: #f0fdfa; }
+        .notif-card.type-challenge { border-left-color: #f59e0b; }
+        .notif-card.type-achievement { border-left-color: #16a34a; }
+        .notif-card.type-warning { border-left-color: #dc2626; }
+        .notif-card.type-info { border-left-color: #3b82f6; }
+        .notif-icon-wrap {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+        .type-challenge .notif-icon-wrap { background: #fef3c7; }
+        .type-achievement .notif-icon-wrap { background: #dcfce7; }
+        .type-warning .notif-icon-wrap { background: #fee2e2; }
+        .type-info .notif-icon-wrap { background: #dbeafe; }
+        .notif-body { flex: 1; }
+        .notif-title { font-size: 14px; font-weight: 800; color: #1e293b; margin-bottom: 4px; }
+        .notif-desc { font-size: 12px; color: #6b7280; line-height: 1.5; margin-bottom: 8px; }
+        .notif-progress { background: #f3f4f6; height: 6px; border-radius: 3px; margin-bottom: 6px; overflow: hidden; }
+        .notif-progress-bar { height: 100%; background: #f59e0b; border-radius: 3px; }
+        .notif-progress-text { font-size: 11px; color: #92400e; font-weight: 700; margin-bottom: 8px; }
+        .notif-action-btn {
+            background: #0f766e; color: white; border: none;
+            padding: 7px 14px; border-radius: 8px;
+            font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .notif-action-btn.secondary { background: #f3f4f6; color: #4b5563; }
+        .notif-time { font-size: 10px; color: #9ca3af; margin-top: 6px; }
+        .notif-card .unread-dot {
+            position: absolute; top: 16px; right: 16px;
+            width: 8px; height: 8px; background: #dc2626;
+            border-radius: 50%;
+        }
+        .btn-mark-all {
+            width: 100%; background: #f3f4f6; color: #4b5563;
+            border: none; padding: 12px; border-radius: 10px;
+            font-weight: 700; font-size: 13px; cursor: pointer;
+            margin-top: 8px; margin-bottom: 20px;
+        }
+        .akademi-modul {
+            background: white; border-radius: 14px; padding: 15px;
+            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex; gap: 12px; align-items: center; cursor: pointer;
+        }
+        .akademi-icon {
+            width: 50px; height: 50px; border-radius: 12px;
+            background: #e0f2fe; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; flex-shrink: 0;
+        }
+        .akademi-info { flex: 1; }
+        .akademi-title { font-size: 14px; font-weight: 800; color: #1e293b; margin-bottom: 3px; }
+        .akademi-desc { font-size: 11px; color: #6b7280; line-height: 1.4; }
+        .akademi-badge { font-size: 10px; font-weight: 700; color: #0f766e; margin-top: 4px; }
     </style>
 </head>
 <body>
@@ -403,6 +476,15 @@
     <div id="dashboard-view" class="hidden">
         <div class="container">
             <div id="view-utama" class="page-view active">
+                <!-- Tombol Lonceng Notifikasi -->
+                <div class="notif-header">
+                    <div></div>
+                    <div class="notif-bell-wrap" onclick="gantiOwnerMenu('notifikasi', document.querySelector('[data-owner-menu=utama]'))">
+                        <span class="bell-icon">🔔</span>
+                        <span class="bell-badge" id="badge-notif-count">0</span>
+                    </div>
+                </div>
+
                 <div class="status-card">
                     <div class="status-info">
                         <h2 id="label-status">Status Kedai</h2>
@@ -434,8 +516,7 @@
                 <div class="stats-grid" id="grid-statistik">
                     <div class="stat-box"><h3 id="stat-views">0</h3><p>Dilihat</p></div>
                     <div class="stat-box"><h3 id="stat-wa">0</h3><p>Klik WhatsApp</p></div>
-                    
-                    <div class="stat-box premium-stat hidden" id="stat-favorit-box">
+                    <div class="stat-box premium-stat" id="stat-favorit-box">
                         <h3 id="stat-favorit">0</h3><p>Disukai</p>
                     </div>
                 </div>
@@ -459,6 +540,11 @@
                         <div class="menu-item-left"><span class="menu-icon">📍</span> Daftar Google Maps <span id="badge-google" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-google">🔒 Premium</div>
                     </a>
+                    <!-- Menu Akademi SegarDekat (Khusus Premium) -->
+                    <a href="#" class="menu-item" id="menu-akademi" onclick="bukaAkademi()">
+                        <div class="menu-item-left"><span class="menu-icon">🎓</span> Akademi SegarDekat <span id="badge-akademi" class="badge-premium-active hidden">MITRA</span></div>
+                        <div class="menu-item-right" id="lock-akademi">🔒 Premium</div>
+                    </a>
                     
                     <a href="#" class="menu-item" id="menu-upgrade-premium" onclick="bukaHalamanUpgrade()">
                         <div class="menu-item-left"><span class="menu-icon">⭐</span> Upgrade Premium</div>
@@ -467,6 +553,23 @@
                 </div>
 
                 <a href="index.html" class="btn-kembali-konsumen">← Kembali ke Halaman Konsumen</a>
+            </div>
+
+            <div id="view-notifikasi" class="page-view">
+                <div class="page-header">
+                    <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
+                    <h2>Notifikasi</h2>
+                </div>
+                <div id="daftar-notifikasi-container"><div class="empty-state">Memuat notifikasi...</div></div>
+                <button class="btn-mark-all" onclick="tandaiSemuaNotifDibaca()">Tandai Semua Dibaca</button>
+            </div>
+
+            <div id="view-akademi" class="page-view">
+                <div class="page-header">
+                    <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
+                    <h2>🎓 Akademi SegarDekat</h2>
+                </div>
+                <div id="daftar-akademi-container"></div>
             </div>
 
             <div id="view-menu" class="page-view">
@@ -783,8 +886,9 @@
         let unsubscribePesanan = null;
         let tabPesananAktif = 'aktif';
         let jumlahPesananPendingSebelumnya = 0;
+        let semuaPesananCache = [];
 
-        // --- Nada Notifikasi Owner (Beda dengan Konsumen) ---
+        // --- Nada Notifikasi Owner ---
         let audioCtx = null;
         function putarSuaraNotifikasi() {
             try {
@@ -862,7 +966,6 @@
             tutupModal();
         };
 
-        // Simpan fungsi asli untuk digunakan kembali
         const eksekusiModalAsli = window.eksekusiModal;
 
         // --- LOGIKA DROPDOWN KATEGORI KUSTOM ---
@@ -963,6 +1066,246 @@
         };
         window.logout = async function() { await signOut(auth); };
 
+        // --- LOGIKA NOTIFIKASI ---
+        function getNotifReadIds() {
+            try {
+                return JSON.parse(localStorage.getItem('notifReadIds_' + currentUserUid) || '[]');
+            } catch(e) { return []; }
+        }
+
+        function setNotifReadIds(ids) {
+            try {
+                localStorage.setItem('notifReadIds_' + currentUserUid, JSON.stringify(ids));
+            } catch(e) {}
+        }
+
+        function hitungSkorKeaktifan() {
+            let skor = 0;
+            const lastAct = dataKedaiSekarang.lastActivityAt?.toDate ? dataKedaiSekarang.lastActivityAt.toDate() : (dataKedaiSekarang.lastActivityAt ? new Date(dataKedaiSekarang.lastActivityAt) : null);
+            if (lastAct && (new Date() - lastAct) <= 7*24*60*60*1000) skor += 10;
+            if (dataKedaiSekarang.hasBestSeller) skor += 15;
+            const orders7d = dataKedaiSekarang.ordersCompleted7d || 0;
+            skor += Math.min(orders7d * 5, 25);
+            if (dataKedaiSekarang.promo) skor += 5;
+            if (dataKedaiSekarang.modeRamadan) skor += 5;
+            if (dataKedaiSekarang.isOpen) skor += 5;
+            if ((dataKedaiSekarang.ratingRataRata || 0) >= 4.5) skor += 10;
+            return skor;
+        }
+
+        function generateNotifikasi() {
+            const notifs = [];
+            const today = new Date().toISOString().slice(0, 10);
+            const orders7d = dataKedaiSekarang.ordersCompleted7d || 0;
+            const skor = hitungSkorKeaktifan();
+
+            // 1. Challenge Pre Order (semua)
+            if (orders7d < 5) {
+                notifs.push({
+                    id: `challenge-preorder-${today}`,
+                    tipe: 'challenge',
+                    ikon: '🎯',
+                    judul: 'Tantangan Minggu Ini',
+                    pesan: `Selesaikan 5 Pre Order minggu ini untuk dapat Premium gratis 7 hari!`,
+                    progress: { current: orders7d, max: 5 },
+                    aksi: { label: 'Lihat Detail', target: 'pesanan' }
+                });
+            }
+
+            // 2. Achievement Carousel (Premium)
+            if (isPremiumActive && skor >= 80) {
+                notifs.push({
+                    id: `achievement-carousel-${today}`,
+                    tipe: 'achievement',
+                    ikon: '👑',
+                    judul: 'Selamat! Anda Masuk Carousel!',
+                    pesan: 'Lapak Anda terpilih masuk 10 Mitra Teraktif hari ini.',
+                    aksi: { label: 'Lihat Carousel', target: 'utama' }
+                });
+            }
+
+            // 3. Warning Lapak Tutup (jika jam buka)
+            if (!dataKedaiSekarang.isOpen) {
+                notifs.push({
+                    id: `warning-tutup-${today}`,
+                    tipe: 'warning',
+                    ikon: '⚠️',
+                    judul: 'Lapak Anda Tutup Hari Ini',
+                    pesan: 'Lapak yang tutup tidak masuk rekomendasi. Buka sekarang agar konsumen bisa menemukan Anda!',
+                    aksi: { label: 'Buka Lapak Sekarang', target: 'buka' }
+                });
+            }
+
+            // 4. Challenge Skor (Premium)
+            if (isPremiumActive && skor < 80) {
+                notifs.push({
+                    id: `challenge-skor-${today}`,
+                    tipe: 'challenge',
+                    ikon: '📊',
+                    judul: 'Tingkatkan Skor Keaktifan',
+                    pesan: `Skor Anda ${skor}, butuh ${80 - skor} poin lagi untuk masuk Carousel Mitra.`,
+                    progress: { current: skor, max: 80 },
+                    aksi: { label: 'Tambah Menu Best Seller', target: 'menu' }
+                });
+            }
+
+            // 5. Warning Premium Berakhir
+            if (isPremiumActive && dataKedaiSekarang.premiumUntil) {
+                const untilDate = dataKedaiSekarang.premiumUntil.toDate ? dataKedaiSekarang.premiumUntil.toDate() : new Date(dataKedaiSekarang.premiumUntil);
+                const sisaHari = Math.ceil((untilDate - new Date()) / (24*60*60*1000));
+                if (sisaHari <= 7 && sisaHari >= 0) {
+                    notifs.push({
+                        id: `warning-premium-${today}`,
+                        tipe: 'warning',
+                        ikon: '⏰',
+                        judul: `Premium Berakhir ${sisaHari} Hari Lagi`,
+                        pesan: `Perpanjang sekarang agar tetap masuk carousel.`,
+                        aksi: { label: 'Perpanjang Premium', target: 'upgrade' }
+                    });
+                }
+            }
+
+            // 6. Info Kode Promo
+            if (dataKedaiSekarang.promo) {
+                notifs.push({
+                    id: `info-promo-${today}`,
+                    tipe: 'info',
+                    ikon: '🎟️',
+                    judul: 'Kode Promo Aktif',
+                    pesan: `Promo "${dataKedaiSekarang.promo}" sedang tampil di lapak Anda.`,
+                    aksi: { label: 'Lihat Laporan', target: 'utama' }
+                });
+            }
+
+            // 7. Info Reguler aktif
+            if (!isPremiumActive && skor >= 40) {
+                notifs.push({
+                    id: `info-reguler-aktif-${today}`,
+                    tipe: 'info',
+                    ikon: '⭐',
+                    judul: 'Lapak Anda Aktif!',
+                    pesan: 'Pertahankan untuk dapat badge Lapak Aktif & peluang masuk Lapak Pilihan Hari Ini.',
+                    aksi: { label: 'Tambah Menu Best Seller', target: 'menu' }
+                });
+            }
+
+            return notifs;
+        }
+
+        window.renderNotifikasi = function() {
+            const container = document.getElementById('daftar-notifikasi-container');
+            const notifs = generateNotifikasi();
+            const readIds = getNotifReadIds();
+            let unreadCount = 0;
+
+            if (notifs.length === 0) {
+                container.innerHTML = '<div class="empty-state">Tidak ada notifikasi saat ini.</div>';
+                updateBadgeNotif(0);
+                return;
+            }
+
+            let html = '';
+            notifs.forEach(n => {
+                const isUnread = !readIds.includes(n.id);
+                if (isUnread) unreadCount++;
+                html += `
+                    <div class="notif-card ${n.tipe} ${isUnread ? 'unread' : ''}">
+                        ${isUnread ? '<div class="unread-dot"></div>' : ''}
+                        <div class="notif-icon-wrap">${n.ikon}</div>
+                        <div class="notif-body">
+                            <div class="notif-title">${n.judul}</div>
+                            <div class="notif-desc">${n.pesan}</div>
+                            ${n.progress ? `
+                                <div class="notif-progress">
+                                    <div class="notif-progress-bar" style="width: ${Math.min(100, (n.progress.current / n.progress.max) * 100)}%;"></div>
+                                </div>
+                                <div class="notif-progress-text">Progress: ${n.progress.current} / ${n.progress.max}</div>
+                            ` : ''}
+                            ${n.aksi ? `<button class="notif-action-btn" onclick="jalankanAksiNotif('${n.aksi.target}')">${n.aksi.label}</button>` : ''}
+                            <div class="notif-time">${isUnread ? 'Baru' : 'Sudah dibaca'}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            updateBadgeNotif(unreadCount);
+        }
+
+        function updateBadgeNotif(count) {
+            const badge = document.getElementById('badge-notif-count');
+            if (badge) {
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        window.tandaiSemuaNotifDibaca = function() {
+            const notifs = generateNotifikasi();
+            const ids = notifs.map(n => n.id);
+            setNotifReadIds(ids);
+            renderNotifikasi();
+        }
+
+        window.jalankanAksiNotif = function(target) {
+            // Tandai semua dibaca dulu
+            const notifs = generateNotifikasi();
+            setNotifReadIds(notifs.map(n => n.id));
+            if (target === 'buka') {
+                document.getElementById('toggle-buka').checked = true;
+                ubahStatus();
+                gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'));
+            } else if (target === 'menu') {
+                gantiOwnerMenu('menu', document.querySelector('[data-owner-menu=menu]'));
+            } else if (target === 'pesanan') {
+                gantiOwnerMenu('pesanan', document.querySelector('[data-owner-menu=pesanan]'));
+            } else if (target === 'upgrade') {
+                gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'));
+            } else {
+                gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'));
+            }
+        }
+
+        // --- AKADEMI SEGARDEKAT (KHUSUS PREMIUM) ---
+        const akademiModul = [
+            { id: 1, ikon: '📸', judul: 'Foto Produk Menarik', desc: 'Cara memotret minuman agar terlihat segar & menggoda.' },
+            { id: 2, ikon: '✍️', judul: 'Deskripsi Menu yang Menjual', desc: 'Menulis deskripsi yang bikin pembeli penasaran.' },
+            { id: 3, ikon: '🎯', judul: 'Menentukan Menu Best Seller', desc: 'Memilih & mempromosikan menu unggulan.' },
+            { id: 4, ikon: '💰', judul: 'Strategi Harga & Bundling', desc: 'Paket hemat, upsell, dan strategi margin.' },
+            { id: 5, ikon: '⏰', judul: 'Jam Buka & Respons Cepat', desc: 'Kapan harus buka, cara cepat balas pesanan.' },
+            { id: 6, ikon: '📱', judul: 'Optimasi WhatsApp', desc: 'Template balasan, pesan otomatis, etika chat.' },
+            { id: 7, ikon: '📊', judul: 'Membaca Laporan & Tren', desc: 'Memahami data order untuk ambil keputusan.' },
+            { id: 8, ikon: '🏆', judul: 'Menjadi Mitra Teraktif', desc: 'Cara menaikkan skor untuk masuk carousel.' }
+        ];
+
+        window.bukaAkademi = function() {
+            if (!isPremiumActive) {
+                bukaModal('error', 'Akses Ditolak', 'Akademi SegarDekat hanya untuk Mitra Premium. Upgrade sekarang untuk bimbingan meningkatkan penjualan!');
+                return;
+            }
+            const container = document.getElementById('daftar-akademi-container');
+            container.innerHTML = akademiModul.map(m => `
+                <div class="akademi-modul" onclick="bukaModulAkademi(${m.id})">
+                    <div class="akademi-icon">${m.ikon}</div>
+                    <div class="akademi-info">
+                        <div class="akademi-title">${m.judul}</div>
+                        <div class="akademi-desc">${m.desc}</div>
+                        <div class="akademi-badge">⏱️ 2 menit baca</div>
+                    </div>
+                </div>
+            `).join('');
+            gantiOwnerMenu('akademi', document.querySelector('[data-owner-menu=utama]'));
+        }
+
+        window.bukaModulAkademi = function(id) {
+            const m = akademiModul.find(x => x.id === id);
+            if (!m) return;
+            bukaModal('info', m.judul, `${m.desc}\n\n(Modul lengkap akan segera tersedia. Terus pantau Akademi SegarDekat untuk tips baru setiap minggu!)`);
+        }
+
         // NAVIGASI OWNER & HIGHLIGHT
         window.gantiOwnerMenu = function(menu, element) {
             document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
@@ -980,6 +1323,9 @@
             if (menu === 'pesanan') {
                 gantiTabPesanan('aktif'); 
                 document.getElementById('badge-transaksi-owner').classList.remove('show');
+            }
+            if (menu === 'notifikasi') {
+                renderNotifikasi();
             }
             if (menu === 'akun') { 
                 if (auth.currentUser) {
@@ -1069,7 +1415,6 @@
             document.getElementById('universalModalActions').classList.remove('single');
             document.getElementById('universalModal').classList.add('show');
 
-            // Simpan referensi ke fungsi eksekusi asli
             const fungsiEksekusiAsli = window.eksekusiModal;
 
             window.eksekusiModal = async function() {
@@ -1113,7 +1458,13 @@
             const desc = document.getElementById('desc-status');
             desc.textContent = isOpen ? "Sedang Buka" : "Sedang Tutup";
             desc.style.color = isOpen ? "#16a34a" : "#6b7280";
-            if(currentUserUid) { try { await updateDoc(doc(db, "kedai", currentUserUid), { isOpen: isOpen }); } catch(e) {} }
+            if(currentUserUid) { 
+                try { 
+                    await updateDoc(doc(db, "kedai", currentUserUid), { isOpen: isOpen, lastActivityAt: serverTimestamp() }); 
+                    dataKedaiSekarang.isOpen = isOpen;
+                    renderNotifikasi();
+                } catch(e) {} 
+            }
         };
 
         window.toggleKurir = function() {
@@ -1275,7 +1626,8 @@
             const payload = { 
                 nama, alamat, kecamatan, kabupaten, kategori, jamOperasional: jam, 
                 latitude: pendingLat, longitude: pendingLng, ownerUid: currentUserUid,
-                hasKurir: hasKurir, radiusKurir: radiusKurir, ongkirKurir: ongkirKurir
+                hasKurir: hasKurir, radiusKurir: radiusKurir, ongkirKurir: ongkirKurir,
+                lastActivityAt: serverTimestamp()
             };
             if (isPremiumActive && placeId) { payload.placeId = placeId; }
 
@@ -1287,6 +1639,7 @@
                 
                 bukaModal('info', 'Berhasil Disimpan!', 'Data profil kedai Anda telah berhasil diperbarui di sistem SegarDekat.', 'Selesai', 'btn-universal-utama', '', () => {
                     tutupModalProfil(); 
+                    renderNotifikasi();
                 });
                 
             } catch(e) { 
@@ -1320,11 +1673,11 @@
         window.simpanPromo = async function() {
             const promo = document.getElementById('input-promo').value.trim();
             try {
-                await updateDoc(doc(db, "kedai", currentUserUid), { promo: promo });
+                await updateDoc(doc(db, "kedai", currentUserUid), { promo: promo, lastActivityAt: serverTimestamp() });
                 dataKedaiSekarang.promo = promo;
                 document.getElementById('premium-modal-status').textContent = "Promo disimpan!";
                 document.getElementById('premium-modal-status').className = "status success";
-                setTimeout(() => tutupModalPremium(), 1500);
+                setTimeout(() => { tutupModalPremium(); renderNotifikasi(); }, 1500);
             } catch(e) { document.getElementById('premium-modal-status').textContent = "Gagal menyimpan."; document.getElementById('premium-modal-status').className = "status error"; }
         };
 
@@ -1332,11 +1685,11 @@
             const status = document.getElementById('input-ramadan-status').value === "true";
             const jam = document.getElementById('input-ramadan-jam').value.trim();
             try {
-                await updateDoc(doc(db, "kedai", currentUserUid), { modeRamadan: status, jamOperasionalRamadan: jam });
+                await updateDoc(doc(db, "kedai", currentUserUid), { modeRamadan: status, jamOperasionalRamadan: jam, lastActivityAt: serverTimestamp() });
                 dataKedaiSekarang.modeRamadan = status; dataKedaiSekarang.jamOperasionalRamadan = jam;
                 document.getElementById('premium-modal-status').textContent = "Pengaturan disimpan!";
                 document.getElementById('premium-modal-status').className = "status success";
-                setTimeout(() => tutupModalPremium(), 1500);
+                setTimeout(() => { tutupModalPremium(); renderNotifikasi(); }, 1500);
             } catch(e) { document.getElementById('premium-modal-status').textContent = "Gagal menyimpan."; document.getElementById('premium-modal-status').className = "status error"; }
         };
 
@@ -1434,7 +1787,8 @@
                     await addDoc(collection(db, "kedai", currentUserUid, "produk"), payload);
                     statusDiv.textContent = "Menu ditambahkan!"; statusDiv.className = "status success";
                 }
-                setTimeout(() => { tutupModalMenu(); statusDiv.textContent=""; muatDaftarMenu(); }, 1200);
+                try { await updateDoc(doc(db, "kedai", currentUserUid), { lastActivityAt: serverTimestamp() }); } catch(e) {}
+                setTimeout(() => { tutupModalMenu(); statusDiv.textContent=""; muatDaftarMenu(); renderNotifikasi(); }, 1200);
             } catch(e) { statusDiv.textContent = "Gagal menyimpan."; statusDiv.className = "status error"; }
         };
 
@@ -1525,6 +1879,7 @@
                 jumlahPesananPendingSebelumnya = pendingBaru;
 
                 let docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                semuaPesananCache = docs;
 
                 if (tabPesananAktif === 'aktif') {
                     docs = docs.filter(d => ['pending', 'diproses', 'siap_diambil'].includes(d.status));
@@ -1617,6 +1972,7 @@
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
             try {
                 await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), { status: statusBaru });
+                try { await updateDoc(doc(db, "kedai", currentUserUid), { lastActivityAt: serverTimestamp() }); } catch(e) {}
             } catch(e) { bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.'); }
         };
 
@@ -1649,6 +2005,7 @@
                             const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0, favorit: 0 };
                             document.getElementById('stat-views').textContent = st.views || 0;
                             document.getElementById('stat-wa').textContent = st.waClicks || 0;
+                            document.getElementById('stat-favorit').textContent = st.favorit || 0;
 
                             const premiumUntil = dataKedaiSekarang.premiumUntil;
                             if (dataKedaiSekarang.isPremium && premiumUntil) {
@@ -1656,7 +2013,6 @@
                                 if (untilDate > new Date()) { isPremiumActive = true; }
                             }
 
-                            // TAMPILKAN/SEMBUNYIKAN BANNER SAAT INI JUGA
                             const bannerPremium = document.getElementById('banner-premium-dasbor');
                             if (bannerPremium) {
                                 bannerPremium.style.display = isPremiumActive ? 'none' : 'flex';
@@ -1673,28 +2029,28 @@
                                 document.getElementById('lock-google').style.color = "#16a34a";
                                 document.getElementById('badge-google').classList.remove('hidden');
 
-                                document.getElementById('grid-statistik').classList.add('premium-grid');
-                                document.getElementById('stat-favorit-box').classList.remove('hidden');
-                                document.getElementById('stat-favorit').textContent = st.favorit || 0;
+                                document.getElementById('lock-akademi').textContent = "Buka";
+                                document.getElementById('lock-akademi').style.color = "#16a34a";
+                                document.getElementById('badge-akademi').classList.remove('hidden');
 
-                                const menuUpgrade = document.getElementById('menu-upgrade-premium');
-                                const untilDateObj = dataKedaiSekarang.premiumUntil.toDate ? dataKedaiSekarang.premiumUntil.toDate() : new Date(dataKedaiSekarang.premiumUntil);
-                                const opsiTanggal = { day: 'numeric', month: 'short', year: 'numeric' };
-                                const tglBerakhir = untilDateObj.toLocaleDateString('id-ID', opsiTanggal);
+                                document.getElementById('menu-akademi').classList.remove('locked');
 
-                                menuUpgrade.innerHTML = `
+                                document.getElementById('menu-upgrade-premium').innerHTML = `
                                     <div class="menu-item-left"><span class="menu-icon">⭐</span> Premium Aktif</div>
-                                    <div class="menu-item-right" style="color: #16a34a; font-weight: bold; font-size: 13px;">s/d ${tglBerakhir}</div>
+                                    <div class="menu-item-right" style="color: #16a34a; font-weight: bold; font-size: 13px;">s/d ${(dataKedaiSekarang.premiumUntil.toDate ? dataKedaiSekarang.premiumUntil.toDate() : new Date(dataKedaiSekarang.premiumUntil)).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
                                 `;
-                                menuUpgrade.onclick = null; 
-                                menuUpgrade.style.cursor = 'default';
+                                document.getElementById('menu-upgrade-premium').onclick = null; 
+                                document.getElementById('menu-upgrade-premium').style.cursor = 'default';
 
                             } else {
                                 document.getElementById('menu-promo').classList.add('locked');
                                 document.getElementById('menu-ramadan').classList.add('locked');
                                 document.getElementById('menu-google').classList.add('locked');
+                                document.getElementById('menu-akademi').classList.add('locked');
                             }
 
+                            // Render notifikasi & badge
+                            renderNotifikasi();
                             mulaiListenerPesanan();
 
                         } else {
