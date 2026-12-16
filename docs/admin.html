@@ -13,7 +13,6 @@
         .btn-logout { background: #dc2626; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .container { padding: 16px 20px; max-width: 800px; margin: 0 auto; }
 
-        /* Statistik Ringkasan */
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
         .stat-box { background: white; border-radius: 12px; padding: 16px 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         .stat-box .num { font-size: 24px; font-weight: 800; color: #0f766e; }
@@ -23,7 +22,6 @@
         .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 12px; color: #1e40af; line-height: 1.5; }
         .info-box.warning { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
 
-        /* Tab Navigasi Admin */
         .tab-bar { display: flex; overflow-x: auto; background: white; border-radius: 12px; padding: 6px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); scrollbar-width: none; }
         .tab-bar::-webkit-scrollbar { display: none; }
         .tab-btn { flex: 0 0 auto; padding: 9px 14px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: #6b7280; cursor: pointer; border-radius: 8px; white-space: nowrap; transition: all 0.2s; }
@@ -46,7 +44,6 @@
         input:checked + .slider { background-color: #f59e0b; }
         input:checked + .slider:before { transform: translateX(24px); }
 
-        /* Form Konten (Akademi, SNK, Panduan) */
         .content-card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         .content-card h3 { margin: 0 0 10px; font-size: 15px; color: #1e293b; }
         .form-group { margin-bottom: 12px; }
@@ -87,7 +84,6 @@
 </head>
 <body>
 
-    <!-- LOGIN -->
     <div id="login-view" class="login-container hidden">
         <h1>🛡️ Admin SegarDekat</h1>
         <h2>Login Admin</h2>
@@ -97,7 +93,6 @@
         <div id="login-status" class="status-msg"></div>
     </div>
 
-    <!-- AKSES DITOLAK -->
     <div id="denied-view" class="login-container hidden" style="text-align: center;">
         <div style="font-size: 50px; margin-bottom: 10px;">🚫</div>
         <h2>Akses Ditolak</h2>
@@ -105,7 +100,6 @@
         <button class="btn-primary-login" onclick="logoutAdmin()" style="margin-top: 15px;">Logout</button>
     </div>
 
-    <!-- DASHBOARD -->
     <div id="dashboard-view" class="hidden">
         <header>
             <div class="header-info">
@@ -116,19 +110,18 @@
         </header>
         <div class="container">
             
-            <!-- STATISTIK RINGKASAN -->
             <div class="stats-grid">
                 <div class="stat-box"><div class="num" id="stat-total">0</div><div class="label">Total Lapak</div></div>
                 <div class="stat-box"><div class="num premium" id="stat-premium">0</div><div class="label">Premium</div></div>
                 <div class="stat-box"><div class="num" id="stat-reguler">0</div><div class="label">Reguler</div></div>
             </div>
 
-            <!-- TAB NAVIGASI -->
             <div class="tab-bar">
                 <button class="tab-btn active" onclick="bukaTabAdmin('lapak', this)">🏪 Lapak Premium</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('akademi', this)">🎓 Akademi</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('snk', this)">📄 Syarat & Privasi</button>
-                <button class="tab-btn" onclick="bukaTabAdmin('panduan', this)">📖 Panduan Aplikasi</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('panduanKonsumen', this)">📖 Panduan Konsumen</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('panduanOwner', this)">📖 Panduan Owner</button>
             </div>
 
             <!-- PANEL: LAPAK PREMIUM -->
@@ -161,37 +154,56 @@
                     </div>
                     <div class="form-group">
                         <label>Isi (bisa HTML sederhana: &lt;h4&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;)</label>
-                        <textarea id="snk-isi" rows="12" placeholder="<p>Selamat datang...</p>"></textarea>
+                        <textarea id="snk-isi" rows="16" placeholder="<p>Selamat datang...</p>"></textarea>
                     </div>
                     <button class="btn-save" onclick="simpanSNK()">💾 Simpan SNK</button>
                     <div id="snk-status" class="status-msg"></div>
                 </div>
             </div>
 
-            <!-- PANEL: PANDUAN -->
-            <div id="panel-panduan" class="tab-panel">
+            <!-- PANEL: PANDUAN KONSUMEN -->
+            <div id="panel-panduanKonsumen" class="tab-panel">
                 <div class="info-box">
-                    <strong>Panduan Aplikasi:</strong> Teks ini tampil di menu "Panduan Penggunaan" (owner) dan "Pusat Bantuan" (konsumen).
+                    <strong>Panduan Konsumen:</strong> Teks ini tampil di menu "Panduan Pengguna" pada halaman Akun Konsumen (index.html).
                 </div>
                 <div class="content-card">
-                    <h3>📖 Edit Panduan Aplikasi</h3>
+                    <h3>📖 Edit Panduan Konsumen</h3>
                     <div class="form-group">
                         <label>Judul</label>
-                        <input type="text" id="panduan-judul" placeholder="Panduan Penggunaan">
+                        <input type="text" id="panduanKonsumen-judul" placeholder="Panduan Pengguna">
                     </div>
                     <div class="form-group">
-                        <label>Isi Panduan</label>
-                        <textarea id="panduan-isi" rows="12" placeholder="1. Buka aplikasi..."></textarea>
+                        <label>Isi (bisa HTML sederhana: &lt;h4&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;)</label>
+                        <textarea id="panduanKonsumen-isi" rows="16" placeholder="<p>Selamat datang...</p>"></textarea>
                     </div>
-                    <button class="btn-save" onclick="simpanPanduan()">💾 Simpan Panduan</button>
-                    <div id="panduan-status" class="status-msg"></div>
+                    <button class="btn-save" onclick="simpanPanduanKonsumen()">💾 Simpan Panduan Konsumen</button>
+                    <div id="panduanKonsumen-status" class="status-msg"></div>
+                </div>
+            </div>
+
+            <!-- PANEL: PANDUAN OWNER -->
+            <div id="panel-panduanOwner" class="tab-panel">
+                <div class="info-box">
+                    <strong>Panduan Owner:</strong> Teks ini tampil di menu "Panduan Penggunaan" pada halaman Dasbor Owner (owner.html).
+                </div>
+                <div class="content-card">
+                    <h3>📖 Edit Panduan Owner</h3>
+                    <div class="form-group">
+                        <label>Judul</label>
+                        <input type="text" id="panduanOwner-judul" placeholder="Panduan Pemilik Lapak">
+                    </div>
+                    <div class="form-group">
+                        <label>Isi (bisa HTML sederhana: &lt;h4&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;)</label>
+                        <textarea id="panduanOwner-isi" rows="16" placeholder="<p>Selamat datang...</p>"></textarea>
+                    </div>
+                    <button class="btn-save" onclick="simpanPanduanOwner()">💾 Simpan Panduan Owner</button>
+                    <div id="panduanOwner-status" class="status-msg"></div>
                 </div>
             </div>
 
         </div>
     </div>
 
-    <!-- MODAL MODUL AKADEMI -->
     <div id="modal-modul" class="modal">
         <div class="modal-box">
             <h3 id="modal-modul-title">Tambah Modul Akademi</h3>
@@ -257,7 +269,8 @@
             document.getElementById('panel-' + tab).classList.add('active');
             if (tab === 'akademi') muatModulAdmin();
             if (tab === 'snk') muatSNK();
-            if (tab === 'panduan') muatPanduan();
+            if (tab === 'panduanKonsumen') muatPanduanKonsumen();
+            if (tab === 'panduanOwner') muatPanduanOwner();
         };
 
         // --- LAPAK ---
@@ -454,42 +467,253 @@
             } catch(e) { alert('Gagal menghapus.'); }
         };
 
-        // --- SNK (DENGAN KONTEN DEFAULT) ---
+        // --- KONTEN DEFAULT ---
         const defaultSNK = `
 <p><b>Terakhir diperbarui: Desember 2026</b></p>
 <p>Selamat datang di SegarDekat! Dengan menggunakan aplikasi ini, Anda dianggap telah membaca, memahami, dan menyetujui aturan main berikut:</p>
 
-<h4>1. Peran SegarDekat</h4>
-<p>SegarDekat adalah platform direktori dan penghubung antara pembeli (Konsumen) dengan penjual (Pemilik Lapak). Kami bukan pihak yang memproduksi minuman. Transaksi jual-beli sepenuhnya terjadi antara Konsumen dan Pemilik Lapak.</p>
-
-<h4>2. Kewajiban Pemilik Lapak</h4>
+<h4>1. Ketentuan Umum</h4>
 <ul>
-    <li><b>Informasi Akurat:</b> Owner wajib mengisi data lapak (nama, alamat, menu, harga, jam operasional) dengan benar dan jujur.</li>
-    <li><b>Kualitas Produk:</b> Owner bertanggung jawab penuh atas kebersihan, keamanan, dan kualitas minuman yang dijual.</li>
-    <li><b>Pelayanan:</b> Owner wajib merespons pesanan (Pre-Order) dengan cepat dan menyelesaikan pesanan sesuai kesepakatan (jam ambil).</li>
-    <li><b>Larangan:</b> Dilarang menggunakan SegarDekat untuk berjualan barang ilegal, menipu, atau menyebarkan konten yang tidak pantas.</li>
+  <li>SegarDekat adalah platform direktori digital yang menghubungkan Konsumen dengan Pemilik Lapak minuman segar.</li>
+  <li>SegarDekat beroperasi di bawah bendera PT SURYA INDO RASA.</li>
+  <li>Penggunaan aplikasi berarti Anda menyetujui seluruh syarat & ketentuan ini.</li>
 </ul>
+
+<h4>2. Peran SegarDekat</h4>
+<p>SegarDekat adalah platform direktori dan penghubung antara pembeli (Konsumen) dengan penjual (Pemilik Lapak). Kami bukan pihak yang memproduksi minuman. Transaksi jual-beli sepenuhnya terjadi antara Konsumen dan Pemilik Lapak.</p>
 
 <h4>3. Kewajiban Konsumen</h4>
 <ul>
-    <li>Konsumen wajib memberikan informasi pesanan yang benar (nama, jam ambil, catatan).</li>
-    <li>Konsumen wajib melakukan pembayaran sesuai kesepakatan (tunai/QRIS di tempat) saat mengambil pesanan.</li>
+  <li>Memberikan data yang benar (nama, nomor WhatsApp, alamat) saat memesan.</li>
+  <li>Membayar sesuai kesepakatan dengan Owner (tunai/QRIS saat pengambilan).</li>
+  <li>Menjaga etika saat berkomunikasi dengan Owner.</li>
+  <li>Tidak menyalahgunakan fitur (spam pesanan, ulasan palsu, dll).</li>
 </ul>
 
-<h4>4. Sistem Premium & Pembayaran</h4>
+<h4>4. Kewajiban Pemilik Lapak (Owner)</h4>
 <ul>
-    <li>Fitur dasar SegarDekat dapat digunakan secara gratis.</li>
-    <li>Fitur eksklusif (seperti Database Pelanggan, Promo, Laporan Lanjutan) tersedia melalui langganan Premium.</li>
-    <li>Biaya langganan Premium yang sudah dibayarkan tidak dapat dikembalikan (non-refundable), kecuali terjadi kesalahan sistem dari pihak kami.</li>
+  <li><b>Informasi Akurat:</b> Owner wajib mengisi data lapak dengan benar dan jujur.</li>
+  <li><b>Kualitas Produk:</b> Owner bertanggung jawab penuh atas kualitas minuman.</li>
+  <li><b>Pelayanan:</b> Owner wajib merespons pesanan dengan cepat.</li>
+  <li>Mematuhi aturan keamanan pangan & perizinan usaha masing-masing.</li>
 </ul>
 
-<h4>5. Batasan Tanggung Jawab</h4>
-<p>SegarDekat tidak bertanggung jawab atas perselisihan yang terjadi antara Konsumen dan Pemilik Lapak (misal: rasa minuman tidak enak, pesanan telat), kerusakan atau kerugian akibat kelalaian Pemilik Lapak, serta gangguan layanan akibat koneksi internet atau pemeliharaan server.</p>
+<h4>5. Pembayaran & Transaksi</h4>
+<ul>
+  <li>Pembayaran dilakukan langsung antara Konsumen dan Owner (tunai, QRIS, transfer).</li>
+  <li>SegarDekat tidak memproses pembayaran dan tidak menyimpan dana Konsumen.</li>
+  <li>Jika Owner menyediakan kurir/antar, tarif ongkir ditentukan Owner dan disepakati Konsumen.</li>
+</ul>
 
-<h4>6. Kebijakan Privasi (Ringkasan)</h4>
-<p>Kami sangat menjaga privasi Anda. Nomor WhatsApp Konsumen yang masuk ke sistem hanya akan diberikan kepada Pemilik Lapak yang bersangkutan. SegarDekat <b>TIDAK AKAN PERNAH</b> menjual atau membagikan data pengguna kepada pihak ketiga tanpa izin.</p>
+<h4>6. Kode Pengambilan</h4>
+<ul>
+  <li>Pre Order via aplikasi menghasilkan kode unik (misal EST-A7B2).</li>
+  <li>Konsumen wajib menunjukkan kode ini saat mengambil pesanan.</li>
+  <li>Kode bersifat pribadi dan tidak boleh dibagikan.</li>
+</ul>
+
+<h4>7. Ulasan & Rating</h4>
+<ul>
+  <li>Konsumen dapat memberi ulasan bintang 1–5 & komentar.</li>
+  <li>Ulasan harus jujur berdasarkan pengalaman nyata.</li>
+  <li>Owner dapat menanggapi, tetapi tidak dapat menghapus ulasan.</li>
+  <li>SegarDekat berhak menghapus ulasan yang melanggar (spam, kata kasar, SARA).</li>
+</ul>
+
+<h4>8. Fitur Premium (Mitra)</h4>
+<ul>
+  <li>Owner dapat berlangganan paket Premium berbayar (Rp 75.000/bulan).</li>
+  <li>Fitur Premium: prioritas pencarian, banner promo, etalase menu, Akademi SegarDekat, laporan lengkap.</li>
+  <li>Masa aktif Premium dapat diperpanjang atau berakhir otomatis.</li>
+  <li>SegarDekat berhak mengubah harga & fitur Premium dengan pemberitahuan sebelumnya.</li>
+</ul>
+
+<h4>9. Privasi & Data Pribadi</h4>
+<ul>
+  <li>SegarDekat mengumpulkan data: nama panggilan, nomor WhatsApp, lokasi (jika diizinkan), riwayat transaksi, dan preferensi favorit.</li>
+  <li>Data digunakan untuk menghubungkan Konsumen-Owner, menampilkan lapak terdekat, notifikasi, dan peningkatan layanan.</li>
+  <li>SegarDekat tidak menjual data pribadi kepada pihak ketiga.</li>
+  <li>Konsumen dapat meminta penghapusan data dengan menghubungi Admin.</li>
+</ul>
+
+<h4>10. Batasan Tanggung Jawab</h4>
+<p>SegarDekat tidak bertanggung jawab atas perselisihan yang terjadi antara Konsumen dan Pemilik Lapak (kualitas produk, keterlambatan, pembayaran, dll), serta kerugian akibat force majeure. SegarDekat berhak menangguhkan atau menghapus akun yang melanggar aturan.</p>
+
+<h4>11. Perubahan SNK</h4>
+<p>SegarDekat dapat mengubah SNK ini sewaktu-waktu. Perubahan akan diinformasikan melalui aplikasi. Penggunaan berkelanjutan setelah perubahan dianggap sebagai persetujuan.</p>
+
+<h4>12. Kontak & Pengaduan</h4>
+<p>Untuk pertanyaan, pengaduan, atau permintaan penghapusan data, hubungi Admin melalui WhatsApp di 081234567890 atau email admin@segardekat.id.<br><b>PT SURYA INDO RASA</b></p>
         `.trim();
 
+        const defaultPanduanKonsumen = `
+<p><b>Selamat Datang di SegarDekat!</b> 👋<br>Aplikasi ini membantu Anda menemukan lapak minuman segar terdekat, memesan lebih mudah, dan mendapatkan promo menarik.</p>
+
+<h4>1. Mencari Lapak</h4>
+<ul>
+  <li>Ketik nama lapak, menu (misal "Es Teh"), atau wilayah (misal "Kendal") di kolom pencarian.</li>
+  <li>Gunakan tombol filter kategori (Es Teh, Jus, Sop Buah, Es Kekinian, Lainnya).</li>
+  <li>Gunakan filter "Buka Sekarang", "Promo", atau "Rating 4.5+" untuk hasil lebih spesifik.</li>
+</ul>
+
+<h4>2. Melihat Detail Lapak</h4>
+<ul>
+  <li>Klik kartu lapak untuk melihat profil, alamat, jarak, rating, daftar menu, dan ulasan.</li>
+  <li>Klik "Buka Rute" untuk navigasi ke lapak via Google Maps.</li>
+</ul>
+
+<h4>3. Cara Memesan</h4>
+<ul>
+  <li><b>Pre Order via Aplikasi (Direkomendasikan):</b> Klik menu → tambah ke keranjang → "Pesan Sekarang" → isi nama, WA (opsional), jam ambil → "Buat Pesanan". Anda mendapat kode pengambilan unik.</li>
+  <li><b>Pesan Cepat via WhatsApp:</b> Klik tombol "Pesan via WhatsApp" di detail lapak, chat terbuka dengan pesan otomatis berisi daftar menu best seller.</li>
+</ul>
+
+<h4>4. Kode Pengambilan</h4>
+<ul>
+  <li>Setelah Pre Order, Anda mendapat kode (misal EST-A7B2).</li>
+  <li>Simpan kode ini dan tunjukkan ke Owner saat mengambil.</li>
+  <li>Status pesanan bisa dilihat di tab "Transaksi".</li>
+</ul>
+
+<h4>5. Riwayat Transaksi</h4>
+<ul>
+  <li>Buka tab "🧾 Transaksi" di menu bawah.</li>
+  <li>Status: Menunggu Konfirmasi → Sedang Dibuat → Siap Diambil → Selesai.</li>
+  <li>Ada notifikasi suara saat status pesanan berubah.</li>
+</ul>
+
+<h4>6. Memberi Ulasan</h4>
+<ul>
+  <li>Setelah pesanan selesai, beri rating bintang & komentar di halaman detail lapak.</li>
+  <li>Ulasan Anda membantu konsumen lain memilih lapak terbaik.</li>
+</ul>
+
+<h4>7. Menyimpan Lapak Favorit</h4>
+<ul>
+  <li>Klik ikon hati 🤍 di kartu lapak.</li>
+  <li>Lapak tersimpan di tab "❤️ Favorit".</li>
+  <li>Saat lapak favorit memasang promo, Anda dapat notifikasi.</li>
+</ul>
+
+<h4>8. Mengatur Akun</h4>
+<ul>
+  <li>Buka tab "👤 Akun" untuk: ubah nama panggilan, mode gelap, notifikasi promo, dan kelola favorit.</li>
+</ul>
+
+<h4>9. Bantuan & Kendala</h4>
+<ul>
+  <li>Klik "💬 Hubungi Admin" di halaman Akun jika ada kendala teknis atau pertanyaan.</li>
+  <li>Untuk darurat (pesanan tidak sesuai, penipuan), hubungi Admin segera dengan bukti screenshot.</li>
+</ul>
+
+<p><b>Selamat menikmati minuman segar di sekitar Anda!</b> 🥤</p>
+        `.trim();
+
+        const defaultPanduanOwner = `
+<p><b>Selamat Datang di SegarDekat Owner!</b> 🏪<br>Panduan ini membantu Anda mengelola lapak, menerima pesanan, dan meningkatkan penjualan.</p>
+
+<h4>1. Login & Daftar</h4>
+<ul>
+  <li>Buka halaman owner (owner.html), daftar dengan email atau Google.</li>
+  <li>Isi profil kedai lengkap: nama, alamat, kategori, jam operasional, pin peta.</li>
+</ul>
+
+<h4>2. Membuka & Menutup Lapak</h4>
+<ul>
+  <li>Sakelar di beranda Dasbor (kanan atas) mengubah status Buka/Tutup.</li>
+  <li>Lapak yang tutup tidak muncul di daftar rekomendasi konsumen.</li>
+  <li><b>Tips:</b> Buka setiap hari jam operasional untuk dapat skor keaktifan.</li>
+</ul>
+
+<h4>3. Mengelola Menu</h4>
+<ul>
+  <li>Buka tab "📋 Menu & Harga".</li>
+  <li>Klik "+ Tambah Menu Baru" untuk menambah produk.</li>
+  <li>Tombol Edit / Hapus di tiap menu.</li>
+  <li><b>Khusus Premium:</b> tanda ⭐ Best Seller, tambah deskripsi menu.</li>
+</ul>
+
+<h4>4. Menerima & Memproses Pesanan</h4>
+<ul>
+  <li>Buka tab "🛍️ Transaksi".</li>
+  <li>Pesanan baru muncul dengan nada notifikasi suara.</li>
+  <li>Klik "Proses" → "Siap" → "Selesai" sesuai status.</li>
+  <li>Hubungi konsumen via tombol WA jika perlu konfirmasi.</li>
+</ul>
+
+<h4>5. Mengatur Profil Kedai</h4>
+<ul>
+  <li>Klik "Edit Profil Kedai" di Dasbor.</li>
+  <li>Ubah nama, alamat, kategori, jam operasional, nomor WA.</li>
+  <li>Geser pin di peta untuk mengubah lokasi.</li>
+  <li>Aktifkan layanan kurir (radius & ongkir).</li>
+</ul>
+
+<h4>6. Fitur Premium (Upgrade)</h4>
+<ul>
+  <li>Klik "⭐ Upgrade Premium" di Dasbor.</li>
+  <li>Manfaat: prioritas carousel beranda, banner promo, etalase 3 menu unggulan, Akademi SegarDekat, laporan lengkap.</li>
+  <li>Harga: Rp 75.000/bulan.</li>
+</ul>
+
+<h4>7. Promo Hari Ini (Premium)</h4>
+<ul>
+  <li>Klik "🎉 Promo Hari Ini" di Pengaturan Lapak.</li>
+  <li>Isi teks promo (misal "Beli 2 gratis 1") → tampil di kartu lapak.</li>
+</ul>
+
+<h4>8. Mode Ramadan (Premium)</h4>
+<ul>
+  <li>Klik "🌙 Mode Ramadan".</li>
+  <li>Aktifkan & atur jam operasional khusus Ramadan.</li>
+  <li>Badge 🌙 RAMADAN muncul di kartu lapak.</li>
+</ul>
+
+<h4>9. Daftar Google Maps (Premium)</h4>
+<ul>
+  <li>Buka "📍 Daftar Google Maps" untuk panduan mendapat Place ID.</li>
+  <li>Tempel Place ID di Edit Profil untuk rute akurat.</li>
+</ul>
+
+<h4>10. Akademi SegarDekat (Premium)</h4>
+<ul>
+  <li>Buka "🎓 Akademi SegarDekat" di Pengaturan Lapak.</li>
+  <li>Baca modul tips & trik (foto produk, deskripsi, best seller, dll).</li>
+  <li>Setiap modul selesai menambah skor keaktifan.</li>
+</ul>
+
+<h4>11. Statistik & Skor Keaktifan</h4>
+<ul>
+  <li>Statistik di Dasbor: Dilihat, Klik WA, Disukai.</li>
+  <li>Skor keaktifan dihitung dari: buka lapak, update menu, order selesai, best seller, promo, rating.</li>
+  <li>Skor tinggi → peluang masuk Carousel Mitra Rekomendasi (10 teratas, radius 4 km).</li>
+</ul>
+
+<h4>12. Notifikasi</h4>
+<ul>
+  <li>Ikon 🔔 di pojok kanan atas Dasbor.</li>
+  <li>Notifikasi berisi: tantangan, pencapaian, peringatan (lapak tutup, premium berakhir), tips Akademi.</li>
+  <li>Klik "Tandai Semua Dibaca" untuk membersihkan.</li>
+</ul>
+
+<h4>13. Ubah Nomor WhatsApp & Password</h4>
+<ul>
+  <li>Buka tab "👤 Akun".</li>
+  <li>Klik "Ubah Nomor WhatsApp" (hanya angka).</li>
+  <li>Klik "Ubah Password" (masukkan password lama & baru).</li>
+</ul>
+
+<h4>14. Bantuan</h4>
+<ul>
+  <li>Klik "💬 Hubungi Admin" di tab Akun untuk kendala teknis.</li>
+  <li>Baca "📄 Syarat & Ketentuan" untuk aturan lengkap.</li>
+</ul>
+
+<p><b>Tips Sukses:</b> Buka lapak setiap hari & respons pesanan cepat. Tandai menu best seller (Premium). Pasang promo menarik (Premium). Baca modul Akademi untuk strategi penjualan.</p>
+<p><b>Selamat berjualan! Semoga lapak Anda semakin ramai!</b> 🚀</p>
+        `.trim();
+
+        // --- SNK ---
         async function muatSNK() {
             try {
                 const snap = await getDoc(doc(db, "konten", "snk"));
@@ -514,48 +738,53 @@
             } catch(e) { statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err'; }
         };
 
-        // --- PANDUAN (DENGAN KONTEN DEFAULT) ---
-        const defaultPanduan = `
-<h4>Panduan Penggunaan SegarDekat</h4>
-<p>Selamat datang di SegarDekat! Berikut adalah langkah-langkah untuk memaksimalkan aplikasi ini.</p>
-
-<h4>Langkah 1: Lengkapi Profil Lapak</h4>
-<p>Buka menu <b>Dasbor</b> &gt; <b>Edit Profil Kedai</b>. Isi nama, alamat lengkap, kecamatan, dan kabupaten. Geser pin peta ke lokasi akurat, lalu simpan.</p>
-
-<h4>Langkah 2: Tambahkan Menu & Harga</h4>
-<p>Buka menu <b>Menu &amp; Harga</b> di navigasi bawah. Klik <b>+ Tambah Menu Baru</b>.</p>
-
-<h4>Langkah 3: Kelola Pesanan</h4>
-<p>Jika ada pesanan masuk, Anda akan mendengar suara notifikasi. Buka menu <b>Transaksi</b> untuk melihat detail pesanan. Klik <b>Proses</b> &gt; <b>Siap</b> &gt; <b>Selesai</b> saat pesanan sudah diambil.</p>
-
-<h4>Langkah 4: Aktifkan Layanan Antar (Opsional)</h4>
-<p>Buka <b>Edit Profil</b>, centang "Sediakan Layanan Antar (Kurir Pribadi)". Tentukan radius (km) dan ongkir (Rp).</p>
-
-<h4>Langkah 5: Tingkatkan Lapak ke Premium</h4>
-<p>Buka menu <b>Akun</b> &gt; <b>Upgrade Premium</b> untuk membuka fitur eksklusif seperti foto menu, statistik, dan promo.</p>
-        `.trim();
-
-        async function muatPanduan() {
+        // --- PANDUAN KONSUMEN ---
+        async function muatPanduanKonsumen() {
             try {
-                const snap = await getDoc(doc(db, "konten", "panduan"));
+                const snap = await getDoc(doc(db, "konten", "panduanKonsumen"));
                 if (snap.exists()) {
                     const d = snap.data();
-                    document.getElementById('panduan-judul').value = d.judul || 'Panduan Penggunaan';
-                    document.getElementById('panduan-isi').value = d.isi || defaultPanduan;
+                    document.getElementById('panduanKonsumen-judul').value = d.judul || 'Panduan Pengguna';
+                    document.getElementById('panduanKonsumen-isi').value = d.isi || defaultPanduanKonsumen;
                 } else {
-                    document.getElementById('panduan-judul').value = 'Panduan Penggunaan';
-                    document.getElementById('panduan-isi').value = defaultPanduan;
+                    document.getElementById('panduanKonsumen-judul').value = 'Panduan Pengguna';
+                    document.getElementById('panduanKonsumen-isi').value = defaultPanduanKonsumen;
                 }
             } catch(e) {}
         }
 
-        window.simpanPanduan = async function() {
-            const judul = document.getElementById('panduan-judul').value.trim();
-            const isi = document.getElementById('panduan-isi').value.trim();
-            const statusDiv = document.getElementById('panduan-status');
+        window.simpanPanduanKonsumen = async function() {
+            const judul = document.getElementById('panduanKonsumen-judul').value.trim();
+            const isi = document.getElementById('panduanKonsumen-isi').value.trim();
+            const statusDiv = document.getElementById('panduanKonsumen-status');
             try {
-                await setDoc(doc(db, "konten", "panduan"), { judul, isi, updatedAt: serverTimestamp() }, { merge: true });
-                statusDiv.textContent = 'Panduan berhasil disimpan!'; statusDiv.className = 'status-msg ok';
+                await setDoc(doc(db, "konten", "panduanKonsumen"), { judul, isi, updatedAt: serverTimestamp() }, { merge: true });
+                statusDiv.textContent = 'Panduan Konsumen berhasil disimpan!'; statusDiv.className = 'status-msg ok';
+            } catch(e) { statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err'; }
+        };
+
+        // --- PANDUAN OWNER ---
+        async function muatPanduanOwner() {
+            try {
+                const snap = await getDoc(doc(db, "konten", "panduanOwner"));
+                if (snap.exists()) {
+                    const d = snap.data();
+                    document.getElementById('panduanOwner-judul').value = d.judul || 'Panduan Pemilik Lapak';
+                    document.getElementById('panduanOwner-isi').value = d.isi || defaultPanduanOwner;
+                } else {
+                    document.getElementById('panduanOwner-judul').value = 'Panduan Pemilik Lapak';
+                    document.getElementById('panduanOwner-isi').value = defaultPanduanOwner;
+                }
+            } catch(e) {}
+        }
+
+        window.simpanPanduanOwner = async function() {
+            const judul = document.getElementById('panduanOwner-judul').value.trim();
+            const isi = document.getElementById('panduanOwner-isi').value.trim();
+            const statusDiv = document.getElementById('panduanOwner-status');
+            try {
+                await setDoc(doc(db, "konten", "panduanOwner"), { judul, isi, updatedAt: serverTimestamp() }, { merge: true });
+                statusDiv.textContent = 'Panduan Owner berhasil disimpan!'; statusDiv.className = 'status-msg ok';
             } catch(e) { statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err'; }
         };
 
@@ -569,9 +798,9 @@
                     deniedView.classList.add('hidden');
                     dashView.classList.remove('hidden');
                     muatDataKedai();
-                    // TAMBAHAN: Muat SNK & Panduan di awal
                     muatSNK();
-                    muatPanduan();
+                    muatPanduanKonsumen();
+                    muatPanduanOwner();
                 } else {
                     loginView.classList.add('hidden');
                     dashView.classList.add('hidden');
