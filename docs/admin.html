@@ -3,81 +3,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dasbor Admin - EsTehDekat</title>
+    <title>Dasbor Admin - SegarDekat</title>
     <style>
-        * { box-sizing: border-box; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; }
-        header { background: #0f172a; color: white; padding: 20px; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
-        .header-info h1 { font-size: 20px; font-weight: 800; margin: 0; }
-        .header-info p { font-size: 12px; opacity: 0.7; margin: 2px 0 0 0; }
-        .btn-logout { background: #dc2626; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
-        .container { padding: 20px; max-width: 800px; margin: 0 auto; }
-        .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; color: #1e40af; line-height: 1.5; }
-        .kedai-card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
-        .kedai-info h3 { margin: 0 0 5px 0; font-size: 18px; color: #1e293b; display: flex; align-items: center; gap: 8px; }
-        .kedai-info p { margin: 0; font-size: 13px; color: #6b7280; }
-        .badge-premium { background: #f59e0b; color: white; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
-        .badge-gratis { background: #e5e7eb; color: #4b5563; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
-        .toggle-switch { position: relative; display: inline-block; width: 56px; height: 30px; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 80px; }
+        header { background: #0f172a; color: white; padding: 16px 20px; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
+        .header-info h1 { font-size: 18px; font-weight: 800; margin: 0; }
+        .header-info p { font-size: 11px; opacity: 0.7; margin: 2px 0 0 0; }
+        .btn-logout { background: #dc2626; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .container { padding: 16px 20px; max-width: 800px; margin: 0 auto; }
+
+        /* Statistik Ringkasan */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+        .stat-box { background: white; border-radius: 12px; padding: 16px 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .stat-box .num { font-size: 24px; font-weight: 800; color: #0f766e; }
+        .stat-box .num.premium { color: #d97706; }
+        .stat-box .label { font-size: 11px; color: #6b7280; font-weight: 600; margin-top: 4px; }
+
+        .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 12px; color: #1e40af; line-height: 1.5; }
+        .info-box.warning { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+
+        /* Tab Navigasi Admin */
+        .tab-bar { display: flex; overflow-x: auto; background: white; border-radius: 12px; padding: 6px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); scrollbar-width: none; }
+        .tab-bar::-webkit-scrollbar { display: none; }
+        .tab-btn { flex: 0 0 auto; padding: 9px 14px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: #6b7280; cursor: pointer; border-radius: 8px; white-space: nowrap; transition: all 0.2s; }
+        .tab-btn.active { background: #0f766e; color: white; }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .kedai-card { background: white; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .kedai-info { flex: 1; min-width: 0; }
+        .kedai-info h3 { margin: 0 0 4px 0; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .kedai-info p { margin: 0; font-size: 12px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .badge-premium { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+        .badge-gratis { background: #e5e7eb; color: #4b5563; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+        
+        .toggle-switch { position: relative; display: inline-block; width: 52px; height: 28px; flex-shrink: 0; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 30px; }
-        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 28px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
         input:checked + .slider { background-color: #f59e0b; }
-        input:checked + .slider:before { transform: translateX(26px); }
-        .loading { text-align: center; color: #6b7280; font-style: italic; padding: 40px 0; }
-        .error-box { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        /* Form Konten (Akademi, SNK, Panduan) */
+        .content-card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .content-card h3 { margin: 0 0 10px; font-size: 15px; color: #1e293b; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #4b5563; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; font-family: inherit; background: #f9fafb; }
+        .form-group textarea { min-height: 90px; resize: vertical; }
+        .btn-save { width: 100%; background: #0f766e; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
+        .btn-save:active { transform: scale(0.97); }
+        .btn-add { width: 100%; background: #0f766e; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 14px; }
+
+        .modul-card { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 10px; align-items: center; border-left: 4px solid #0f766e; }
+        .modul-card.inactive { border-left-color: #9ca3af; opacity: 0.7; }
+        .modul-icon { width: 44px; height: 44px; border-radius: 10px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+        .modul-info { flex: 1; min-width: 0; }
+        .modul-title { font-size: 13px; font-weight: 800; color: #1e293b; margin-bottom: 2px; }
+        .modul-desc { font-size: 11px; color: #6b7280; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .modul-actions { display: flex; flex-direction: column; gap: 4px; }
+        .btn-edit-sm { background: #e0f2fe; color: #0369a1; border: none; padding: 5px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
+        .btn-del-sm { background: #fee2e2; color: #dc2626; border: none; padding: 5px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+        .modal.show { display: flex; }
+        .modal-box { background: white; width: 100%; max-width: 480px; border-radius: 16px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+        .modal-box h3 { margin: 0 0 12px; font-size: 16px; color: #1e293b; }
+
+        .loading { text-align: center; color: #6b7280; font-style: italic; padding: 30px 0; font-size: 13px; }
+        .error-box { background: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; font-size: 13px; }
+        .status-msg { font-size: 12px; font-weight: 700; margin-top: 8px; text-align: center; }
+        .status-msg.ok { color: #16a34a; }
+        .status-msg.err { color: #dc2626; }
+
         .login-container { width: 100%; max-width: 420px; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 60px auto; }
-        .login-container h1 { color: #0f172a; text-align: center; font-size: 24px; margin-bottom: 8px; }
-        .login-container h2 { font-size: 18px; text-align: center; color: #4b5563; margin-top: 0; margin-bottom: 20px; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #4b5563; }
-        .form-group input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; }
-        .form-group input:focus { outline: none; border-color: #0f172a; box-shadow: 0 0 0 3px rgba(15,23,42,0.1); }
-        .btn-primary-login { width: 100%; padding: 15px; background: #0f172a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
-        .status { text-align: center; font-size: 15px; margin-top: 12px; font-weight: bold; }
-        .error { color: #dc2626; }
-        .success { color: #16a34a; }
+        .login-container h1 { color: #0f172a; text-align: center; font-size: 22px; margin-bottom: 8px; }
+        .login-container h2 { font-size: 16px; text-align: center; color: #4b5563; margin-top: 0; margin-bottom: 18px; }
+        .btn-primary-login { width: 100%; padding: 14px; background: #0f172a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; }
         .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
+    <!-- LOGIN -->
     <div id="login-view" class="login-container hidden">
-        <h1>🛡️ Admin EsTehDekat</h1>
+        <h1>🛡️ Admin SegarDekat</h1>
         <h2>Login Admin</h2>
         <div class="form-group"><label>Email Admin</label><input type="email" id="admin-email" placeholder="admin@email.com"></div>
         <div class="form-group"><label>Password</label><input type="password" id="admin-password" placeholder="••••••••"></div>
         <button class="btn-primary-login" onclick="loginAdmin()">Masuk</button>
-        <div id="login-status" class="status"></div>
+        <div id="login-status" class="status-msg"></div>
     </div>
 
+    <!-- AKSES DITOLAK -->
     <div id="denied-view" class="login-container hidden" style="text-align: center;">
         <div style="font-size: 50px; margin-bottom: 10px;">🚫</div>
         <h2>Akses Ditolak</h2>
-        <p style="color: #6b7280; font-size: 14px;">Akun ini bukan admin. Silakan logout dan login dengan akun admin yang sah.</p>
+        <p style="color: #6b7280; font-size: 14px;">Akun ini bukan admin.</p>
         <button class="btn-primary-login" onclick="logoutAdmin()" style="margin-top: 15px;">Logout</button>
     </div>
 
+    <!-- DASHBOARD -->
     <div id="dashboard-view" class="hidden">
         <header>
             <div class="header-info">
                 <h1>🛡️ Dasbor Admin</h1>
-                <p>Kontrol Status Premium Kedai</p>
+                <p>Kelola Lapak, Akademi, Konten & Pengaturan</p>
             </div>
             <button class="btn-logout" onclick="logoutAdmin()">Logout</button>
         </header>
         <div class="container">
-            <div class="info-box">
-                <strong>Info:</strong> Sakelar di kanan mengubah status kedai menjadi <b>Premium (MITRA)</b> atau <b>Gratis</b>. Hanya admin yang login yang bisa mengubah.
+            
+            <!-- STATISTIK RINGKASAN -->
+            <div class="stats-grid">
+                <div class="stat-box"><div class="num" id="stat-total">0</div><div class="label">Total Lapak</div></div>
+                <div class="stat-box"><div class="num premium" id="stat-premium">0</div><div class="label">Premium</div></div>
+                <div class="stat-box"><div class="num" id="stat-reguler">0</div><div class="label">Reguler</div></div>
             </div>
-            <div id="daftar-kedai-admin"><div class="loading">Memuat data kedai...</div></div>
+
+            <!-- TAB NAVIGASI -->
+            <div class="tab-bar">
+                <button class="tab-btn active" onclick="bukaTabAdmin('lapak', this)">🏪 Lapak Premium</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('akademi', this)">🎓 Akademi</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('snk', this)">📄 Syarat & Privasi</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('panduan', this)">📖 Panduan Aplikasi</button>
+            </div>
+
+            <!-- PANEL: LAPAK PREMIUM -->
+            <div id="panel-lapak" class="tab-panel active">
+                <div class="info-box">
+                    <strong>Info:</strong> Sakelar mengubah status kedai menjadi <b>Premium (MITRA)</b> atau <b>Gratis/Reguler</b>.
+                </div>
+                <div id="daftar-kedai-admin"><div class="loading">Memuat data kedai...</div></div>
+            </div>
+
+            <!-- PANEL: AKADEMI -->
+            <div id="panel-akademi" class="tab-panel">
+                <div class="info-box">
+                    <strong>Akademi SegarDekat:</strong> Modul yang ditambahkan di sini akan tampil di halaman Owner Premium. Reguler melihat versi blur (preview).
+                </div>
+                <button class="btn-add" onclick="bukaModalModul()">+ Tambah Modul Akademi</button>
+                <div id="daftar-modul-admin"><div class="loading">Memuat modul...</div></div>
+            </div>
+
+            <!-- PANEL: SNK -->
+            <div id="panel-snk" class="tab-panel">
+                <div class="info-box">
+                    <strong>Syarat & Ketentuan / Privasi:</strong> Teks ini tampil di halaman konsumen & owner saat klik "Syarat & Ketentuan".
+                </div>
+                <div class="content-card">
+                    <h3>📄 Edit Teks SNK & Privasi</h3>
+                    <div class="form-group">
+                        <label>Judul</label>
+                        <input type="text" id="snk-judul" placeholder="Syarat & Ketentuan">
+                    </div>
+                    <div class="form-group">
+                        <label>Isi (bisa HTML sederhana: &lt;h4&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;)</label>
+                        <textarea id="snk-isi" rows="12" placeholder="<p>Selamat datang...</p>"></textarea>
+                    </div>
+                    <button class="btn-save" onclick="simpanSNK()">💾 Simpan SNK</button>
+                    <div id="snk-status" class="status-msg"></div>
+                </div>
+            </div>
+
+            <!-- PANEL: PANDUAN -->
+            <div id="panel-panduan" class="tab-panel">
+                <div class="info-box">
+                    <strong>Panduan Aplikasi:</strong> Teks ini tampil di menu "Panduan Penggunaan" (owner) dan "Pusat Bantuan" (konsumen).
+                </div>
+                <div class="content-card">
+                    <h3>📖 Edit Panduan Aplikasi</h3>
+                    <div class="form-group">
+                        <label>Judul</label>
+                        <input type="text" id="panduan-judul" placeholder="Panduan Penggunaan">
+                    </div>
+                    <div class="form-group">
+                        <label>Isi Panduan</label>
+                        <textarea id="panduan-isi" rows="12" placeholder="1. Buka aplikasi..."></textarea>
+                    </div>
+                    <button class="btn-save" onclick="simpanPanduan()">💾 Simpan Panduan</button>
+                    <div id="panduan-status" class="status-msg"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL MODUL AKADEMI -->
+    <div id="modal-modul" class="modal">
+        <div class="modal-box">
+            <h3 id="modal-modul-title">Tambah Modul Akademi</h3>
+            <input type="hidden" id="modul-id-edit">
+            <div class="form-group"><label>Kategori</label><input type="text" id="modul-kategori" placeholder="Cth: Psikologi Menu"></div>
+            <div class="form-group"><label>Judul Modul</label><input type="text" id="modul-judul" placeholder="Cth: Letakkan Best Seller di Paling Atas"></div>
+            <div class="form-group"><label>Ikon (Emoji)</label><input type="text" id="modul-ikon" placeholder="📸" maxlength="4"></div>
+            <div class="form-group"><label>Deskripsi Singkat</label><textarea id="modul-deskripsi" rows="2"></textarea></div>
+            <div class="form-group"><label>Durasi (menit)</label><input type="number" id="modul-durasi" placeholder="2" value="2"></div>
+            <div class="form-group"><label>Poin Keaktifan</label><input type="number" id="modul-poin" placeholder="5" value="5"></div>
+            <div class="form-group"><label>Urutan</label><input type="number" id="modul-urutan" placeholder="1" value="1"></div>
+            <div class="form-group"><label>Konten Lengkap (bisa HTML)</label><textarea id="modul-konten" rows="6" placeholder="<p>Isi lengkap...</p>"></textarea></div>
+            <div class="form-group"><label>Langkah-langkah (satu baris = satu langkah)</label><textarea id="modul-langkah" rows="4"></textarea></div>
+            <div class="form-group"><label>Checklist (satu baris = satu item)</label><textarea id="modul-checklist" rows="3"></textarea></div>
+            <div class="form-group"><label>Status</label>
+                <select id="modul-aktif">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                </select>
+            </div>
+            <button class="btn-save" onclick="simpanModul()">💾 Simpan Modul</button>
+            <button class="btn-save" style="background:#e5e7eb; color:#1e293b;" onclick="tutupModalModul()">Batal</button>
+            <div id="modul-status" class="status-msg"></div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const ADMIN_UID = 'cCadyn49HVMDC1G65Mvs4NYN7DF2';
 
@@ -94,31 +238,51 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        let daftarKedaiCache = [];
+
         window.loginAdmin = async function() {
             const email = document.getElementById('admin-email').value;
             const password = document.getElementById('admin-password').value;
             const statusDiv = document.getElementById('login-status');
-            statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
+            statusDiv.textContent = "Memproses..."; statusDiv.className = "status-msg";
             try { await signInWithEmailAndPassword(auth, email, password); }
-            catch (error) { statusDiv.textContent = "Gagal: Email atau Password salah."; statusDiv.className = "status error"; }
+            catch (error) { statusDiv.textContent = "Gagal: Email atau Password salah."; statusDiv.className = "status-msg err"; }
         };
         window.logoutAdmin = async function() { await signOut(auth); };
 
+        window.bukaTabAdmin = function(tab, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('panel-' + tab).classList.add('active');
+            if (tab === 'akademi') muatModulAdmin();
+            if (tab === 'snk') muatSNK();
+            if (tab === 'panduan') muatPanduan();
+        };
+
+        // --- LAPAK ---
         async function muatDataKedai() {
             const container = document.getElementById('daftar-kedai-admin');
             container.innerHTML = '<div class="loading">Memuat data kedai...</div>';
             try {
                 const querySnapshot = await getDocs(collection(db, "kedai"));
                 if (querySnapshot.empty) {
-                    container.innerHTML = '<div class="loading">Belum ada kedai yang terdaftar.</div>';
+                    container.innerHTML = '<div class="loading">Belum ada kedai terdaftar.</div>';
+                    document.getElementById('stat-total').textContent = 0;
+                    document.getElementById('stat-premium').textContent = 0;
+                    document.getElementById('stat-reguler').textContent = 0;
                     return;
                 }
+                daftarKedaiCache = [];
                 let html = '';
+                let totalPremium = 0, totalReguler = 0;
                 querySnapshot.forEach((docSnap) => {
                     const data = docSnap.data();
                     const id = docSnap.id;
+                    daftarKedaiCache.push({ id, ...data });
                     const isPremium = data.isPremium === true;
-                    const badge = isPremium ? '<span class="badge-premium">PREMIUM</span>' : '<span class="badge-gratis">GRATIS</span>';
+                    if (isPremium) totalPremium++; else totalReguler++;
+                    const badge = isPremium ? '<span class="badge-premium">PREMIUM</span>' : '<span class="badge-gratis">REGULER</span>';
                     const checked = isPremium ? 'checked' : '';
                     const nama = data.nama || '(Belum diisi)';
                     const alamat = data.alamat || '(Belum diisi)';
@@ -127,7 +291,6 @@
                             <div class="kedai-info">
                                 <h3>${nama} ${badge}</h3>
                                 <p>📍 ${alamat}</p>
-                                <p style="font-size:11px; margin-top:5px; color:#9ca3af;">ID: ${id}</p>
                             </div>
                             <label class="toggle-switch">
                                 <input type="checkbox" ${checked} onchange="ubahStatusPremium('${id}', this)">
@@ -136,9 +299,12 @@
                         </div>`;
                 });
                 container.innerHTML = html;
+                document.getElementById('stat-total').textContent = daftarKedaiCache.length;
+                document.getElementById('stat-premium').textContent = totalPremium;
+                document.getElementById('stat-reguler').textContent = totalReguler;
             } catch (error) {
                 console.error("Error:", error);
-                container.innerHTML = `<div class="error-box">Gagal memuat data. Pastikan rules sudah dideploy & koneksi stabil.</div>`;
+                container.innerHTML = `<div class="error-box">Gagal memuat data.</div>`;
             }
         }
 
@@ -146,31 +312,203 @@
             const isPremiumBaru = element.checked;
             const badgeElement = element.parentElement.parentElement.querySelector('.badge-premium, .badge-gratis');
             if (isPremiumBaru) { badgeElement.className = 'badge-premium'; badgeElement.textContent = 'PREMIUM'; }
-            else { badgeElement.className = 'badge-gratis'; badgeElement.textContent = 'GRATIS'; }
-
+            else { badgeElement.className = 'badge-gratis'; badgeElement.textContent = 'REGULER'; }
             try {
                 const kedaiRef = doc(db, "kedai", idKedai);
-                const payload = {
+                await updateDoc(kedaiRef, {
                     isPremium: isPremiumBaru,
-                    premiumUntil: isPremiumBaru ? new Date(Date.now() + 30*24*60*60*1000) : null,
-                    premiumScore: isPremiumBaru ? 1000 : 0
-                };
-                await updateDoc(kedaiRef, payload);
-                console.log("Status premium berhasil diubah:", idKedai);
+                    premiumUntil: isPremiumBaru ? new Date(Date.now() + 30*24*60*60*1000) : null
+                });
+                // Update statistik
+                muatDataKedai();
             } catch (error) {
                 console.error("Gagal update:", error);
-                alert("Gagal menyimpan perubahan. Pastikan Anda login sebagai admin.");
+                alert("Gagal menyimpan perubahan.");
                 element.checked = !isPremiumBaru;
-                if (!isPremiumBaru) { badgeElement.className = 'badge-premium'; badgeElement.textContent = 'PREMIUM'; }
-                else { badgeElement.className = 'badge-gratis'; badgeElement.textContent = 'GRATIS'; }
+                muatDataKedai();
             }
+        };
+
+        // --- AKADEMI ---
+        async function muatModulAdmin() {
+            const container = document.getElementById('daftar-modul-admin');
+            container.innerHTML = '<div class="loading">Memuat modul...</div>';
+            try {
+                const snap = await getDocs(collection(db, "akademi"));
+                if (snap.empty) { container.innerHTML = '<div class="loading">Belum ada modul. Klik "+ Tambah Modul Akademi".</div>'; return; }
+                let modulArr = [];
+                snap.forEach(d => modulArr.push({ id: d.id, ...d.data() }));
+                modulArr.sort((a, b) => (a.urutan || 99) - (b.urutan || 99));
+                let html = '';
+                modulArr.forEach(m => {
+                    const aktif = m.aktif !== false;
+                    html += `
+                        <div class="modul-card ${aktif ? '' : 'inactive'}">
+                            <div class="modul-icon">${m.ikon || '📘'}</div>
+                            <div class="modul-info">
+                                <div class="modul-title">${m.judul || 'Tanpa Judul'} ${aktif ? '' : '(Nonaktif)'}</div>
+                                <div class="modul-desc">${m.kategori || '-'} • Urutan: ${m.urutan || '-'} • ⭐ ${m.poin || 0} poin</div>
+                            </div>
+                            <div class="modul-actions">
+                                <button class="btn-edit-sm" onclick="bukaModalModulEdit('${m.id}')">Edit</button>
+                                <button class="btn-del-sm" onclick="hapusModul('${m.id}', '${(m.judul||'').replace(/'/g,"\\'")}')">Hapus</button>
+                            </div>
+                        </div>`;
+                });
+                container.innerHTML = html;
+            } catch (error) {
+                console.error("Error modul:", error);
+                container.innerHTML = `<div class="error-box">Gagal memuat modul.</div>`;
+            }
+        }
+
+        window.bukaModalModul = function() {
+            document.getElementById('modal-modul-title').textContent = 'Tambah Modul Akademi';
+            document.getElementById('modul-id-edit').value = '';
+            document.getElementById('modul-kategori').value = '';
+            document.getElementById('modul-judul').value = '';
+            document.getElementById('modul-ikon').value = '';
+            document.getElementById('modul-deskripsi').value = '';
+            document.getElementById('modul-durasi').value = '2';
+            document.getElementById('modul-poin').value = '5';
+            document.getElementById('modul-urutan').value = '1';
+            document.getElementById('modul-konten').value = '';
+            document.getElementById('modul-langkah').value = '';
+            document.getElementById('modul-checklist').value = '';
+            document.getElementById('modul-aktif').value = 'true';
+            document.getElementById('modul-status').textContent = '';
+            document.getElementById('modal-modul').classList.add('show');
+        };
+
+        window.bukaModalModulEdit = async function(id) {
+            try {
+                const snap = await getDoc(doc(db, "akademi", id));
+                if (!snap.exists()) return;
+                const m = snap.data();
+                document.getElementById('modal-modul-title').textContent = 'Edit Modul Akademi';
+                document.getElementById('modul-id-edit').value = id;
+                document.getElementById('modul-kategori').value = m.kategori || '';
+                document.getElementById('modul-judul').value = m.judul || '';
+                document.getElementById('modul-ikon').value = m.ikon || '';
+                document.getElementById('modul-deskripsi').value = m.deskripsi || '';
+                document.getElementById('modul-durasi').value = m.durasi || '2';
+                document.getElementById('modul-poin').value = m.poin || '5';
+                document.getElementById('modul-urutan').value = m.urutan || '1';
+                document.getElementById('modul-konten').value = m.konten || '';
+                document.getElementById('modul-langkah').value = (m.langkah || []).join('\n');
+                document.getElementById('modul-checklist').value = (m.checklist || []).join('\n');
+                document.getElementById('modul-aktif').value = m.aktif === false ? 'false' : 'true';
+                document.getElementById('modul-status').textContent = '';
+                document.getElementById('modal-modul').classList.add('show');
+            } catch(e) { alert('Gagal memuat modul.'); }
+        };
+
+        window.tutupModalModul = function() {
+            document.getElementById('modal-modul').classList.remove('show');
+        };
+
+        window.simpanModul = async function() {
+            const idEdit = document.getElementById('modul-id-edit').value;
+            const kategori = document.getElementById('modul-kategori').value.trim();
+            const judul = document.getElementById('modul-judul').value.trim();
+            const ikon = document.getElementById('modul-ikon').value.trim() || '📘';
+            const deskripsi = document.getElementById('modul-deskripsi').value.trim();
+            const durasi = parseInt(document.getElementById('modul-durasi').value) || 2;
+            const poin = parseInt(document.getElementById('modul-poin').value) || 5;
+            const urutan = parseInt(document.getElementById('modul-urutan').value) || 1;
+            const konten = document.getElementById('modul-konten').value.trim();
+            const langkahStr = document.getElementById('modul-langkah').value.trim();
+            const checklistStr = document.getElementById('modul-checklist').value.trim();
+            const aktif = document.getElementById('modul-aktif').value === 'true';
+            const statusDiv = document.getElementById('modul-status');
+
+            if (!judul) { statusDiv.textContent = 'Judul wajib diisi!'; statusDiv.className = 'status-msg err'; return; }
+
+            const langkah = langkahStr ? langkahStr.split('\n').map(s => s.trim()).filter(Boolean) : [];
+            const checklist = checklistStr ? checklistStr.split('\n').map(s => s.trim()).filter(Boolean) : [];
+
+            const payload = {
+                kategori, judul, ikon, deskripsi, durasi, poin, urutan,
+                konten, langkah, checklist, aktif, updatedAt: serverTimestamp()
+            };
+
+            try {
+                if (idEdit) {
+                    await updateDoc(doc(db, "akademi", idEdit), payload);
+                    statusDiv.textContent = 'Modul diperbarui!'; statusDiv.className = 'status-msg ok';
+                } else {
+                    payload.createdAt = serverTimestamp();
+                    await addDoc(collection(db, "akademi"), payload);
+                    statusDiv.textContent = 'Modul ditambahkan!'; statusDiv.className = 'status-msg ok';
+                }
+                setTimeout(() => { tutupModalModul(); muatModulAdmin(); }, 1000);
+            } catch(e) {
+                statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err';
+            }
+        };
+
+        window.hapusModul = async function(id, judul) {
+            if (!confirm(`Hapus modul "${judul}"?`)) return;
+            try {
+                await deleteDoc(doc(db, "akademi", id));
+                muatModulAdmin();
+            } catch(e) { alert('Gagal menghapus.'); }
+        };
+
+        // --- SNK ---
+        async function muatSNK() {
+            try {
+                const snap = await getDoc(doc(db, "konten", "snk"));
+                if (snap.exists()) {
+                    const d = snap.data();
+                    document.getElementById('snk-judul').value = d.judul || 'Syarat & Ketentuan';
+                    document.getElementById('snk-isi').value = d.isi || '';
+                } else {
+                    document.getElementById('snk-judul').value = 'Syarat & Ketentuan';
+                    document.getElementById('snk-isi').value = '';
+                }
+            } catch(e) {}
+        }
+
+        window.simpanSNK = async function() {
+            const judul = document.getElementById('snk-judul').value.trim();
+            const isi = document.getElementById('snk-isi').value.trim();
+            const statusDiv = document.getElementById('snk-status');
+            try {
+                await setDoc(doc(db, "konten", "snk"), { judul, isi, updatedAt: serverTimestamp() }, { merge: true });
+                statusDiv.textContent = 'SNK berhasil disimpan!'; statusDiv.className = 'status-msg ok';
+            } catch(e) { statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err'; }
+        };
+
+        // --- PANDUAN ---
+        async function muatPanduan() {
+            try {
+                const snap = await getDoc(doc(db, "konten", "panduan"));
+                if (snap.exists()) {
+                    const d = snap.data();
+                    document.getElementById('panduan-judul').value = d.judul || 'Panduan Penggunaan';
+                    document.getElementById('panduan-isi').value = d.isi || '';
+                } else {
+                    document.getElementById('panduan-judul').value = 'Panduan Penggunaan';
+                    document.getElementById('panduan-isi').value = '';
+                }
+            } catch(e) {}
+        }
+
+        window.simpanPanduan = async function() {
+            const judul = document.getElementById('panduan-judul').value.trim();
+            const isi = document.getElementById('panduan-isi').value.trim();
+            const statusDiv = document.getElementById('panduan-status');
+            try {
+                await setDoc(doc(db, "konten", "panduan"), { judul, isi, updatedAt: serverTimestamp() }, { merge: true });
+                statusDiv.textContent = 'Panduan berhasil disimpan!'; statusDiv.className = 'status-msg ok';
+            } catch(e) { statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err'; }
         };
 
         onAuthStateChanged(auth, (user) => {
             const loginView = document.getElementById('login-view');
             const deniedView = document.getElementById('denied-view');
             const dashView = document.getElementById('dashboard-view');
-
             if (user) {
                 if (user.uid === ADMIN_UID) {
                     loginView.classList.add('hidden');
