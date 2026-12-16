@@ -483,7 +483,7 @@
                 </div>
                 <div class="menu-section">
                     <h2>Bantuan & Informasi</h2>
-                    <div class="menu-item" onclick="bukaModal('info', 'Panduan Penggunaan', 'Silakan hubungi admin untuk panduan lengkap penggunaan aplikasi.')">
+                    <div class="menu-item" onclick="bukaPanduanPenggunaan()">
                         <div class="menu-item-left"><span class="menu-icon">❓</span> Panduan Penggunaan</div>
                         <div class="menu-item-right">›</div>
                     </div>
@@ -1390,18 +1390,25 @@
 
         // ============ BACA SNK & PRIVASI DARI FIRESTORE ============
         window.bukaModalSNK = async function() {
-            // Tampilkan modal loading dulu
-            document.getElementById('universalModalTitle').textContent = 'Syarat & Ketentuan';
-            document.getElementById('universalModalIcon').textContent = '📄';
-            document.getElementById('universalModalIcon').style.color = '#0f766e';
-            document.getElementById('universalModalDesc').innerHTML = '<p style="text-align:center;">Memuat data...</p>';
-            document.getElementById('universalModalInput').style.display = 'none';
-            document.getElementById('universalModalActions').classList.add('single');
-            document.getElementById('universalModalBtnUtama').textContent = 'Tutup';
+            const iconEl = document.getElementById('universalModalIcon');
+            const titleEl = document.getElementById('universalModalTitle');
+            const descEl = document.getElementById('universalModalDesc');
+            const inputEl = document.getElementById('universalModalInput');
+            const actionsEl = document.getElementById('universalModalActions');
+            const btnUtama = document.getElementById('universalModalBtnUtama');
+
+            // Reset state modal bersih sebelum menampilkan loading
+            iconEl.textContent = '📄';
+            iconEl.style.color = '#0f766e';
+            titleEl.textContent = 'Syarat & Ketentuan';
+            descEl.innerHTML = '<p style="text-align:center;">Memuat data...</p>';
+            inputEl.style.display = 'none';
+            actionsEl.classList.add('single');
+            btnUtama.textContent = 'Tutup';
+            btnUtama.className = 'btn-universal btn-universal-utama';
             document.getElementById('universalModal').classList.add('show');
 
             try {
-                // Coba beberapa nama koleksi & dokumen yang mungkin dipakai Admin
                 const kandidat = [
                     { col: 'konten', doc: 'snk' },
                     { col: 'konten', doc: 'privasi' },
@@ -1412,7 +1419,6 @@
                 ];
 
                 let dataSNK = null;
-
                 for (const item of kandidat) {
                     const snap = await getDoc(doc(db, item.col, item.doc));
                     if (snap.exists() && (snap.data().isi || snap.data().content || snap.data().teks)) {
@@ -1422,23 +1428,77 @@
                 }
 
                 if (!dataSNK) {
-                    document.getElementById('universalModalDesc').innerHTML = '<p style="text-align:center;">Teks Syarat & Ketentuan belum diatur oleh Admin.</p>';
+                    descEl.innerHTML = '<p style="text-align:center;">Teks Syarat & Ketentuan belum diatur oleh Admin.</p>';
                     return;
                 }
 
                 const judul = dataSNK.judul || dataSNK.title || 'Syarat & Ketentuan';
                 const isi = dataSNK.isi || dataSNK.content || dataSNK.teks || '';
 
-                document.getElementById('universalModalTitle').textContent = judul;
-                // Render HTML sederhana (h4, p, ul, li, b)
-                document.getElementById('universalModalDesc').innerHTML = `
+                titleEl.textContent = judul;
+                descEl.innerHTML = `
                     <div style="text-align:left; font-size:14px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
                         ${isi}
                     </div>
                 `;
             } catch (e) {
                 console.error('Gagal memuat SNK:', e);
-                document.getElementById('universalModalDesc').innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat teks SNK.</p>';
+                descEl.innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat teks SNK.</p>';
+            }
+        };
+
+        // ============ BACA PANDUAN PENGGUNAAN DARI FIRESTORE ============
+        window.bukaPanduanPenggunaan = async function() {
+            const iconEl = document.getElementById('universalModalIcon');
+            const titleEl = document.getElementById('universalModalTitle');
+            const descEl = document.getElementById('universalModalDesc');
+            const inputEl = document.getElementById('universalModalInput');
+            const actionsEl = document.getElementById('universalModalActions');
+            const btnUtama = document.getElementById('universalModalBtnUtama');
+
+            iconEl.textContent = '❓';
+            iconEl.style.color = '#0f766e';
+            titleEl.textContent = 'Panduan Penggunaan';
+            descEl.innerHTML = '<p style="text-align:center;">Memuat data...</p>';
+            inputEl.style.display = 'none';
+            actionsEl.classList.add('single');
+            btnUtama.textContent = 'Tutup';
+            btnUtama.className = 'btn-universal btn-universal-utama';
+            document.getElementById('universalModal').classList.add('show');
+
+            try {
+                const kandidat = [
+                    { col: 'konten', doc: 'panduan' },
+                    { col: 'pengaturan', doc: 'panduan' },
+                    { col: 'settings', doc: 'panduan' }
+                ];
+
+                let dataPanduan = null;
+                for (const item of kandidat) {
+                    const snap = await getDoc(doc(db, item.col, item.doc));
+                    if (snap.exists() && (snap.data().isi || snap.data().content || snap.data().teks)) {
+                        dataPanduan = snap.data();
+                        break;
+                    }
+                }
+
+                if (!dataPanduan) {
+                    descEl.innerHTML = '<p style="text-align:center;">Silakan hubungi admin untuk panduan lengkap penggunaan aplikasi.</p>';
+                    return;
+                }
+
+                const judul = dataPanduan.judul || dataPanduan.title || 'Panduan Penggunaan';
+                const isi = dataPanduan.isi || dataPanduan.content || dataPanduan.teks || '';
+
+                titleEl.textContent = judul;
+                descEl.innerHTML = `
+                    <div style="text-align:left; font-size:14px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
+                        ${isi}
+                    </div>
+                `;
+            } catch (e) {
+                console.error('Gagal memuat panduan:', e);
+                descEl.innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat panduan.</p>';
             }
         };
 
