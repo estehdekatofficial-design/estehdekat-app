@@ -319,7 +319,6 @@
                     isPremium: isPremiumBaru,
                     premiumUntil: isPremiumBaru ? new Date(Date.now() + 30*24*60*60*1000) : null
                 });
-                // Update statistik
                 muatDataKedai();
             } catch (error) {
                 console.error("Gagal update:", error);
@@ -455,17 +454,52 @@
             } catch(e) { alert('Gagal menghapus.'); }
         };
 
-        // --- SNK ---
+        // --- SNK (DENGAN KONTEN DEFAULT) ---
+        const defaultSNK = `
+<p><b>Terakhir diperbarui: Desember 2026</b></p>
+<p>Selamat datang di SegarDekat! Dengan menggunakan aplikasi ini, Anda dianggap telah membaca, memahami, dan menyetujui aturan main berikut:</p>
+
+<h4>1. Peran SegarDekat</h4>
+<p>SegarDekat adalah platform direktori dan penghubung antara pembeli (Konsumen) dengan penjual (Pemilik Lapak). Kami bukan pihak yang memproduksi minuman. Transaksi jual-beli sepenuhnya terjadi antara Konsumen dan Pemilik Lapak.</p>
+
+<h4>2. Kewajiban Pemilik Lapak</h4>
+<ul>
+    <li><b>Informasi Akurat:</b> Owner wajib mengisi data lapak (nama, alamat, menu, harga, jam operasional) dengan benar dan jujur.</li>
+    <li><b>Kualitas Produk:</b> Owner bertanggung jawab penuh atas kebersihan, keamanan, dan kualitas minuman yang dijual.</li>
+    <li><b>Pelayanan:</b> Owner wajib merespons pesanan (Pre-Order) dengan cepat dan menyelesaikan pesanan sesuai kesepakatan (jam ambil).</li>
+    <li><b>Larangan:</b> Dilarang menggunakan SegarDekat untuk berjualan barang ilegal, menipu, atau menyebarkan konten yang tidak pantas.</li>
+</ul>
+
+<h4>3. Kewajiban Konsumen</h4>
+<ul>
+    <li>Konsumen wajib memberikan informasi pesanan yang benar (nama, jam ambil, catatan).</li>
+    <li>Konsumen wajib melakukan pembayaran sesuai kesepakatan (tunai/QRIS di tempat) saat mengambil pesanan.</li>
+</ul>
+
+<h4>4. Sistem Premium & Pembayaran</h4>
+<ul>
+    <li>Fitur dasar SegarDekat dapat digunakan secara gratis.</li>
+    <li>Fitur eksklusif (seperti Database Pelanggan, Promo, Laporan Lanjutan) tersedia melalui langganan Premium.</li>
+    <li>Biaya langganan Premium yang sudah dibayarkan tidak dapat dikembalikan (non-refundable), kecuali terjadi kesalahan sistem dari pihak kami.</li>
+</ul>
+
+<h4>5. Batasan Tanggung Jawab</h4>
+<p>SegarDekat tidak bertanggung jawab atas perselisihan yang terjadi antara Konsumen dan Pemilik Lapak (misal: rasa minuman tidak enak, pesanan telat), kerusakan atau kerugian akibat kelalaian Pemilik Lapak, serta gangguan layanan akibat koneksi internet atau pemeliharaan server.</p>
+
+<h4>6. Kebijakan Privasi (Ringkasan)</h4>
+<p>Kami sangat menjaga privasi Anda. Nomor WhatsApp Konsumen yang masuk ke sistem hanya akan diberikan kepada Pemilik Lapak yang bersangkutan. SegarDekat <b>TIDAK AKAN PERNAH</b> menjual atau membagikan data pengguna kepada pihak ketiga tanpa izin.</p>
+        `.trim();
+
         async function muatSNK() {
             try {
                 const snap = await getDoc(doc(db, "konten", "snk"));
                 if (snap.exists()) {
                     const d = snap.data();
                     document.getElementById('snk-judul').value = d.judul || 'Syarat & Ketentuan';
-                    document.getElementById('snk-isi').value = d.isi || '';
+                    document.getElementById('snk-isi').value = d.isi || defaultSNK;
                 } else {
                     document.getElementById('snk-judul').value = 'Syarat & Ketentuan';
-                    document.getElementById('snk-isi').value = '';
+                    document.getElementById('snk-isi').value = defaultSNK;
                 }
             } catch(e) {}
         }
@@ -480,17 +514,37 @@
             } catch(e) { statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err'; }
         };
 
-        // --- PANDUAN ---
+        // --- PANDUAN (DENGAN KONTEN DEFAULT) ---
+        const defaultPanduan = `
+<h4>Panduan Penggunaan SegarDekat</h4>
+<p>Selamat datang di SegarDekat! Berikut adalah langkah-langkah untuk memaksimalkan aplikasi ini.</p>
+
+<h4>Langkah 1: Lengkapi Profil Lapak</h4>
+<p>Buka menu <b>Dasbor</b> &gt; <b>Edit Profil Kedai</b>. Isi nama, alamat lengkap, kecamatan, dan kabupaten. Geser pin peta ke lokasi akurat, lalu simpan.</p>
+
+<h4>Langkah 2: Tambahkan Menu & Harga</h4>
+<p>Buka menu <b>Menu &amp; Harga</b> di navigasi bawah. Klik <b>+ Tambah Menu Baru</b>.</p>
+
+<h4>Langkah 3: Kelola Pesanan</h4>
+<p>Jika ada pesanan masuk, Anda akan mendengar suara notifikasi. Buka menu <b>Transaksi</b> untuk melihat detail pesanan. Klik <b>Proses</b> &gt; <b>Siap</b> &gt; <b>Selesai</b> saat pesanan sudah diambil.</p>
+
+<h4>Langkah 4: Aktifkan Layanan Antar (Opsional)</h4>
+<p>Buka <b>Edit Profil</b>, centang "Sediakan Layanan Antar (Kurir Pribadi)". Tentukan radius (km) dan ongkir (Rp).</p>
+
+<h4>Langkah 5: Tingkatkan Lapak ke Premium</h4>
+<p>Buka menu <b>Akun</b> &gt; <b>Upgrade Premium</b> untuk membuka fitur eksklusif seperti foto menu, statistik, dan promo.</p>
+        `.trim();
+
         async function muatPanduan() {
             try {
                 const snap = await getDoc(doc(db, "konten", "panduan"));
                 if (snap.exists()) {
                     const d = snap.data();
                     document.getElementById('panduan-judul').value = d.judul || 'Panduan Penggunaan';
-                    document.getElementById('panduan-isi').value = d.isi || '';
+                    document.getElementById('panduan-isi').value = d.isi || defaultPanduan;
                 } else {
                     document.getElementById('panduan-judul').value = 'Panduan Penggunaan';
-                    document.getElementById('panduan-isi').value = '';
+                    document.getElementById('panduan-isi').value = defaultPanduan;
                 }
             } catch(e) {}
         }
