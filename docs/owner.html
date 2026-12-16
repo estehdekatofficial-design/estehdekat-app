@@ -1388,6 +1388,60 @@
         };
         window.tutupPanduanGoogle = function() { document.getElementById('modal-google').style.display = 'none'; };
 
+        // ============ BACA SNK & PRIVASI DARI FIRESTORE ============
+        window.bukaModalSNK = async function() {
+            // Tampilkan modal loading dulu
+            document.getElementById('universalModalTitle').textContent = 'Syarat & Ketentuan';
+            document.getElementById('universalModalIcon').textContent = '📄';
+            document.getElementById('universalModalIcon').style.color = '#0f766e';
+            document.getElementById('universalModalDesc').innerHTML = '<p style="text-align:center;">Memuat data...</p>';
+            document.getElementById('universalModalInput').style.display = 'none';
+            document.getElementById('universalModalActions').classList.add('single');
+            document.getElementById('universalModalBtnUtama').textContent = 'Tutup';
+            document.getElementById('universalModal').classList.add('show');
+
+            try {
+                // Coba beberapa nama koleksi & dokumen yang mungkin dipakai Admin
+                const kandidat = [
+                    { col: 'konten', doc: 'snk' },
+                    { col: 'konten', doc: 'privasi' },
+                    { col: 'snk', doc: 'data' },
+                    { col: 'pengaturan', doc: 'snk' },
+                    { col: 'settings', doc: 'snk' },
+                    { col: 'konten', doc: 'Syarat & Ketentuan' }
+                ];
+
+                let dataSNK = null;
+
+                for (const item of kandidat) {
+                    const snap = await getDoc(doc(db, item.col, item.doc));
+                    if (snap.exists() && (snap.data().isi || snap.data().content || snap.data().teks)) {
+                        dataSNK = snap.data();
+                        break;
+                    }
+                }
+
+                if (!dataSNK) {
+                    document.getElementById('universalModalDesc').innerHTML = '<p style="text-align:center;">Teks Syarat & Ketentuan belum diatur oleh Admin.</p>';
+                    return;
+                }
+
+                const judul = dataSNK.judul || dataSNK.title || 'Syarat & Ketentuan';
+                const isi = dataSNK.isi || dataSNK.content || dataSNK.teks || '';
+
+                document.getElementById('universalModalTitle').textContent = judul;
+                // Render HTML sederhana (h4, p, ul, li, b)
+                document.getElementById('universalModalDesc').innerHTML = `
+                    <div style="text-align:left; font-size:14px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
+                        ${isi}
+                    </div>
+                `;
+            } catch (e) {
+                console.error('Gagal memuat SNK:', e);
+                document.getElementById('universalModalDesc').innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat teks SNK.</p>';
+            }
+        };
+
         window.bukaModalMenu = function() {
             document.getElementById('modal-menu-title').textContent = "Tambah Menu Baru";
             document.getElementById('menu-id-edit').value = '';
