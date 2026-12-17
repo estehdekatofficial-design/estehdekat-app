@@ -1467,7 +1467,7 @@
             });
         };
 
-        // ===== REVISI: renderGabunganPesanan handle 6 status + statusUntukKonsumen + info alamat =====
+        // ===== REVISI: renderGabunganPesanan — daftar menu berseri + subtotal kanan =====
         function renderGabunganPesanan(cache, mapNama, loadingEl, container) {
             let semuaPesanan = [];
             for (const kedaiId in cache) {
@@ -1485,18 +1485,15 @@
                 let statusTeks = ""; let warnaStatus = "";
                 const isAntar = data.metodePengambilan === 'antar';
 
-                // Prioritas: pakai statusUntukKonsumen (teks ramah)
                 if (data.statusUntukKonsumen) {
                     statusTeks = data.statusUntukKonsumen;
                 } else {
-                    // Fallback untuk pesanan lama (sebelum revisi)
                     if (data.status === 'pending') statusTeks = "Menunggu Konfirmasi";
                     else if (data.status === 'diproses') statusTeks = "Sedang Dibuat";
                     else if (data.status === 'siap_diambil') statusTeks = "Siap Diambil!";
                     else if (data.status === 'selesai') statusTeks = "Selesai";
                 }
 
-                // Warna badge berdasarkan status
                 if (data.status === 'pending') warnaStatus = "#f59e0b";
                 else if (data.status === 'diproses') warnaStatus = "#3b82f6";
                 else if (data.status === 'siap_diambil') warnaStatus = "#10b981";
@@ -1505,19 +1502,32 @@
                 else if (data.status === 'sudah_sampai') warnaStatus = "#f59e0b";
                 else if (data.status === 'selesai') warnaStatus = "#6b7280";
 
-                // Status aktif = masih dalam proses
                 if (['pending', 'diproses', 'siap_diambil', 'siap_diantar', 'dalam_perjalanan', 'sudah_sampai'].includes(data.status)) {
                     adaPesananAktif = true;
                 }
 
-                let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
+                // ===== REVISI: Daftar menu berseri + subtotal kanan =====
+                let itemsHtml = data.items.map(i => {
+                    const subtotal = (i.harga || 0) * (i.qty || 0);
+                    return `
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:3px 0;">
+                            <div style="flex:1; font-size:13px; color:#374151; line-height:1.4; word-break:break-word;">
+                                ${i.qty}x ${i.nama}
+                            </div>
+                            <div style="flex-shrink:0; min-width:80px; text-align:right; font-size:13px; font-weight:700; color:#0f766e; white-space:nowrap;">
+                                Rp ${subtotal.toLocaleString('id-ID')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                // ===== AKHIR REVISI =====
+
                 let tgl = "-";
                 try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
 
                 let kodeHtml = data.kodePengambilan ? 
                     `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
 
-                // Info alamat jika diantar
                 const alamatHtml = isAntar ? `
                     <div style="background:#eff6ff; border-left:4px solid #3b82f6; padding:8px; border-radius:6px; margin-top:8px; font-size:12px; color:#1e40af;">
                         <b>📍 Diantar ke:</b> ${data.alamatAntar || '-'}
@@ -1527,7 +1537,6 @@
 
                 const labelJam = isAntar ? 'Jam Antar' : 'Jam Ambil';
 
-                // Badge metode
                 const badgeMetode = isAntar 
                     ? '<span style="background:#dbeafe; color:#1e40af; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; margin-left:6px;">🚚 DIANTAR</span>'
                     : '';
@@ -1539,8 +1548,13 @@
                             <span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span>
                         </div>
                         <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">${tgl}</div>
-                        <div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;">${itemsHtml}</div>
-                        <div style="font-size: 13px; color: #6b7280;">${labelJam}: <b>${data.jamAmbil}</b></div>
+                        <div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;">
+                            <b style="color:#1e293b;">Pesanan:</b>
+                            <div style="margin-top:4px;">
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                        <div style="font-size: 13px; color: #6b7280; margin-top:6px;">${labelJam}: <b>${data.jamAmbil}</b></div>
                         ${alamatHtml}
                         <div style="font-weight: bold; margin-top: 5px; text-align: right;">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
                         ${kodeHtml}
@@ -1560,8 +1574,7 @@
             else badge.classList.remove('show');
         }
         // ===== AKHIR REVISI =====
-        
-        // ===== REVISI: cekBadgeTransaksiSaja handle 6 status =====
+
         async function cekBadgeTransaksiSaja() {
             if (!currentUserId) return;
             try {
@@ -1581,7 +1594,6 @@
                 else badge.classList.remove('show');
             } catch(e) {}
         }
-        // ===== AKHIR REVISI =====
     </script>
 </body>
 </html>
