@@ -97,7 +97,6 @@
 
         .btn-fav { background: none; border: none; font-size: 24px; cursor: pointer; padding: 0; position: absolute; top: 15px; right: 15px; z-index: 2;}
         
-        /* === KARTU PREMIUM: Tinggi tetap 270px, Peek 10% === */
         #daftar-mitra {
             display: flex;
             overflow-x: auto;
@@ -773,7 +772,6 @@
             tutupModal();
         });
 
-        // ============ BACA SNK DARI FIRESTORE ============
         window.bukaModalSNK = async function() {
             const iconEl = document.getElementById('universalModalIcon');
             const titleEl = document.getElementById('universalModalTitle');
@@ -809,7 +807,6 @@
             }
         };
 
-        // ============ BACA PANDUAN KONSUMEN DARI FIRESTORE ============
         window.bukaPanduanPenggunaan = async function() {
             const iconEl = document.getElementById('universalModalIcon');
             const titleEl = document.getElementById('universalModalTitle');
@@ -1470,6 +1467,7 @@
             });
         };
 
+        // ===== REVISI: renderGabunganPesanan handle 6 status + statusUntukKonsumen + info alamat =====
         function renderGabunganPesanan(cache, mapNama, loadingEl, container) {
             let semuaPesanan = [];
             for (const kedaiId in cache) {
@@ -1485,26 +1483,65 @@
             semuaPesanan.forEach(data => {
                 adaPesanan = true;
                 let statusTeks = ""; let warnaStatus = "";
-                if (data.status === 'pending') { statusTeks = "Menunggu Konfirmasi"; warnaStatus = "#f59e0b"; adaPesananAktif = true; }
-                else if (data.status === 'diproses') { statusTeks = "Sedang Dibuat"; warnaStatus = "#3b82f6"; adaPesananAktif = true; }
-                else if (data.status === 'siap_diambil') { statusTeks = "Siap Diambil!"; warnaStatus = "#10b981"; adaPesananAktif = true; }
-                else if (data.status === 'selesai') { statusTeks = "Selesai"; warnaStatus = "#6b7280"; }
-                
+                const isAntar = data.metodePengambilan === 'antar';
+
+                // Prioritas: pakai statusUntukKonsumen (teks ramah)
+                if (data.statusUntukKonsumen) {
+                    statusTeks = data.statusUntukKonsumen;
+                } else {
+                    // Fallback untuk pesanan lama (sebelum revisi)
+                    if (data.status === 'pending') statusTeks = "Menunggu Konfirmasi";
+                    else if (data.status === 'diproses') statusTeks = "Sedang Dibuat";
+                    else if (data.status === 'siap_diambil') statusTeks = "Siap Diambil!";
+                    else if (data.status === 'selesai') statusTeks = "Selesai";
+                }
+
+                // Warna badge berdasarkan status
+                if (data.status === 'pending') warnaStatus = "#f59e0b";
+                else if (data.status === 'diproses') warnaStatus = "#3b82f6";
+                else if (data.status === 'siap_diambil') warnaStatus = "#10b981";
+                else if (data.status === 'siap_diantar') warnaStatus = "#10b981";
+                else if (data.status === 'dalam_perjalanan') warnaStatus = "#0ea5e9";
+                else if (data.status === 'sudah_sampai') warnaStatus = "#f59e0b";
+                else if (data.status === 'selesai') warnaStatus = "#6b7280";
+
+                // Status aktif = masih dalam proses
+                if (['pending', 'diproses', 'siap_diambil', 'siap_diantar', 'dalam_perjalanan', 'sudah_sampai'].includes(data.status)) {
+                    adaPesananAktif = true;
+                }
+
                 let itemsHtml = data.items.map(i => `${i.qty}x ${i.nama}`).join(', ');
                 let tgl = "-";
                 try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
+
                 let kodeHtml = data.kodePengambilan ? 
                     `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
+
+                // Info alamat jika diantar
+                const alamatHtml = isAntar ? `
+                    <div style="background:#eff6ff; border-left:4px solid #3b82f6; padding:8px; border-radius:6px; margin-top:8px; font-size:12px; color:#1e40af;">
+                        <b>📍 Diantar ke:</b> ${data.alamatAntar || '-'}
+                        ${data.ongkir ? `<br><b>🚚 Ongkir:</b> Rp ${(data.ongkir || 0).toLocaleString('id-ID')}` : ''}
+                    </div>
+                ` : '';
+
+                const labelJam = isAntar ? 'Jam Antar' : 'Jam Ambil';
+
+                // Badge metode
+                const badgeMetode = isAntar 
+                    ? '<span style="background:#dbeafe; color:#1e40af; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; margin-left:6px;">🚚 DIANTAR</span>'
+                    : '';
 
                 html += `
                     <div class="settings-list" style="padding: 15px; margin-bottom: 15px; border-left: 4px solid ${warnaStatus};">
                         <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
-                            <b>${mapNama[data.kedaiId] || 'Lapak'}</b>
+                            <b>${mapNama[data.kedaiId] || 'Lapak'} ${badgeMetode}</b>
                             <span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span>
                         </div>
                         <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">${tgl}</div>
                         <div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;">${itemsHtml}</div>
-                        <div style="font-size: 13px; color: #6b7280;">Jam Ambil: <b>${data.jamAmbil}</b></div>
+                        <div style="font-size: 13px; color: #6b7280;">${labelJam}: <b>${data.jamAmbil}</b></div>
+                        ${alamatHtml}
                         <div style="font-weight: bold; margin-top: 5px; text-align: right;">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
                         ${kodeHtml}
                     </div>
@@ -1522,7 +1559,9 @@
             if (adaPesananAktif) badge.classList.add('show');
             else badge.classList.remove('show');
         }
+        // ===== AKHIR REVISI =====
         
+        // ===== REVISI: cekBadgeTransaksiSaja handle 6 status =====
         async function cekBadgeTransaksiSaja() {
             if (!currentUserId) return;
             try {
@@ -1533,7 +1572,7 @@
                     const snap = await getDocs(q);
                     snap.forEach(p => {
                         const status = p.data().status;
-                        if (status === 'pending' || status === 'diproses' || status === 'siap_diambil') adaAktif = true;
+                        if (['pending', 'diproses', 'siap_diambil', 'siap_diantar', 'dalam_perjalanan', 'sudah_sampai'].includes(status)) adaAktif = true;
                     });
                     if(adaAktif) break;
                 }
@@ -1542,6 +1581,7 @@
                 else badge.classList.remove('show');
             } catch(e) {}
         }
+        // ===== AKHIR REVISI =====
     </script>
 </body>
 </html>
