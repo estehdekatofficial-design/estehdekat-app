@@ -57,7 +57,7 @@
         .modul-card { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 10px; align-items: center; border-left: 4px solid #0f766e; }
         .modul-card.inactive { border-left-color: #9ca3af; opacity: 0.7; }
         .modul-icon { width: 44px; height: 44px; border-radius: 10px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-        .modul-info { flex: 1; min-width: 0; }
+        .modul-info { flex: 1; min-width: 0; cursor: pointer; }
         .modul-title { font-size: 13px; font-weight: 800; color: #1e293b; margin-bottom: 2px; }
         .modul-desc { font-size: 11px; color: #6b7280; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .modul-actions { display: flex; flex-direction: column; gap: 4px; }
@@ -101,6 +101,23 @@
         .btn-status-toggle { background: #fef3c7; color: #92400e; border: none; padding: 5px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
         .btn-status-toggle.to-ready { background: #dcfce7; color: #166534; }
         .btn-status-toggle.to-draft { background: #fef3c7; color: #92400e; }
+
+        /* === PREVIEW MODUL === */
+        .preview-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .preview-icon { width: 50px; height: 50px; border-radius: 12px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+        .preview-title { font-size: 16px; font-weight: 800; color: #1e293b; margin-bottom: 3px; }
+        .preview-meta { font-size: 11px; color: #6b7280; }
+        .preview-section { margin-bottom: 14px; }
+        .preview-section h4 { font-size: 12px; font-weight: 800; color: #0f766e; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+        .preview-content { font-size: 13px; line-height: 1.6; color: #4b5563; }
+        .preview-list { font-size: 13px; line-height: 1.6; color: #4b5563; padding-left: 18px; margin: 0; }
+        .preview-list li { margin-bottom: 4px; }
+        .preview-checklist { list-style: none; padding-left: 0; margin: 0; font-size: 13px; color: #4b5563; }
+        .preview-checklist li { padding: 5px 0; display: flex; align-items: flex-start; gap: 8px; border-bottom: 1px dashed #f3f4f6; }
+        .preview-checklist li:last-child { border-bottom: none; }
+        .preview-check-box { width: 16px; height: 16px; border: 2px solid #0f766e; border-radius: 4px; flex-shrink: 0; margin-top: 2px; }
+        .preview-footer { margin-top: 10px; }
+        .btn-close-preview { width: 100%; background: #e5e7eb; color: #1e293b; border: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -156,7 +173,7 @@
             <!-- PANEL: AKADEMI -->
             <div id="panel-akademi" class="tab-panel">
                 <div class="info-box">
-                    <strong>Akademi SegarDekat:</strong> Modul yang berstatus <b>Siap Tayang</b> akan tampil di halaman Owner Premium. Modul <b>Draf</b> disimpan dulu dan belum tampil.
+                    <strong>Akademi SegarDekat:</strong> Modul yang berstatus <b>Siap Tayang</b> akan tampil di halaman Owner Premium. Modul <b>Draf</b> disimpan dulu dan belum tampil. Klik kartu modul untuk melihat pratinjau.
                 </div>
                 <div class="akademi-stats">
                     <div class="akademi-stat-box"><div class="num" id="stat-modul-total">0</div><div class="lbl">Total Modul</div></div>
@@ -258,6 +275,18 @@
             <button class="btn-save" onclick="simpanModul()">💾 Simpan Modul</button>
             <button class="btn-save" style="background:#e5e7eb; color:#1e293b;" onclick="tutupModalModul()">Batal</button>
             <div id="modul-status" class="status-msg"></div>
+        </div>
+    </div>
+
+    <!-- MODAL PREVIEW MODUL -->
+    <div id="modal-preview-modul" class="modal">
+        <div class="modal-box">
+            <div id="preview-modul-body">
+                <div class="loading">Memuat pratinjau...</div>
+            </div>
+            <div class="preview-footer">
+                <button class="btn-close-preview" onclick="tutupPreviewModul()">Tutup Pratinjau</button>
+            </div>
         </div>
     </div>
 
@@ -435,7 +464,7 @@
                 html += `
                     <div class="modul-card ${aktif ? '' : 'inactive'}">
                         <div class="modul-icon">${m.ikon || '📘'}</div>
-                        <div class="modul-info">
+                        <div class="modul-info" onclick="bukaPreviewModul('${m.id}')">
                             <div class="modul-title">${m.judul || 'Tanpa Judul'} ${badgeStatus}</div>
                             <div class="modul-desc">${m.kategori || '-'} • Urutan: ${m.urutan || '-'} • ⏱️ ${m.durasi || 2} mnt • ⭐ ${m.poin || 0} poin</div>
                         </div>
@@ -456,6 +485,55 @@
             } catch (e) {
                 alert("Gagal mengubah status modul: " + e.message);
             }
+        };
+
+        window.bukaPreviewModul = async function(id) {
+            const modal = document.getElementById('modal-preview-modul');
+            const body = document.getElementById('preview-modul-body');
+            body.innerHTML = '<div class="loading">Memuat pratinjau...</div>';
+            modal.classList.add('show');
+
+            try {
+                const snap = await getDoc(doc(db, "akademi", id));
+                if (!snap.exists()) {
+                    body.innerHTML = '<div class="error-box">Modul tidak ditemukan.</div>';
+                    return;
+                }
+                const m = snap.data();
+                const langkah = Array.isArray(m.langkah) ? m.langkah : [];
+                const checklist = Array.isArray(m.checklist) ? m.checklist : [];
+                const konten = m.konten || '';
+
+                let html = `
+                    <div class="preview-header">
+                        <div class="preview-icon">${m.ikon || '📘'}</div>
+                        <div>
+                            <div class="preview-title">${m.judul || 'Tanpa Judul'}</div>
+                            <div class="preview-meta">${m.kategori || '-'} • ⏱️ ${m.durasi || 2} menit baca • ⭐ ${m.poin || 0} poin</div>
+                        </div>
+                    </div>`;
+
+                if (konten) {
+                    html += `<div class="preview-section"><h4>Materi</h4><div class="preview-content">${konten}</div></div>`;
+                }
+                if (langkah.length > 0) {
+                    html += `<div class="preview-section"><h4>Langkah-langkah</h4><ol class="preview-list">${langkah.map(l => `<li>${l}</li>`).join('')}</ol></div>`;
+                }
+                if (checklist.length > 0) {
+                    html += `<div class="preview-section"><h4>Checklist</h4><ul class="preview-checklist">${checklist.map(c => `<li><div class="preview-check-box"></div><span>${c}</span></li>`).join('')}</ul></div>`;
+                }
+                if (!konten && langkah.length === 0 && checklist.length === 0) {
+                    html += `<div class="preview-section"><div class="loading">Konten modul belum diisi.</div></div>`;
+                }
+                body.innerHTML = html;
+            } catch (e) {
+                console.error("Gagal memuat preview:", e);
+                body.innerHTML = '<div class="error-box">Gagal memuat pratinjau modul.</div>';
+            }
+        };
+
+        window.tutupPreviewModul = function() {
+            document.getElementById('modal-preview-modul').classList.remove('show');
         };
 
         window.bukaModalModul = function() {
