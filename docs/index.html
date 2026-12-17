@@ -162,7 +162,6 @@
             margin-top: 4px;
         }
 
-        /* PERBAIKAN: Etalase & avatar menu lebih tinggi, kartu tetap 270px */
         .cp-etalase {
             display: flex; gap: 8px;
             border-top: 1px dashed #e5e7eb; padding-top: 10px;
@@ -440,8 +439,8 @@
             </div>
 
             <div class="settings-list">
-                <a href="#" class="settings-item" onclick="bukaModal('info', 'Pusat Bantuan', 'Fitur Bantuan akan segera hadir.')">
-                    <div class="settings-item-left"><span class="settings-icon">❓</span> Pusat Bantuan</div>
+                <a href="#" class="settings-item" onclick="bukaPanduanPenggunaan()">
+                    <div class="settings-item-left"><span class="settings-icon">❓</span> Panduan Penggunaan</div>
                     <span>›</span>
                 </a>
                 <a href="#" class="settings-item" onclick="window.open('https://wa.me/6281234567890', '_blank')">
@@ -774,8 +773,76 @@
             tutupModal();
         });
 
-        window.bukaModalSNK = function() {
-            document.getElementById('modalSNK').classList.add('show');
+        // ============ BACA SNK DARI FIRESTORE ============
+        window.bukaModalSNK = async function() {
+            const iconEl = document.getElementById('universalModalIcon');
+            const titleEl = document.getElementById('universalModalTitle');
+            const descEl = document.getElementById('universalModalDesc');
+            const actionsEl = document.getElementById('universalModalActions');
+            const btnUtama = document.querySelector('#universalModal .btn-universal-utama');
+
+            iconEl.textContent = '📄';
+            iconEl.style.color = '#0f766e';
+            titleEl.textContent = 'Syarat & Ketentuan';
+            descEl.innerHTML = '<p style="text-align:center;">Memuat data...</p>';
+            actionsEl.classList.add('single');
+            btnUtama.textContent = 'Tutup';
+            btnUtama.className = 'btn-universal btn-universal-utama';
+            document.getElementById('universalModal').classList.add('show');
+
+            try {
+                const snap = await getDoc(doc(db, "konten", "snk"));
+                if (!snap.exists() || !snap.data().isi) {
+                    descEl.innerHTML = '<p style="text-align:center;">Teks Syarat & Ketentuan belum diatur oleh Admin.</p>';
+                    return;
+                }
+                const data = snap.data();
+                titleEl.textContent = data.judul || 'Syarat & Ketentuan';
+                descEl.innerHTML = `
+                    <div style="text-align:left; font-size:14px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
+                        ${data.isi}
+                    </div>
+                `;
+            } catch (e) {
+                console.error('Gagal memuat SNK:', e);
+                descEl.innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat teks SNK.</p>';
+            }
+        };
+
+        // ============ BACA PANDUAN KONSUMEN DARI FIRESTORE ============
+        window.bukaPanduanPenggunaan = async function() {
+            const iconEl = document.getElementById('universalModalIcon');
+            const titleEl = document.getElementById('universalModalTitle');
+            const descEl = document.getElementById('universalModalDesc');
+            const actionsEl = document.getElementById('universalModalActions');
+            const btnUtama = document.querySelector('#universalModal .btn-universal-utama');
+
+            iconEl.textContent = '❓';
+            iconEl.style.color = '#0f766e';
+            titleEl.textContent = 'Panduan Penggunaan';
+            descEl.innerHTML = '<p style="text-align:center;">Memuat data...</p>';
+            actionsEl.classList.add('single');
+            btnUtama.textContent = 'Tutup';
+            btnUtama.className = 'btn-universal btn-universal-utama';
+            document.getElementById('universalModal').classList.add('show');
+
+            try {
+                const snap = await getDoc(doc(db, "konten", "panduanKonsumen"));
+                if (!snap.exists() || !snap.data().isi) {
+                    descEl.innerHTML = '<p style="text-align:center;">Panduan belum diatur oleh Admin.</p>';
+                    return;
+                }
+                const data = snap.data();
+                titleEl.textContent = data.judul || 'Panduan Penggunaan';
+                descEl.innerHTML = `
+                    <div style="text-align:left; font-size:14px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
+                        ${data.isi}
+                    </div>
+                `;
+            } catch (e) {
+                console.error('Gagal memuat panduan:', e);
+                descEl.innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat panduan.</p>';
+            }
         };
 
         window.handleNavAkun = function(element) {
