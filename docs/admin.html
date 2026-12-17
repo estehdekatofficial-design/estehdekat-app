@@ -80,6 +80,27 @@
         .login-container h2 { font-size: 16px; text-align: center; color: #4b5563; margin-top: 0; margin-bottom: 18px; }
         .btn-primary-login { width: 100%; padding: 14px; background: #0f172a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; }
         .hidden { display: none !important; }
+
+        /* === TAMBAHAN KHUSUS AKADEMI === */
+        .akademi-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .akademi-stat-box { background: white; border-radius: 10px; padding: 10px 6px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .akademi-stat-box .num { font-size: 18px; font-weight: 800; color: #0f766e; }
+        .akademi-stat-box .num.draft { color: #6b7280; }
+        .akademi-stat-box .num.ready { color: #16a34a; }
+        .akademi-stat-box .lbl { font-size: 10px; color: #6b7280; font-weight: 600; margin-top: 2px; }
+
+        .sub-tab-bar { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
+        .sub-tab-bar::-webkit-scrollbar { display: none; }
+        .sub-tab-btn { flex: 0 0 auto; padding: 7px 14px; border: 1px solid #e5e7eb; background: white; font-size: 12px; font-weight: 700; color: #6b7280; border-radius: 20px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+        .sub-tab-btn.active { background: #0f766e; color: white; border-color: #0f766e; }
+
+        .modul-badge { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+        .modul-badge.ready { background: #dcfce7; color: #166534; }
+        .modul-badge.draft { background: #e5e7eb; color: #4b5563; }
+
+        .btn-status-toggle { background: #fef3c7; color: #92400e; border: none; padding: 5px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
+        .btn-status-toggle.to-ready { background: #dcfce7; color: #166534; }
+        .btn-status-toggle.to-draft { background: #fef3c7; color: #92400e; }
     </style>
 </head>
 <body>
@@ -135,9 +156,19 @@
             <!-- PANEL: AKADEMI -->
             <div id="panel-akademi" class="tab-panel">
                 <div class="info-box">
-                    <strong>Akademi SegarDekat:</strong> Modul yang ditambahkan di sini akan tampil di halaman Owner Premium. Reguler melihat versi blur (preview).
+                    <strong>Akademi SegarDekat:</strong> Modul yang berstatus <b>Siap Tayang</b> akan tampil di halaman Owner Premium. Modul <b>Draf</b> disimpan dulu dan belum tampil.
+                </div>
+                <div class="akademi-stats">
+                    <div class="akademi-stat-box"><div class="num" id="stat-modul-total">0</div><div class="lbl">Total Modul</div></div>
+                    <div class="akademi-stat-box"><div class="num ready" id="stat-modul-ready">0</div><div class="lbl">Siap Tayang</div></div>
+                    <div class="akademi-stat-box"><div class="num draft" id="stat-modul-draft">0</div><div class="lbl">Draf</div></div>
                 </div>
                 <button class="btn-add" onclick="bukaModalModul()">+ Tambah Modul Akademi</button>
+                <div class="sub-tab-bar">
+                    <button class="sub-tab-btn active" id="subtab-semua" onclick="filterModulAdmin('semua', this)">Semua</button>
+                    <button class="sub-tab-btn" id="subtab-ready" onclick="filterModulAdmin('ready', this)">✅ Siap Tayang</button>
+                    <button class="sub-tab-btn" id="subtab-draft" onclick="filterModulAdmin('draft', this)">📝 Draf</button>
+                </div>
                 <div id="daftar-modul-admin"><div class="loading">Memuat modul...</div></div>
             </div>
 
@@ -220,8 +251,8 @@
             <div class="form-group"><label>Checklist (satu baris = satu item)</label><textarea id="modul-checklist" rows="3"></textarea></div>
             <div class="form-group"><label>Status</label>
                 <select id="modul-aktif">
-                    <option value="true">Aktif</option>
-                    <option value="false">Nonaktif</option>
+                    <option value="true">Siap Tayang (Aktif)</option>
+                    <option value="false">Draf (Nonaktif)</option>
                 </select>
             </div>
             <button class="btn-save" onclick="simpanModul()">💾 Simpan Modul</button>
@@ -251,6 +282,8 @@
         const db = getFirestore(app);
 
         let daftarKedaiCache = [];
+        let daftarModulCache = [];
+        let filterModulAktif = 'semua';
 
         window.loginAdmin = async function() {
             const email = document.getElementById('admin-email').value;
@@ -267,7 +300,7 @@
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
             document.getElementById('panel-' + tab).classList.add('active');
-            if (tab === 'akademi') muatModulAdmin();
+            if (tab === 'akademi') { filterModulAdmin('semua', document.getElementById('subtab-semua')); muatModulAdmin(); }
             if (tab === 'snk') muatSNK();
             if (tab === 'panduanKonsumen') muatPanduanKonsumen();
             if (tab === 'panduanOwner') muatPanduanOwner();
@@ -342,37 +375,88 @@
         };
 
         // --- AKADEMI ---
+        window.filterModulAdmin = function(filter, btn) {
+            filterModulAktif = filter;
+            document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderModulAdmin();
+        };
+
         async function muatModulAdmin() {
             const container = document.getElementById('daftar-modul-admin');
             container.innerHTML = '<div class="loading">Memuat modul...</div>';
             try {
                 const snap = await getDocs(collection(db, "akademi"));
-                if (snap.empty) { container.innerHTML = '<div class="loading">Belum ada modul. Klik "+ Tambah Modul Akademi".</div>'; return; }
-                let modulArr = [];
-                snap.forEach(d => modulArr.push({ id: d.id, ...d.data() }));
-                modulArr.sort((a, b) => (a.urutan || 99) - (b.urutan || 99));
-                let html = '';
-                modulArr.forEach(m => {
-                    const aktif = m.aktif !== false;
-                    html += `
-                        <div class="modul-card ${aktif ? '' : 'inactive'}">
-                            <div class="modul-icon">${m.ikon || '📘'}</div>
-                            <div class="modul-info">
-                                <div class="modul-title">${m.judul || 'Tanpa Judul'} ${aktif ? '' : '(Nonaktif)'}</div>
-                                <div class="modul-desc">${m.kategori || '-'} • Urutan: ${m.urutan || '-'} • ⭐ ${m.poin || 0} poin</div>
-                            </div>
-                            <div class="modul-actions">
-                                <button class="btn-edit-sm" onclick="bukaModalModulEdit('${m.id}')">Edit</button>
-                                <button class="btn-del-sm" onclick="hapusModul('${m.id}', '${(m.judul||'').replace(/'/g,"\\'")}')">Hapus</button>
-                            </div>
-                        </div>`;
-                });
-                container.innerHTML = html;
+                daftarModulCache = [];
+                snap.forEach(d => daftarModulCache.push({ id: d.id, ...d.data() }));
+                daftarModulCache.sort((a, b) => (a.urutan || 99) - (b.urutan || 99));
+                updateStatistikModul();
+                renderModulAdmin();
             } catch (error) {
                 console.error("Error modul:", error);
                 container.innerHTML = `<div class="error-box">Gagal memuat modul.</div>`;
             }
         }
+
+        function updateStatistikModul() {
+            const total = daftarModulCache.length;
+            const ready = daftarModulCache.filter(m => m.aktif !== false).length;
+            const draft = total - ready;
+            document.getElementById('stat-modul-total').textContent = total;
+            document.getElementById('stat-modul-ready').textContent = ready;
+            document.getElementById('stat-modul-draft').textContent = draft;
+        }
+
+        function renderModulAdmin() {
+            const container = document.getElementById('daftar-modul-admin');
+            if (daftarModulCache.length === 0) {
+                container.innerHTML = '<div class="loading">Belum ada modul. Klik "+ Tambah Modul Akademi".</div>';
+                return;
+            }
+            let filtered = daftarModulCache;
+            if (filterModulAktif === 'ready') filtered = daftarModulCache.filter(m => m.aktif !== false);
+            if (filterModulAktif === 'draft') filtered = daftarModulCache.filter(m => m.aktif === false);
+
+            if (filtered.length === 0) {
+                if (filterModulAktif === 'ready') container.innerHTML = '<div class="loading">Belum ada modul siap tayang. Ubah status modul draf menjadi Siap Tayang.</div>';
+                else if (filterModulAktif === 'draft') container.innerHTML = '<div class="loading">Tidak ada modul draf.</div>';
+                else container.innerHTML = '<div class="loading">Belum ada modul.</div>';
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(m => {
+                const aktif = m.aktif !== false;
+                const badgeStatus = aktif ? '<span class="modul-badge ready">SIAP TAYANG</span>' : '<span class="modul-badge draft">DRAF</span>';
+                const tombolStatus = aktif
+                    ? `<button class="btn-status-toggle to-draft" onclick="ubahStatusModul('${m.id}', false)">Jadikan Draf</button>`
+                    : `<button class="btn-status-toggle to-ready" onclick="ubahStatusModul('${m.id}', true)">Tayangkan</button>`;
+
+                html += `
+                    <div class="modul-card ${aktif ? '' : 'inactive'}">
+                        <div class="modul-icon">${m.ikon || '📘'}</div>
+                        <div class="modul-info">
+                            <div class="modul-title">${m.judul || 'Tanpa Judul'} ${badgeStatus}</div>
+                            <div class="modul-desc">${m.kategori || '-'} • Urutan: ${m.urutan || '-'} • ⏱️ ${m.durasi || 2} mnt • ⭐ ${m.poin || 0} poin</div>
+                        </div>
+                        <div class="modul-actions">
+                            ${tombolStatus}
+                            <button class="btn-edit-sm" onclick="bukaModalModulEdit('${m.id}')">Edit</button>
+                            <button class="btn-del-sm" onclick="hapusModul('${m.id}', '${(m.judul||'').replace(/'/g,"\\'")}')">Hapus</button>
+                        </div>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        window.ubahStatusModul = async function(id, aktifBaru) {
+            try {
+                await updateDoc(doc(db, "akademi", id), { aktif: aktifBaru, updatedAt: serverTimestamp() });
+                muatModulAdmin();
+            } catch (e) {
+                alert("Gagal mengubah status modul: " + e.message);
+            }
+        };
 
         window.bukaModalModul = function() {
             document.getElementById('modal-modul-title').textContent = 'Tambah Modul Akademi';
