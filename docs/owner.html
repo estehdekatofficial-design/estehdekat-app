@@ -1397,7 +1397,6 @@
             const actionsEl = document.getElementById('universalModalActions');
             const btnUtama = document.getElementById('universalModalBtnUtama');
 
-            // Reset state modal bersih sebelum menampilkan loading
             iconEl.textContent = '📄';
             iconEl.style.color = '#0f766e';
             titleEl.textContent = 'Syarat & Ketentuan';
@@ -1409,31 +1408,14 @@
             document.getElementById('universalModal').classList.add('show');
 
             try {
-                const kandidat = [
-                    { col: 'konten', doc: 'snk' },
-                    { col: 'konten', doc: 'privasi' },
-                    { col: 'snk', doc: 'data' },
-                    { col: 'pengaturan', doc: 'snk' },
-                    { col: 'settings', doc: 'snk' },
-                    { col: 'konten', doc: 'Syarat & Ketentuan' }
-                ];
-
-                let dataSNK = null;
-                for (const item of kandidat) {
-                    const snap = await getDoc(doc(db, item.col, item.doc));
-                    if (snap.exists() && (snap.data().isi || snap.data().content || snap.data().teks)) {
-                        dataSNK = snap.data();
-                        break;
-                    }
-                }
-
-                if (!dataSNK) {
+                const snap = await getDoc(doc(db, "konten", "snk"));
+                if (!snap.exists() || !snap.data().isi) {
                     descEl.innerHTML = '<p style="text-align:center;">Teks Syarat & Ketentuan belum diatur oleh Admin.</p>';
                     return;
                 }
-
-                const judul = dataSNK.judul || dataSNK.title || 'Syarat & Ketentuan';
-                const isi = dataSNK.isi || dataSNK.content || dataSNK.teks || '';
+                const data = snap.data();
+                const judul = data.judul || 'Syarat & Ketentuan';
+                const isi = data.isi;
 
                 titleEl.textContent = judul;
                 descEl.innerHTML = `
@@ -1447,7 +1429,7 @@
             }
         };
 
-        // ============ BACA PANDUAN PENGGUNAAN DARI FIRESTORE ============
+        // ============ BACA PANDUAN OWNER DARI FIRESTORE ============
         window.bukaPanduanPenggunaan = async function() {
             const iconEl = document.getElementById('universalModalIcon');
             const titleEl = document.getElementById('universalModalTitle');
@@ -1467,28 +1449,14 @@
             document.getElementById('universalModal').classList.add('show');
 
             try {
-                const kandidat = [
-                    { col: 'konten', doc: 'panduan' },
-                    { col: 'pengaturan', doc: 'panduan' },
-                    { col: 'settings', doc: 'panduan' }
-                ];
-
-                let dataPanduan = null;
-                for (const item of kandidat) {
-                    const snap = await getDoc(doc(db, item.col, item.doc));
-                    if (snap.exists() && (snap.data().isi || snap.data().content || snap.data().teks)) {
-                        dataPanduan = snap.data();
-                        break;
-                    }
-                }
-
-                if (!dataPanduan) {
+                const snap = await getDoc(doc(db, "konten", "panduanOwner"));
+                if (!snap.exists() || !snap.data().isi) {
                     descEl.innerHTML = '<p style="text-align:center;">Silakan hubungi admin untuk panduan lengkap penggunaan aplikasi.</p>';
                     return;
                 }
-
-                const judul = dataPanduan.judul || dataPanduan.title || 'Panduan Penggunaan';
-                const isi = dataPanduan.isi || dataPanduan.content || dataPanduan.teks || '';
+                const data = snap.data();
+                const judul = data.judul || 'Panduan Pemilik Lapak';
+                const isi = data.isi;
 
                 titleEl.textContent = judul;
                 descEl.innerHTML = `
