@@ -14,7 +14,6 @@
         .detail-header h2 { margin: 0; font-size: 18px; color: #1e293b; }
         .container { padding: 20px; max-width: 800px; margin: 0 auto; }
         
-        /* HERO PROFIL LAPAK */
         .detail-hero { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; transition: border 0.3s, box-shadow 0.3s; }
         .detail-hero.premium-hero { border: 2px solid #f59e0b; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25); position: relative; }
         .detail-hero.premium-hero::before { content: ''; position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px; border-radius: 16px; pointer-events: none; }
@@ -43,46 +42,41 @@
         .detail-hero .route-btn { display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: #e5e7eb; color: #1e293b; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 16px; margin-top: 8px; border: none; cursor: pointer; transition: transform 0.1s;}
         .detail-hero .route-btn:active { transform: scale(0.98); }
         
-        /* SECTION BOX */
         .section-box { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; transition: border 0.3s, box-shadow 0.3s; }
         .section-box.premium-section { border: 2px solid #f59e0b; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.15); }
         .section-box h3 { margin: 0 0 15px 0; font-size: 16px; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
         
-        /* MENU PREMIUM GRID */
         .menu-grid-premium { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
         .menu-card-premium {
-            background: white;
-            border-radius: 14px;
-            padding: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            border: 2px solid #f59e0b;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            transition: transform 0.2s;
-            cursor: pointer;
+            background: white; border-radius: 14px; padding: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 2px solid #f59e0b;
+            display: flex; flex-direction: column; position: relative;
+            transition: transform 0.2s; cursor: pointer;
         }
         .menu-card-premium:active { transform: scale(0.98); }
 
         .img-wrapper-premium {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            background: #ccfbf1;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            margin-bottom: 10px;
-            position: relative;
+            width: 100%; aspect-ratio: 1 / 1; background: #ccfbf1; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; margin-bottom: 10px; position: relative;
         }
 
+        /* REVISI 1: Badge BEST SELLER Api Berdenyut (Kartu Etalase) */
         .badge-best-seller-card {
             position: absolute; top: 8px; left: 8px;
-            background: #dc2626; color: white; font-size: 9px; font-weight: 800;
-            padding: 3px 6px; border-radius: 4px; box-shadow: 0 2px 5px rgba(220,38,38,0.3);
-            text-transform: uppercase; letter-spacing: 0.3px;
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            color: white; font-size: 9px; font-weight: 800;
+            padding: 4px 10px 4px 8px;
+            border-radius: 20px 20px 20px 4px;
+            display: inline-flex; align-items: center; gap: 4px;
+            box-shadow: 0 2px 8px rgba(220,38,38,0.4);
+            z-index: 2;
+            animation: pulse-flame 1.5s infinite;
+        }
+        @keyframes pulse-flame {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
         }
 
         .info-premium { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
@@ -100,7 +94,6 @@
             box-shadow: 0 3px 6px rgba(15,118,110,0.3);
         }
 
-        /* MENU GRATIS LIST */
         .menu-list-gratis { background: white; border-radius: 16px; padding: 15px; }
 
         .menu-item-gratis { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px solid #f3f4f6; cursor: pointer; }
@@ -113,7 +106,6 @@
         .menu-price-gratis { font-weight: bold; color: #0f766e; font-size: 14px; }
         .btn-plus-gratis { background: white; color: #0f766e; border: 2px solid #0f766e; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
         
-        /* BOTTOM SHEET DETAIL MENU PREMIUM */
         .bs-detail-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
         .bs-detail-overlay.show { opacity: 1; visibility: visible; }
 
@@ -128,7 +120,17 @@
 
         .badge-premium-menu { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 6px; box-shadow: 0 2px 5px rgba(245,158,11,0.4); letter-spacing: 0.5px; width: fit-content; }
 
-        .badge-best-seller { background: #dc2626; color: white; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; box-shadow: 0 2px 5px rgba(220,38,38,0.3); width: fit-content; }
+        /* REVISI 1: Badge BEST SELLER Api Berdenyut (Bottom Sheet) */
+        .badge-best-seller-flame {
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            color: white; font-size: 10px; font-weight: 800;
+            padding: 4px 10px 4px 8px;
+            border-radius: 20px 20px 20px 4px;
+            display: inline-flex; align-items: center; gap: 4px;
+            box-shadow: 0 2px 8px rgba(220,38,38,0.4);
+            width: fit-content;
+            animation: pulse-flame 1.5s infinite;
+        }
 
         .btn-close-detail { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.8); backdrop-filter: blur(4px); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1e293b; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 
@@ -196,7 +198,6 @@
         .btn-submit-order { background: #0f766e; color: white; border: none; padding: 15px; border-radius: 10px; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: transform 0.1s;}
         .btn-submit-order:active { transform: scale(0.98); }
 
-        /* UNIVERSAL MODAL */
         .universal-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; }
         .universal-modal-overlay.show { opacity: 1; visibility: visible; }
         .universal-modal-box { background: white; width: 90%; max-width: 350px; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.85); opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease; }
@@ -215,7 +216,6 @@
 </head>
 <body>
 
-    <!-- UNIVERSAL MODAL -->
     <div class="universal-modal-overlay" id="universalModal">
         <div class="universal-modal-box" id="universalModalBox">
             <span class="universal-modal-icon" id="universalModalIcon">✅</span>
@@ -228,7 +228,6 @@
         </div>
     </div>
 
-    <!-- BOTTOM SHEET DETAIL MENU PREMIUM -->
     <div class="bs-detail-overlay" id="bsDetailOverlay" onclick="tutupDetailMenu()"></div>
     <div class="bs-detail-content" id="bsDetailContent">
         <div class="bs-detail-handle"></div>
@@ -236,7 +235,7 @@
             <span id="detailMenuIcon">🧊</span>
             <div class="badge-group">
                 <div class="badge-premium-menu">MITRA</div>
-                <div class="badge-best-seller" id="badgeBestSellerMenu" style="display:none;">BEST SELLER</div>
+                <div class="badge-best-seller-flame" id="badgeBestSellerMenu" style="display:none;">🔥 BEST SELLER</div>
             </div>
             <button class="btn-close-detail" onclick="tutupDetailMenu()">✕</button>
         </div>
@@ -428,6 +427,7 @@
         let userLocation = null;
         
         let dataKedaiLengkap = {};
+        let isOwnerSendiri = false; // REVISI: flag untuk owner buka lapak sendiri
 
         let modalCallback = null;
         window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', callback = null) {
@@ -475,7 +475,6 @@
             return R * c;
         }
 
-        // Dapatkan lokasi user
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
@@ -507,7 +506,7 @@
             
             muatDetailKedai();
             muatUlasan();
-            document.getElementById('form-ulasan-container').style.display = 'block';
+            // Form ulasan akan ditentukan setelah auth & data kedai siap
 
             onAuthStateChanged(auth, async (user) => {
                 if (user) {
@@ -518,6 +517,19 @@
                             namaPenggunaSekarang = userSnap.data().namaPanggilan;
                         }
                     } catch(e) { console.log("Gagal load nama user"); }
+                    
+                    // Cek apakah owner buka lapak sendiri
+                    if (!user.isAnonymous && dataKedaiLengkap.ownerUid && user.uid === dataKedaiLengkap.ownerUid) {
+                        isOwnerSendiri = true;
+                        document.getElementById('form-ulasan-container').style.display = 'none';
+                    } else {
+                        isOwnerSendiri = false;
+                        // Tampilkan form ulasan hanya jika bukan owner
+                        if (kedaiId) document.getElementById('form-ulasan-container').style.display = 'block';
+                    }
+                } else {
+                    // User belum login / anonim → tampilkan form ulasan (nanti bisa isi ulasan sebagai anonim)
+                    if (kedaiId) document.getElementById('form-ulasan-container').style.display = 'block';
                 }
             });
         }
@@ -535,9 +547,15 @@
 
                 dataKedaiLengkap = docSnap.data();
                 isPremium = dataKedaiLengkap.isPremium || false;
+                
+                // Cek owner sendiri (jika auth sudah siap)
+                if (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.uid === dataKedaiLengkap.ownerUid) {
+                    isOwnerSendiri = true;
+                    document.getElementById('form-ulasan-container').style.display = 'none';
+                }
+                
                 try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) {}
                 
-                // === REVISI: Nama + Badge MITRA untuk Premium ===
                 const namaEl = document.getElementById('detail-nama');
                 namaEl.innerHTML = `${dataKedaiLengkap.nama || "Tanpa Nama"} ${isPremium ? '<span class="badge-premium-hero">👑 MITRA</span>' : ''}`;
                 
@@ -559,7 +577,6 @@
                 else if (dataKedaiLengkap.kategori === 'lainnya') iconHero = '🥤';
                 document.getElementById('detail-thumb').textContent = iconHero;
 
-                // === REVISI: Tambah border oranye ke frame profil & etalase jika premium ===
                 const heroBox = document.getElementById('detail-hero-box');
                 const sectionMenuBox = document.getElementById('section-menu-box');
                 if (isPremium) {
@@ -594,6 +611,7 @@
             }
         }
 
+        // REVISI 4: Urutkan menu (Best Seller terbaru, lalu non-Best Seller terbaru)
         async function muatMenu(premiumStatus) {
             const container = document.getElementById('detail-daftar-menu');
             try {
@@ -604,18 +622,34 @@
                 }
                 
                 daftarMenuLengkap = [];
+                menuSnapshot.forEach(doc => {
+                    const menu = doc.data();
+                    daftarMenuLengkap.push({ id: doc.id, ...menu });
+                });
+
+                // Sort: Best Seller dulu, lalu terbaru di-update
+                daftarMenuLengkap.sort((a, b) => {
+                    const aBest = a.isBestSeller ? 1 : 0;
+                    const bBest = b.isBestSeller ? 1 : 0;
+                    if (aBest !== bBest) return bBest - aBest;
+
+                    const getTime = (item) => {
+                        const t = item.updatedAt || item.createdAt;
+                        if (!t) return 0;
+                        return t.toMillis ? t.toMillis() : new Date(t).getTime();
+                    };
+                    return getTime(b) - getTime(a);
+                });
+                
                 let html = '';
                 
                 if (premiumStatus) {
                     html = '<div class="menu-grid-premium">';
-                    menuSnapshot.forEach(doc => {
-                        const menu = doc.data();
-                        daftarMenuLengkap.push({ id: doc.id, ...menu });
-                        
-                        let badgeBestSeller = menu.isBestSeller ? '<div class="badge-best-seller-card">BEST SELLER</div>' : '';
+                    daftarMenuLengkap.forEach(menu => {
+                        let badgeBestSeller = menu.isBestSeller ? '<div class="badge-best-seller-card">🔥 BEST SELLER</div>' : '';
                         
                         html += `
-                            <div class="menu-card-premium" onclick="bukaDetailMenu('${doc.id}')">
+                            <div class="menu-card-premium" onclick="bukaDetailMenu('${menu.id}')">
                                 <div class="img-wrapper-premium">
                                     ${badgeBestSeller}
                                     🧊
@@ -624,7 +658,7 @@
                                     <div class="menu-name-premium">${menu.nama}</div>
                                     <div class="bottom-row">
                                         <div class="menu-price-premium">Rp ${menu.harga.toLocaleString('id-ID')}</div>
-                                        <button class="btn-plus-premium" onclick="event.stopPropagation(); tambahKeKeranjang('${doc.id}')">+</button>
+                                        <button class="btn-plus-premium" onclick="event.stopPropagation(); tambahKeKeranjang('${menu.id}')">+</button>
                                     </div>
                                 </div>
                             </div>`;
@@ -632,12 +666,9 @@
                     html += '</div>';
                 } else {
                     html = '<div class="menu-list-gratis">';
-                    menuSnapshot.forEach(doc => {
-                        const menu = doc.data();
-                        daftarMenuLengkap.push({ id: doc.id, ...menu });
-                        
+                    daftarMenuLengkap.forEach(menu => {
                         html += `
-                            <div class="menu-item-gratis" onclick="tambahKeKeranjang('${doc.id}')">
+                            <div class="menu-item-gratis" onclick="tambahKeKeranjang('${menu.id}')">
                                 <div class="menu-foto-gratis">🧊</div>
                                 <div class="menu-info-gratis">
                                     <div class="menu-name-gratis">${menu.nama}</div>
@@ -669,7 +700,7 @@
             document.getElementById('detailMenuQty').textContent = qtyDetail;
             
             if (menu.isBestSeller) {
-                document.getElementById('badgeBestSellerMenu').style.display = 'block';
+                document.getElementById('badgeBestSellerMenu').style.display = 'inline-flex';
             } else {
                 document.getElementById('badgeBestSellerMenu').style.display = 'none';
             }
@@ -691,6 +722,11 @@
         };
 
         window.tambahDariDetail = function() {
+            // REVISI 2: Cegat owner pesan ke lapak sendiri
+            if (isOwnerSendiri) {
+                bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
+                return;
+            }
             if (!menuDetailAktif) return;
             
             const id = menuDetailAktif.id;
@@ -705,6 +741,11 @@
         };
 
         window.tambahKeKeranjang = function(menuId) {
+            // REVISI 2: Cegat owner pesan ke lapak sendiri
+            if (isOwnerSendiri) {
+                bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
+                return;
+            }
             const menu = daftarMenuLengkap.find(m => m.id === menuId);
             if (!menu) return;
 
@@ -774,6 +815,14 @@
         }
 
         window.bukaCheckout = function() {
+            // REVISI 2: Cegat owner pesan ke lapak sendiri
+            if (isOwnerSendiri) {
+                bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
+                keranjang = {};
+                updateKeranjangUI();
+                tutupCheckout();
+                return;
+            }
             if (Object.keys(keranjang).length === 0) return;
             document.getElementById('modal-checkout').classList.add('show');
             const namaInput = document.getElementById('order-nama');
@@ -804,6 +853,15 @@
         };
 
         window.prosesPesanan = async function() {
+            // REVISI 2: Cegat owner pesan ke lapak sendiri
+            if (isOwnerSendiri) {
+                bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
+                keranjang = {};
+                updateKeranjangUI();
+                tutupCheckout();
+                return;
+            }
+
             const nama = document.getElementById('order-nama').value.trim();
             const wa = document.getElementById('order-wa').value.trim();
             const setujuPrivasi = document.getElementById('setuju-privasi').checked;
@@ -928,6 +986,12 @@
         }
 
         window.kirimUlasan = async function() {
+            // REVISI 3: Cegat owner memberikan ulasan di lapak sendiri
+            if (isOwnerSendiri) {
+                bukaModal('error', 'Peringatan', 'Anda tidak dapat memberikan ulasan pada lapak sendiri.');
+                return;
+            }
+            
             const rating = parseInt(document.getElementById('input-rating').value);
             const komentar = document.getElementById('input-komentar').value.trim();
             const statusDiv = document.getElementById('status-ulasan');
