@@ -62,7 +62,6 @@
             font-size: 40px; margin-bottom: 10px; position: relative;
         }
 
-        /* Badge BEST SELLER Api Berdenyut (Kartu Etalase) */
         .badge-best-seller-card {
             position: absolute; top: 8px; left: 8px;
             background: linear-gradient(135deg, #f97316, #dc2626);
@@ -120,7 +119,6 @@
 
         .badge-premium-menu { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 6px; box-shadow: 0 2px 5px rgba(245,158,11,0.4); letter-spacing: 0.5px; width: fit-content; }
 
-        /* Badge BEST SELLER Api Berdenyut (Bottom Sheet) */
         .badge-best-seller-flame {
             background: linear-gradient(135deg, #f97316, #dc2626);
             color: white; font-size: 10px; font-weight: 800;
@@ -201,7 +199,6 @@
         .btn-batal-checkout { flex: 1; background: #f3f4f6; color: #1e293b; border: none; padding: 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.1s; }
         .btn-batal-checkout:active { transform: scale(0.98); }
 
-        /* REVISI: Kolom alamat lebih panjang & standar */
         #order-alamat-antar { width: 100%; min-height: 80px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; resize: vertical; background: white; line-height: 1.5; }
         #order-alamat-antar:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15,118,110,0.1); }
         #input-alamat-antars { margin-top: 12px; }
@@ -382,10 +379,13 @@
                 </div>
             </div>
 
-            <div class="form-group">
+            <!-- ===== REVISI: Bungkus field jam dengan id container-jam-ambil ===== -->
+            <div class="form-group" id="container-jam-ambil">
                 <label>Jam Ambil *</label>
                 <input type="time" id="order-jam">
             </div>
+            <!-- ===== AKHIR REVISI ===== -->
+
             <div class="form-group">
                 <label>Catatan (Opsional)</label>
                 <textarea id="order-catatan" rows="2" placeholder="Cth: Esnya dipisah ya..."></textarea>
@@ -507,6 +507,28 @@
             const jarak = hitungJarak(userLocation.lat, userLocation.lng, dataKedaiLengkap.latitude, dataKedaiLengkap.longitude);
             el.textContent = jarak < 1 ? `📍 ${Math.round(jarak * 1000)} m dari lokasi Anda` : `📍 ${jarak.toFixed(1)} km dari lokasi Anda`;
         }
+
+        // ===== REVISI: Fungsi baru untuk ambil GPS fresh saat kirim pesanan =====
+        function ambilGPSSekarang() {
+            return new Promise((resolve) => {
+                if (!navigator.geolocation) {
+                    console.log("Geolocation tidak didukung");
+                    resolve(null);
+                    return;
+                }
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+                    },
+                    (err) => {
+                        console.log("GPS gagal:", err.message);
+                        resolve(null);
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                );
+            });
+        }
+        // ===== AKHIR REVISI =====
 
         if (!kedaiId) {
             document.getElementById('tampilan-error').style.display = 'block';
@@ -833,6 +855,9 @@
             if (containerAlamat) containerAlamat.style.display = 'none';
             const teksOngkir = document.getElementById('teks-ongkir');
             if (teksOngkir) teksOngkir.textContent = '';
+            // ===== REVISI: Reset tampilan field jam ke block =====
+            const containerJamReset = document.getElementById('container-jam-ambil');
+            if (containerJamReset) containerJamReset.style.display = 'block';
 
             document.getElementById('modal-checkout').classList.add('show');
             const namaInput = document.getElementById('order-nama');
@@ -852,20 +877,24 @@
             document.getElementById('modal-checkout').classList.remove('show');
         };
 
-        // REVISI 3: Tombol Batal untuk membersihkan keranjang
         window.batalCheckout = function() {
             keranjang = {};
             updateKeranjangUI();
             tutupCheckout();
         };
 
+        // ===== REVISI: toggleAlamatAntar sembunyikan/tampilkan field jam =====
         window.toggleAlamatAntar = function() {
             const metode = document.querySelector('input[name="metode_antar"]:checked').value;
             const containerAlamat = document.getElementById('input-alamat-antars');
+            const containerJam = document.getElementById('container-jam-ambil');
+
             if (metode === 'antar') {
                 containerAlamat.style.display = 'block';
+                containerJam.style.display = 'none';
             } else {
                 containerAlamat.style.display = 'none';
+                containerJam.style.display = 'block';
             }
         };
 
@@ -890,11 +919,6 @@
                 return;
             }
 
-            if (!nama || !jam) {
-                bukaModal('error', 'Data Belum Lengkap', 'Nama dan Jam Ambil wajib diisi!');
-                return;
-            }
-
             if (!currentUserId) {
                 bukaModal('error', 'Koneksi Gagal', 'Sistem sedang menyiapkan koneksi. Coba lagi.');
                 return;
@@ -903,6 +927,7 @@
             let metodeAmbil = 'tempat';
             let alamatAntar = '';
             let ongkir = 0;
+            let jamFinal = jam;
 
             if (dataKedaiLengkap.hasKurir) {
                 const metodeRad = document.querySelector('input[name="metode_antar"]:checked').value;
@@ -914,13 +939,28 @@
                     }
                     metodeAmbil = 'antar';
                     ongkir = parseInt(dataKedaiLengkap.ongkirKurir) || 0;
+                    // ===== REVISI: untuk antar, jam = "Segera" =====
+                    jamFinal = 'Segera';
                 }
+            }
+
+            // ===== REVISI: Validasi jam hanya wajib untuk metode ambil =====
+            if (!nama || (metodeAmbil === 'tempat' && !jam)) {
+                bukaModal('error', 'Data Belum Lengkap', 'Nama dan Jam Ambil wajib diisi!');
+                return;
+            }
+
+            // ===== REVISI: Ambil GPS fresh untuk metode antar =====
+            let gpsPemesan = null;
+            if (metodeAmbil === 'antar') {
+                statusDiv.textContent = "Mengambil lokasi Anda...";
+                statusDiv.style.color = "#6b7280";
+                gpsPemesan = await ambilGPSSekarang();
             }
 
             statusDiv.textContent = "Memproses pesanan...";
             statusDiv.style.color = "#6b7280";
 
-            // REVISI: Kode SGD- Opsi A
             const ts = Date.now().toString(36).slice(-3).toUpperCase();
             const rand = Math.random().toString(36).substring(2, 4).toUpperCase();
             const kodeAmbil = "SGD-" + ts + rand;
@@ -948,13 +988,18 @@
                     kodePengambilan: kodeAmbil,
                     items: itemsPesanan,
                     total: totalHarga,
-                    jamAmbil: jam,
+                    jamAmbil: jamFinal,
                     catatan: catatan,
                     status: "pending",
                     metodePembayaran: "tempat",
                     metodePengambilan: metodeAmbil,
                     alamatAntar: alamatAntar,
                     ongkir: ongkir,
+                    // ===== REVISI: Kirim koordinat GPS + statusUntukKonsumen =====
+                    latitude: gpsPemesan ? gpsPemesan.lat : null,
+                    longitude: gpsPemesan ? gpsPemesan.lng : null,
+                    statusUntukKonsumen: 'Menunggu Konfirmasi',
+                    // ===== AKHIR REVISI =====
                     createdAt: serverTimestamp()
                 });
 
@@ -974,7 +1019,6 @@
                 document.getElementById('order-jam').value = '';
                 document.getElementById('order-catatan').value = '';
 
-                // REVISI 5: Pop-up sukses setelah pesanan dikirim
                 bukaModal('info', 'Berhasil!', 'Pesanan berhasil dikirim. Silakan pantau di menu Transaksi.', 'OK', 'btn-universal-utama', () => {
                     tutupCheckout();
                     statusDiv.innerHTML = "";
