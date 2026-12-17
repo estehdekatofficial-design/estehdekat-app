@@ -62,7 +62,7 @@
             font-size: 40px; margin-bottom: 10px; position: relative;
         }
 
-        /* REVISI 1: Badge BEST SELLER Api Berdenyut (Kartu Etalase) */
+        /* Badge BEST SELLER Api Berdenyut (Kartu Etalase) */
         .badge-best-seller-card {
             position: absolute; top: 8px; left: 8px;
             background: linear-gradient(135deg, #f97316, #dc2626);
@@ -120,7 +120,7 @@
 
         .badge-premium-menu { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 6px; box-shadow: 0 2px 5px rgba(245,158,11,0.4); letter-spacing: 0.5px; width: fit-content; }
 
-        /* REVISI 1: Badge BEST SELLER Api Berdenyut (Bottom Sheet) */
+        /* Badge BEST SELLER Api Berdenyut (Bottom Sheet) */
         .badge-best-seller-flame {
             background: linear-gradient(135deg, #f97316, #dc2626);
             color: white; font-size: 10px; font-weight: 800;
@@ -197,6 +197,14 @@
         
         .btn-submit-order { background: #0f766e; color: white; border: none; padding: 15px; border-radius: 10px; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: transform 0.1s;}
         .btn-submit-order:active { transform: scale(0.98); }
+
+        .btn-batal-checkout { flex: 1; background: #f3f4f6; color: #1e293b; border: none; padding: 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.1s; }
+        .btn-batal-checkout:active { transform: scale(0.98); }
+
+        /* REVISI: Kolom alamat lebih panjang & standar */
+        #order-alamat-antar { width: 100%; min-height: 80px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; resize: vertical; background: white; line-height: 1.5; }
+        #order-alamat-antar:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15,118,110,0.1); }
+        #input-alamat-antars { margin-top: 12px; }
 
         .universal-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; }
         .universal-modal-overlay.show { opacity: 1; visibility: visible; }
@@ -368,9 +376,9 @@
                         <input type="radio" name="metode_antar" value="antar" onchange="toggleAlamatAntar()"> Diantar Kurir Lapak <span id="teks-ongkir" style="font-weight: bold; color: #0f766e;"></span>
                     </label>
                 </div>
-                <div id="input-alamat-antars" style="display: none; margin-top: 12px;">
+                <div id="input-alamat-antars" style="display: none;">
                     <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 5px; color: #4b5563;">Alamat Pengiriman *</label>
-                    <textarea id="order-alamat-antar" rows="2" placeholder="Cth: Perum Griya Asri Blok C No. 5"></textarea>
+                    <textarea id="order-alamat-antar" rows="4" placeholder="Cth: Perum Griya Asri Blok C No. 5"></textarea>
                 </div>
             </div>
 
@@ -391,7 +399,10 @@
                 <div style="font-size: 12px; color: #6b7280; margin-top: 5px;">*Pembayaran dilakukan saat pengambilan (Tunai/QRIS).</div>
             </div>
 
-            <button class="btn-submit-order" onclick="prosesPesanan()">Buat Pesanan</button>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button class="btn-batal-checkout" onclick="batalCheckout()">Batal</button>
+                <button class="btn-submit-order" onclick="prosesPesanan()" style="margin-top:0;">Buat Pesanan</button>
+            </div>
             <div id="status-pesanan" style="text-align: center; font-size: 14px; margin-top: 10px; font-weight: bold;"></div>
         </div>
     </div>
@@ -427,7 +438,7 @@
         let userLocation = null;
         
         let dataKedaiLengkap = {};
-        let isOwnerSendiri = false; // REVISI: flag untuk owner buka lapak sendiri
+        let isOwnerSendiri = false;
 
         let modalCallback = null;
         window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', callback = null) {
@@ -506,7 +517,6 @@
             
             muatDetailKedai();
             muatUlasan();
-            // Form ulasan akan ditentukan setelah auth & data kedai siap
 
             onAuthStateChanged(auth, async (user) => {
                 if (user) {
@@ -518,17 +528,14 @@
                         }
                     } catch(e) { console.log("Gagal load nama user"); }
                     
-                    // Cek apakah owner buka lapak sendiri
                     if (!user.isAnonymous && dataKedaiLengkap.ownerUid && user.uid === dataKedaiLengkap.ownerUid) {
                         isOwnerSendiri = true;
                         document.getElementById('form-ulasan-container').style.display = 'none';
                     } else {
                         isOwnerSendiri = false;
-                        // Tampilkan form ulasan hanya jika bukan owner
                         if (kedaiId) document.getElementById('form-ulasan-container').style.display = 'block';
                     }
                 } else {
-                    // User belum login / anonim → tampilkan form ulasan (nanti bisa isi ulasan sebagai anonim)
                     if (kedaiId) document.getElementById('form-ulasan-container').style.display = 'block';
                 }
             });
@@ -548,7 +555,6 @@
                 dataKedaiLengkap = docSnap.data();
                 isPremium = dataKedaiLengkap.isPremium || false;
                 
-                // Cek owner sendiri (jika auth sudah siap)
                 if (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.uid === dataKedaiLengkap.ownerUid) {
                     isOwnerSendiri = true;
                     document.getElementById('form-ulasan-container').style.display = 'none';
@@ -611,7 +617,6 @@
             }
         }
 
-        // REVISI 4: Urutkan menu (Best Seller terbaru, lalu non-Best Seller terbaru)
         async function muatMenu(premiumStatus) {
             const container = document.getElementById('detail-daftar-menu');
             try {
@@ -627,7 +632,6 @@
                     daftarMenuLengkap.push({ id: doc.id, ...menu });
                 });
 
-                // Sort: Best Seller dulu, lalu terbaru di-update
                 daftarMenuLengkap.sort((a, b) => {
                     const aBest = a.isBestSeller ? 1 : 0;
                     const bBest = b.isBestSeller ? 1 : 0;
@@ -722,7 +726,6 @@
         };
 
         window.tambahDariDetail = function() {
-            // REVISI 2: Cegat owner pesan ke lapak sendiri
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
                 return;
@@ -741,7 +744,6 @@
         };
 
         window.tambahKeKeranjang = function(menuId) {
-            // REVISI 2: Cegat owner pesan ke lapak sendiri
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
                 return;
@@ -815,7 +817,6 @@
         }
 
         window.bukaCheckout = function() {
-            // REVISI 2: Cegat owner pesan ke lapak sendiri
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
                 keranjang = {};
@@ -824,6 +825,15 @@
                 return;
             }
             if (Object.keys(keranjang).length === 0) return;
+
+            // REVISI 1: Reset default ke Ambil di Tempat setiap buka checkout
+            const radioAmbil = document.querySelector('input[name="metode_antar"][value="ambil"]');
+            if (radioAmbil) radioAmbil.checked = true;
+            const containerAlamat = document.getElementById('input-alamat-antars');
+            if (containerAlamat) containerAlamat.style.display = 'none';
+            const teksOngkir = document.getElementById('teks-ongkir');
+            if (teksOngkir) teksOngkir.textContent = '';
+
             document.getElementById('modal-checkout').classList.add('show');
             const namaInput = document.getElementById('order-nama');
             if (!namaInput.value) {
@@ -842,6 +852,13 @@
             document.getElementById('modal-checkout').classList.remove('show');
         };
 
+        // REVISI 3: Tombol Batal untuk membersihkan keranjang
+        window.batalCheckout = function() {
+            keranjang = {};
+            updateKeranjangUI();
+            tutupCheckout();
+        };
+
         window.toggleAlamatAntar = function() {
             const metode = document.querySelector('input[name="metode_antar"]:checked').value;
             const containerAlamat = document.getElementById('input-alamat-antars');
@@ -853,7 +870,6 @@
         };
 
         window.prosesPesanan = async function() {
-            // REVISI 2: Cegat owner pesan ke lapak sendiri
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
                 keranjang = {};
@@ -904,7 +920,10 @@
             statusDiv.textContent = "Memproses pesanan...";
             statusDiv.style.color = "#6b7280";
 
-            const kodeAmbil = "EST-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+            // REVISI: Kode SGD- Opsi A
+            const ts = Date.now().toString(36).slice(-3).toUpperCase();
+            const rand = Math.random().toString(36).substring(2, 4).toUpperCase();
+            const kodeAmbil = "SGD-" + ts + rand;
 
             let itemsPesanan = [];
             let totalHarga = 0;
@@ -955,10 +974,11 @@
                 document.getElementById('order-jam').value = '';
                 document.getElementById('order-catatan').value = '';
 
-                setTimeout(() => {
+                // REVISI 5: Pop-up sukses setelah pesanan dikirim
+                bukaModal('info', 'Berhasil!', 'Pesanan berhasil dikirim. Silakan pantau di menu Transaksi.', 'OK', 'btn-universal-utama', () => {
                     tutupCheckout();
                     statusDiv.innerHTML = "";
-                }, 7000);
+                });
 
             } catch (error) {
                 console.error(error);
@@ -986,7 +1006,6 @@
         }
 
         window.kirimUlasan = async function() {
-            // REVISI 3: Cegat owner memberikan ulasan di lapak sendiri
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak dapat memberikan ulasan pada lapak sendiri.');
                 return;
