@@ -264,6 +264,20 @@
         .akademi-title { font-size: 14px; font-weight: 800; color: #1e293b; margin-bottom: 3px; }
         .akademi-desc { font-size: 11px; color: #6b7280; line-height: 1.4; }
         .akademi-badge { font-size: 10px; font-weight: 700; color: #0f766e; margin-top: 4px; }
+
+        /* === FILTER NOTIFIKASI === */
+        .notif-filter-bar { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
+        .notif-filter-bar::-webkit-scrollbar { display: none; }
+        .notif-filter-btn { flex: 0 0 auto; padding: 7px 14px; border: 1px solid #e5e7eb; background: white; font-size: 12px; font-weight: 700; color: #6b7280; border-radius: 20px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+        .notif-filter-btn.active { background: #0f766e; color: white; border-color: #0f766e; }
+
+        /* === BADGE PROGRES AKADEMI === */
+        .akademi-progress-badge { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+        .akademi-progress-badge.done { background: #dcfce7; color: #166534; }
+        .akademi-progress-badge.today { background: #fef3c7; color: #92400e; }
+        .akademi-progress-badge.locked { background: #e5e7eb; color: #4b5563; }
+        .akademi-modul.locked { opacity: 0.7; }
+        .akademi-modul.today { border-left: 4px solid #f59e0b; }
     </style>
 </head>
 <body>
@@ -427,6 +441,11 @@
                 <div class="page-header">
                     <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
                     <h2>Notifikasi</h2>
+                </div>
+                <div class="notif-filter-bar">
+                    <button class="notif-filter-btn active" id="notif-filter-semua" onclick="filterNotifikasi('semua', this)">Semua</button>
+                    <button class="notif-filter-btn" id="notif-filter-akademi" onclick="filterNotifikasi('akademi', this)">🎓 Akademi</button>
+                    <button class="notif-filter-btn" id="notif-filter-lainnya" onclick="filterNotifikasi('lainnya', this)">⚠️ Lainnya</button>
                 </div>
                 <div id="daftar-notifikasi-container"><div class="empty-state">Memuat notifikasi...</div></div>
                 <button class="btn-mark-all" onclick="tandaiSemuaNotifDibaca()">Tandai Semua Dibaca</button>
@@ -709,6 +728,8 @@
         let jumlahPesananPendingSebelumnya = 0;
         let semuaPesananCache = [];
 
+        let filterNotifAktif = 'semua';
+
         let audioCtx = null;
         function putarSuaraNotifikasi() {
             try {
@@ -966,6 +987,35 @@
                     aksi: { label: 'Tambah Menu Best Seller', target: 'menu' }
                 });
             }
+
+            // Notifikasi Modul Akademi Harian
+            const modulHariIni = getModulAktifUntukUser();
+            const namaLapak = dataKedaiSekarang.nama || 'Lapak Kamu';
+            if (modulHariIni) {
+                notifs.push({
+                    id: `akademi-harian-${today}-${modulHariIni.id}`,
+                    tipe: 'info',
+                    ikon: modulHariIni.ikon || '🎓',
+                    judul: `🎓 Hai, ${namaLapak}! Modul Hari Ini: ${modulHariIni.judul}`,
+                    pesan: isPremiumActive
+                        ? `${modulHariIni.deskripsi || 'Baca modul baru hari ini untuk menambah wawasan.'}`
+                        : `Modul baru menunggumu! Upgrade Premium untuk baca lengkap.`,
+                    aksi: {
+                        label: isPremiumActive ? '📖 Baca Modul' : '🔒 Upgrade untuk Baca',
+                        target: `modul:${modulHariIni.id}`
+                    }
+                });
+            } else if (akademiModulCache.length > 0 && (dataKedaiSekarang.akademiCurrentIndex || 0) >= akademiModulCache.length) {
+                notifs.push({
+                    id: `akademi-selesai-${today}`,
+                    tipe: 'achievement',
+                    ikon: '🏆',
+                    judul: `🎉 Selamat, ${namaLapak}!`,
+                    pesan: 'Kamu sudah menyelesaikan semua modul Akademi SegarDekat. Terus praktikkan ilmunya ya!',
+                    aksi: { label: 'Lihat Akademi', target: 'akademi' }
+                });
+            }
+
             return notifs;
         }
 
@@ -977,21 +1027,36 @@
             try { localStorage.setItem('notifReadIds_' + currentUserUid, JSON.stringify(ids)); } catch(e) {}
         }
 
+        window.filterNotifikasi = function(filter, btn) {
+            filterNotifAktif = filter;
+            document.querySelectorAll('.notif-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderNotifikasi();
+        };
+
         window.renderNotifikasi = function() {
             const container = document.getElementById('daftar-notifikasi-container');
             if (!container) return;
             const notifs = generateNotifikasi();
+
+            let filteredNotifs = notifs;
+            if (filterNotifAktif === 'akademi') {
+                filteredNotifs = notifs.filter(n => n.id.startsWith('akademi-') || (n.aksi && n.aksi.target && (n.aksi.target.startsWith('modul:') || n.aksi.target === 'akademi')));
+            } else if (filterNotifAktif === 'lainnya') {
+                filteredNotifs = notifs.filter(n => !(n.id.startsWith('akademi-') || (n.aksi && n.aksi.target && (n.aksi.target.startsWith('modul:') || n.aksi.target === 'akademi'))));
+            }
+
             const readIds = getNotifReadIds();
             let unreadCount = 0;
 
-            if (notifs.length === 0) {
+            if (filteredNotifs.length === 0) {
                 container.innerHTML = '<div class="empty-state">Tidak ada notifikasi saat ini.</div>';
                 updateBadgeNotif(0);
                 return;
             }
 
             let html = '';
-            notifs.forEach(n => {
+            filteredNotifs.forEach(n => {
                 const isUnread = !readIds.includes(n.id);
                 if (isUnread) unreadCount++;
                 html += `
@@ -1044,46 +1109,210 @@
                 gantiOwnerMenu('pesanan', document.querySelector('[data-owner-menu=pesanan]'));
             } else if (target === 'upgrade') {
                 gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'));
+            } else if (target.startsWith('modul:')) {
+                const idModul = target.split(':')[1];
+                if (isPremiumActive) {
+                    bukaModulAkademi(idModul);
+                } else {
+                    bukaModulAkademiBlur(idModul);
+                }
+            } else if (target === 'akademi') {
+                bukaAkademi();
             } else {
                 gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'));
             }
         }
 
-        const akademiModul = [
-            { id: 1, ikon: '📸', judul: 'Foto Produk Menarik', desc: 'Cara memotret minuman agar terlihat segar & menggoda.' },
-            { id: 2, ikon: '✍️', judul: 'Deskripsi Menu yang Menjual', desc: 'Menulis deskripsi yang bikin pembeli penasaran.' },
-            { id: 3, ikon: '🎯', judul: 'Menentukan Menu Best Seller', desc: 'Memilih & mempromosikan menu unggulan.' },
-            { id: 4, ikon: '💰', judul: 'Strategi Harga & Bundling', desc: 'Paket hemat, upsell, dan strategi margin.' },
-            { id: 5, ikon: '⏰', judul: 'Jam Buka & Respons Cepat', desc: 'Kapan harus buka, cara cepat balas pesanan.' },
-            { id: 6, ikon: '📱', judul: 'Optimasi WhatsApp', desc: 'Template balasan, pesan otomatis, etika chat.' },
-            { id: 7, ikon: '📊', judul: 'Membaca Laporan & Tren', desc: 'Memahami data order untuk ambil keputusan.' },
-            { id: 8, ikon: '🏆', judul: 'Menjadi Mitra Teraktif', desc: 'Cara menaikkan skor untuk masuk carousel.' }
-        ];
+        // ============ AKADEMI DARI FIRESTORE ============
+        let akademiModulCache = [];
 
-        window.bukaAkademi = function() {
-            if (!isPremiumActive) {
-                bukaModal('error', 'Akses Ditolak', 'Akademi SegarDekat hanya untuk Mitra Premium. Upgrade sekarang untuk bimbingan meningkatkan penjualan!');
-                return;
+        async function muatAkademiDariFirestore() {
+            try {
+                const snap = await getDocs(collection(db, "akademi"));
+                let arr = [];
+                snap.forEach(d => {
+                    const data = d.data();
+                    if (data.aktif !== false) {
+                        arr.push({ id: d.id, ...data });
+                    }
+                });
+                arr.sort((a, b) => (a.urutan || 99) - (b.urutan || 99));
+                akademiModulCache = arr;
+                return arr;
+            } catch (e) {
+                console.error("Gagal memuat akademi:", e);
+                return [];
             }
+        }
+
+        async function updateProgresAkademiHarian() {
+            try {
+                const hariIni = new Date().toISOString().slice(0, 10);
+                const lastDate = dataKedaiSekarang.akademiLastOpenedDate || '';
+                let currentIndex = dataKedaiSekarang.akademiCurrentIndex || 0;
+
+                if (lastDate !== hariIni) {
+                    currentIndex = currentIndex + 1;
+                    await updateDoc(doc(db, "kedai", currentUserUid), {
+                        akademiCurrentIndex: currentIndex,
+                        akademiLastOpenedDate: hariIni,
+                        lastActivityAt: serverTimestamp()
+                    });
+                    dataKedaiSekarang.akademiCurrentIndex = currentIndex;
+                    dataKedaiSekarang.akademiLastOpenedDate = hariIni;
+                }
+            } catch (e) {
+                console.warn("Gagal update progres akademi:", e);
+            }
+        }
+
+        function getModulAktifUntukUser() {
+            if (!akademiModulCache || akademiModulCache.length === 0) return null;
+            const idx = dataKedaiSekarang.akademiCurrentIndex || 0;
+            if (idx <= 0) return null;
+            if (idx > akademiModulCache.length) return null;
+            return akademiModulCache[idx - 1];
+        }
+
+        window.bukaAkademi = async function() {
             const container = document.getElementById('daftar-akademi-container');
-            container.innerHTML = akademiModul.map(m => `
-                <div class="akademi-modul" onclick="bukaModulAkademi(${m.id})">
-                    <div class="akademi-icon">${m.ikon}</div>
-                    <div class="akademi-info">
-                        <div class="akademi-title">${m.judul}</div>
-                        <div class="akademi-desc">${m.desc}</div>
-                        <div class="akademi-badge">⏱️ 2 menit baca</div>
+            container.innerHTML = '<div class="empty-state">Memuat modul akademi...</div>';
+
+            const modul = await muatAkademiDariFirestore();
+
+            if (modul.length === 0) {
+                container.innerHTML = '<div class="empty-state">Belum ada modul akademi. Silakan hubungi Admin.</div>';
+            } else {
+                const idxUser = dataKedaiSekarang.akademiCurrentIndex || 0;
+                container.innerHTML = modul.map((m, i) => {
+                    const urutan = i + 1;
+                    let badgeProgress = '';
+                    let modulClass = '';
+                    if (urutan < idxUser) {
+                        badgeProgress = '<span class="akademi-progress-badge done">✅ Sudah Dibaca</span>';
+                    } else if (urutan === idxUser) {
+                        badgeProgress = '<span class="akademi-progress-badge today">📖 Modul Hari Ini</span>';
+                        modulClass = 'today';
+                    } else {
+                        badgeProgress = '<span class="akademi-progress-badge locked">🔒 Belum Terbuka</span>';
+                        modulClass = 'locked';
+                    }
+                    const isLocked = urutan > idxUser;
+                    const bisaDibuka = !isLocked || isPremiumActive;
+                    const aksi = bisaDibuka
+                        ? `bukaModulAkademi('${m.id}')`
+                        : `bukaModulAkademiBlur('${m.id}')`;
+                    return `
+                        <div class="akademi-modul ${modulClass}" onclick="${aksi}">
+                            <div class="akademi-icon">${m.ikon || '📘'}</div>
+                            <div class="akademi-info">
+                                <div class="akademi-title">${m.judul || 'Tanpa Judul'} ${badgeProgress}</div>
+                                <div class="akademi-desc">${m.deskripsi || '-'}</div>
+                                <div class="akademi-badge">⏱️ ${m.durasi || 2} menit baca • ⭐ ${m.poin || 0} poin</div>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+            gantiOwnerMenu('akademi', document.querySelector('[data-owner-menu=utama]'));
+        };
+
+        window.bukaModulAkademi = async function(id) {
+            const m = akademiModulCache.find(x => x.id === id);
+            if (!m) { bukaModal('error', 'Gagal', 'Modul tidak ditemukan.'); return; }
+
+            const iconEl = document.getElementById('universalModalIcon');
+            const titleEl = document.getElementById('universalModalTitle');
+            const descEl = document.getElementById('universalModalDesc');
+            const inputEl = document.getElementById('universalModalInput');
+            const actionsEl = document.getElementById('universalModalActions');
+            const btnUtama = document.getElementById('universalModalBtnUtama');
+
+            iconEl.textContent = m.ikon || '📘';
+            iconEl.style.color = '#0f766e';
+            titleEl.textContent = m.judul || 'Modul Akademi';
+            descEl.innerHTML = '<p style="text-align:center;">Memuat modul...</p>';
+            inputEl.style.display = 'none';
+            actionsEl.classList.add('single');
+            btnUtama.textContent = 'Tutup';
+            btnUtama.className = 'btn-universal btn-universal-utama';
+            document.getElementById('universalModal').classList.add('show');
+
+            try {
+                const snap = await getDoc(doc(db, "akademi", id));
+                if (!snap.exists()) { descEl.innerHTML = '<p style="text-align:center;">Modul tidak ditemukan.</p>'; return; }
+                const data = snap.data();
+                const judul = data.judul || 'Modul Akademi';
+                const konten = data.konten || '';
+                const langkah = Array.isArray(data.langkah) ? data.langkah : [];
+                const checklist = Array.isArray(data.checklist) ? data.checklist : [];
+
+                let html = `<div style="text-align:left; font-size:13px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">`;
+                if (konten) html += `<div style="margin-bottom:10px;">${konten}</div>`;
+                if (langkah.length > 0) {
+                    html += `<h4 style="font-size:13px; color:#0f766e; margin:12px 0 6px 0;">Langkah-langkah:</h4><ol style="padding-left:18px; margin:0 0 10px 0;">`;
+                    langkah.forEach(l => { html += `<li style="margin-bottom:4px;">${l}</li>`; });
+                    html += `</ol>`;
+                }
+                if (checklist.length > 0) {
+                    html += `<h4 style="font-size:13px; color:#0f766e; margin:12px 0 6px 0;">Checklist:</h4><ul style="padding-left:18px; margin:0 0 10px 0;">`;
+                    checklist.forEach(c => { html += `<li style="margin-bottom:4px;">${c}</li>`; });
+                    html += `</ul>`;
+                }
+                if (!konten && langkah.length === 0 && checklist.length === 0) {
+                    html += `<p style="text-align:center;">Konten modul belum diisi.</p>`;
+                }
+                html += `</div>`;
+                titleEl.textContent = judul;
+                descEl.innerHTML = html;
+            } catch (e) {
+                console.error('Gagal memuat modul:', e);
+                descEl.innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat modul.</p>';
+            }
+        };
+
+        window.bukaModulAkademiBlur = async function(id) {
+            const snap = await getDoc(doc(db, "akademi", id));
+            if (!snap.exists()) { bukaModal('error', 'Gagal', 'Modul tidak ditemukan.'); return; }
+            const m = snap.data();
+
+            const iconEl = document.getElementById('universalModalIcon');
+            const titleEl = document.getElementById('universalModalTitle');
+            const descEl = document.getElementById('universalModalDesc');
+            const inputEl = document.getElementById('universalModalInput');
+            const actionsEl = document.getElementById('universalModalActions');
+            const btnUtama = document.getElementById('universalModalBtnUtama');
+            const btnBatal = document.getElementById('universalModalBtnBatal');
+
+            iconEl.textContent = m.ikon || '📘';
+            iconEl.style.color = '#0f766e';
+            titleEl.textContent = m.judul || 'Modul Akademi';
+            descEl.innerHTML = `
+                <div style="text-align:left; font-size:13px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
+                    <p style="margin-bottom:10px;"><b>${m.deskripsi || ''}</b></p>
+                    <div style="position:relative; filter:blur(5px); user-select:none; pointer-events:none; opacity:0.7;">
+                        ${m.konten || ''}
+                        ${Array.isArray(m.langkah) && m.langkah.length > 0 ? '<ol style="padding-left:18px;">' + m.langkah.map(l => `<li>${l}</li>`).join('') + '</ol>' : ''}
+                    </div>
+                    <div style="margin-top:12px; background:#fef3c7; border-left:4px solid #f59e0b; padding:12px; border-radius:8px; text-align:center;">
+                        <p style="margin:0 0 10px 0; font-size:13px; color:#92400e; font-weight:bold;">🔒 Konten lengkap khusus Mitra Premium</p>
+                        <p style="margin:0; font-size:12px; color:#92400e;">Upgrade sekarang untuk membaca seluruh modul Akademi dan fitur eksklusif lainnya.</p>
                     </div>
                 </div>
-            `).join('');
-            gantiOwnerMenu('akademi', document.querySelector('[data-owner-menu=utama]'));
-        }
+            `;
+            inputEl.style.display = 'none';
+            actionsEl.classList.remove('single');
+            btnBatal.textContent = 'Tutup';
+            btnUtama.textContent = '⭐ Upgrade Premium';
+            btnUtama.className = 'btn-universal btn-universal-utama';
+            document.getElementById('universalModal').classList.add('show');
 
-        window.bukaModulAkademi = function(id) {
-            const m = akademiModul.find(x => x.id === id);
-            if (!m) return;
-            bukaModal('info', m.judul, `${m.desc}\n\n(Modul lengkap akan segera tersedia. Terus pantau Akademi SegarDekat untuk tips baru setiap minggu!)`);
-        }
+            const asli = window.eksekusiModal;
+            window.eksekusiModal = function() {
+                window.eksekusiModal = asli;
+                tutupModal();
+                gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'));
+            };
+        };
 
         window.gantiOwnerMenu = function(menu, element) {
             document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
@@ -1652,7 +1881,6 @@
             });
         }
 
-        // ===== REVISI: renderDaftarPesanan — daftar menu berseri + subtotal kanan + ikon WA asli =====
         function renderDaftarPesanan(docs) {
             const container = document.getElementById('daftar-pesanan-container');
             if (docs.length === 0) {
@@ -1661,7 +1889,6 @@
             }
             let html = '';
             docs.forEach(data => {
-                // ===== REVISI: Daftar menu berseri + subtotal kanan =====
                 let itemsHtml = data.items.map(i => {
                     const subtotal = (i.harga || 0) * (i.qty || 0);
                     return `
@@ -1675,7 +1902,6 @@
                         </div>
                     `;
                 }).join('');
-                // ===== AKHIR REVISI =====
 
                 let badge = ''; let tombolAksi = '';
                 let tombolWA = '';
@@ -1683,14 +1909,12 @@
                 if (data.nomorWAKonsumen) {
                     let wa = data.nomorWAKonsumen;
                     if (wa.startsWith("0")) wa = "62" + wa.substring(1);
-                    // ===== REVISI: Ikon WhatsApp asli =====
                     tombolWA = `
                         <button class="btn-wa-konsumen" onclick="window.open('https://wa.me/${wa}?text=Halo%20${encodeURIComponent(data.namaKonsumen)}%2C%20saya%20dari%20${encodeURIComponent(dataKedaiSekarang.nama)}.%20Konfirmasi%20pesanan%20Anda%3A', '_blank')">
                             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                             Hubungi
                         </button>
                     `;
-                    // ===== AKHIR REVISI =====
                 } else { tombolWA = `<div style="font-size:10px; color:#9ca3af; text-align:center;">Tanpa WA</div>`; }
 
                 const isAntar = data.metodePengambilan === 'antar';
@@ -1776,7 +2000,6 @@
             });
             container.innerHTML = html;
         }
-        // ===== AKHIR REVISI =====
 
         window.menujuAlamat = async function(pesananId, lat, lng, alamat) {
             const statusMap = {
@@ -1920,6 +2143,10 @@
                                 document.getElementById('menu-google').classList.add('locked');
                                 document.getElementById('menu-akademi').classList.add('locked');
                             }
+
+                            // === Muat Akademi & update progres harian ===
+                            await muatAkademiDariFirestore();
+                            await updateProgresAkademiHarian();
 
                             renderNotifikasi();
                             mulaiListenerPesanan();
