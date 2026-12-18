@@ -17,10 +17,13 @@
         .stat-box { background: white; border-radius: 12px; padding: 16px 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         .stat-box .num { font-size: 24px; font-weight: 800; color: #0f766e; }
         .stat-box .num.premium { color: #d97706; }
+        .stat-box .num.warning { color: #dc2626; }
+        .stat-box .num.info { color: #3b82f6; }
         .stat-box .label { font-size: 11px; color: #6b7280; font-weight: 600; margin-top: 4px; }
 
         .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 12px; color: #1e40af; line-height: 1.5; }
         .info-box.warning { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+        .info-box.success { background: #dcfce7; border-color: #16a34a; color: #166534; }
 
         .tab-bar { display: flex; overflow-x: auto; background: white; border-radius: 12px; padding: 6px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); scrollbar-width: none; }
         .tab-bar::-webkit-scrollbar { display: none; }
@@ -36,6 +39,8 @@
         .kedai-info p { margin: 0; font-size: 12px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .badge-premium { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
         .badge-gratis { background: #e5e7eb; color: #4b5563; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+        .badge-buka { background: #dcfce7; color: #166534; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+        .badge-tutup { background: #fee2e2; color: #991b1b; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
         
         .toggle-switch { position: relative; display: inline-block; width: 52px; height: 28px; flex-shrink: 0; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; }
@@ -50,11 +55,13 @@
         .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #4b5563; }
         .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; font-family: inherit; background: #f9fafb; }
         .form-group textarea { min-height: 90px; resize: vertical; }
+        .form-group input[type="color"] { padding: 4px; height: 42px; cursor: pointer; }
         .btn-save { width: 100%; background: #0f766e; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
         .btn-save:active { transform: scale(0.97); }
         .btn-add { width: 100%; background: #0f766e; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
         .btn-import { width: 100%; background: #7c3aed; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 14px; }
         .btn-import:active { transform: scale(0.97); }
+        .btn-reset { width: 100%; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 11px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; margin-bottom: 8px; }
 
         .modul-card { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 10px; align-items: center; border-left: 4px solid #0f766e; }
         .modul-card.inactive { border-left-color: #9ca3af; opacity: 0.7; }
@@ -65,6 +72,20 @@
         .modul-actions { display: flex; flex-direction: column; gap: 4px; }
         .btn-edit-sm { background: #e0f2fe; color: #0369a1; border: none; padding: 5px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
         .btn-del-sm { background: #fee2e2; color: #dc2626; border: none; padding: 5px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
+
+        .ulasan-card { background: white; border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #f59e0b; }
+        .ulasan-card.hidden-review { border-left-color: #9ca3af; opacity: 0.7; }
+        .ulasan-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 10px; }
+        .ulasan-lapak { font-size: 12px; font-weight: 700; color: #0369a1; margin-bottom: 2px; }
+        .ulasan-nama { font-size: 13px; font-weight: 700; color: #1e293b; }
+        .ulasan-tgl { font-size: 11px; color: #9ca3af; }
+        .ulasan-rating { font-size: 14px; margin-bottom: 6px; }
+        .ulasan-teks { font-size: 13px; color: #4b5563; line-height: 1.5; margin-bottom: 10px; }
+        .ulasan-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-hide { background: #fef3c7; color: #92400e; border: none; padding: 7px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .btn-show { background: #dcfce7; color: #166534; border: none; padding: 7px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .btn-hapus-ulasan { background: #fee2e2; color: #dc2626; border: none; padding: 7px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .badge-hidden { background: #e5e7eb; color: #4b5563; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
 
         .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
         .modal.show { display: flex; }
@@ -119,7 +140,6 @@
         .preview-footer { margin-top: 10px; }
         .btn-close-preview { width: 100%; background: #e5e7eb; color: #1e293b; border: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
 
-        /* ===== REVISI: Style untuk modal import ===== */
         .import-info { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; color: #4c1d95; line-height: 1.5; }
         .import-mode-group { display: flex; gap: 8px; margin-bottom: 12px; }
         .import-mode-label { flex: 1; display: flex; align-items: center; gap: 6px; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; color: #4b5563; transition: all 0.2s; }
@@ -137,8 +157,10 @@
         .btn-import-action:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; }
         .btn-import-action:active:not(:disabled) { transform: scale(0.97); }
         .btn-validate { width: 100%; background: #eff6ff; color: #1e40af; border: 2px dashed #3b82f6; padding: 11px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; }
-        .btn-validate:active { transform: scale(0.97); }
-        /* ===== AKHIR REVISI ===== */
+
+        /* Fitur Situasional */
+        .situasional-preview { padding: 12px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 800; margin-bottom: 12px; }
+        .search-input { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; margin-bottom: 10px; background: #f9fafb; }
     </style>
 </head>
 <body>
@@ -163,32 +185,56 @@
         <header>
             <div class="header-info">
                 <h1>🛡️ Dasbor Admin</h1>
-                <p>Kelola Lapak, Akademi, Konten & Pengaturan</p>
+                <p>Kelola Lapak, Ulasan, Akademi, Konten & Pengaturan</p>
             </div>
             <button class="btn-logout" onclick="logoutAdmin()">Logout</button>
         </header>
         <div class="container">
-            
-            <div class="stats-grid">
-                <div class="stat-box"><div class="num" id="stat-total">0</div><div class="label">Total Lapak</div></div>
-                <div class="stat-box"><div class="num premium" id="stat-premium">0</div><div class="label">Premium</div></div>
-                <div class="stat-box"><div class="num" id="stat-reguler">0</div><div class="label">Reguler</div></div>
-            </div>
 
             <div class="tab-bar">
-                <button class="tab-btn active" onclick="bukaTabAdmin('lapak', this)">🏪 Lapak Premium</button>
+                <button class="tab-btn active" onclick="bukaTabAdmin('dasbor', this)">📊 Dasbor</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('lapak', this)">🏪 Lapak</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('ulasan', this)">⭐ Ulasan</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('akademi', this)">🎓 Akademi</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('situasional', this)">🎯 Fitur Situasional</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('snk', this)">📄 Syarat & Privasi</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('panduanKonsumen', this)">📖 Panduan Konsumen</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('panduanOwner', this)">📖 Panduan Owner</button>
             </div>
 
-            <!-- PANEL: LAPAK PREMIUM -->
-            <div id="panel-lapak" class="tab-panel active">
+            <!-- PANEL: DASBOR (Statistik Global) -->
+            <div id="panel-dasbor" class="tab-panel active">
                 <div class="info-box">
-                    <strong>Info:</strong> Sakelar mengubah status kedai menjadi <b>Premium (MITRA)</b> atau <b>Gratis/Reguler</b>.
+                    <strong>Info:</strong> Statistik global aplikasi. Angka dihitung langsung dari Firestore saat tab ini dibuka.
+                </div>
+                <div id="statistik-global">
+                    <div class="loading">Memuat statistik...</div>
+                </div>
+            </div>
+
+            <!-- PANEL: LAPAK -->
+            <div id="panel-lapak" class="tab-panel">
+                <div class="info-box">
+                    <strong>Info:</strong> Sakelar mengubah status kedai menjadi <b>Premium (MITRA)</b> atau <b>Gratis/Reguler</b>. Badge BUKA/TUTUP menunjukkan status lapak saat ini.
+                </div>
+                <div class="search-input">
+                    <input type="text" id="search-lapak" placeholder="🔍 Cari nama lapak atau alamat..." oninput="renderDaftarLapak()" style="width:100%; padding:8px; border:none; background:transparent; font-size:13px; outline:none;">
                 </div>
                 <div id="daftar-kedai-admin"><div class="loading">Memuat data kedai...</div></div>
+            </div>
+
+            <!-- PANEL: ULASAN -->
+            <div id="panel-ulasan" class="tab-panel">
+                <div class="info-box">
+                    <strong>Moderasi Ulasan:</strong> Sembunyikan ulasan yang melanggar (tidak tampil publik) atau hapus permanen. Ulasan yang disembunyikan tetap tersimpan dan bisa ditampilkan kembali.
+                </div>
+                <div class="sub-tab-bar">
+                    <button class="sub-tab-btn active" id="subtab-ulasan-semua" onclick="filterUlasan('semua', this)">Semua</button>
+                    <button class="sub-tab-btn" id="subtab-ulasan-rendah" onclick="filterUlasan('rendah', this)">⭐ Rating Rendah (≤2)</button>
+                    <button class="sub-tab-btn" id="subtab-ulasan-hidden" onclick="filterUlasan('hidden', this)">🙈 Disembunyikan</button>
+                </div>
+                <input type="text" id="search-ulasan" class="search-input" placeholder="🔍 Cari teks ulasan atau nama pengulas..." oninput="renderDaftarUlasan()">
+                <div id="daftar-ulasan-admin"><div class="loading">Memuat ulasan...</div></div>
             </div>
 
             <!-- PANEL: AKADEMI -->
@@ -202,15 +248,74 @@
                     <div class="akademi-stat-box"><div class="num draft" id="stat-modul-draft">0</div><div class="lbl">Draf</div></div>
                 </div>
                 <button class="btn-add" onclick="bukaModalModul()">+ Tambah Modul Akademi</button>
-                <!-- ===== REVISI: Tombol Import JSON ===== -->
                 <button class="btn-import" onclick="bukaModalImportModul()">📥 Import Modul (JSON)</button>
-                <!-- ===== AKHIR REVISI ===== -->
                 <div class="sub-tab-bar">
                     <button class="sub-tab-btn active" id="subtab-semua" onclick="filterModulAdmin('semua', this)">Semua</button>
                     <button class="sub-tab-btn" id="subtab-ready" onclick="filterModulAdmin('ready', this)">✅ Siap Tayang</button>
                     <button class="sub-tab-btn" id="subtab-draft" onclick="filterModulAdmin('draft', this)">📝 Draf</button>
                 </div>
                 <div id="daftar-modul-admin"><div class="loading">Memuat modul...</div></div>
+            </div>
+
+            <!-- PANEL: FITUR SITUASIONAL -->
+            <div id="panel-situasional" class="tab-panel">
+                <div class="info-box">
+                    <strong>Fitur Situasional:</strong> Fitur musiman untuk Owner Premium (misal Mode Ramadan). Saat <b>Nonaktif</b>, menu ini tidak tampil di Owner Premium. Admin bisa mengganti nama, ikon, dan warna sesuai momen (Ramadan, Tahun Baru, dll).
+                </div>
+                <div class="content-card">
+                    <h3>🎯 Pengaturan Fitur Situasional</h3>
+                    <div class="form-group">
+                        <label>Status Fitur</label>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="situasional-aktif" onchange="previewSituasional()">
+                                <span class="slider"></span>
+                            </label>
+                            <span id="situasional-status-label" style="font-size:13px; font-weight:700; color:#4b5563;">Nonaktif</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Fitur</label>
+                        <input type="text" id="situasional-nama" placeholder="Mode Ramadan" oninput="previewSituasional()">
+                    </div>
+                    <div class="form-group">
+                        <label>Ikon (Emoji)</label>
+                        <input type="text" id="situasional-ikon" placeholder="🌙" maxlength="4" oninput="previewSituasional()">
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi (tampil di owner)</label>
+                        <textarea id="situasional-deskripsi" rows="2" placeholder="Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak." oninput="previewSituasional()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Label Field Jam</label>
+                        <input type="text" id="situasional-label-jam" placeholder="Jam Operasional Ramadan" oninput="previewSituasional()">
+                    </div>
+                    <div class="form-group">
+                        <label>Placeholder Field Jam</label>
+                        <input type="text" id="situasional-placeholder-jam" placeholder="Cth: 15.00 - 22.00" oninput="previewSituasional()">
+                    </div>
+                    <div class="form-group">
+                        <label>Teks Badge (di kartu lapak)</label>
+                        <input type="text" id="situasional-badge-teks" placeholder="🌙 RAMADAN" oninput="previewSituasional()">
+                    </div>
+                    <div style="display:flex; gap:10px; margin-bottom:12px;">
+                        <div class="form-group" style="flex:1; margin-bottom:0;">
+                            <label>Warna Background Badge</label>
+                            <input type="color" id="situasional-warna-badge" value="#fef3c7" oninput="previewSituasional()">
+                        </div>
+                        <div class="form-group" style="flex:1; margin-bottom:0;">
+                            <label>Warna Teks Badge</label>
+                            <input type="color" id="situasional-warna-teks" value="#92400e" oninput="previewSituasional()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Preview Badge:</label>
+                        <div id="situasional-preview" class="situasional-preview" style="background:#fef3c7; color:#92400e;">🌙 RAMADAN</div>
+                    </div>
+                    <button class="btn-save" onclick="simpanSituasional()">💾 Simpan Pengaturan</button>
+                    <button class="btn-reset" onclick="resetSituasional()">🔄 Reset ke Default (Mode Ramadan)</button>
+                    <div id="situasional-status-msg" class="status-msg"></div>
+                </div>
             </div>
 
             <!-- PANEL: SNK -->
@@ -220,14 +325,8 @@
                 </div>
                 <div class="content-card">
                     <h3>📄 Edit Teks SNK & Privasi</h3>
-                    <div class="form-group">
-                        <label>Judul</label>
-                        <input type="text" id="snk-judul" placeholder="Syarat & Ketentuan">
-                    </div>
-                    <div class="form-group">
-                        <label>Isi (bisa HTML sederhana: &lt;h4&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;)</label>
-                        <textarea id="snk-isi" rows="16" placeholder="<p>Selamat datang...</p>"></textarea>
-                    </div>
+                    <div class="form-group"><label>Judul</label><input type="text" id="snk-judul" placeholder="Syarat & Ketentuan"></div>
+                    <div class="form-group"><label>Isi (HTML sederhana)</label><textarea id="snk-isi" rows="16"></textarea></div>
                     <button class="btn-save" onclick="simpanSNK()">💾 Simpan SNK</button>
                     <div id="snk-status" class="status-msg"></div>
                 </div>
@@ -236,18 +335,12 @@
             <!-- PANEL: PANDUAN KONSUMEN -->
             <div id="panel-panduanKonsumen" class="tab-panel">
                 <div class="info-box">
-                    <strong>Panduan Konsumen:</strong> Teks ini tampil di menu "Panduan Pengguna" pada halaman Akun Konsumen (index.html).
+                    <strong>Panduan Konsumen:</strong> Teks ini tampil di menu "Panduan Pengguna" pada halaman Akun Konsumen.
                 </div>
                 <div class="content-card">
                     <h3>📖 Edit Panduan Konsumen</h3>
-                    <div class="form-group">
-                        <label>Judul</label>
-                        <input type="text" id="panduanKonsumen-judul" placeholder="Panduan Pengguna">
-                    </div>
-                    <div class="form-group">
-                        <label>Isi (bisa HTML sederhana: &lt;h4&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;)</label>
-                        <textarea id="panduanKonsumen-isi" rows="16" placeholder="<p>Selamat datang...</p>"></textarea>
-                    </div>
+                    <div class="form-group"><label>Judul</label><input type="text" id="panduanKonsumen-judul" placeholder="Panduan Pengguna"></div>
+                    <div class="form-group"><label>Isi (HTML sederhana)</label><textarea id="panduanKonsumen-isi" rows="16"></textarea></div>
                     <button class="btn-save" onclick="simpanPanduanKonsumen()">💾 Simpan Panduan Konsumen</button>
                     <div id="panduanKonsumen-status" class="status-msg"></div>
                 </div>
@@ -256,18 +349,12 @@
             <!-- PANEL: PANDUAN OWNER -->
             <div id="panel-panduanOwner" class="tab-panel">
                 <div class="info-box">
-                    <strong>Panduan Owner:</strong> Teks ini tampil di menu "Panduan Penggunaan" pada halaman Dasbor Owner (owner.html).
+                    <strong>Panduan Owner:</strong> Teks ini tampil di menu "Panduan Penggunaan" pada halaman Dasbor Owner.
                 </div>
                 <div class="content-card">
                     <h3>📖 Edit Panduan Owner</h3>
-                    <div class="form-group">
-                        <label>Judul</label>
-                        <input type="text" id="panduanOwner-judul" placeholder="Panduan Pemilik Lapak">
-                    </div>
-                    <div class="form-group">
-                        <label>Isi (bisa HTML sederhana: &lt;h4&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;)</label>
-                        <textarea id="panduanOwner-isi" rows="16" placeholder="<p>Selamat datang...</p>"></textarea>
-                    </div>
+                    <div class="form-group"><label>Judul</label><input type="text" id="panduanOwner-judul" placeholder="Panduan Pemilik Lapak"></div>
+                    <div class="form-group"><label>Isi (HTML sederhana)</label><textarea id="panduanOwner-isi" rows="16"></textarea></div>
                     <button class="btn-save" onclick="simpanPanduanOwner()">💾 Simpan Panduan Owner</button>
                     <div id="panduanOwner-status" class="status-msg"></div>
                 </div>
@@ -276,6 +363,7 @@
         </div>
     </div>
 
+    <!-- MODAL: TAMBAH/EDIT MODUL -->
     <div id="modal-modul" class="modal">
         <div class="modal-box">
             <h3 id="modal-modul-title">Tambah Modul Akademi</h3>
@@ -302,19 +390,17 @@
         </div>
     </div>
 
-    <!-- MODAL PREVIEW MODUL -->
+    <!-- MODAL: PREVIEW MODUL -->
     <div id="modal-preview-modul" class="modal">
         <div class="modal-box">
-            <div id="preview-modul-body">
-                <div class="loading">Memuat pratinjau...</div>
-            </div>
+            <div id="preview-modul-body"><div class="loading">Memuat pratinjau...</div></div>
             <div class="preview-footer">
                 <button class="btn-close-preview" onclick="tutupPreviewModul()">Tutup Pratinjau</button>
             </div>
         </div>
     </div>
 
-    <!-- ===== REVISI: MODAL IMPORT MODUL (JSON) ===== -->
+    <!-- MODAL: IMPORT MODUL (JSON) -->
     <div id="modal-import-modul" class="modal">
         <div class="modal-box">
             <h3>📥 Import Modul Akademi (JSON)</h3>
@@ -324,28 +410,10 @@
                 2. Klik <b>Validasi JSON</b> untuk mengecek.<br>
                 3. Pilih mode: <b>Tambahkan</b> (insert) atau <b>Ganti Semua</b> (hapus lama, insert baru).<br>
                 4. Klik <b>Import Sekarang</b>.
-                <br><br>
-                <b>Field wajib:</b> <code>judul</code> (string), <code>urutan</code> (number). Field lain opsional dengan default.
-                <br>
-                <b>Status:</b> <code>aktif: true</code> = Siap Tayang, <code>aktif: false</code> = Draf.
             </div>
             <div class="form-group">
                 <label>JSON Modul</label>
-                <textarea id="import-json-textarea" class="import-textarea" placeholder='[
-  {
-    "urutan": 1,
-    "kategori": "Visual & Identitas",
-    "ikon": "📸",
-    "judul": "Foto Produk Menarik",
-    "deskripsi": "...",
-    "durasi": 3,
-    "poin": 5,
-    "konten": "<p>...</p>",
-    "langkah": ["...", "..."],
-    "checklist": ["...", "..."],
-    "aktif": true
-  }
-]'></textarea>
+                <textarea id="import-json-textarea" class="import-textarea" placeholder='[{"urutan":1,"judul":"..."}]'></textarea>
             </div>
             <div class="form-group">
                 <label>Mode Import</label>
@@ -366,14 +434,11 @@
             <button class="btn-save" style="background:#e5e7eb; color:#1e293b;" onclick="tutupModalImportModul()">Batal</button>
         </div>
     </div>
-    <!-- ===== AKHIR REVISI ===== -->
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        // ===== REVISI: Tambah writeBatch =====
-        import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc, getDoc, setDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
-        // ===== AKHIR REVISI =====
+        import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc, getDoc, setDoc, serverTimestamp, writeBatch, query, where, collectionGroup } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const ADMIN_UID = 'cCadyn49HVMDC1G65Mvs4NYN7DF2';
 
@@ -392,9 +457,11 @@
 
         let daftarKedaiCache = [];
         let daftarModulCache = [];
+        let daftarUlasanCache = [];
         let filterModulAktif = 'semua';
-        let dataImportValid = null; // ===== REVISI: cache hasil validasi JSON =====
-        let modeImportAktif = 'tambah'; // ===== REVISI: mode import =====
+        let filterUlasanAktif = 'semua';
+        let dataImportValid = null;
+        let modeImportAktif = 'tambah';
 
         window.loginAdmin = async function() {
             const email = document.getElementById('admin-email').value;
@@ -411,13 +478,104 @@
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
             document.getElementById('panel-' + tab).classList.add('active');
+
+            if (tab === 'dasbor') muatStatistikGlobal();
+            if (tab === 'lapak') muatDataKedai();
+            if (tab === 'ulasan') { filterUlasan('semua', document.getElementById('subtab-ulasan-semua')); muatUlasanAdmin(); }
             if (tab === 'akademi') { filterModulAdmin('semua', document.getElementById('subtab-semua')); muatModulAdmin(); }
+            if (tab === 'situasional') muatSituasional();
             if (tab === 'snk') muatSNK();
             if (tab === 'panduanKonsumen') muatPanduanKonsumen();
             if (tab === 'panduanOwner') muatPanduanOwner();
         };
+                // ============================================================
+        // ===== FITUR 1: STATISTIK GLOBAL (DASBOR) =================
+        // ============================================================
+        async function muatStatistikGlobal() {
+            const container = document.getElementById('statistik-global');
+            container.innerHTML = '<div class="loading">Menghitung statistik...</div>';
 
-        // --- LAPAK ---
+            try {
+                const tujuhHariLalu = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+
+                // === LAPAK ===
+                const kedaiSnap = await getDocs(collection(db, "kedai"));
+                const totalLapak = kedaiSnap.size;
+                let totalPremium = 0, totalReguler = 0, lapakBuka = 0, lapakAktif7d = 0, lapakTutup = 0;
+                kedaiSnap.forEach(d => {
+                    const data = d.data();
+                    if (data.isPremium) totalPremium++; else totalReguler++;
+                    if (data.isOpen) lapakBuka++; else lapakTutup++;
+                    const lastAct = data.lastActivityAt?.toDate ? data.lastActivityAt.toDate() : (data.lastActivityAt ? new Date(data.lastActivityAt) : null);
+                    if (lastAct && lastAct > tujuhHariLalu) lapakAktif7d++;
+                });
+
+                // === KONSUMEN ===
+                const usersSnap = await getDocs(collection(db, "users"));
+                const totalKonsumen = usersSnap.size;
+
+                // === PESANAN & ULASAN (collectionGroup) ===
+                let totalPesanan = 0, pendingPesanan = 0;
+                try {
+                    const pesananSnap = await getDocs(collectionGroup(db, "pesanan"));
+                    totalPesanan = pesananSnap.size;
+                    pesananSnap.forEach(d => {
+                        if (d.data().status === 'pending') pendingPesanan++;
+                    });
+                } catch(e) {
+                    console.warn("CollectionGroup pesanan gagal (mungkin perlu index):", e.message);
+                }
+
+                let totalUlasan = 0;
+                try {
+                    const ulasanSnap = await getDocs(collectionGroup(db, "ulasan"));
+                    totalUlasan = ulasanSnap.size;
+                } catch(e) {
+                    console.warn("CollectionGroup ulasan gagal:", e.message);
+                }
+
+                // === AKADEMI ===
+                const akademiSnap = await getDocs(collection(db, "akademi"));
+                const totalModul = akademiSnap.size;
+                let modulReady = 0, modulDraft = 0;
+                akademiSnap.forEach(d => {
+                    if (d.data().aktif !== false) modulReady++; else modulDraft++;
+                });
+
+                // === RENDER ===
+                const html = `
+                    <div class="stats-grid">
+                        <div class="stat-box"><div class="num">${totalLapak}</div><div class="label">Total Lapak</div></div>
+                        <div class="stat-box"><div class="num premium">${totalPremium}</div><div class="label">Lapak Premium</div></div>
+                        <div class="stat-box"><div class="num">${totalReguler}</div><div class="label">Lapak Reguler</div></div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box"><div class="num" style="color:#16a34a;">${lapakBuka}</div><div class="label">Lapak Buka</div></div>
+                        <div class="stat-box"><div class="num" style="color:#dc2626;">${lapakTutup}</div><div class="label">Lapak Tutup</div></div>
+                        <div class="stat-box"><div class="num info">${lapakAktif7d}</div><div class="label">Aktif 7 Hari</div></div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box"><div class="num" style="color:#3b82f6;">${totalKonsumen}</div><div class="label">Total Konsumen</div></div>
+                        <div class="stat-box"><div class="num">${totalPesanan}</div><div class="label">Total Pesanan</div></div>
+                        <div class="stat-box"><div class="num warning">${pendingPesanan}</div><div class="label">Pesanan Pending</div></div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box"><div class="num premium">${totalUlasan}</div><div class="label">Total Ulasan</div></div>
+                        <div class="stat-box"><div class="num">${totalModul}</div><div class="label">Modul Akademi</div></div>
+                        <div class="stat-box"><div class="num" style="color:#16a34a;">${modulReady}</div><div class="label">Siap Tayang</div></div>
+                    </div>
+                `;
+                container.innerHTML = html;
+
+            } catch (error) {
+                console.error("Error statistik:", error);
+                container.innerHTML = `<div class="error-box">Gagal memuat statistik: ${error.message}</div>`;
+            }
+        }
+
+        // ============================================================
+        // ===== FITUR 2: LAPAK (PERLUASAN) ==========================
+        // ============================================================
         async function muatDataKedai() {
             const container = document.getElementById('daftar-kedai-admin');
             container.innerHTML = '<div class="loading">Memuat data kedai...</div>';
@@ -425,45 +583,61 @@
                 const querySnapshot = await getDocs(collection(db, "kedai"));
                 if (querySnapshot.empty) {
                     container.innerHTML = '<div class="loading">Belum ada kedai terdaftar.</div>';
-                    document.getElementById('stat-total').textContent = 0;
-                    document.getElementById('stat-premium').textContent = 0;
-                    document.getElementById('stat-reguler').textContent = 0;
+                    daftarKedaiCache = [];
                     return;
                 }
                 daftarKedaiCache = [];
-                let html = '';
-                let totalPremium = 0, totalReguler = 0;
                 querySnapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    const id = docSnap.id;
-                    daftarKedaiCache.push({ id, ...data });
-                    const isPremium = data.isPremium === true;
-                    if (isPremium) totalPremium++; else totalReguler++;
-                    const badge = isPremium ? '<span class="badge-premium">PREMIUM</span>' : '<span class="badge-gratis">REGULER</span>';
-                    const checked = isPremium ? 'checked' : '';
-                    const nama = data.nama || '(Belum diisi)';
-                    const alamat = data.alamat || '(Belum diisi)';
-                    html += `
-                        <div class="kedai-card">
-                            <div class="kedai-info">
-                                <h3>${nama} ${badge}</h3>
-                                <p>📍 ${alamat}</p>
-                            </div>
-                            <label class="toggle-switch">
-                                <input type="checkbox" ${checked} onchange="ubahStatusPremium('${id}', this)">
-                                <span class="slider"></span>
-                            </label>
-                        </div>`;
+                    daftarKedaiCache.push({ id: docSnap.id, ...docSnap.data() });
                 });
-                container.innerHTML = html;
-                document.getElementById('stat-total').textContent = daftarKedaiCache.length;
-                document.getElementById('stat-premium').textContent = totalPremium;
-                document.getElementById('stat-reguler').textContent = totalReguler;
+                renderDaftarLapak();
             } catch (error) {
                 console.error("Error:", error);
                 container.innerHTML = `<div class="error-box">Gagal memuat data.</div>`;
             }
         }
+
+        window.renderDaftarLapak = function() {
+            const container = document.getElementById('daftar-kedai-admin');
+            const keyword = (document.getElementById('search-lapak')?.value || '').toLowerCase().trim();
+
+            let filtered = daftarKedaiCache;
+            if (keyword) {
+                filtered = daftarKedaiCache.filter(k => {
+                    const teks = `${k.nama || ''} ${k.alamat || ''} ${k.kecamatan || ''} ${k.kabupaten || ''}`.toLowerCase();
+                    return teks.includes(keyword);
+                });
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="loading">Tidak ada lapak yang cocok.</div>';
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(data => {
+                const id = data.id;
+                const isPremium = data.isPremium === true;
+                const isOpen = data.isOpen === true;
+                const badge = isPremium ? '<span class="badge-premium">PREMIUM</span>' : '<span class="badge-gratis">REGULER</span>';
+                const badgeBuka = isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
+                const checked = isPremium ? 'checked' : '';
+                const nama = data.nama || '(Belum diisi)';
+                const alamat = data.alamat || '(Belum diisi)';
+                html += `
+                    <div class="kedai-card">
+                        <div class="kedai-info">
+                            <h3>${nama} ${badge} ${badgeBuka}</h3>
+                            <p>📍 ${alamat}</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" ${checked} onchange="ubahStatusPremium('${id}', this)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        };
 
         window.ubahStatusPremium = async function(idKedai, element) {
             const isPremiumBaru = element.checked;
@@ -476,7 +650,9 @@
                     isPremium: isPremiumBaru,
                     premiumUntil: isPremiumBaru ? new Date(Date.now() + 30*24*60*60*1000) : null
                 });
-                muatDataKedai();
+                // update cache
+                const idx = daftarKedaiCache.findIndex(k => k.id === idKedai);
+                if (idx >= 0) daftarKedaiCache[idx].isPremium = isPremiumBaru;
             } catch (error) {
                 console.error("Gagal update:", error);
                 alert("Gagal menyimpan perubahan.");
@@ -485,10 +661,161 @@
             }
         };
 
-        // --- AKADEMI ---
+        // ============================================================
+        // ===== FITUR 3: MODERASI ULASAN ============================
+        // ============================================================
+        window.filterUlasan = function(filter, btn) {
+            filterUlasanAktif = filter;
+            document.querySelectorAll('#panel-ulasan .sub-tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderDaftarUlasan();
+        };
+
+        async function muatUlasanAdmin() {
+            const container = document.getElementById('daftar-ulasan-admin');
+            container.innerHTML = '<div class="loading">Memuat ulasan...</div>';
+            try {
+                // Ambil semua kedai dulu untuk map nama
+                const kedaiSnap = await getDocs(collection(db, "kedai"));
+                const mapNamaKedai = {};
+                kedaiSnap.forEach(d => { mapNamaKedai[d.id] = d.data().nama || '(Tanpa Nama)'; });
+
+                // Ambil semua ulasan via collectionGroup
+                let ulasanArray = [];
+                try {
+                    const ulasanSnap = await getDocs(collectionGroup(db, "ulasan"));
+                    ulasanSnap.forEach(d => {
+                        const kedaiId = d.ref.parent.parent.id;
+                        ulasanArray.push({
+                            id: d.id,
+                            kedaiId: kedaiId,
+                            namaKedai: mapNamaKedai[kedaiId] || '(Lapak)',
+                            ...d.data()
+                        });
+                    });
+                } catch(e) {
+                    console.warn("CollectionGroup ulasan gagal:", e.message);
+                    container.innerHTML = `<div class="error-box">Gagal memuat ulasan: ${e.message}. Pastikan Firestore index untuk collectionGroup "ulasan" sudah dibuat.</div>`;
+                    return;
+                }
+
+                daftarUlasanCache = ulasanArray;
+                renderDaftarUlasan();
+
+            } catch (error) {
+                console.error("Error muat ulasan:", error);
+                container.innerHTML = `<div class="error-box">Gagal memuat ulasan: ${error.message}</div>`;
+            }
+        }
+
+        window.renderDaftarUlasan = function() {
+            const container = document.getElementById('daftar-ulasan-admin');
+            const keyword = (document.getElementById('search-ulasan')?.value || '').toLowerCase().trim();
+
+            let filtered = daftarUlasanCache;
+
+            if (filterUlasanAktif === 'rendah') filtered = filtered.filter(u => (u.rating || 0) <= 2);
+            if (filterUlasanAktif === 'hidden') filtered = filtered.filter(u => u.disembunyikan === true);
+
+            if (keyword) {
+                filtered = filtered.filter(u => {
+                    const teks = `${u.komentar || ''} ${u.namaPengulas || ''} ${u.namaKedai || ''}`.toLowerCase();
+                    return teks.includes(keyword);
+                });
+            }
+
+            // Sort terbaru
+            filtered.sort((a, b) => {
+                const ta = a.tanggal?.toDate ? a.tanggal.toDate() : new Date(a.tanggal || 0);
+                const tb = b.tanggal?.toDate ? b.tanggal.toDate() : new Date(b.tanggal || 0);
+                return tb - ta;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="loading">Tidak ada ulasan.</div>';
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(u => {
+                const isHidden = u.disembunyikan === true;
+                const rating = u.rating || 0;
+                const stars = '⭐'.repeat(rating);
+                let tgl = '-';
+                try { tgl = u.tanggal?.toDate ? u.tanggal.toDate().toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'}) : '-'; } catch(e) {}
+                const badgeHidden = isHidden ? '<span class="badge-hidden">DISEMBUNYIKAN</span>' : '';
+                const tombolToggle = isHidden
+                    ? `<button class="btn-show" onclick="toggleSembunyiUlasan('${u.kedaiId}', '${u.id}', false)">👁️ Tampilkan</button>`
+                    : `<button class="btn-hide" onclick="toggleSembunyiUlasan('${u.kedaiId}', '${u.id}', true)">🙈 Sembunyikan</button>`;
+
+                html += `
+                    <div class="ulasan-card ${isHidden ? 'hidden-review' : ''}">
+                        <div class="ulasan-header">
+                            <div>
+                                <div class="ulasan-lapak">🏪 ${u.namaKedai}</div>
+                                <div class="ulasan-nama">${u.namaPengulas || 'Pengguna Anonim'} ${badgeHidden}</div>
+                            </div>
+                            <div class="ulasan-tgl">${tgl}</div>
+                        </div>
+                        <div class="ulasan-rating">${stars}</div>
+                        <div class="ulasan-teks">${u.komentar || '(Tanpa komentar)'}</div>
+                        <div class="ulasan-actions">
+                            ${tombolToggle}
+                            <button class="btn-hapus-ulasan" onclick="hapusUlasanAdmin('${u.kedaiId}', '${u.id}')">🗑️ Hapus</button>
+                        </div>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        };
+
+        window.toggleSembunyiUlasan = async function(kedaiId, ulasanId, hidden) {
+            try {
+                const ref = doc(db, "kedai", kedaiId, "ulasan", ulasanId);
+                await updateDoc(ref, { disembunyikan: hidden });
+                // update cache
+                const idx = daftarUlasanCache.findIndex(u => u.id === ulasanId && u.kedaiId === kedaiId);
+                if (idx >= 0) daftarUlasanCache[idx].disembunyikan = hidden;
+                renderDaftarUlasan();
+            } catch(e) {
+                alert("Gagal: " + e.message);
+            }
+        };
+
+        window.hapusUlasanAdmin = async function(kedaiId, ulasanId) {
+            if (!confirm("Hapus ulasan ini PERMANEN? Tindakan tidak bisa dibatalkan.")) return;
+            try {
+                await deleteDoc(doc(db, "kedai", kedaiId, "ulasan", ulasanId));
+
+                // Hitung ulang rating
+                const ulasanSnap = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
+                let totalRating = 0, count = 0;
+                ulasanSnap.forEach(d => {
+                    const data = d.data();
+                    if (data.disembunyikan !== true) {
+                        totalRating += (data.rating || 0);
+                        count++;
+                    }
+                });
+                const rataRata = count > 0 ? totalRating / count : 0;
+                await updateDoc(doc(db, "kedai", kedaiId), {
+                    ratingRataRata: rataRata,
+                    totalUlasan: count
+                });
+
+                // Refresh cache
+                daftarUlasanCache = daftarUlasanCache.filter(u => !(u.id === ulasanId && u.kedaiId === kedaiId));
+                renderDaftarUlasan();
+            } catch(e) {
+                alert("Gagal hapus: " + e.message);
+            }
+        };
+
+        // ============================================================
+        // ===== FITUR 4: AKADEMI (CRUD + IMPORT) ====================
+        // ============================================================
         window.filterModulAdmin = function(filter, btn) {
             filterModulAktif = filter;
-            document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('#panel-akademi .sub-tab-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
             renderModulAdmin();
         };
@@ -529,9 +856,7 @@
             if (filterModulAktif === 'draft') filtered = daftarModulCache.filter(m => m.aktif === false);
 
             if (filtered.length === 0) {
-                if (filterModulAktif === 'ready') container.innerHTML = '<div class="loading">Belum ada modul siap tayang. Ubah status modul draf menjadi Siap Tayang.</div>';
-                else if (filterModulAktif === 'draft') container.innerHTML = '<div class="loading">Tidak ada modul draf.</div>';
-                else container.innerHTML = '<div class="loading">Belum ada modul.</div>';
+                container.innerHTML = '<div class="loading">Tidak ada modul dalam filter ini.</div>';
                 return;
             }
 
@@ -564,9 +889,7 @@
             try {
                 await updateDoc(doc(db, "akademi", id), { aktif: aktifBaru, updatedAt: serverTimestamp() });
                 muatModulAdmin();
-            } catch (e) {
-                alert("Gagal mengubah status modul: " + e.message);
-            }
+            } catch (e) { alert("Gagal: " + e.message); }
         };
 
         window.bukaPreviewModul = async function(id) {
@@ -577,10 +900,7 @@
 
             try {
                 const snap = await getDoc(doc(db, "akademi", id));
-                if (!snap.exists()) {
-                    body.innerHTML = '<div class="error-box">Modul tidak ditemukan.</div>';
-                    return;
-                }
+                if (!snap.exists()) { body.innerHTML = '<div class="error-box">Modul tidak ditemukan.</div>'; return; }
                 const m = snap.data();
                 const langkah = Array.isArray(m.langkah) ? m.langkah : [];
                 const checklist = Array.isArray(m.checklist) ? m.checklist : [];
@@ -594,23 +914,13 @@
                             <div class="preview-meta">${m.kategori || '-'} • ⏱️ ${m.durasi || 2} menit baca • ⭐ ${m.poin || 0} poin</div>
                         </div>
                     </div>`;
-
-                if (konten) {
-                    html += `<div class="preview-section"><h4>Materi</h4><div class="preview-content">${konten}</div></div>`;
-                }
-                if (langkah.length > 0) {
-                    html += `<div class="preview-section"><h4>Langkah-langkah</h4><ol class="preview-list">${langkah.map(l => `<li>${l}</li>`).join('')}</ol></div>`;
-                }
-                if (checklist.length > 0) {
-                    html += `<div class="preview-section"><h4>Checklist</h4><ul class="preview-checklist">${checklist.map(c => `<li><div class="preview-check-box"></div><span>${c}</span></li>`).join('')}</ul></div>`;
-                }
-                if (!konten && langkah.length === 0 && checklist.length === 0) {
-                    html += `<div class="preview-section"><div class="loading">Konten modul belum diisi.</div></div>`;
-                }
+                if (konten) html += `<div class="preview-section"><h4>Materi</h4><div class="preview-content">${konten}</div></div>`;
+                if (langkah.length > 0) html += `<div class="preview-section"><h4>Langkah-langkah</h4><ol class="preview-list">${langkah.map(l => `<li>${l}</li>`).join('')}</ol></div>`;
+                if (checklist.length > 0) html += `<div class="preview-section"><h4>Checklist</h4><ul class="preview-checklist">${checklist.map(c => `<li><div class="preview-check-box"></div><span>${c}</span></li>`).join('')}</ul></div>`;
+                if (!konten && langkah.length === 0 && checklist.length === 0) html += `<div class="preview-section"><div class="loading">Konten modul belum diisi.</div></div>`;
                 body.innerHTML = html;
             } catch (e) {
-                console.error("Gagal memuat preview:", e);
-                body.innerHTML = '<div class="error-box">Gagal memuat pratinjau modul.</div>';
+                body.innerHTML = '<div class="error-box">Gagal memuat pratinjau.</div>';
             }
         };
 
@@ -683,10 +993,7 @@
             const langkah = langkahStr ? langkahStr.split('\n').map(s => s.trim()).filter(Boolean) : [];
             const checklist = checklistStr ? checklistStr.split('\n').map(s => s.trim()).filter(Boolean) : [];
 
-            const payload = {
-                kategori, judul, ikon, deskripsi, durasi, poin, urutan,
-                konten, langkah, checklist, aktif, updatedAt: serverTimestamp()
-            };
+            const payload = { kategori, judul, ikon, deskripsi, durasi, poin, urutan, konten, langkah, checklist, aktif, updatedAt: serverTimestamp() };
 
             try {
                 if (idEdit) {
@@ -711,7 +1018,6 @@
             } catch(e) { alert('Gagal menghapus.'); }
         };
 
-        // ===== REVISI: Fungsi Import Modul (JSON) =====
         window.bukaModalImportModul = function() {
             document.getElementById('import-json-textarea').value = '';
             document.getElementById('import-status').textContent = '';
@@ -742,18 +1048,10 @@
             const btnEksekusi = document.getElementById('btn-import-eksekusi');
             const raw = textarea.value.trim();
 
-            if (!raw) {
-                statusDiv.textContent = '❌ Textarea kosong. Paste JSON terlebih dahulu.';
-                statusDiv.className = 'import-status err';
-                btnEksekusi.disabled = true;
-                dataImportValid = null;
-                return;
-            }
+            if (!raw) { statusDiv.textContent = '❌ Textarea kosong.'; statusDiv.className = 'import-status err'; btnEksekusi.disabled = true; dataImportValid = null; return; }
 
             let parsed;
-            try {
-                parsed = JSON.parse(raw);
-            } catch(e) {
+            try { parsed = JSON.parse(raw); } catch(e) {
                 statusDiv.textContent = '❌ JSON tidak valid: ' + e.message;
                 statusDiv.className = 'import-status err';
                 btnEksekusi.disabled = true;
@@ -761,79 +1059,49 @@
                 return;
             }
 
-            if (!Array.isArray(parsed)) {
-                statusDiv.textContent = '❌ JSON harus berupa array (dibungkus [ ... ]).';
-                statusDiv.className = 'import-status err';
-                btnEksekusi.disabled = true;
-                dataImportValid = null;
-                return;
-            }
+            if (!Array.isArray(parsed)) { statusDiv.textContent = '❌ JSON harus array.'; statusDiv.className = 'import-status err'; btnEksekusi.disabled = true; dataImportValid = null; return; }
+            if (parsed.length === 0) { statusDiv.textContent = '❌ Array kosong.'; statusDiv.className = 'import-status err'; btnEksekusi.disabled = true; dataImportValid = null; return; }
 
-            if (parsed.length === 0) {
-                statusDiv.textContent = '❌ Array kosong. Tidak ada modul untuk di-import.';
-                statusDiv.className = 'import-status err';
-                btnEksekusi.disabled = true;
-                dataImportValid = null;
-                return;
-            }
-
-            // Validasi tiap item
             const urutanSet = new Set();
             const errors = [];
             parsed.forEach((item, idx) => {
-                if (!item || typeof item !== 'object') {
-                    errors.push(`Item #${idx + 1}: bukan object.`);
-                    return;
-                }
-                if (!item.judul || typeof item.judul !== 'string' || !item.judul.trim()) {
-                    errors.push(`Item #${idx + 1}: field "judul" wajib diisi (string).`);
-                }
-                if (item.urutan === undefined || item.urutan === null || isNaN(parseInt(item.urutan))) {
-                    errors.push(`Item #${idx + 1}: field "urutan" wajib diisi (number).`);
-                } else {
+                if (!item || typeof item !== 'object') { errors.push(`Item #${idx+1}: bukan object.`); return; }
+                if (!item.judul || typeof item.judul !== 'string' || !item.judul.trim()) errors.push(`Item #${idx+1}: "judul" wajib.`);
+                if (item.urutan === undefined || item.urutan === null || isNaN(parseInt(item.urutan))) errors.push(`Item #${idx+1}: "urutan" wajib (number).`);
+                else {
                     const u = parseInt(item.urutan);
-                    if (urutanSet.has(u)) {
-                        errors.push(`Item #${idx + 1}: urutan ${u} duplikat.`);
-                    } else {
-                        urutanSet.add(u);
-                    }
+                    if (urutanSet.has(u)) errors.push(`Item #${idx+1}: urutan ${u} duplikat.`);
+                    else urutanSet.add(u);
                 }
             });
 
             if (errors.length > 0) {
-                statusDiv.innerHTML = '❌ Validasi gagal:<br>' + errors.slice(0, 10).join('<br>') + (errors.length > 10 ? `<br>... dan ${errors.length - 10} error lainnya.` : '');
+                statusDiv.innerHTML = '❌ Validasi gagal:<br>' + errors.slice(0, 10).join('<br>') + (errors.length > 10 ? `<br>... dan ${errors.length - 10} error lain.` : '');
                 statusDiv.className = 'import-status err';
                 btnEksekusi.disabled = true;
                 dataImportValid = null;
                 return;
             }
 
-            // Sukses validasi
             const urutanList = parsed.map(p => parseInt(p.urutan)).sort((a,b) => a - b);
-            const minU = urutanList[0];
-            const maxU = urutanList[urutanList.length - 1];
             const totalSiap = parsed.filter(p => p.aktif !== false).length;
             const totalDraf = parsed.filter(p => p.aktif === false).length;
 
             dataImportValid = parsed;
-            statusDiv.innerHTML = `✅ JSON valid — <b>${parsed.length} modul</b> ditemukan (urutan ${minU}–${maxU}).<br>Status: ${totalSiap} Siap Tayang, ${totalDraf} Draf.`;
+            statusDiv.innerHTML = `✅ JSON valid — <b>${parsed.length} modul</b> (urutan ${urutanList[0]}–${urutanList[urutanList.length-1]}).<br>Status: ${totalSiap} Siap Tayang, ${totalDraf} Draf.`;
             statusDiv.className = 'import-status ok';
             btnEksekusi.disabled = false;
         };
 
         window.prosesImportModul = async function() {
-            if (!dataImportValid) {
-                alert('Validasi JSON dulu sebelum import.');
-                return;
-            }
+            if (!dataImportValid) { alert('Validasi JSON dulu.'); return; }
             const statusDiv = document.getElementById('import-status');
             const btnEksekusi = document.getElementById('btn-import-eksekusi');
             const jumlah = dataImportValid.length;
 
-            // Konfirmasi ganda jika mode "Ganti Semua"
             if (modeImportAktif === 'ganti') {
                 const totalLama = daftarModulCache.length;
-                const ok = confirm(`⚠️ PERINGATAN!\n\nMode "Ganti Semua" akan MENGHAPUS ${totalLama} modul lama di Firestore, lalu menggantinya dengan ${jumlah} modul baru.\n\nTindakan ini TIDAK BISA DIBATALKAN.\n\nYakin lanjut?`);
+                const ok = confirm(`⚠️ PERINGATAN!\n\nMode "Ganti Semua" akan MENGHAPUS ${totalLama} modul lama.\n\nTidak bisa dibatalkan.\n\nYakin?`);
                 if (!ok) return;
             }
 
@@ -846,18 +1114,14 @@
                 const batch = writeBatch(db);
                 const akademiRef = collection(db, "akademi");
 
-                // Mode "ganti": hapus semua modul lama dulu
                 if (modeImportAktif === 'ganti') {
                     const oldSnap = await getDocs(akademiRef);
-                    oldSnap.forEach(d => {
-                        batch.delete(d.ref);
-                    });
+                    oldSnap.forEach(d => { batch.delete(d.ref); });
                 }
 
-                // Insert semua modul baru
                 dataImportValid.forEach(item => {
                     const newDocRef = doc(akademiRef);
-                    const payload = {
+                    batch.set(newDocRef, {
                         urutan: parseInt(item.urutan) || 0,
                         kategori: item.kategori || '',
                         ikon: item.ikon || '📘',
@@ -871,294 +1135,131 @@
                         aktif: item.aktif !== false,
                         createdAt: serverTimestamp(),
                         updatedAt: serverTimestamp()
-                    };
-                    batch.set(newDocRef, payload);
+                    });
                 });
 
                 await batch.commit();
 
-                statusDiv.innerHTML = `✅ Berhasil! <b>${jumlah} modul</b> berhasil di-import ke Firestore.<br>Mode: ${modeImportAktif === 'ganti' ? 'Ganti Semua' : 'Tambahkan'}.`;
+                statusDiv.innerHTML = `✅ Berhasil! <b>${jumlah} modul</b> di-import.`;
                 statusDiv.className = 'import-status ok';
                 btnEksekusi.textContent = '📥 Import Sekarang';
 
-                // Refresh data
                 await muatModulAdmin();
-
-                // Tutup modal setelah 2 detik
-                setTimeout(() => {
-                    tutupModalImportModul();
-                    // Refresh daftar & statistik
-                    muatModulAdmin();
-                }, 2000);
+                setTimeout(() => { tutupModalImportModul(); muatModulAdmin(); }, 2000);
 
             } catch(e) {
                 console.error("Error import:", e);
-                statusDiv.textContent = '❌ Gagal import: ' + e.message;
+                statusDiv.textContent = '❌ Gagal: ' + e.message;
                 statusDiv.className = 'import-status err';
                 btnEksekusi.disabled = false;
                 btnEksekusi.textContent = '📥 Import Sekarang';
             }
         };
-        // ===== AKHIR REVISI =====
 
-        // --- KONTEN DEFAULT ---
-        const defaultSNK = `
-<p><b>Terakhir diperbarui: Desember 2026</b></p>
-<p>Selamat datang di SegarDekat! Dengan menggunakan aplikasi ini, Anda dianggap telah membaca, memahami, dan menyetujui aturan main berikut:</p>
+        // ============================================================
+        // ===== FITUR 5: FITUR SITUASIONAL ==========================
+        // ============================================================
+        const SITUASIONAL_DEFAULT = {
+            aktif: false,
+            nama: 'Mode Ramadan',
+            ikon: '🌙',
+            deskripsi: 'Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak.',
+            labelJam: 'Jam Operasional Ramadan',
+            placeholderJam: 'Cth: 15.00 - 22.00',
+            badgeTeks: '🌙 RAMADAN',
+            warnaBadge: '#fef3c7',
+            warnaTeks: '#92400e'
+        };
 
-<h4>1. Ketentuan Umum</h4>
-<ul>
-  <li>SegarDekat adalah platform direktori digital yang menghubungkan Konsumen dengan Pemilik Lapak minuman segar.</li>
-  <li>SegarDekat beroperasi di bawah bendera PT SURYA INDO RASA.</li>
-  <li>Penggunaan aplikasi berarti Anda menyetujui seluruh syarat & ketentuan ini.</li>
-</ul>
+        async function muatSituasional() {
+            try {
+                const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
+                const data = snap.exists() ? { ...SITUASIONAL_DEFAULT, ...snap.data() } : SITUASIONAL_DEFAULT;
+                isiFormSituasional(data);
+            } catch(e) {
+                console.error("Gagal muat situasional:", e);
+                isiFormSituasional(SITUASIONAL_DEFAULT);
+            }
+        }
 
-<h4>2. Peran SegarDekat</h4>
-<p>SegarDekat adalah platform direktori dan penghubung antara pembeli (Konsumen) dengan penjual (Pemilik Lapak). Kami bukan pihak yang memproduksi minuman. Transaksi jual-beli sepenuhnya terjadi antara Konsumen dan Pemilik Lapak.</p>
+        function isiFormSituasional(d) {
+            document.getElementById('situasional-aktif').checked = d.aktif === true;
+            document.getElementById('situasional-nama').value = d.nama || '';
+            document.getElementById('situasional-ikon').value = d.ikon || '';
+            document.getElementById('situasional-deskripsi').value = d.deskripsi || '';
+            document.getElementById('situasional-label-jam').value = d.labelJam || '';
+            document.getElementById('situasional-placeholder-jam').value = d.placeholderJam || '';
+            document.getElementById('situasional-badge-teks').value = d.badgeTeks || '';
+            document.getElementById('situasional-warna-badge').value = d.warnaBadge || '#fef3c7';
+            document.getElementById('situasional-warna-teks').value = d.warnaTeks || '#92400e';
+            previewSituasional();
+        }
 
-<h4>3. Kewajiban Konsumen</h4>
-<ul>
-  <li>Memberikan data yang benar (nama, nomor WhatsApp, alamat) saat memesan.</li>
-  <li>Membayar sesuai kesepakatan dengan Owner (tunai/QRIS saat pengambilan).</li>
-  <li>Menjaga etika saat berkomunikasi dengan Owner.</li>
-  <li>Tidak menyalahgunakan fitur (spam pesanan, ulasan palsu, dll).</li>
-</ul>
+        window.previewSituasional = function() {
+            const aktif = document.getElementById('situasional-aktif').checked;
+            document.getElementById('situasional-status-label').textContent = aktif ? 'Aktif' : 'Nonaktif';
+            document.getElementById('situasional-status-label').style.color = aktif ? '#16a34a' : '#6b7280';
 
-<h4>4. Kewajiban Pemilik Lapak (Owner)</h4>
-<ul>
-  <li><b>Informasi Akurat:</b> Owner wajib mengisi data lapak dengan benar dan jujur.</li>
-  <li><b>Kualitas Produk:</b> Owner bertanggung jawab penuh atas kualitas minuman.</li>
-  <li><b>Pelayanan:</b> Owner wajib merespons pesanan dengan cepat.</li>
-  <li>Mematuhi aturan keamanan pangan & perizinan usaha masing-masing.</li>
-</ul>
+            const badgeTeks = document.getElementById('situasional-badge-teks').value || 'BADGE';
+            const warnaBadge = document.getElementById('situasional-warna-badge').value;
+            const warnaTeks = document.getElementById('situasional-warna-teks').value;
+            const preview = document.getElementById('situasional-preview');
+            preview.textContent = badgeTeks;
+            preview.style.background = warnaBadge;
+            preview.style.color = warnaTeks;
+        };
 
-<h4>5. Pembayaran & Transaksi</h4>
-<ul>
-  <li>Pembayaran dilakukan langsung antara Konsumen dan Owner (tunai, QRIS, transfer).</li>
-  <li>SegarDekat tidak memproses pembayaran dan tidak menyimpan dana Konsumen.</li>
-  <li>Jika Owner menyediakan kurir/antar, tarif ongkir ditentukan Owner dan disepakati Konsumen.</li>
-</ul>
+        window.simpanSituasional = async function() {
+            const statusDiv = document.getElementById('situasional-status-msg');
+            const payload = {
+                aktif: document.getElementById('situasional-aktif').checked,
+                nama: document.getElementById('situasional-nama').value.trim(),
+                ikon: document.getElementById('situasional-ikon').value.trim(),
+                deskripsi: document.getElementById('situasional-deskripsi').value.trim(),
+                labelJam: document.getElementById('situasional-label-jam').value.trim(),
+                placeholderJam: document.getElementById('situasional-placeholder-jam').value.trim(),
+                badgeTeks: document.getElementById('situasional-badge-teks').value.trim(),
+                warnaBadge: document.getElementById('situasional-warna-badge').value,
+                warnaTeks: document.getElementById('situasional-warna-teks').value,
+                updatedAt: serverTimestamp()
+            };
 
-<h4>6. Kode Pengambilan</h4>
-<ul>
-  <li>Pre Order via aplikasi menghasilkan kode unik (misal EST-A7B2).</li>
-  <li>Konsumen wajib menunjukkan kode ini saat mengambil pesanan.</li>
-  <li>Kode bersifat pribadi dan tidak boleh dibagikan.</li>
-</ul>
+            if (!payload.nama) { statusDiv.textContent = 'Nama fitur wajib diisi!'; statusDiv.className = 'status-msg err'; return; }
 
-<h4>7. Ulasan & Rating</h4>
-<ul>
-  <li>Konsumen dapat memberi ulasan bintang 1–5 & komentar.</li>
-  <li>Ulasan harus jujur berdasarkan pengalaman nyata.</li>
-  <li>Owner dapat menanggapi, tetapi tidak dapat menghapus ulasan.</li>
-  <li>SegarDekat berhak menghapus ulasan yang melanggar (spam, kata kasar, SARA).</li>
-</ul>
+            try {
+                await setDoc(doc(db, "konten", "fiturSituasional"), payload, { merge: true });
+                statusDiv.textContent = '✅ Pengaturan berhasil disimpan!'; statusDiv.className = 'status-msg ok';
+            } catch(e) {
+                statusDiv.textContent = '❌ Gagal: ' + e.message; statusDiv.className = 'status-msg err';
+            }
+        };
 
-<h4>8. Fitur Premium (Mitra)</h4>
-<ul>
-  <li>Owner dapat berlangganan paket Premium berbayar (Rp 75.000/bulan).</li>
-  <li>Fitur Premium: prioritas pencarian, banner promo, etalase menu, Akademi SegarDekat, laporan lengkap.</li>
-  <li>Masa aktif Premium dapat diperpanjang atau berakhir otomatis.</li>
-  <li>SegarDekat berhak mengubah harga & fitur Premium dengan pemberitahuan sebelumnya.</li>
-</ul>
+        window.resetSituasional = async function() {
+            if (!confirm("Reset pengaturan fitur situasional ke default (Mode Ramadan)?")) return;
+            const statusDiv = document.getElementById('situasional-status-msg');
+            try {
+                await setDoc(doc(db, "konten", "fiturSituasional"), { ...SITUASIONAL_DEFAULT, updatedAt: serverTimestamp() }, { merge: true });
+                isiFormSituasional(SITUASIONAL_DEFAULT);
+                statusDiv.textContent = '🔄 Berhasil direset ke default!'; statusDiv.className = 'status-msg ok';
+            } catch(e) {
+                statusDiv.textContent = '❌ Gagal reset: ' + e.message; statusDiv.className = 'status-msg err';
+            }
+        };
 
-<h4>9. Privasi & Data Pribadi</h4>
-<ul>
-  <li>SegarDekat mengumpulkan data: nama panggilan, nomor WhatsApp, lokasi (jika diizinkan), riwayat transaksi, dan preferensi favorit.</li>
-  <li>Data digunakan untuk menghubungkan Konsumen-Owner, menampilkan lapak terdekat, notifikasi, dan peningkatan layanan.</li>
-  <li>SegarDekat tidak menjual data pribadi kepada pihak ketiga.</li>
-  <li>Konsumen dapat meminta penghapusan data dengan menghubungi Admin.</li>
-</ul>
+        // ============================================================
+        // ===== KONTEN: SNK & PANDUAN ===============================
+        // ============================================================
+        const defaultSNK = `<p><b>Terakhir diperbarui: Desember 2026</b></p><p>Selamat datang di SegarDekat! Dengan menggunakan aplikasi ini, Anda dianggap telah membaca, memahami, dan menyetujui aturan main berikut:</p><h4>1. Ketentuan Umum</h4><ul><li>SegarDekat adalah platform direktori digital yang menghubungkan Konsumen dengan Pemilik Lapak minuman segar.</li><li>SegarDekat beroperasi di bawah bendera PT SURYA INDO RASA.</li><li>Penggunaan aplikasi berarti Anda menyetujui seluruh syarat & ketentuan ini.</li></ul><h4>2. Peran SegarDekat</h4><p>SegarDekat adalah platform direktori dan penghubung antara pembeli (Konsumen) dengan penjual (Pemilik Lapak). Kami bukan pihak yang memproduksi minuman. Transaksi jual-beli sepenuhnya terjadi antara Konsumen dan Pemilik Lapak.</p><h4>3. Kewajiban Konsumen</h4><ul><li>Memberikan data yang benar saat memesan.</li><li>Membayar sesuai kesepakatan dengan Owner.</li><li>Menjaga etika saat berkomunikasi.</li><li>Tidak menyalahgunakan fitur.</li></ul><h4>4. Kewajiban Pemilik Lapak (Owner)</h4><ul><li>Informasi Akurat.</li><li>Kualitas Produk.</li><li>Pelayanan.</li><li>Mematuhi aturan keamanan pangan.</li></ul><h4>5. Pembayaran & Transaksi</h4><ul><li>Pembayaran langsung antara Konsumen dan Owner.</li><li>SegarDekat tidak memproses pembayaran.</li></ul><h4>6. Kode Pengambilan</h4><ul><li>Pre Order menghasilkan kode unik.</li><li>Konsumen wajib menunjukkan kode saat mengambil.</li></ul><h4>7. Ulasan & Rating</h4><ul><li>Ulasan harus jujur.</li><li>Owner dapat menanggapi, tidak dapat menghapus ulasan.</li><li>SegarDekat berhak menghapus ulasan yang melanggar.</li></ul><h4>8. Fitur Premium (Mitra)</h4><ul><li>Rp 75.000/bulan.</li><li>Prioritas pencarian, banner promo, etalase menu, Akademi SegarDekat.</li></ul><h4>9. Privasi & Data Pribadi</h4><ul><li>SegarDekat mengumpulkan data: nama panggilan, nomor WhatsApp, lokasi, riwayat transaksi.</li><li>Tidak menjual data pribadi.</li></ul><h4>10. Batasan Tanggung Jawab</h4><p>SegarDekat tidak bertanggung jawab atas perselisihan antara Konsumen dan Pemilik Lapak.</p><h4>11. Perubahan SNK</h4><p>SegarDekat dapat mengubah SNK sewaktu-waktu.</p><h4>12. Kontak & Pengaduan</h4><p>Hubungi Admin melalui WhatsApp 081234567890 atau admin@segardekat.id.<br><b>PT SURYA INDO RASA</b></p>`.trim();
 
-<h4>10. Batasan Tanggung Jawab</h4>
-<p>SegarDekat tidak bertanggung jawab atas perselisihan yang terjadi antara Konsumen dan Pemilik Lapak (kualitas produk, keterlambatan, pembayaran, dll), serta kerugian akibat force majeure. SegarDekat berhak menangguhkan atau menghapus akun yang melanggar aturan.</p>
+        const defaultPanduanKonsumen = `<p><b>Selamat Datang di SegarDekat!</b> 👋</p><h4>1. Mencari Lapak</h4><ul><li>Ketik nama lapak, menu, atau wilayah.</li><li>Gunakan filter kategori.</li></ul><h4>2. Melihat Detail Lapak</h4><ul><li>Klik kartu lapak untuk melihat profil, alamat, jarak, rating.</li></ul><h4>3. Cara Memesan</h4><ul><li>Pre Order via Aplikasi — dapat kode pengambilan unik.</li><li>Pesan Cepat via WhatsApp.</li></ul><h4>4. Kode Pengambilan</h4><ul><li>Simpan kode, tunjukkan ke Owner saat mengambil.</li></ul><h4>5. Riwayat Transaksi</h4><ul><li>Buka tab "Transaksi".</li></ul><h4>6. Memberi Ulasan</h4><ul><li>Beri rating bintang & komentar di detail lapak.</li></ul><h4>7. Menyimpan Lapak Favorit</h4><ul><li>Klik ikon hati 🤍 di kartu lapak.</li></ul><h4>8. Mengatur Akun</h4><ul><li>Buka tab "Akun" untuk: ubah nama, mode gelap, notifikasi.</li></ul><h4>9. Bantuan</h4><ul><li>Klik "Hubungi Admin" di halaman Akun.</li></ul>`.trim();
 
-<h4>11. Perubahan SNK</h4>
-<p>SegarDekat dapat mengubah SNK ini sewaktu-waktu. Perubahan akan diinformasikan melalui aplikasi. Penggunaan berkelanjutan setelah perubahan dianggap sebagai persetujuan.</p>
+        const defaultPanduanOwner = `<p><b>Selamat Datang di SegarDekat Owner!</b> 🏪</p><h4>1. Login & Daftar</h4><ul><li>Buka owner.html, daftar dengan email atau Google.</li></ul><h4>2. Membuka & Menutup Lapak</h4><ul><li>Sakelar di beranda Dasbor.</li></ul><h4>3. Mengelola Menu</h4><ul><li>Buka tab "Menu & Harga".</li></ul><h4>4. Menerima & Memproses Pesanan</h4><ul><li>Buka tab "Transaksi".</li></ul><h4>5. Mengatur Profil Kedai</h4><ul><li>Edit Profil Kedai di Dasbor.</li></ul><h4>6. Fitur Premium (Upgrade)</h4><ul><li>Prioritas carousel beranda, banner promo, etalase menu, Akademi.</li><li>Harga: Rp 75.000/bulan.</li></ul><h4>7. Promo Hari Ini (Premium)</h4><ul><li>Isi teks promo → tampil di kartu lapak.</li></ul><h4>8. Mode Ramadan (Premium)</h4><ul><li>Aktifkan & atur jam operasional khusus Ramadan.</li></ul><h4>9. Daftar Google Maps (Premium)</h4><ul><li>Tempel Place ID di Edit Profil.</li></ul><h4>10. Akademi SegarDekat (Premium)</h4><ul><li>Baca modul tips & trik.</li></ul><h4>11. Statistik & Skor Keaktifan</h4><ul><li>Statistik di Dasbor: Dilihat, Klik WA, Disukai.</li></ul><h4>12. Notifikasi</h4><ul><li>Ikon 🔔 di pojok kanan atas.</li></ul><h4>13. Ubah Nomor WA & Password</h4><ul><li>Buka tab "Akun".</li></ul><h4>14. Bantuan</h4><ul><li>Klik "Hubungi Admin" di tab Akun.</li></ul>`.trim();
 
-<h4>12. Kontak & Pengaduan</h4>
-<p>Untuk pertanyaan, pengaduan, atau permintaan penghapusan data, hubungi Admin melalui WhatsApp di 081234567890 atau email admin@segardekat.id.<br><b>PT SURYA INDO RASA</b></p>
-        `.trim();
-
-        const defaultPanduanKonsumen = `
-<p><b>Selamat Datang di SegarDekat!</b> 👋<br>Aplikasi ini membantu Anda menemukan lapak minuman segar terdekat, memesan lebih mudah, dan mendapatkan promo menarik.</p>
-
-<h4>1. Mencari Lapak</h4>
-<ul>
-  <li>Ketik nama lapak, menu (misal "Es Teh"), atau wilayah (misal "Kendal") di kolom pencarian.</li>
-  <li>Gunakan tombol filter kategori (Es Teh, Jus, Sop Buah, Es Kekinian, Lainnya).</li>
-  <li>Gunakan filter "Buka Sekarang", "Promo", atau "Rating 4.5+" untuk hasil lebih spesifik.</li>
-</ul>
-
-<h4>2. Melihat Detail Lapak</h4>
-<ul>
-  <li>Klik kartu lapak untuk melihat profil, alamat, jarak, rating, daftar menu, dan ulasan.</li>
-  <li>Klik "Buka Rute" untuk navigasi ke lapak via Google Maps.</li>
-</ul>
-
-<h4>3. Cara Memesan</h4>
-<ul>
-  <li><b>Pre Order via Aplikasi (Direkomendasikan):</b> Klik menu → tambah ke keranjang → "Pesan Sekarang" → isi nama, WA (opsional), jam ambil → "Buat Pesanan". Anda mendapat kode pengambilan unik.</li>
-  <li><b>Pesan Cepat via WhatsApp:</b> Klik tombol "Pesan via WhatsApp" di detail lapak, chat terbuka dengan pesan otomatis berisi daftar menu best seller.</li>
-</ul>
-
-<h4>4. Kode Pengambilan</h4>
-<ul>
-  <li>Setelah Pre Order, Anda mendapat kode (misal EST-A7B2).</li>
-  <li>Simpan kode ini dan tunjukkan ke Owner saat mengambil.</li>
-  <li>Status pesanan bisa dilihat di tab "Transaksi".</li>
-</ul>
-
-<h4>5. Riwayat Transaksi</h4>
-<ul>
-  <li>Buka tab "🧾 Transaksi" di menu bawah.</li>
-  <li>Status: Menunggu Konfirmasi → Sedang Dibuat → Siap Diambil → Selesai.</li>
-  <li>Ada notifikasi suara saat status pesanan berubah.</li>
-</ul>
-
-<h4>6. Memberi Ulasan</h4>
-<ul>
-  <li>Setelah pesanan selesai, beri rating bintang & komentar di halaman detail lapak.</li>
-  <li>Ulasan Anda membantu konsumen lain memilih lapak terbaik.</li>
-</ul>
-
-<h4>7. Menyimpan Lapak Favorit</h4>
-<ul>
-  <li>Klik ikon hati 🤍 di kartu lapak.</li>
-  <li>Lapak tersimpan di tab "❤️ Favorit".</li>
-  <li>Saat lapak favorit memasang promo, Anda dapat notifikasi.</li>
-</ul>
-
-<h4>8. Mengatur Akun</h4>
-<ul>
-  <li>Buka tab "👤 Akun" untuk: ubah nama panggilan, mode gelap, notifikasi promo, dan kelola favorit.</li>
-</ul>
-
-<h4>9. Bantuan & Kendala</h4>
-<ul>
-  <li>Klik "💬 Hubungi Admin" di halaman Akun jika ada kendala teknis atau pertanyaan.</li>
-  <li>Untuk darurat (pesanan tidak sesuai, penipuan), hubungi Admin segera dengan bukti screenshot.</li>
-</ul>
-
-<p><b>Selamat menikmati minuman segar di sekitar Anda!</b> 🥤</p>
-        `.trim();
-
-        const defaultPanduanOwner = `
-<p><b>Selamat Datang di SegarDekat Owner!</b> 🏪<br>Panduan ini membantu Anda mengelola lapak, menerima pesanan, dan meningkatkan penjualan.</p>
-
-<h4>1. Login & Daftar</h4>
-<ul>
-  <li>Buka halaman owner (owner.html), daftar dengan email atau Google.</li>
-  <li>Isi profil kedai lengkap: nama, alamat, kategori, jam operasional, pin peta.</li>
-</ul>
-
-<h4>2. Membuka & Menutup Lapak</h4>
-<ul>
-  <li>Sakelar di beranda Dasbor (kanan atas) mengubah status Buka/Tutup.</li>
-  <li>Lapak yang tutup tidak muncul di daftar rekomendasi konsumen.</li>
-  <li><b>Tips:</b> Buka setiap hari jam operasional untuk dapat skor keaktifan.</li>
-</ul>
-
-<h4>3. Mengelola Menu</h4>
-<ul>
-  <li>Buka tab "📋 Menu & Harga".</li>
-  <li>Klik "+ Tambah Menu Baru" untuk menambah produk.</li>
-  <li>Tombol Edit / Hapus di tiap menu.</li>
-  <li><b>Khusus Premium:</b> tanda ⭐ Best Seller, tambah deskripsi menu.</li>
-</ul>
-
-<h4>4. Menerima & Memproses Pesanan</h4>
-<ul>
-  <li>Buka tab "🛍️ Transaksi".</li>
-  <li>Pesanan baru muncul dengan nada notifikasi suara.</li>
-  <li>Klik "Proses" → "Siap" → "Selesai" sesuai status.</li>
-  <li>Hubungi konsumen via tombol WA jika perlu konfirmasi.</li>
-</ul>
-
-<h4>5. Mengatur Profil Kedai</h4>
-<ul>
-  <li>Klik "Edit Profil Kedai" di Dasbor.</li>
-  <li>Ubah nama, alamat, kategori, jam operasional, nomor WA.</li>
-  <li>Geser pin di peta untuk mengubah lokasi.</li>
-  <li>Aktifkan layanan kurir (radius & ongkir).</li>
-</ul>
-
-<h4>6. Fitur Premium (Upgrade)</h4>
-<ul>
-  <li>Klik "⭐ Upgrade Premium" di Dasbor.</li>
-  <li>Manfaat: prioritas carousel beranda, banner promo, etalase 3 menu unggulan, Akademi SegarDekat, laporan lengkap.</li>
-  <li>Harga: Rp 75.000/bulan.</li>
-</ul>
-
-<h4>7. Promo Hari Ini (Premium)</h4>
-<ul>
-  <li>Klik "🎉 Promo Hari Ini" di Pengaturan Lapak.</li>
-  <li>Isi teks promo (misal "Beli 2 gratis 1") → tampil di kartu lapak.</li>
-</ul>
-
-<h4>8. Mode Ramadan (Premium)</h4>
-<ul>
-  <li>Klik "🌙 Mode Ramadan".</li>
-  <li>Aktifkan & atur jam operasional khusus Ramadan.</li>
-  <li>Badge 🌙 RAMADAN muncul di kartu lapak.</li>
-</ul>
-
-<h4>9. Daftar Google Maps (Premium)</h4>
-<ul>
-  <li>Buka "📍 Daftar Google Maps" untuk panduan mendapat Place ID.</li>
-  <li>Tempel Place ID di Edit Profil untuk rute akurat.</li>
-</ul>
-
-<h4>10. Akademi SegarDekat (Premium)</h4>
-<ul>
-  <li>Buka "🎓 Akademi SegarDekat" di Pengaturan Lapak.</li>
-  <li>Baca modul tips & trik (foto produk, deskripsi, best seller, dll).</li>
-  <li>Setiap modul selesai menambah skor keaktifan.</li>
-</ul>
-
-<h4>11. Statistik & Skor Keaktifan</h4>
-<ul>
-  <li>Statistik di Dasbor: Dilihat, Klik WA, Disukai.</li>
-  <li>Skor keaktifan dihitung dari: buka lapak, update menu, order selesai, best seller, promo, rating.</li>
-  <li>Skor tinggi → peluang masuk Carousel Mitra Rekomendasi (10 teratas, radius 4 km).</li>
-</ul>
-
-<h4>12. Notifikasi</h4>
-<ul>
-  <li>Ikon 🔔 di pojok kanan atas Dasbor.</li>
-  <li>Notifikasi berisi: tantangan, pencapaian, peringatan (lapak tutup, premium berakhir), tips Akademi.</li>
-  <li>Klik "Tandai Semua Dibaca" untuk membersihkan.</li>
-</ul>
-
-<h4>13. Ubah Nomor WhatsApp & Password</h4>
-<ul>
-  <li>Buka tab "👤 Akun".</li>
-  <li>Klik "Ubah Nomor WhatsApp" (hanya angka).</li>
-  <li>Klik "Ubah Password" (masukkan password lama & baru).</li>
-</ul>
-
-<h4>14. Bantuan</h4>
-<ul>
-  <li>Klik "💬 Hubungi Admin" di tab Akun untuk kendala teknis.</li>
-  <li>Baca "📄 Syarat & Ketentuan" untuk aturan lengkap.</li>
-</ul>
-
-<p><b>Tips Sukses:</b> Buka lapak setiap hari & respons pesanan cepat. Tandai menu best seller (Premium). Pasang promo menarik (Premium). Baca modul Akademi untuk strategi penjualan.</p>
-<p><b>Selamat berjualan! Semoga lapak Anda semakin ramai!</b> 🚀</p>
-        `.trim();
-
-        // --- SNK ---
         async function muatSNK() {
             try {
                 const snap = await getDoc(doc(db, "konten", "snk"));
-                if (snap.exists()) {
-                    const d = snap.data();
-                    document.getElementById('snk-judul').value = d.judul || 'Syarat & Ketentuan';
-                    document.getElementById('snk-isi').value = d.isi || defaultSNK;
-                } else {
-                    document.getElementById('snk-judul').value = 'Syarat & Ketentuan';
-                    document.getElementById('snk-isi').value = defaultSNK;
-                }
+                document.getElementById('snk-judul').value = snap.exists() ? (snap.data().judul || 'Syarat & Ketentuan') : 'Syarat & Ketentuan';
+                document.getElementById('snk-isi').value = snap.exists() ? (snap.data().isi || defaultSNK) : defaultSNK;
             } catch(e) {}
         }
 
@@ -1172,18 +1273,11 @@
             } catch(e) { statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err'; }
         };
 
-        // --- PANDUAN KONSUMEN ---
         async function muatPanduanKonsumen() {
             try {
                 const snap = await getDoc(doc(db, "konten", "panduanKonsumen"));
-                if (snap.exists()) {
-                    const d = snap.data();
-                    document.getElementById('panduanKonsumen-judul').value = d.judul || 'Panduan Pengguna';
-                    document.getElementById('panduanKonsumen-isi').value = d.isi || defaultPanduanKonsumen;
-                } else {
-                    document.getElementById('panduanKonsumen-judul').value = 'Panduan Pengguna';
-                    document.getElementById('panduanKonsumen-isi').value = defaultPanduanKonsumen;
-                }
+                document.getElementById('panduanKonsumen-judul').value = snap.exists() ? (snap.data().judul || 'Panduan Pengguna') : 'Panduan Pengguna';
+                document.getElementById('panduanKonsumen-isi').value = snap.exists() ? (snap.data().isi || defaultPanduanKonsumen) : defaultPanduanKonsumen;
             } catch(e) {}
         }
 
@@ -1197,18 +1291,11 @@
             } catch(e) { statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err'; }
         };
 
-        // --- PANDUAN OWNER ---
         async function muatPanduanOwner() {
             try {
                 const snap = await getDoc(doc(db, "konten", "panduanOwner"));
-                if (snap.exists()) {
-                    const d = snap.data();
-                    document.getElementById('panduanOwner-judul').value = d.judul || 'Panduan Pemilik Lapak';
-                    document.getElementById('panduanOwner-isi').value = d.isi || defaultPanduanOwner;
-                } else {
-                    document.getElementById('panduanOwner-judul').value = 'Panduan Pemilik Lapak';
-                    document.getElementById('panduanOwner-isi').value = defaultPanduanOwner;
-                }
+                document.getElementById('panduanOwner-judul').value = snap.exists() ? (snap.data().judul || 'Panduan Pemilik Lapak') : 'Panduan Pemilik Lapak';
+                document.getElementById('panduanOwner-isi').value = snap.exists() ? (snap.data().isi || defaultPanduanOwner) : defaultPanduanOwner;
             } catch(e) {}
         }
 
@@ -1222,6 +1309,9 @@
             } catch(e) { statusDiv.textContent = 'Gagal: ' + e.message; statusDiv.className = 'status-msg err'; }
         };
 
+        // ============================================================
+        // ===== AUTH STATE ==========================================
+        // ============================================================
         onAuthStateChanged(auth, (user) => {
             const loginView = document.getElementById('login-view');
             const deniedView = document.getElementById('denied-view');
@@ -1231,10 +1321,7 @@
                     loginView.classList.add('hidden');
                     deniedView.classList.add('hidden');
                     dashView.classList.remove('hidden');
-                    muatDataKedai();
-                    muatSNK();
-                    muatPanduanKonsumen();
-                    muatPanduanOwner();
+                    muatStatistikGlobal();
                 } else {
                     loginView.classList.add('hidden');
                     dashView.classList.add('hidden');
