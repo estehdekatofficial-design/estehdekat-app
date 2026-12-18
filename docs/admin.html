@@ -158,7 +158,6 @@
         .btn-import-action:active:not(:disabled) { transform: scale(0.97); }
         .btn-validate { width: 100%; background: #eff6ff; color: #1e40af; border: 2px dashed #3b82f6; padding: 11px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; }
 
-        /* Fitur Situasional */
         .situasional-preview { padding: 12px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 800; margin-bottom: 12px; }
         .search-input { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; margin-bottom: 10px; background: #f9fafb; }
     </style>
@@ -202,17 +201,13 @@
                 <button class="tab-btn" onclick="bukaTabAdmin('panduanOwner', this)">📖 Panduan Owner</button>
             </div>
 
-            <!-- PANEL: DASBOR (Statistik Global) -->
             <div id="panel-dasbor" class="tab-panel active">
                 <div class="info-box">
                     <strong>Info:</strong> Statistik global aplikasi. Angka dihitung langsung dari Firestore saat tab ini dibuka.
                 </div>
-                <div id="statistik-global">
-                    <div class="loading">Memuat statistik...</div>
-                </div>
+                <div id="statistik-global"><div class="loading">Memuat statistik...</div></div>
             </div>
 
-            <!-- PANEL: LAPAK -->
             <div id="panel-lapak" class="tab-panel">
                 <div class="info-box">
                     <strong>Info:</strong> Sakelar mengubah status kedai menjadi <b>Premium (MITRA)</b> atau <b>Gratis/Reguler</b>. Badge BUKA/TUTUP menunjukkan status lapak saat ini.
@@ -223,7 +218,6 @@
                 <div id="daftar-kedai-admin"><div class="loading">Memuat data kedai...</div></div>
             </div>
 
-            <!-- PANEL: ULASAN -->
             <div id="panel-ulasan" class="tab-panel">
                 <div class="info-box">
                     <strong>Moderasi Ulasan:</strong> Sembunyikan ulasan yang melanggar (tidak tampil publik) atau hapus permanen. Ulasan yang disembunyikan tetap tersimpan dan bisa ditampilkan kembali.
@@ -237,7 +231,6 @@
                 <div id="daftar-ulasan-admin"><div class="loading">Memuat ulasan...</div></div>
             </div>
 
-            <!-- PANEL: AKADEMI -->
             <div id="panel-akademi" class="tab-panel">
                 <div class="info-box">
                     <strong>Akademi SegarDekat:</strong> Modul yang berstatus <b>Siap Tayang</b> akan tampil di halaman Owner Premium. Modul <b>Draf</b> disimpan dulu dan belum tampil. Klik kartu modul untuk melihat pratinjau.
@@ -257,7 +250,6 @@
                 <div id="daftar-modul-admin"><div class="loading">Memuat modul...</div></div>
             </div>
 
-            <!-- PANEL: FITUR SITUASIONAL -->
             <div id="panel-situasional" class="tab-panel">
                 <div class="info-box">
                     <strong>Fitur Situasional:</strong> Fitur musiman untuk Owner Premium (misal Mode Ramadan). Saat <b>Nonaktif</b>, menu ini tidak tampil di Owner Premium. Admin bisa mengganti nama, ikon, dan warna sesuai momen (Ramadan, Tahun Baru, dll).
@@ -318,7 +310,6 @@
                 </div>
             </div>
 
-            <!-- PANEL: SNK -->
             <div id="panel-snk" class="tab-panel">
                 <div class="info-box">
                     <strong>Syarat & Ketentuan / Privasi:</strong> Teks ini tampil di halaman konsumen & owner saat klik "Syarat & Ketentuan".
@@ -332,7 +323,6 @@
                 </div>
             </div>
 
-            <!-- PANEL: PANDUAN KONSUMEN -->
             <div id="panel-panduanKonsumen" class="tab-panel">
                 <div class="info-box">
                     <strong>Panduan Konsumen:</strong> Teks ini tampil di menu "Panduan Pengguna" pada halaman Akun Konsumen.
@@ -346,7 +336,6 @@
                 </div>
             </div>
 
-            <!-- PANEL: PANDUAN OWNER -->
             <div id="panel-panduanOwner" class="tab-panel">
                 <div class="info-box">
                     <strong>Panduan Owner:</strong> Teks ini tampil di menu "Panduan Penggunaan" pada halaman Dasbor Owner.
@@ -363,7 +352,6 @@
         </div>
     </div>
 
-    <!-- MODAL: TAMBAH/EDIT MODUL -->
     <div id="modal-modul" class="modal">
         <div class="modal-box">
             <h3 id="modal-modul-title">Tambah Modul Akademi</h3>
@@ -390,7 +378,6 @@
         </div>
     </div>
 
-    <!-- MODAL: PREVIEW MODUL -->
     <div id="modal-preview-modul" class="modal">
         <div class="modal-box">
             <div id="preview-modul-body"><div class="loading">Memuat pratinjau...</div></div>
@@ -400,7 +387,6 @@
         </div>
     </div>
 
-    <!-- MODAL: IMPORT MODUL (JSON) -->
     <div id="modal-import-modul" class="modal">
         <div class="modal-box">
             <h3>📥 Import Modul Akademi (JSON)</h3>
@@ -436,9 +422,9 @@
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+                import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc, getDoc, setDoc, serverTimestamp, writeBatch, query, where, collectionGroup } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc, getDoc, setDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const ADMIN_UID = 'cCadyn49HVMDC1G65Mvs4NYN7DF2';
 
@@ -488,7 +474,8 @@
             if (tab === 'panduanKonsumen') muatPanduanKonsumen();
             if (tab === 'panduanOwner') muatPanduanOwner();
         };
-                // ============================================================
+
+        // ============================================================
         // ===== FITUR 1: STATISTIK GLOBAL (DASBOR) =================
         // ============================================================
         async function muatStatistikGlobal() {
@@ -514,32 +501,32 @@
                 const usersSnap = await getDocs(collection(db, "users"));
                 const totalKonsumen = usersSnap.size;
 
-                // === PESANAN & ULASAN (collectionGroup) ===
+                // === PESANAN & ULASAN — iterasi per kedai (tanpa collectionGroup) ===
                 let totalPesanan = 0, pendingPesanan = 0;
-                try {
-                    const pesananSnap = await getDocs(collectionGroup(db, "pesanan"));
-                    totalPesanan = pesananSnap.size;
-                    pesananSnap.forEach(d => {
-                        if (d.data().status === 'pending') pendingPesanan++;
-                    });
-                } catch(e) {
-                    console.warn("CollectionGroup pesanan gagal (mungkin perlu index):", e.message);
-                }
-
                 let totalUlasan = 0;
-                try {
-                    const ulasanSnap = await getDocs(collectionGroup(db, "ulasan"));
-                    totalUlasan = ulasanSnap.size;
-                } catch(e) {
-                    console.warn("CollectionGroup ulasan gagal:", e.message);
+
+                for (const kedaiDoc of kedaiSnap.docs) {
+                    const kedaiId = kedaiDoc.id;
+                    try {
+                        const pesananSnap = await getDocs(collection(db, "kedai", kedaiId, "pesanan"));
+                        totalPesanan += pesananSnap.size;
+                        pesananSnap.forEach(d => {
+                            if (d.data().status === 'pending') pendingPesanan++;
+                        });
+                    } catch(e) { /* skip jika gagal */ }
+
+                    try {
+                        const ulasanSnap = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
+                        totalUlasan += ulasanSnap.size;
+                    } catch(e) { /* skip jika gagal */ }
                 }
 
                 // === AKADEMI ===
                 const akademiSnap = await getDocs(collection(db, "akademi"));
                 const totalModul = akademiSnap.size;
-                let modulReady = 0, modulDraft = 0;
+                let modulReady = 0;
                 akademiSnap.forEach(d => {
-                    if (d.data().aktif !== false) modulReady++; else modulDraft++;
+                    if (d.data().aktif !== false) modulReady++;
                 });
 
                 // === RENDER ===
@@ -574,7 +561,7 @@
         }
 
         // ============================================================
-        // ===== FITUR 2: LAPAK (PERLUASAN) ==========================
+        // ===== FITUR 2: LAPAK ======================================
         // ============================================================
         async function muatDataKedai() {
             const container = document.getElementById('daftar-kedai-admin');
@@ -650,7 +637,6 @@
                     isPremium: isPremiumBaru,
                     premiumUntil: isPremiumBaru ? new Date(Date.now() + 30*24*60*60*1000) : null
                 });
-                // update cache
                 const idx = daftarKedaiCache.findIndex(k => k.id === idKedai);
                 if (idx >= 0) daftarKedaiCache[idx].isPremium = isPremiumBaru;
             } catch (error) {
@@ -675,28 +661,25 @@
             const container = document.getElementById('daftar-ulasan-admin');
             container.innerHTML = '<div class="loading">Memuat ulasan...</div>';
             try {
-                // Ambil semua kedai dulu untuk map nama
                 const kedaiSnap = await getDocs(collection(db, "kedai"));
                 const mapNamaKedai = {};
                 kedaiSnap.forEach(d => { mapNamaKedai[d.id] = d.data().nama || '(Tanpa Nama)'; });
 
-                // Ambil semua ulasan via collectionGroup
                 let ulasanArray = [];
-                try {
-                    const ulasanSnap = await getDocs(collectionGroup(db, "ulasan"));
-                    ulasanSnap.forEach(d => {
-                        const kedaiId = d.ref.parent.parent.id;
-                        ulasanArray.push({
-                            id: d.id,
-                            kedaiId: kedaiId,
-                            namaKedai: mapNamaKedai[kedaiId] || '(Lapak)',
-                            ...d.data()
+
+                for (const kedaiDoc of kedaiSnap.docs) {
+                    const kedaiId = kedaiDoc.id;
+                    try {
+                        const ulasanSnap = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
+                        ulasanSnap.forEach(d => {
+                            ulasanArray.push({
+                                id: d.id,
+                                kedaiId: kedaiId,
+                                namaKedai: mapNamaKedai[kedaiId] || '(Lapak)',
+                                ...d.data()
+                            });
                         });
-                    });
-                } catch(e) {
-                    console.warn("CollectionGroup ulasan gagal:", e.message);
-                    container.innerHTML = `<div class="error-box">Gagal memuat ulasan: ${e.message}. Pastikan Firestore index untuk collectionGroup "ulasan" sudah dibuat.</div>`;
-                    return;
+                    } catch(e) { /* skip jika gagal */ }
                 }
 
                 daftarUlasanCache = ulasanArray;
@@ -724,7 +707,6 @@
                 });
             }
 
-            // Sort terbaru
             filtered.sort((a, b) => {
                 const ta = a.tanggal?.toDate ? a.tanggal.toDate() : new Date(a.tanggal || 0);
                 const tb = b.tanggal?.toDate ? b.tanggal.toDate() : new Date(b.tanggal || 0);
@@ -772,7 +754,6 @@
             try {
                 const ref = doc(db, "kedai", kedaiId, "ulasan", ulasanId);
                 await updateDoc(ref, { disembunyikan: hidden });
-                // update cache
                 const idx = daftarUlasanCache.findIndex(u => u.id === ulasanId && u.kedaiId === kedaiId);
                 if (idx >= 0) daftarUlasanCache[idx].disembunyikan = hidden;
                 renderDaftarUlasan();
@@ -786,7 +767,7 @@
             try {
                 await deleteDoc(doc(db, "kedai", kedaiId, "ulasan", ulasanId));
 
-                // Hitung ulang rating
+                // Hitung ulang rating (hanya yang tidak disembunyikan)
                 const ulasanSnap = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
                 let totalRating = 0, count = 0;
                 ulasanSnap.forEach(d => {
@@ -802,7 +783,6 @@
                     totalUlasan: count
                 });
 
-                // Refresh cache
                 daftarUlasanCache = daftarUlasanCache.filter(u => !(u.id === ulasanId && u.kedaiId === kedaiId));
                 renderDaftarUlasan();
             } catch(e) {
@@ -811,7 +791,7 @@
         };
 
         // ============================================================
-        // ===== FITUR 4: AKADEMI (CRUD + IMPORT) ====================
+        // ===== FITUR 4: AKADEMI ====================================
         // ============================================================
         window.filterModulAdmin = function(filter, btn) {
             filterModulAktif = filter;
@@ -1249,11 +1229,9 @@
         // ============================================================
         // ===== KONTEN: SNK & PANDUAN ===============================
         // ============================================================
-        const defaultSNK = `<p><b>Terakhir diperbarui: Desember 2026</b></p><p>Selamat datang di SegarDekat! Dengan menggunakan aplikasi ini, Anda dianggap telah membaca, memahami, dan menyetujui aturan main berikut:</p><h4>1. Ketentuan Umum</h4><ul><li>SegarDekat adalah platform direktori digital yang menghubungkan Konsumen dengan Pemilik Lapak minuman segar.</li><li>SegarDekat beroperasi di bawah bendera PT SURYA INDO RASA.</li><li>Penggunaan aplikasi berarti Anda menyetujui seluruh syarat & ketentuan ini.</li></ul><h4>2. Peran SegarDekat</h4><p>SegarDekat adalah platform direktori dan penghubung antara pembeli (Konsumen) dengan penjual (Pemilik Lapak). Kami bukan pihak yang memproduksi minuman. Transaksi jual-beli sepenuhnya terjadi antara Konsumen dan Pemilik Lapak.</p><h4>3. Kewajiban Konsumen</h4><ul><li>Memberikan data yang benar saat memesan.</li><li>Membayar sesuai kesepakatan dengan Owner.</li><li>Menjaga etika saat berkomunikasi.</li><li>Tidak menyalahgunakan fitur.</li></ul><h4>4. Kewajiban Pemilik Lapak (Owner)</h4><ul><li>Informasi Akurat.</li><li>Kualitas Produk.</li><li>Pelayanan.</li><li>Mematuhi aturan keamanan pangan.</li></ul><h4>5. Pembayaran & Transaksi</h4><ul><li>Pembayaran langsung antara Konsumen dan Owner.</li><li>SegarDekat tidak memproses pembayaran.</li></ul><h4>6. Kode Pengambilan</h4><ul><li>Pre Order menghasilkan kode unik.</li><li>Konsumen wajib menunjukkan kode saat mengambil.</li></ul><h4>7. Ulasan & Rating</h4><ul><li>Ulasan harus jujur.</li><li>Owner dapat menanggapi, tidak dapat menghapus ulasan.</li><li>SegarDekat berhak menghapus ulasan yang melanggar.</li></ul><h4>8. Fitur Premium (Mitra)</h4><ul><li>Rp 75.000/bulan.</li><li>Prioritas pencarian, banner promo, etalase menu, Akademi SegarDekat.</li></ul><h4>9. Privasi & Data Pribadi</h4><ul><li>SegarDekat mengumpulkan data: nama panggilan, nomor WhatsApp, lokasi, riwayat transaksi.</li><li>Tidak menjual data pribadi.</li></ul><h4>10. Batasan Tanggung Jawab</h4><p>SegarDekat tidak bertanggung jawab atas perselisihan antara Konsumen dan Pemilik Lapak.</p><h4>11. Perubahan SNK</h4><p>SegarDekat dapat mengubah SNK sewaktu-waktu.</p><h4>12. Kontak & Pengaduan</h4><p>Hubungi Admin melalui WhatsApp 081234567890 atau admin@segardekat.id.<br><b>PT SURYA INDO RASA</b></p>`.trim();
-
-        const defaultPanduanKonsumen = `<p><b>Selamat Datang di SegarDekat!</b> 👋</p><h4>1. Mencari Lapak</h4><ul><li>Ketik nama lapak, menu, atau wilayah.</li><li>Gunakan filter kategori.</li></ul><h4>2. Melihat Detail Lapak</h4><ul><li>Klik kartu lapak untuk melihat profil, alamat, jarak, rating.</li></ul><h4>3. Cara Memesan</h4><ul><li>Pre Order via Aplikasi — dapat kode pengambilan unik.</li><li>Pesan Cepat via WhatsApp.</li></ul><h4>4. Kode Pengambilan</h4><ul><li>Simpan kode, tunjukkan ke Owner saat mengambil.</li></ul><h4>5. Riwayat Transaksi</h4><ul><li>Buka tab "Transaksi".</li></ul><h4>6. Memberi Ulasan</h4><ul><li>Beri rating bintang & komentar di detail lapak.</li></ul><h4>7. Menyimpan Lapak Favorit</h4><ul><li>Klik ikon hati 🤍 di kartu lapak.</li></ul><h4>8. Mengatur Akun</h4><ul><li>Buka tab "Akun" untuk: ubah nama, mode gelap, notifikasi.</li></ul><h4>9. Bantuan</h4><ul><li>Klik "Hubungi Admin" di halaman Akun.</li></ul>`.trim();
-
-        const defaultPanduanOwner = `<p><b>Selamat Datang di SegarDekat Owner!</b> 🏪</p><h4>1. Login & Daftar</h4><ul><li>Buka owner.html, daftar dengan email atau Google.</li></ul><h4>2. Membuka & Menutup Lapak</h4><ul><li>Sakelar di beranda Dasbor.</li></ul><h4>3. Mengelola Menu</h4><ul><li>Buka tab "Menu & Harga".</li></ul><h4>4. Menerima & Memproses Pesanan</h4><ul><li>Buka tab "Transaksi".</li></ul><h4>5. Mengatur Profil Kedai</h4><ul><li>Edit Profil Kedai di Dasbor.</li></ul><h4>6. Fitur Premium (Upgrade)</h4><ul><li>Prioritas carousel beranda, banner promo, etalase menu, Akademi.</li><li>Harga: Rp 75.000/bulan.</li></ul><h4>7. Promo Hari Ini (Premium)</h4><ul><li>Isi teks promo → tampil di kartu lapak.</li></ul><h4>8. Mode Ramadan (Premium)</h4><ul><li>Aktifkan & atur jam operasional khusus Ramadan.</li></ul><h4>9. Daftar Google Maps (Premium)</h4><ul><li>Tempel Place ID di Edit Profil.</li></ul><h4>10. Akademi SegarDekat (Premium)</h4><ul><li>Baca modul tips & trik.</li></ul><h4>11. Statistik & Skor Keaktifan</h4><ul><li>Statistik di Dasbor: Dilihat, Klik WA, Disukai.</li></ul><h4>12. Notifikasi</h4><ul><li>Ikon 🔔 di pojok kanan atas.</li></ul><h4>13. Ubah Nomor WA & Password</h4><ul><li>Buka tab "Akun".</li></ul><h4>14. Bantuan</h4><ul><li>Klik "Hubungi Admin" di tab Akun.</li></ul>`.trim();
+        const defaultSNK = `<p><b>Terakhir diperbarui: Desember 2026</b></p><p>Selamat datang di SegarDekat!</p><h4>1. Ketentuan Umum</h4><p>SegarDekat adalah platform direktori digital yang menghubungkan Konsumen dengan Pemilik Lapak.</p>`.trim();
+        const defaultPanduanKonsumen = `<p><b>Selamat Datang di SegarDekat!</b> 👋</p><h4>1. Mencari Lapak</h4><p>Ketik nama lapak, menu, atau wilayah.</p>`.trim();
+        const defaultPanduanOwner = `<p><b>Selamat Datang di SegarDekat Owner!</b> 🏪</p><h4>1. Login & Daftar</h4><p>Buka owner.html, daftar dengan email atau Google.</p>`.trim();
 
         async function muatSNK() {
             try {
