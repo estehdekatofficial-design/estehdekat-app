@@ -52,7 +52,9 @@
         .form-group textarea { min-height: 90px; resize: vertical; }
         .btn-save { width: 100%; background: #0f766e; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
         .btn-save:active { transform: scale(0.97); }
-        .btn-add { width: 100%; background: #0f766e; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 14px; }
+        .btn-add { width: 100%; background: #0f766e; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
+        .btn-import { width: 100%; background: #7c3aed; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 14px; }
+        .btn-import:active { transform: scale(0.97); }
 
         .modul-card { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 10px; align-items: center; border-left: 4px solid #0f766e; }
         .modul-card.inactive { border-left-color: #9ca3af; opacity: 0.7; }
@@ -81,7 +83,6 @@
         .btn-primary-login { width: 100%; padding: 14px; background: #0f172a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; }
         .hidden { display: none !important; }
 
-        /* === TAMBAHAN KHUSUS AKADEMI === */
         .akademi-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
         .akademi-stat-box { background: white; border-radius: 10px; padding: 10px 6px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
         .akademi-stat-box .num { font-size: 18px; font-weight: 800; color: #0f766e; }
@@ -102,7 +103,6 @@
         .btn-status-toggle.to-ready { background: #dcfce7; color: #166534; }
         .btn-status-toggle.to-draft { background: #fef3c7; color: #92400e; }
 
-        /* === PREVIEW MODUL === */
         .preview-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
         .preview-icon { width: 50px; height: 50px; border-radius: 12px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
         .preview-title { font-size: 16px; font-weight: 800; color: #1e293b; margin-bottom: 3px; }
@@ -118,6 +118,27 @@
         .preview-check-box { width: 16px; height: 16px; border: 2px solid #0f766e; border-radius: 4px; flex-shrink: 0; margin-top: 2px; }
         .preview-footer { margin-top: 10px; }
         .btn-close-preview { width: 100%; background: #e5e7eb; color: #1e293b; border: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
+
+        /* ===== REVISI: Style untuk modal import ===== */
+        .import-info { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; color: #4c1d95; line-height: 1.5; }
+        .import-mode-group { display: flex; gap: 8px; margin-bottom: 12px; }
+        .import-mode-label { flex: 1; display: flex; align-items: center; gap: 6px; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; color: #4b5563; transition: all 0.2s; }
+        .import-mode-label input { width: auto; margin: 0; }
+        .import-mode-label.selected { border-color: #7c3aed; background: #f5f3ff; color: #4c1d95; }
+        .import-mode-label.danger { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+        .import-mode-label.danger.selected { border-color: #dc2626; background: #fee2e2; }
+        .import-textarea { width: 100%; min-height: 200px; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 12px; font-family: 'Courier New', monospace; resize: vertical; background: #f9fafb; line-height: 1.4; }
+        .import-status { font-size: 12px; font-weight: 700; margin-top: 10px; padding: 10px; border-radius: 8px; text-align: center; }
+        .import-status.ok { background: #dcfce7; color: #166534; }
+        .import-status.err { background: #fee2e2; color: #991b1b; }
+        .import-status.info { background: #eff6ff; color: #1e40af; }
+        .import-status:empty { display: none; }
+        .btn-import-action { width: 100%; background: #7c3aed; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 8px; }
+        .btn-import-action:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; }
+        .btn-import-action:active:not(:disabled) { transform: scale(0.97); }
+        .btn-validate { width: 100%; background: #eff6ff; color: #1e40af; border: 2px dashed #3b82f6; padding: 11px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; }
+        .btn-validate:active { transform: scale(0.97); }
+        /* ===== AKHIR REVISI ===== */
     </style>
 </head>
 <body>
@@ -181,6 +202,9 @@
                     <div class="akademi-stat-box"><div class="num draft" id="stat-modul-draft">0</div><div class="lbl">Draf</div></div>
                 </div>
                 <button class="btn-add" onclick="bukaModalModul()">+ Tambah Modul Akademi</button>
+                <!-- ===== REVISI: Tombol Import JSON ===== -->
+                <button class="btn-import" onclick="bukaModalImportModul()">📥 Import Modul (JSON)</button>
+                <!-- ===== AKHIR REVISI ===== -->
                 <div class="sub-tab-bar">
                     <button class="sub-tab-btn active" id="subtab-semua" onclick="filterModulAdmin('semua', this)">Semua</button>
                     <button class="sub-tab-btn" id="subtab-ready" onclick="filterModulAdmin('ready', this)">✅ Siap Tayang</button>
@@ -290,10 +314,66 @@
         </div>
     </div>
 
+    <!-- ===== REVISI: MODAL IMPORT MODUL (JSON) ===== -->
+    <div id="modal-import-modul" class="modal">
+        <div class="modal-box">
+            <h3>📥 Import Modul Akademi (JSON)</h3>
+            <div class="import-info">
+                <strong>Cara pakai:</strong><br>
+                1. Paste JSON array berisi modul-modul di bawah.<br>
+                2. Klik <b>Validasi JSON</b> untuk mengecek.<br>
+                3. Pilih mode: <b>Tambahkan</b> (insert) atau <b>Ganti Semua</b> (hapus lama, insert baru).<br>
+                4. Klik <b>Import Sekarang</b>.
+                <br><br>
+                <b>Field wajib:</b> <code>judul</code> (string), <code>urutan</code> (number). Field lain opsional dengan default.
+                <br>
+                <b>Status:</b> <code>aktif: true</code> = Siap Tayang, <code>aktif: false</code> = Draf.
+            </div>
+            <div class="form-group">
+                <label>JSON Modul</label>
+                <textarea id="import-json-textarea" class="import-textarea" placeholder='[
+  {
+    "urutan": 1,
+    "kategori": "Visual & Identitas",
+    "ikon": "📸",
+    "judul": "Foto Produk Menarik",
+    "deskripsi": "...",
+    "durasi": 3,
+    "poin": 5,
+    "konten": "<p>...</p>",
+    "langkah": ["...", "..."],
+    "checklist": ["...", "..."],
+    "aktif": true
+  }
+]'></textarea>
+            </div>
+            <div class="form-group">
+                <label>Mode Import</label>
+                <div class="import-mode-group">
+                    <label class="import-mode-label selected" id="mode-label-tambah" onclick="setModeImport('tambah')">
+                        <input type="radio" name="import-mode" value="tambah" checked>
+                        ➕ Tambahkan
+                    </label>
+                    <label class="import-mode-label danger" id="mode-label-ganti" onclick="setModeImport('ganti')">
+                        <input type="radio" name="import-mode" value="ganti">
+                        🗑️ Ganti Semua
+                    </label>
+                </div>
+            </div>
+            <button class="btn-validate" onclick="validasiImportJSON()">🔍 Validasi JSON</button>
+            <div id="import-status" class="import-status"></div>
+            <button class="btn-import-action" id="btn-import-eksekusi" onclick="prosesImportModul()" disabled>📥 Import Sekarang</button>
+            <button class="btn-save" style="background:#e5e7eb; color:#1e293b;" onclick="tutupModalImportModul()">Batal</button>
+        </div>
+    </div>
+    <!-- ===== AKHIR REVISI ===== -->
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        // ===== REVISI: Tambah writeBatch =====
+        import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc, getDoc, setDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        // ===== AKHIR REVISI =====
 
         const ADMIN_UID = 'cCadyn49HVMDC1G65Mvs4NYN7DF2';
 
@@ -313,6 +393,8 @@
         let daftarKedaiCache = [];
         let daftarModulCache = [];
         let filterModulAktif = 'semua';
+        let dataImportValid = null; // ===== REVISI: cache hasil validasi JSON =====
+        let modeImportAktif = 'tambah'; // ===== REVISI: mode import =====
 
         window.loginAdmin = async function() {
             const email = document.getElementById('admin-email').value;
@@ -628,6 +710,196 @@
                 muatModulAdmin();
             } catch(e) { alert('Gagal menghapus.'); }
         };
+
+        // ===== REVISI: Fungsi Import Modul (JSON) =====
+        window.bukaModalImportModul = function() {
+            document.getElementById('import-json-textarea').value = '';
+            document.getElementById('import-status').textContent = '';
+            document.getElementById('import-status').className = 'import-status';
+            document.getElementById('btn-import-eksekusi').disabled = true;
+            dataImportValid = null;
+            modeImportAktif = 'tambah';
+            document.querySelector('input[name="import-mode"][value="tambah"]').checked = true;
+            document.getElementById('mode-label-tambah').classList.add('selected');
+            document.getElementById('mode-label-ganti').classList.remove('selected');
+            document.getElementById('modal-import-modul').classList.add('show');
+        };
+
+        window.tutupModalImportModul = function() {
+            document.getElementById('modal-import-modul').classList.remove('show');
+        };
+
+        window.setModeImport = function(mode) {
+            modeImportAktif = mode;
+            document.querySelector('input[name="import-mode"][value="' + mode + '"]').checked = true;
+            document.getElementById('mode-label-tambah').classList.toggle('selected', mode === 'tambah');
+            document.getElementById('mode-label-ganti').classList.toggle('selected', mode === 'ganti');
+        };
+
+        window.validasiImportJSON = function() {
+            const textarea = document.getElementById('import-json-textarea');
+            const statusDiv = document.getElementById('import-status');
+            const btnEksekusi = document.getElementById('btn-import-eksekusi');
+            const raw = textarea.value.trim();
+
+            if (!raw) {
+                statusDiv.textContent = '❌ Textarea kosong. Paste JSON terlebih dahulu.';
+                statusDiv.className = 'import-status err';
+                btnEksekusi.disabled = true;
+                dataImportValid = null;
+                return;
+            }
+
+            let parsed;
+            try {
+                parsed = JSON.parse(raw);
+            } catch(e) {
+                statusDiv.textContent = '❌ JSON tidak valid: ' + e.message;
+                statusDiv.className = 'import-status err';
+                btnEksekusi.disabled = true;
+                dataImportValid = null;
+                return;
+            }
+
+            if (!Array.isArray(parsed)) {
+                statusDiv.textContent = '❌ JSON harus berupa array (dibungkus [ ... ]).';
+                statusDiv.className = 'import-status err';
+                btnEksekusi.disabled = true;
+                dataImportValid = null;
+                return;
+            }
+
+            if (parsed.length === 0) {
+                statusDiv.textContent = '❌ Array kosong. Tidak ada modul untuk di-import.';
+                statusDiv.className = 'import-status err';
+                btnEksekusi.disabled = true;
+                dataImportValid = null;
+                return;
+            }
+
+            // Validasi tiap item
+            const urutanSet = new Set();
+            const errors = [];
+            parsed.forEach((item, idx) => {
+                if (!item || typeof item !== 'object') {
+                    errors.push(`Item #${idx + 1}: bukan object.`);
+                    return;
+                }
+                if (!item.judul || typeof item.judul !== 'string' || !item.judul.trim()) {
+                    errors.push(`Item #${idx + 1}: field "judul" wajib diisi (string).`);
+                }
+                if (item.urutan === undefined || item.urutan === null || isNaN(parseInt(item.urutan))) {
+                    errors.push(`Item #${idx + 1}: field "urutan" wajib diisi (number).`);
+                } else {
+                    const u = parseInt(item.urutan);
+                    if (urutanSet.has(u)) {
+                        errors.push(`Item #${idx + 1}: urutan ${u} duplikat.`);
+                    } else {
+                        urutanSet.add(u);
+                    }
+                }
+            });
+
+            if (errors.length > 0) {
+                statusDiv.innerHTML = '❌ Validasi gagal:<br>' + errors.slice(0, 10).join('<br>') + (errors.length > 10 ? `<br>... dan ${errors.length - 10} error lainnya.` : '');
+                statusDiv.className = 'import-status err';
+                btnEksekusi.disabled = true;
+                dataImportValid = null;
+                return;
+            }
+
+            // Sukses validasi
+            const urutanList = parsed.map(p => parseInt(p.urutan)).sort((a,b) => a - b);
+            const minU = urutanList[0];
+            const maxU = urutanList[urutanList.length - 1];
+            const totalSiap = parsed.filter(p => p.aktif !== false).length;
+            const totalDraf = parsed.filter(p => p.aktif === false).length;
+
+            dataImportValid = parsed;
+            statusDiv.innerHTML = `✅ JSON valid — <b>${parsed.length} modul</b> ditemukan (urutan ${minU}–${maxU}).<br>Status: ${totalSiap} Siap Tayang, ${totalDraf} Draf.`;
+            statusDiv.className = 'import-status ok';
+            btnEksekusi.disabled = false;
+        };
+
+        window.prosesImportModul = async function() {
+            if (!dataImportValid) {
+                alert('Validasi JSON dulu sebelum import.');
+                return;
+            }
+            const statusDiv = document.getElementById('import-status');
+            const btnEksekusi = document.getElementById('btn-import-eksekusi');
+            const jumlah = dataImportValid.length;
+
+            // Konfirmasi ganda jika mode "Ganti Semua"
+            if (modeImportAktif === 'ganti') {
+                const totalLama = daftarModulCache.length;
+                const ok = confirm(`⚠️ PERINGATAN!\n\nMode "Ganti Semua" akan MENGHAPUS ${totalLama} modul lama di Firestore, lalu menggantinya dengan ${jumlah} modul baru.\n\nTindakan ini TIDAK BISA DIBATALKAN.\n\nYakin lanjut?`);
+                if (!ok) return;
+            }
+
+            btnEksekusi.disabled = true;
+            btnEksekusi.textContent = '⏳ Memproses...';
+            statusDiv.textContent = 'Memproses import...';
+            statusDiv.className = 'import-status info';
+
+            try {
+                const batch = writeBatch(db);
+                const akademiRef = collection(db, "akademi");
+
+                // Mode "ganti": hapus semua modul lama dulu
+                if (modeImportAktif === 'ganti') {
+                    const oldSnap = await getDocs(akademiRef);
+                    oldSnap.forEach(d => {
+                        batch.delete(d.ref);
+                    });
+                }
+
+                // Insert semua modul baru
+                dataImportValid.forEach(item => {
+                    const newDocRef = doc(akademiRef);
+                    const payload = {
+                        urutan: parseInt(item.urutan) || 0,
+                        kategori: item.kategori || '',
+                        ikon: item.ikon || '📘',
+                        judul: item.judul.trim(),
+                        deskripsi: item.deskripsi || '',
+                        durasi: parseInt(item.durasi) || 2,
+                        poin: parseInt(item.poin) || 5,
+                        konten: item.konten || '',
+                        langkah: Array.isArray(item.langkah) ? item.langkah : [],
+                        checklist: Array.isArray(item.checklist) ? item.checklist : [],
+                        aktif: item.aktif !== false,
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    };
+                    batch.set(newDocRef, payload);
+                });
+
+                await batch.commit();
+
+                statusDiv.innerHTML = `✅ Berhasil! <b>${jumlah} modul</b> berhasil di-import ke Firestore.<br>Mode: ${modeImportAktif === 'ganti' ? 'Ganti Semua' : 'Tambahkan'}.`;
+                statusDiv.className = 'import-status ok';
+                btnEksekusi.textContent = '📥 Import Sekarang';
+
+                // Refresh data
+                await muatModulAdmin();
+
+                // Tutup modal setelah 2 detik
+                setTimeout(() => {
+                    tutupModalImportModul();
+                    // Refresh daftar & statistik
+                    muatModulAdmin();
+                }, 2000);
+
+            } catch(e) {
+                console.error("Error import:", e);
+                statusDiv.textContent = '❌ Gagal import: ' + e.message;
+                statusDiv.className = 'import-status err';
+                btnEksekusi.disabled = false;
+                btnEksekusi.textContent = '📥 Import Sekarang';
+            }
+        };
+        // ===== AKHIR REVISI =====
 
         // --- KONTEN DEFAULT ---
         const defaultSNK = `
