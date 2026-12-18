@@ -176,6 +176,7 @@
             width: 100%; height: 52px; border-radius: 6px; background: #ccfbf1;
             display: flex; align-items: center; justify-content: center;
             font-size: 26px; margin-bottom: 5px;
+            position: relative;
         }
         .cp-menu-name {
             font-size: 10px; font-weight: 600; color: #1e293b;
@@ -184,6 +185,25 @@
             min-height: 24px;
         }
         .cp-menu-price { font-size: 11px; font-weight: 800; color: #0f766e; }
+
+        /* REVISI: Badge BEST SELLER Api Berdenyut di etalase beranda */
+        .cp-menu-best-badge {
+            position: absolute; top: 2px; left: 2px;
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            color: white; font-size: 7px; font-weight: 800;
+            padding: 2px 6px 2px 4px;
+            border-radius: 10px 10px 10px 3px;
+            display: inline-flex; align-items: center; gap: 2px;
+            box-shadow: 0 2px 5px rgba(220,38,38,0.4);
+            z-index: 2;
+            animation: pulse-flame 1.5s infinite;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+        }
+        @keyframes pulse-flame {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
 
         .cp-footer {
             text-align: right; font-size: 11px; font-weight: 700; color: #f59e0b;
@@ -219,6 +239,26 @@
         #peta-wrapper { display: none; position: fixed; top: 170px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
+        /* REVISI: Atribusi aman */
+        .leaflet-control-attribution { display: none !important; }
+        .leaflet-container::after {
+            content: '© SegarDekat • Data © OpenStreetMap';
+            position: absolute;
+            bottom: 6px;
+            right: 10px;
+            font-size: 9.5px;
+            color: #6b7280;
+            background: rgba(255,255,255,0.9);
+            padding: 3px 8px;
+            border-radius: 6px;
+            z-index: 500;
+            font-family: system-ui, -apple-system, sans-serif;
+            pointer-events: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
         .pin-wrapper { position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
         .pin-body { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid white; position: absolute; top: 2px; box-shadow: 0 3px 6px rgba(0,0,0,0.3); background-color: #0d9488; display: flex; align-items: center; justify-content: center;}
         .pin-icon { transform: rotate(45deg); font-size: 16px; line-height: 1; margin-top: -2px;}
@@ -1372,14 +1412,33 @@
                     if (data.isPremium) {
                         try {
                             const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
-                            let count = 0; let html = '';
-                            data._totalProduk = menuSnapshot.size; 
+                            let daftarMenu = [];
                             menuSnapshot.forEach(menuDoc => {
-                                if (count < 3) {
-                                    const menu = menuDoc.data();
-                                    html += `<div class="cp-menu-item"><div class="cp-menu-thumb">🧊</div><div class="cp-menu-name">${menu.nama}</div><div class="cp-menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div></div>`;
-                                    count++;
-                                }
+                                daftarMenu.push({ id: menuDoc.id, ...menuDoc.data() });
+                            });
+                            data._totalProduk = menuSnapshot.size;
+
+                            // REVISI: Urutkan Best Seller dulu, lalu terbaru di-update
+                            daftarMenu.sort((a, b) => {
+                                const aBest = a.isBestSeller ? 1 : 0;
+                                const bBest = b.isBestSeller ? 1 : 0;
+                                if (aBest !== bBest) return bBest - aBest;
+                                const getTime = (item) => {
+                                    const t = item.updatedAt || item.createdAt;
+                                    return t ? (t.toMillis ? t.toMillis() : new Date(t).getTime()) : 0;
+                                };
+                                return getTime(b) - getTime(a);
+                            });
+
+                            // Ambil 3 teratas + badge Api Berdenyut untuk Best Seller
+                            let html = '';
+                            daftarMenu.slice(0, 3).forEach(menu => {
+                                const badgeBS = menu.isBestSeller ? '<div class="cp-menu-best-badge">🔥 BEST</div>' : '';
+                                html += `<div class="cp-menu-item">
+                                    <div class="cp-menu-thumb">${badgeBS}🧊</div>
+                                    <div class="cp-menu-name">${menu.nama}</div>
+                                    <div class="cp-menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
+                                </div>`;
                             });
                             data._etalaseHtml = html;
                         } catch(e) {}
@@ -1467,7 +1526,6 @@
             });
         };
 
-        // ===== REVISI: renderGabunganPesanan — daftar menu berseri + subtotal kanan =====
         function renderGabunganPesanan(cache, mapNama, loadingEl, container) {
             let semuaPesanan = [];
             for (const kedaiId in cache) {
@@ -1506,7 +1564,6 @@
                     adaPesananAktif = true;
                 }
 
-                // ===== REVISI: Daftar menu berseri + subtotal kanan =====
                 let itemsHtml = data.items.map(i => {
                     const subtotal = (i.harga || 0) * (i.qty || 0);
                     return `
@@ -1520,7 +1577,6 @@
                         </div>
                     `;
                 }).join('');
-                // ===== AKHIR REVISI =====
 
                 let tgl = "-";
                 try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
@@ -1573,7 +1629,6 @@
             if (adaPesananAktif) badge.classList.add('show');
             else badge.classList.remove('show');
         }
-        // ===== AKHIR REVISI =====
 
         async function cekBadgeTransaksiSaja() {
             if (!currentUserId) return;
