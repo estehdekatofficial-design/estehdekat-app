@@ -281,7 +281,6 @@
         .checklist-text { flex:1; }
         .checklist-text.checked { text-decoration: line-through; color:#9ca3af; }
 
-        /* REVISI: Atribusi peta aman */
         .leaflet-control-attribution { display: none !important; }
         .leaflet-container::after {
             content: '© SegarDekat • Data © OpenStreetMap';
@@ -438,10 +437,18 @@
                         <div class="menu-item-left"><span class="menu-icon">🎉</span> Promo Hari Ini <span id="badge-promo" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-promo">🔒 Premium</div>
                     </a>
-                    <a href="#" class="menu-item" id="menu-ramadan" onclick="bukaFormPremium('ramadan')">
-                        <div class="menu-item-left"><span class="menu-icon">🌙</span> Mode Ramadan <span id="badge-ramadan" class="badge-premium-active hidden">MITRA</span></div>
-                        <div class="menu-item-right" id="lock-ramadan">🔒 Premium</div>
+
+                    <!-- ===== REVISI: Menu situasional (Mode Ramadan dinamis) ===== -->
+                    <a href="#" class="menu-item" id="menu-situasional" onclick="bukaFormPremium('ramadan')">
+                        <div class="menu-item-left">
+                            <span class="menu-icon" id="situasional-menu-ikon">🌙</span>
+                            <span id="situasional-menu-nama">Mode Ramadan</span>
+                            <span id="badge-situasional" class="badge-premium-active hidden">MITRA</span>
+                        </div>
+                        <div class="menu-item-right" id="lock-situasional">🔒 Premium</div>
                     </a>
+                    <!-- ===== AKHIR REVISI ===== -->
+
                     <a href="#" class="menu-item" id="menu-google" onclick="bukaPanduanGoogle()">
                         <div class="menu-item-left"><span class="menu-icon">📍</span> Daftar Google Maps <span id="badge-google" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-google">🔒 Premium</div>
@@ -456,7 +463,6 @@
                     </a>
                 </div>
 
-                <!-- REVISI: Blok Daftar Benefit Premium di Dasbor (khusus Reguler) -->
                 <div id="blok-benefit-premium" style="margin-top: 18px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 14px 16px;">
                     <div style="font-size: 13px; font-weight: 800; color: #0f766e; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
                         👑 Benefit Mitra Premium
@@ -686,14 +692,20 @@
                 <button class="btn-save" onclick="simpanPromo()">Simpan Promo</button>
             </div>
             <div id="form-ramadan-container" class="hidden">
-                <div class="form-group"><label>Status Mode Ramadan</label>
+                <!-- ===== REVISI: Label & placeholder dinamis ===== -->
+                <div class="form-group">
+                    <label id="label-status-situasional">Status Mode Ramadan</label>
                     <select id="input-ramadan-status">
                         <option value="false">Nonaktif (Gunakan Jam Normal)</option>
                         <option value="true">Aktifkan Mode Ramadan</option>
                     </select>
                 </div>
-                <div class="form-group"><label>Jam Operasional Ramadan</label><input type="text" id="input-ramadan-jam" placeholder="Cth: 15.00 - 22.00"></div>
+                <div class="form-group">
+                    <label id="label-jam-situasional">Jam Operasional Ramadan</label>
+                    <input type="text" id="input-ramadan-jam" placeholder="Cth: 15.00 - 22.00">
+                </div>
                 <button class="btn-save" onclick="simpanRamadan()">Simpan Pengaturan Ramadan</button>
+                <!-- ===== AKHIR REVISI ===== -->
             </div>
             <button class="btn-close" onclick="tutupModalPremium()" style="margin-top: 10px;">Batal</button>
         </div>
@@ -758,7 +770,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
@@ -790,6 +802,23 @@
         let semuaPesananCache = [];
 
         let filterNotifAktif = 'semua';
+        let akademiModulCache = [];
+        let currentModulAktifId = null;
+
+        // ===== REVISI: Data fitur situasional dari admin =====
+        const SITUASIONAL_DEFAULT = {
+            aktif: false,
+            nama: 'Mode Ramadan',
+            ikon: '🌙',
+            deskripsi: 'Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak.',
+            labelJam: 'Jam Operasional Ramadan',
+            placeholderJam: 'Cth: 15.00 - 22.00',
+            badgeTeks: '🌙 RAMADAN',
+            warnaBadge: '#fef3c7',
+            warnaTeks: '#92400e'
+        };
+        let situasionalData = { ...SITUASIONAL_DEFAULT };
+        // ===== AKHIR REVISI =====
 
         let audioCtx = null;
         function putarSuaraNotifikasi() {
@@ -841,15 +870,11 @@
             document.getElementById('universalModal').classList.add('show');
         }
 
-        // REVISI: tutupModal idempoten & langsung reset state
         window.tutupModal = function() {
             const overlay = document.getElementById('universalModal');
             const box = document.getElementById('universalModalBox');
             overlay.classList.remove('show');
-            if (box) {
-                box.style.transform = '';
-                box.style.opacity = '';
-            }
+            if (box) { box.style.transform = ''; box.style.opacity = ''; }
             modalCallback = null;
             modalCancelCallback = null;
         }
@@ -868,14 +893,9 @@
             tutupModal();
         };
 
-        // REVISI: gunakan onclick langsung (bukan addEventListener ganda)
         document.getElementById('universalModalBtnBatal').onclick = window.eksekusiModalBatal;
         document.getElementById('universalModalBtnUtama').onclick = function() {
-            if (window.eksekusiModal) {
-                window.eksekusiModal();
-            } else {
-                tutupModal();
-            }
+            if (window.eksekusiModal) { window.eksekusiModal(); } else { tutupModal(); }
         };
 
         const eksekusiModalAsli = window.eksekusiModal;
@@ -996,9 +1016,7 @@
 
             if (!isPremiumActive && orders7d < 5) {
                 notifs.push({
-                    id: `challenge-preorder-${today}`,
-                    tipe: 'challenge',
-                    ikon: '🎯',
+                    id: `challenge-preorder-${today}`, tipe: 'challenge', ikon: '🎯',
                     judul: 'Tantangan Minggu Ini',
                     pesan: `Selesaikan 5 Pre Order minggu ini untuk dapat Premium gratis 7 hari!`,
                     progress: { current: orders7d, max: 5 },
@@ -1007,9 +1025,7 @@
             }
             if (isPremiumActive && skor >= 80) {
                 notifs.push({
-                    id: `achievement-carousel-${today}`,
-                    tipe: 'achievement',
-                    ikon: '👑',
+                    id: `achievement-carousel-${today}`, tipe: 'achievement', ikon: '👑',
                     judul: 'Selamat! Anda Masuk Carousel!',
                     pesan: 'Lapak Anda terpilih masuk 10 Mitra Teraktif hari ini.',
                     aksi: { label: 'Lihat Carousel', target: 'utama' }
@@ -1017,9 +1033,7 @@
             }
             if (!dataKedaiSekarang.isOpen) {
                 notifs.push({
-                    id: `warning-tutup-${today}`,
-                    tipe: 'warning',
-                    ikon: '⚠️',
+                    id: `warning-tutup-${today}`, tipe: 'warning', ikon: '⚠️',
                     judul: 'Lapak Anda Tutup Hari Ini',
                     pesan: 'Lapak yang tutup tidak masuk rekomendasi. Buka sekarang agar konsumen bisa menemukan Anda!',
                     aksi: { label: 'Buka Lapak Sekarang', target: 'buka' }
@@ -1027,9 +1041,7 @@
             }
             if (isPremiumActive && skor < 80) {
                 notifs.push({
-                    id: `challenge-skor-${today}`,
-                    tipe: 'challenge',
-                    ikon: '📊',
+                    id: `challenge-skor-${today}`, tipe: 'challenge', ikon: '📊',
                     judul: 'Tingkatkan Skor Keaktifan',
                     pesan: `Skor Anda ${skor}, butuh ${80 - skor} poin lagi untuk masuk Carousel Mitra.`,
                     progress: { current: skor, max: 80 },
@@ -1041,9 +1053,7 @@
                 const sisaHari = Math.ceil((untilDate - new Date()) / (24*60*60*1000));
                 if (sisaHari <= 7 && sisaHari >= 0) {
                     notifs.push({
-                        id: `warning-premium-${today}`,
-                        tipe: 'warning',
-                        ikon: '⏰',
+                        id: `warning-premium-${today}`, tipe: 'warning', ikon: '⏰',
                         judul: `Premium Berakhir ${sisaHari} Hari Lagi`,
                         pesan: `Perpanjang sekarang agar tetap masuk carousel.`,
                         aksi: { label: 'Perpanjang Premium', target: 'upgrade' }
@@ -1052,9 +1062,7 @@
             }
             if (dataKedaiSekarang.promo) {
                 notifs.push({
-                    id: `info-promo-${today}`,
-                    tipe: 'info',
-                    ikon: '🎟️',
+                    id: `info-promo-${today}`, tipe: 'info', ikon: '🎟️',
                     judul: 'Kode Promo Aktif',
                     pesan: `Promo "${dataKedaiSekarang.promo}" sedang tampil di lapak Anda.`,
                     aksi: { label: 'Lihat Laporan', target: 'utama' }
@@ -1062,9 +1070,7 @@
             }
             if (!isPremiumActive && skor >= 40) {
                 notifs.push({
-                    id: `info-reguler-aktif-${today}`,
-                    tipe: 'info',
-                    ikon: '⭐',
+                    id: `info-reguler-aktif-${today}`, tipe: 'info', ikon: '⭐',
                     judul: 'Lapak Anda Aktif!',
                     pesan: 'Pertahankan untuk dapat badge Lapak Aktif & peluang masuk Lapak Pilihan Hari Ini.',
                     aksi: { label: 'Tambah Menu Best Seller', target: 'menu' }
@@ -1075,23 +1081,17 @@
             const namaLapak = dataKedaiSekarang.nama || 'Lapak Kamu';
             if (modulHariIni) {
                 notifs.push({
-                    id: `akademi-harian-${today}-${modulHariIni.id}`,
-                    tipe: 'info',
+                    id: `akademi-harian-${today}-${modulHariIni.id}`, tipe: 'info',
                     ikon: modulHariIni.ikon || '🎓',
                     judul: `🎓 Hai, ${namaLapak}! Modul Hari Ini: ${modulHariIni.judul}`,
                     pesan: isPremiumActive
                         ? `${modulHariIni.deskripsi || 'Baca modul baru hari ini untuk menambah wawasan.'}`
                         : `Modul baru menunggumu! Upgrade Premium untuk baca lengkap.`,
-                    aksi: {
-                        label: '📖 Baca Modul',
-                        target: `modul:${modulHariIni.id}`
-                    }
+                    aksi: { label: '📖 Baca Modul', target: `modul:${modulHariIni.id}` }
                 });
             } else if (akademiModulCache.length > 0 && (dataKedaiSekarang.akademiCurrentIndex || 0) >= akademiModulCache.length) {
                 notifs.push({
-                    id: `akademi-selesai-${today}`,
-                    tipe: 'achievement',
-                    ikon: '🏆',
+                    id: `akademi-selesai-${today}`, tipe: 'achievement', ikon: '🏆',
                     judul: `🎉 Selamat, ${namaLapak}!`,
                     pesan: 'Kamu sudah menyelesaikan semua modul Akademi SegarDekat. Terus praktikkan ilmunya ya!',
                     aksi: { label: 'Lihat Akademi', target: 'akademi' }
@@ -1193,11 +1193,8 @@
                 gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'));
             } else if (target.startsWith('modul:')) {
                 const idModul = target.split(':')[1];
-                if (isPremiumActive) {
-                    bukaModulAkademi(idModul);
-                } else {
-                    bukaModulAkademiBlur(idModul);
-                }
+                if (isPremiumActive) { bukaModulAkademi(idModul); }
+                else { bukaModulAkademiBlur(idModul); }
             } else if (target === 'akademi') {
                 bukaAkademi();
             } else {
@@ -1206,8 +1203,6 @@
         }
 
         // ============ AKADEMI DARI FIRESTORE ============
-        let akademiModulCache = [];
-
         async function muatAkademiDariFirestore() {
             try {
                 const snap = await getDocs(collection(db, "akademi"));
@@ -1319,8 +1314,6 @@
                 console.warn("Gagal simpan checklist:", e);
             }
         }
-
-        let currentModulAktifId = null;
 
         window.bukaModulAkademi = async function(id, skipAnimation) {
             currentModulAktifId = id;
@@ -1680,7 +1673,6 @@
             } catch(e) { bukaModal('error', 'Gagal Menyimpan', 'Terjadi kesalahan saat menyimpan data: ' + e.message); }
         };
 
-        // REVISI: Pop-up Ajakan Upgrade Premium persuasif
         window.bukaAjakanPremium = function(namaFitur) {
             const iconEl = document.getElementById('universalModalIcon');
             const titleEl = document.getElementById('universalModalTitle');
@@ -1721,8 +1713,13 @@
             };
         };
 
+        // ===== REVISI: bukaFormPremium — pakai data situasional dinamis =====
         window.bukaFormPremium = function(tipe) {
-            if (!isPremiumActive) { bukaAjakanPremium(tipe === 'promo' ? 'Promo Hari Ini' : 'Mode Ramadan'); return; }
+            if (!isPremiumActive) {
+                const namaFitur = tipe === 'promo' ? 'Promo Hari Ini' : (situasionalData.nama || 'Mode Situasional');
+                bukaAjakanPremium(namaFitur);
+                return;
+            }
             document.getElementById('modal-premium').style.display = 'block';
             document.getElementById('premium-modal-status').textContent = '';
             if (tipe === 'promo') {
@@ -1731,7 +1728,12 @@
                 document.getElementById('form-ramadan-container').classList.add('hidden');
                 document.getElementById('input-promo').value = dataKedaiSekarang.promo || '';
             } else {
-                document.getElementById('premium-modal-title').textContent = "Atur Mode Ramadan";
+                // Pakai label dari situasionalData
+                document.getElementById('premium-modal-title').textContent = `Atur ${situasionalData.nama || 'Mode Situasional'}`;
+                document.getElementById('label-status-situasional').textContent = `Status ${situasionalData.nama || 'Mode Situasional'}`;
+                document.getElementById('label-jam-situasional').textContent = situasionalData.labelJam || 'Jam Operasional';
+                document.getElementById('input-ramadan-jam').placeholder = situasionalData.placeholderJam || 'Cth: 15.00 - 22.00';
+
                 document.getElementById('form-promo-container').classList.add('hidden');
                 document.getElementById('form-ramadan-container').classList.remove('hidden');
                 document.getElementById('input-ramadan-status').value = dataKedaiSekarang.modeRamadan ? "true" : "false";
@@ -2079,11 +2081,8 @@
                     tombolAksi = `<button class="btn-proses" onclick="ubahStatusPesanan('${data.id}', 'diproses')">Proses</button>`;
                 } else if (data.status === 'diproses') {
                     badge = '<span class="badge-diproses">SEDANG DIBUAT</span>';
-                    if (isAntar) {
-                        tombolAksi = `<button class="btn-siap" onclick="ubahStatusPesanan('${data.id}', 'siap_diantar')">Siap Diantar</button>`;
-                    } else {
-                        tombolAksi = `<button class="btn-siap" onclick="ubahStatusPesanan('${data.id}', 'siap_diambil')">Siap Diambil</button>`;
-                    }
+                    if (isAntar) { tombolAksi = `<button class="btn-siap" onclick="ubahStatusPesanan('${data.id}', 'siap_diantar')">Siap Diantar</button>`; }
+                    else { tombolAksi = `<button class="btn-siap" onclick="ubahStatusPesanan('${data.id}', 'siap_diambil')">Siap Diambil</button>`; }
                 } else if (data.status === 'siap_diambil') {
                     badge = '<span class="badge-siap">SIAP DIAMBIL</span>';
                     tombolAksi = `<button class="btn-selesai" onclick="ubahStatusPesanan('${data.id}', 'selesai')">Selesai</button>`;
@@ -2103,9 +2102,7 @@
                     badge = '<span style="background:#f3f4f6; color:#6b7280; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:bold;">SELESAI</span>';
                 }
 
-                const badgeMetode = isAntar
-                    ? '<span class="badge-antar">🚚 DIANTAR</span>'
-                    : '<span class="badge-ambil">🏪 AMBIL DI TEMPAT</span>';
+                const badgeMetode = isAntar ? '<span class="badge-antar">🚚 DIANTAR</span>' : '<span class="badge-ambil">🏪 AMBIL DI TEMPAT</span>';
 
                 let tgl = "-";
                 try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
@@ -2166,21 +2163,12 @@
                 'sudah_sampai': 'Sudah Sampai',
                 'selesai': 'Selesai'
             };
+            try {
+                await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), {
+                    status: 'dalam_perjalanan',
+                    statusUntukKonsumen: statusMap['dalam_perjalanan']
+                });
 
-            const lanjutJalan = async () => {
-                try {
-                    await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), {
-                        status: 'dalam_perjalanan',
-                        statusUntukKonsumen: statusMap['dalam_perjalanan']
-                    });
-                } catch(e) {
-                    console.error(e);
-                    bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.');
-                }
-            };
-
-            const bukaMaps = async () => {
-                await lanjutJalan();
                 let mapsUrl;
                 if (lat && lng) {
                     mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
@@ -2191,20 +2179,10 @@
                     return;
                 }
                 window.open(mapsUrl, '_blank');
-            };
-
-            bukaModal(
-                'confirm',
-                '🚚 Buka Navigasi?',
-                'Apakah Anda ingin membuka Google Maps untuk navigasi ke alamat konsumen? Jika sudah hafal alamat, Anda bisa lanjut jalan tanpa navigasi.',
-                '🗺️ Ya, Buka Navigasi',
-                'btn-universal-utama',
-                '',
-                bukaMaps,
-                lanjutJalan
-            );
-
-            document.getElementById('universalModalBtnBatal').textContent = '✅ Tidak, Langsung Jalan';
+            } catch(e) {
+                console.error(e);
+                bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.');
+            }
         };
 
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
@@ -2253,6 +2231,40 @@
             } catch(e) { bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.'); }
         };
 
+        // ===== REVISI: Fungsi muat data situasional dari admin =====
+        async function muatSituasionalData() {
+            try {
+                const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
+                if (snap.exists()) {
+                    situasionalData = { ...SITUASIONAL_DEFAULT, ...snap.data() };
+                } else {
+                    situasionalData = { ...SITUASIONAL_DEFAULT };
+                }
+            } catch (e) {
+                console.warn("Gagal muat fitur situasional:", e);
+                situasionalData = { ...SITUASIONAL_DEFAULT };
+            }
+        }
+
+        function sesuaikanMenuSituasional() {
+            const menuItem = document.getElementById('menu-situasional');
+            if (!menuItem) return;
+
+            // Sembunyikan jika admin nonaktifkan fitur
+            if (situasionalData.aktif !== true) {
+                menuItem.style.display = 'none';
+                return;
+            }
+            menuItem.style.display = 'flex';
+
+            // Update nama & ikon dinamis
+            const namaEl = document.getElementById('situasional-menu-nama');
+            const ikonEl = document.getElementById('situasional-menu-ikon');
+            if (namaEl) namaEl.textContent = situasionalData.nama || 'Mode Situasional';
+            if (ikonEl) ikonEl.textContent = situasionalData.ikon || '🌙';
+        }
+        // ===== AKHIR REVISI =====
+
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 const isAnonim = user.isAnonymous;
@@ -2273,6 +2285,16 @@
                             dataKedaiSekarang = docSnap.data();
 
                             cekResetMingguan();
+
+                            // ===== REVISI: muat data situasional dari admin =====
+                            await muatSituasionalData();
+                            sesuaikanMenuSituasional();
+                            // ===== AKHIR REVISI =====
+
+                            // ===== REVISI: Muat Akademi dari Firestore =====
+                            await muatAkademiDariFirestore();
+                            await updateProgresAkademiHarian();
+                            // ===== AKHIR REVISI =====
 
                             const toggle = document.getElementById('toggle-buka');
                             const desc = document.getElementById('desc-status');
@@ -2295,14 +2317,19 @@
                             if (bannerPremium) { bannerPremium.style.display = isPremiumActive ? 'none' : 'flex'; }
 
                             if (isPremiumActive) {
-                                document.getElementById('lock-promo').textContent = "Aktif"; document.getElementById('lock-promo').style.color = "#16a34a";
-                                document.getElementById('lock-ramadan').textContent = "Aktif"; document.getElementById('lock-ramadan').style.color = "#16a34a";
+                                document.getElementById('lock-promo').textContent = "Aktif";
+                                document.getElementById('lock-promo').style.color = "#16a34a";
+                                // ===== REVISI: lock-situasional =====
+                                document.getElementById('lock-situasional').textContent = "Aktif";
+                                document.getElementById('lock-situasional').style.color = "#16a34a";
                                 document.getElementById('badge-promo').classList.remove('hidden');
-                                document.getElementById('badge-ramadan').classList.remove('hidden');
+                                document.getElementById('badge-situasional').classList.remove('hidden');
                                 document.getElementById('btn-upgrade-action').classList.add('hidden');
-                                document.getElementById('lock-google').textContent = "Aktif"; document.getElementById('lock-google').style.color = "#16a34a";
+                                document.getElementById('lock-google').textContent = "Aktif";
+                                document.getElementById('lock-google').style.color = "#16a34a";
                                 document.getElementById('badge-google').classList.remove('hidden');
-                                document.getElementById('lock-akademi').textContent = "Buka"; document.getElementById('lock-akademi').style.color = "#16a34a";
+                                document.getElementById('lock-akademi').textContent = "Buka";
+                                document.getElementById('lock-akademi').style.color = "#16a34a";
                                 document.getElementById('badge-akademi').classList.remove('hidden');
                                 document.getElementById('menu-akademi').classList.remove('locked');
                                 document.getElementById('menu-upgrade-premium').innerHTML = `
@@ -2313,21 +2340,14 @@
                                 document.getElementById('menu-upgrade-premium').style.cursor = 'default';
                             } else {
                                 document.getElementById('menu-promo').classList.add('locked');
-                                document.getElementById('menu-ramadan').classList.add('locked');
+                                // ===== REVISI: menu-situasional =====
+                                document.getElementById('menu-situasional').classList.add('locked');
                                 document.getElementById('menu-google').classList.add('locked');
                                 document.getElementById('menu-akademi').classList.add('locked');
                             }
 
-                            await muatAkademiDariFirestore();
-                            await updateProgresAkademiHarian();
-
                             renderNotifikasi();
                             mulaiListenerPesanan();
-
-                            // Sembunyikan blok benefit jika premium
-                            const blokBenefit = document.getElementById('blok-benefit-premium');
-                            if (blokBenefit) blokBenefit.style.display = isPremiumActive ? 'none' : 'block';
-
                         } else {
                             bukaModalProfil();
                         }
