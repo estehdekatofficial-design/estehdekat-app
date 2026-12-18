@@ -262,13 +262,11 @@
         .akademi-desc { font-size: 11px; color: #6b7280; line-height: 1.4; }
         .akademi-badge { font-size: 10px; font-weight: 700; color: #0f766e; margin-top: 4px; }
 
-        /* === FILTER NOTIFIKASI === */
         .notif-filter-bar { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
         .notif-filter-bar::-webkit-scrollbar { display: none; }
         .notif-filter-btn { flex: 0 0 auto; padding: 7px 14px; border: 1px solid #e5e7eb; background: white; font-size: 12px; font-weight: 700; color: #6b7280; border-radius: 20px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
         .notif-filter-btn.active { background: #0f766e; color: white; border-color: #0f766e; }
 
-        /* === BADGE PROGRES AKADEMI === */
         .akademi-progress-badge { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
         .akademi-progress-badge.done { background: #dcfce7; color: #166534; }
         .akademi-progress-badge.today { background: #fef3c7; color: #92400e; }
@@ -276,13 +274,32 @@
         .akademi-modul.locked { opacity: 0.7; }
         .akademi-modul.today { border-left: 4px solid #f59e0b; }
 
-        /* === CHECKLIST INTERAKTIF === */
         .checklist-item { display:flex; align-items:flex-start; gap:8px; padding:6px 0; border-bottom:1px dashed #f3f4f6; cursor:pointer; }
         .checklist-item:last-child { border-bottom:none; }
         .checklist-box { width:18px; height:18px; border:2px solid #0f766e; border-radius:4px; flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center; font-size:12px; color:white; transition: background 0.2s; }
         .checklist-box.checked { background:#0f766e; }
         .checklist-text { flex:1; }
         .checklist-text.checked { text-decoration: line-through; color:#9ca3af; }
+
+        /* REVISI: Atribusi peta aman */
+        .leaflet-control-attribution { display: none !important; }
+        .leaflet-container::after {
+            content: '© SegarDekat • Data © OpenStreetMap';
+            position: absolute;
+            bottom: 6px;
+            right: 10px;
+            font-size: 9.5px;
+            color: #6b7280;
+            background: rgba(255,255,255,0.9);
+            padding: 3px 8px;
+            border-radius: 6px;
+            z-index: 500;
+            font-family: system-ui, -apple-system, sans-serif;
+            pointer-events: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            font-weight: 600;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body>
@@ -437,6 +454,45 @@
                         <div class="menu-item-left"><span class="menu-icon">⭐</span> Upgrade Premium</div>
                         <div class="menu-item-right">›</div>
                     </a>
+                </div>
+
+                <!-- REVISI: Blok Daftar Benefit Premium di Dasbor (khusus Reguler) -->
+                <div id="blok-benefit-premium" style="margin-top: 18px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 14px 16px;">
+                    <div style="font-size: 13px; font-weight: 800; color: #0f766e; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        👑 Benefit Mitra Premium
+                    </div>
+                    <ul style="margin: 0; padding: 0; list-style: none;">
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Prioritas tampil di Carousel Beranda
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Etalase 3 Menu + Badge Best Seller
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Akademi SegarDekat (tips & trik penjualan)
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Daftar Menu / Etalase Eksklusif
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Promo Hari Ini
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Daftar Google Maps (rute akurat)
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Statistik Penjualan & Analisis Bisnis
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Sistem Broadcast Promo Terpusat
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Dan Banyak Lagi Keuntungan Lainnya
+                        </li>
+                    </ul>
+                    <button class="btn-save" onclick="gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))" style="margin-top: 12px; margin-bottom: 0; font-size: 13px; padding: 10px;">
+                        👑 Upgrade Sekarang
+                    </button>
                 </div>
 
                 <a href="index.html" class="btn-kembali-konsumen">← Kembali ke Halaman Konsumen</a>
@@ -785,13 +841,17 @@
             document.getElementById('universalModal').classList.add('show');
         }
 
+        // REVISI: tutupModal idempoten & langsung reset state
         window.tutupModal = function() {
             const overlay = document.getElementById('universalModal');
             const box = document.getElementById('universalModalBox');
-            box.style.transform = 'scale(0.85)';
-            box.style.opacity = '0';
             overlay.classList.remove('show');
-            setTimeout(() => { box.style.transform = ''; box.style.opacity = ''; modalCallback = null; modalCancelCallback = null; }, 400);
+            if (box) {
+                box.style.transform = '';
+                box.style.opacity = '';
+            }
+            modalCallback = null;
+            modalCancelCallback = null;
         }
 
         window.eksekusiModal = function() {
@@ -808,8 +868,15 @@
             tutupModal();
         };
 
-        // Override tombol Batal agar memanggil cancelCallback (jika ada)
+        // REVISI: gunakan onclick langsung (bukan addEventListener ganda)
         document.getElementById('universalModalBtnBatal').onclick = window.eksekusiModalBatal;
+        document.getElementById('universalModalBtnUtama').onclick = function() {
+            if (window.eksekusiModal) {
+                window.eksekusiModal();
+            } else {
+                tutupModal();
+            }
+        };
 
         const eksekusiModalAsli = window.eksekusiModal;
 
@@ -1004,7 +1071,6 @@
                 });
             }
 
-            // Notifikasi Modul Akademi Harian
             const modulHariIni = getModulAktifUntukUser();
             const namaLapak = dataKedaiSekarang.nama || 'Lapak Kamu';
             if (modulHariIni) {
@@ -1246,7 +1312,6 @@
                     lastActivityAt: serverTimestamp()
                 });
                 dataKedaiSekarang.akademiChecklist = newAkademiChecklist;
-                // re-render modal
                 if (currentModulAktifId === modulId) {
                     bukaModulAkademi(modulId, true);
                 }
@@ -1615,8 +1680,49 @@
             } catch(e) { bukaModal('error', 'Gagal Menyimpan', 'Terjadi kesalahan saat menyimpan data: ' + e.message); }
         };
 
+        // REVISI: Pop-up Ajakan Upgrade Premium persuasif
+        window.bukaAjakanPremium = function(namaFitur) {
+            const iconEl = document.getElementById('universalModalIcon');
+            const titleEl = document.getElementById('universalModalTitle');
+            const descEl = document.getElementById('universalModalDesc');
+            const inputEl = document.getElementById('universalModalInput');
+            const actionsEl = document.getElementById('universalModalActions');
+            const btnUtama = document.getElementById('universalModalBtnUtama');
+            const btnBatal = document.getElementById('universalModalBtnBatal');
+
+            iconEl.textContent = '👑';
+            iconEl.style.color = '#f59e0b';
+            titleEl.textContent = 'Fitur Khusus Mitra Premium';
+            descEl.innerHTML = `
+                <div style="text-align:center; margin-bottom: 10px;">
+                    <span style="display:inline-block; background: linear-gradient(135deg,#f59e0b,#d97706); color:white; font-size:10px; font-weight:800; padding:4px 10px; border-radius:12px; text-transform:uppercase; letter-spacing:0.5px;">Mitra Premium</span>
+                </div>
+                <p style="margin: 0 0 14px 0; font-size:14px; color:#1e293b; font-weight:700;">Fitur <span style="color:#0f766e;">${namaFitur}</span> Khusus Mitra</p>
+                <p style="margin: 0 0 14px 0; font-size:13px; color:#64748b;">Upgrade sekarang untuk membuka akses penuh dan tingkatkan penjualan lapak Anda!</p>
+                <ul style="text-align:left; list-style:none; padding: 0; margin: 0; background:#f0fdfa; border:1px solid #99f6e4; border-radius:12px; padding:12px 14px;">
+                    <li style="font-size:12px; color:#134e4a; line-height:1.6; margin-bottom:4px; display:flex; gap:6px;"><span style="color:#0f766e; font-weight:800;">✓</span> Prioritas tampil di Carousel Beranda</li>
+                    <li style="font-size:12px; color:#134e4a; line-height:1.6; margin-bottom:4px; display:flex; gap:6px;"><span style="color:#0f766e; font-weight:800;">✓</span> Etalase 3 Menu + Badge Best Seller</li>
+                    <li style="font-size:12px; color:#134e4a; line-height:1.6; margin-bottom:4px; display:flex; gap:6px;"><span style="color:#0f766e; font-weight:800;">✓</span> Akademi SegarDekat (tips meningkatkan penjualan)</li>
+                    <li style="font-size:12px; color:#134e4a; line-height:1.6; margin-bottom:4px; display:flex; gap:6px;"><span style="color:#0f766e; font-weight:800;">✓</span> Daftar Menu / Etalase Eksklusif</li>
+                    <li style="font-size:12px; color:#134e4a; line-height:1.6; display:flex; gap:6px;"><span style="color:#0f766e; font-weight:800;">✓</span> Dan Banyak Lagi Keuntungan Lainnya</li>
+                </ul>
+            `;
+            inputEl.style.display = 'none';
+            actionsEl.classList.remove('single');
+            btnBatal.textContent = 'Nanti Saja';
+            btnUtama.textContent = 'Upgrade Sekarang';
+            btnUtama.className = 'btn-universal btn-universal-utama';
+            document.getElementById('universalModal').classList.add('show');
+
+            modalCancelCallback = null;
+            modalCallback = function() {
+                tutupModal();
+                gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'));
+            };
+        };
+
         window.bukaFormPremium = function(tipe) {
-            if (!isPremiumActive) { bukaModal('error', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); gantiOwnerMenu('akun', document.querySelector('[data-owner-menu=akun]')); return; }
+            if (!isPremiumActive) { bukaAjakanPremium(tipe === 'promo' ? 'Promo Hari Ini' : 'Mode Ramadan'); return; }
             document.getElementById('modal-premium').style.display = 'block';
             document.getElementById('premium-modal-status').textContent = '';
             if (tipe === 'promo') {
@@ -1670,7 +1776,7 @@
         };
 
         window.bukaPanduanGoogle = function() {
-            if (!isPremiumActive) { bukaModal('error', 'Akses Ditolak', 'Fitur ini khusus Mitra Premium.'); gantiOwnerMenu('akun', document.querySelector('[data-owner-menu=akun]')); return; }
+            if (!isPremiumActive) { bukaAjakanPremium('Daftar Google Maps'); return; }
             document.getElementById('modal-google').style.display = 'block';
         };
         window.tutupPanduanGoogle = function() { document.getElementById('modal-google').style.display = 'none'; };
@@ -2061,7 +2167,6 @@
                 'selesai': 'Selesai'
             };
 
-            // Fungsi untuk update status saja (tanpa Maps)
             const lanjutJalan = async () => {
                 try {
                     await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), {
@@ -2099,7 +2204,6 @@
                 lanjutJalan
             );
 
-            // Ubah teks tombol batal menjadi "Langsung Jalan"
             document.getElementById('universalModalBtnBatal').textContent = '✅ Tidak, Langsung Jalan';
         };
 
@@ -2214,12 +2318,16 @@
                                 document.getElementById('menu-akademi').classList.add('locked');
                             }
 
-                            // === Muat Akademi & update progres harian ===
                             await muatAkademiDariFirestore();
                             await updateProgresAkademiHarian();
 
                             renderNotifikasi();
                             mulaiListenerPesanan();
+
+                            // Sembunyikan blok benefit jika premium
+                            const blokBenefit = document.getElementById('blok-benefit-premium');
+                            if (blokBenefit) blokBenefit.style.display = isPremiumActive ? 'none' : 'block';
+
                         } else {
                             bukaModalProfil();
                         }
