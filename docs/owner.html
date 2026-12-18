@@ -153,14 +153,11 @@
         .badge-pending { background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-diproses { background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-siap { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
-        /* ===== BARU: Badge metode pengambilan ===== */
         .badge-antar { background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-ambil { background: #f3f4f6; color: #4b5563; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
-        /* ===== BARU: Badge status diantar ===== */
         .badge-siap-diantar { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-dalam-perjalanan { background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-sudah-sampai { background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
-        /* ===== BARU: Tombol khusus diantar ===== */
         .btn-menuju { background: #0ea5e9; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
         .btn-sudah-sampai { background: #f59e0b; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
         .tabs-container { display: flex; background: white; border-radius: 10px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
@@ -278,6 +275,14 @@
         .akademi-progress-badge.locked { background: #e5e7eb; color: #4b5563; }
         .akademi-modul.locked { opacity: 0.7; }
         .akademi-modul.today { border-left: 4px solid #f59e0b; }
+
+        /* === CHECKLIST INTERAKTIF === */
+        .checklist-item { display:flex; align-items:flex-start; gap:8px; padding:6px 0; border-bottom:1px dashed #f3f4f6; cursor:pointer; }
+        .checklist-item:last-child { border-bottom:none; }
+        .checklist-box { width:18px; height:18px; border:2px solid #0f766e; border-radius:4px; flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center; font-size:12px; color:white; transition: background 0.2s; }
+        .checklist-box.checked { background:#0f766e; }
+        .checklist-text { flex:1; }
+        .checklist-text.checked { text-decoration: line-through; color:#9ca3af; }
     </style>
 </head>
 <body>
@@ -757,7 +762,8 @@
         }
 
         let modalCallback = null;
-        window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '', callback = null) {
+        let modalCancelCallback = null;
+        window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '', callback = null, cancelCallback = null) {
             const iconEl = document.getElementById('universalModalIcon');
             if (mode === 'info') { iconEl.textContent = '✅'; iconEl.style.color = '#16a34a'; }
             else if (mode === 'error') { iconEl.textContent = '❌'; iconEl.style.color = '#dc2626'; }
@@ -774,6 +780,8 @@
             if (mode === 'prompt') { inputEl.style.display = 'block'; inputEl.value = defaultValue; setTimeout(() => inputEl.focus(), 500); }
             else { inputEl.style.display = 'none'; }
             modalCallback = callback;
+            modalCancelCallback = cancelCallback;
+            document.getElementById('universalModalBtnBatal').textContent = 'Batal';
             document.getElementById('universalModal').classList.add('show');
         }
 
@@ -783,7 +791,7 @@
             box.style.transform = 'scale(0.85)';
             box.style.opacity = '0';
             overlay.classList.remove('show');
-            setTimeout(() => { box.style.transform = ''; box.style.opacity = ''; modalCallback = null; }, 400);
+            setTimeout(() => { box.style.transform = ''; box.style.opacity = ''; modalCallback = null; modalCancelCallback = null; }, 400);
         }
 
         window.eksekusiModal = function() {
@@ -794,6 +802,14 @@
             if (modalCallback) modalCallback(nilaiInput);
             tutupModal();
         };
+
+        window.eksekusiModalBatal = function() {
+            if (modalCancelCallback) modalCancelCallback();
+            tutupModal();
+        };
+
+        // Override tombol Batal agar memanggil cancelCallback (jika ada)
+        document.getElementById('universalModalBtnBatal').onclick = window.eksekusiModalBatal;
 
         const eksekusiModalAsli = window.eksekusiModal;
 
@@ -1001,7 +1017,7 @@
                         ? `${modulHariIni.deskripsi || 'Baca modul baru hari ini untuk menambah wawasan.'}`
                         : `Modul baru menunggumu! Upgrade Premium untuk baca lengkap.`,
                     aksi: {
-                        label: isPremiumActive ? '📖 Baca Modul' : '🔒 Upgrade untuk Baca',
+                        label: '📖 Baca Modul',
                         target: `modul:${modulHariIni.id}`
                     }
                 });
@@ -1216,7 +1232,33 @@
             gantiOwnerMenu('akademi', document.querySelector('[data-owner-menu=utama]'));
         };
 
-        window.bukaModulAkademi = async function(id) {
+        async function toggleChecklistItem(modulId, index) {
+            try {
+                let checklistState = (dataKedaiSekarang.akademiChecklist || {})[modulId] || [];
+                while (checklistState.length <= index) checklistState.push(false);
+                checklistState[index] = !checklistState[index];
+
+                const newAkademiChecklist = { ...(dataKedaiSekarang.akademiChecklist || {}) };
+                newAkademiChecklist[modulId] = checklistState;
+
+                await updateDoc(doc(db, "kedai", currentUserUid), {
+                    akademiChecklist: newAkademiChecklist,
+                    lastActivityAt: serverTimestamp()
+                });
+                dataKedaiSekarang.akademiChecklist = newAkademiChecklist;
+                // re-render modal
+                if (currentModulAktifId === modulId) {
+                    bukaModulAkademi(modulId, true);
+                }
+            } catch(e) {
+                console.warn("Gagal simpan checklist:", e);
+            }
+        }
+
+        let currentModulAktifId = null;
+
+        window.bukaModulAkademi = async function(id, skipAnimation) {
+            currentModulAktifId = id;
             const m = akademiModulCache.find(x => x.id === id);
             if (!m) { bukaModal('error', 'Gagal', 'Modul tidak ditemukan.'); return; }
 
@@ -1245,6 +1287,7 @@
                 const konten = data.konten || '';
                 const langkah = Array.isArray(data.langkah) ? data.langkah : [];
                 const checklist = Array.isArray(data.checklist) ? data.checklist : [];
+                const checklistState = (dataKedaiSekarang.akademiChecklist || {})[id] || [];
 
                 let html = `<div style="text-align:left; font-size:13px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">`;
                 if (konten) html += `<div style="margin-bottom:10px;">${konten}</div>`;
@@ -1254,8 +1297,14 @@
                     html += `</ol>`;
                 }
                 if (checklist.length > 0) {
-                    html += `<h4 style="font-size:13px; color:#0f766e; margin:12px 0 6px 0;">Checklist:</h4><ul style="padding-left:18px; margin:0 0 10px 0;">`;
-                    checklist.forEach(c => { html += `<li style="margin-bottom:4px;">${c}</li>`; });
+                    html += `<h4 style="font-size:13px; color:#0f766e; margin:12px 0 6px 0;">Checklist:</h4><ul style="list-style:none; padding-left:0; margin:0 0 10px 0;">`;
+                    checklist.forEach((c, i) => {
+                        const checked = checklistState[i] === true;
+                        html += `<li class="checklist-item" onclick="toggleChecklistItem('${id}', ${i})">
+                            <div class="checklist-box ${checked ? 'checked' : ''}">${checked ? '✔' : ''}</div>
+                            <span class="checklist-text ${checked ? 'checked' : ''}">${c}</span>
+                        </li>`;
+                    });
                     html += `</ul>`;
                 }
                 if (!konten && langkah.length === 0 && checklist.length === 0) {
@@ -2011,12 +2060,22 @@
                 'sudah_sampai': 'Sudah Sampai',
                 'selesai': 'Selesai'
             };
-            try {
-                await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), {
-                    status: 'dalam_perjalanan',
-                    statusUntukKonsumen: statusMap['dalam_perjalanan']
-                });
 
+            // Fungsi untuk update status saja (tanpa Maps)
+            const lanjutJalan = async () => {
+                try {
+                    await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), {
+                        status: 'dalam_perjalanan',
+                        statusUntukKonsumen: statusMap['dalam_perjalanan']
+                    });
+                } catch(e) {
+                    console.error(e);
+                    bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.');
+                }
+            };
+
+            const bukaMaps = async () => {
+                await lanjutJalan();
                 let mapsUrl;
                 if (lat && lng) {
                     mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
@@ -2027,10 +2086,21 @@
                     return;
                 }
                 window.open(mapsUrl, '_blank');
-            } catch(e) {
-                console.error(e);
-                bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.');
-            }
+            };
+
+            bukaModal(
+                'confirm',
+                '🚚 Buka Navigasi?',
+                'Apakah Anda ingin membuka Google Maps untuk navigasi ke alamat konsumen? Jika sudah hafal alamat, Anda bisa lanjut jalan tanpa navigasi.',
+                '🗺️ Ya, Buka Navigasi',
+                'btn-universal-utama',
+                '',
+                bukaMaps,
+                lanjutJalan
+            );
+
+            // Ubah teks tombol batal menjadi "Langsung Jalan"
+            document.getElementById('universalModalBtnBatal').textContent = '✅ Tidak, Langsung Jalan';
         };
 
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
