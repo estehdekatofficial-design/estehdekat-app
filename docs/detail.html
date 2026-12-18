@@ -233,6 +233,21 @@
         </div>
     </div>
 
+    <!-- ===== REVISI: Modal Ubah Nama Panggilan (Opsi C) ===== -->
+    <div class="universal-modal-overlay" id="modalUbahNamaUlasan">
+        <div class="universal-modal-box">
+            <span class="universal-modal-icon">✏️</span>
+            <h3>Atur Nama Panggilan</h3>
+            <p>Nama ini akan muncul saat Anda memberi ulasan di lapak.</p>
+            <input type="text" id="input-nama-ulasan" placeholder="Masukkan nama panggilan..." maxlength="20" style="width:100%; padding:14px; border:2px solid #e2e8f0; border-radius:10px; font-size:16px; margin-bottom:20px; outline:none; text-align:center; font-weight:bold; color:#1e293b; background:#f8fafc;">
+            <div class="universal-modal-actions">
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalNamaUlasan()">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="simpanNamaUlasan()">Simpan & Kirim</button>
+            </div>
+        </div>
+    </div>
+    <!-- ===== AKHIR REVISI ===== -->
+
     <div class="bs-detail-overlay" id="bsDetailOverlay" onclick="tutupDetailMenu()"></div>
     <div class="bs-detail-content" id="bsDetailContent">
         <div class="bs-detail-handle"></div>
@@ -410,7 +425,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, orderBy, limit, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, orderBy, limit, updateDoc, increment, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -530,6 +545,16 @@
         }
         // ===== AKHIR REVISI =====
 
+        // ===== REVISI: Fungsi samarkan email (Opsi A — minimal 2 karakter di depan) =====
+        function samarkanEmail(email) {
+            if (!email) return "Pengguna Anonim";
+            const nama = email.split('@')[0];
+            if (nama.length <= 2) return nama + "***";
+            if (nama.length <= 4) return nama.substring(0, 1) + "***";
+            return nama.substring(0, nama.length - 3) + "***";
+        }
+        // ===== AKHIR REVISI =====
+
         if (!kedaiId) {
             document.getElementById('tampilan-error').style.display = 'block';
             document.getElementById('konten-detail').style.display = 'none';
@@ -540,15 +565,43 @@
             muatDetailKedai();
             muatUlasan();
 
+            // ===== REVISI: Prioritas nama pengguna (users → kedai → email disamarkan → fallback) =====
             onAuthStateChanged(auth, async (user) => {
                 if (user) {
                     currentUserId = user.uid;
+                    
+                    let namaTerisi = false;
+                    
+                    // Prioritas 1: nama panggilan dari users/{uid}
                     try {
                         const userSnap = await getDoc(doc(db, "users", currentUserId));
                         if (userSnap.exists() && userSnap.data().namaPanggilan) {
                             namaPenggunaSekarang = userSnap.data().namaPanggilan;
+                            namaTerisi = true;
                         }
                     } catch(e) { console.log("Gagal load nama user"); }
+                    
+                    // Prioritas 2: nama lapak dari kedai/{uid} (jika Owner)
+                    if (!namaTerisi) {
+                        try {
+                            const kedaiSnap = await getDoc(doc(db, "kedai", currentUserId));
+                            if (kedaiSnap.exists() && kedaiSnap.data().nama) {
+                                namaPenggunaSekarang = kedaiSnap.data().nama;
+                                namaTerisi = true;
+                            }
+                        } catch(e) { console.log("Gagal load nama kedai"); }
+                    }
+                    
+                    // Prioritas 3: email disamarkan (fallback Owner)
+                    if (!namaTerisi && user.email) {
+                        namaPenggunaSekarang = samarkanEmail(user.email);
+                        namaTerisi = true;
+                    }
+                    
+                    // Prioritas 4: fallback terakhir
+                    if (!namaTerisi) {
+                        namaPenggunaSekarang = "Pengguna Anonim";
+                    }
                     
                     if (!user.isAnonymous && dataKedaiLengkap.ownerUid && user.uid === dataKedaiLengkap.ownerUid) {
                         isOwnerSendiri = true;
@@ -561,6 +614,7 @@
                     if (kedaiId) document.getElementById('form-ulasan-container').style.display = 'block';
                 }
             });
+            // ===== AKHIR REVISI =====
         }
 
         async function muatDetailKedai() {
@@ -1049,11 +1103,22 @@
             }
         }
 
+        // ===== REVISI: Validasi + modal atur nama sebelum kirim ulasan =====
         window.kirimUlasan = async function() {
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak dapat memberikan ulasan pada lapak sendiri.');
                 return;
             }
+            
+            // ===== REVISI: Konsumen anonim wajib set nama panggilan dulu =====
+            if (auth.currentUser && auth.currentUser.isAnonymous && namaPenggunaSekarang === "Pengguna Anonim") {
+                // Buka modal atur nama di tempat (Opsi C)
+                document.getElementById('input-nama-ulasan').value = '';
+                document.getElementById('modalUbahNamaUlasan').classList.add('show');
+                setTimeout(() => document.getElementById('input-nama-ulasan').focus(), 300);
+                return;
+            }
+            // ===== AKHIR REVISI =====
             
             const rating = parseInt(document.getElementById('input-rating').value);
             const komentar = document.getElementById('input-komentar').value.trim();
@@ -1088,6 +1153,79 @@
                 statusDiv.style.color = "#dc2626";
             }
         };
+
+        // ===== REVISI: Fungsi modal atur nama di tempat (Opsi C) =====
+        window.tutupModalNamaUlasan = function() {
+            document.getElementById('modalUbahNamaUlasan').classList.remove('show');
+        };
+
+        window.simpanNamaUlasan = async function() {
+            const namaBaru = document.getElementById('input-nama-ulasan').value.trim();
+            if (!namaBaru) {
+                bukaModal('error', 'Nama Kosong', 'Silakan isi nama panggilan Anda terlebih dahulu.');
+                return;
+            }
+            if (!currentUserId) {
+                bukaModal('error', 'Koneksi Gagal', 'Sistem sedang menyiapkan koneksi. Coba lagi.');
+                return;
+            }
+            
+            try {
+                // Simpan ke users/{uid}.namaPanggilan agar konsisten di semua halaman
+                await setDoc(doc(db, "users", currentUserId), { namaPanggilan: namaBaru, updatedAt: serverTimestamp() }, { merge: true });
+                
+                // Update variabel di memori
+                namaPenggunaSekarang = namaBaru;
+                
+                // Tutup modal
+                tutupModalNamaUlasan();
+                
+                // Lanjut kirim ulasan
+                // (form ulasan tidak hilang karena masih di halaman detail)
+                await kirimUlasanSetelahSetNama();
+                
+            } catch(e) {
+                console.error(e);
+                bukaModal('error', 'Gagal', 'Gagal menyimpan nama panggilan.');
+            }
+        };
+
+        // Fungsi bantu: kirim ulasan setelah nama di-set (dipanggil dari simpanNamaUlasan)
+        async function kirimUlasanSetelahSetNama() {
+            const rating = parseInt(document.getElementById('input-rating').value);
+            const komentar = document.getElementById('input-komentar').value.trim();
+            const statusDiv = document.getElementById('status-ulasan');
+            
+            statusDiv.textContent = "Mengirim...";
+            statusDiv.style.color = "#6b7280";
+
+            try {
+                await addDoc(collection(db, "kedai", kedaiId, "ulasan"), {
+                    rating: rating,
+                    komentar: komentar,
+                    tanggal: new Date(),
+                    namaPengulas: namaPenggunaSekarang
+                });
+
+                const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
+                let totalRating = 0; let count = 0;
+                ulasanSnapshot.forEach(doc => { totalRating += doc.data().rating; count++; });
+                const rataRata = totalRating / count;
+
+                await updateDoc(doc(db, "kedai", kedaiId), { ratingRataRata: rataRata, totalUlasan: count });
+
+                statusDiv.textContent = "Ulasan terkirim! Terima kasih.";
+                statusDiv.style.color = "#16a34a";
+                document.getElementById('form-ulasan-container').style.display = 'none';
+                document.getElementById('detail-rating').textContent = `⭐ ${rataRata.toFixed(1)} (${count} ulasan)`;
+                muatUlasan();
+            } catch(e) {
+                console.error(e);
+                statusDiv.textContent = "Gagal mengirim ulasan.";
+                statusDiv.style.color = "#dc2626";
+            }
+        }
+        // ===== AKHIR REVISI =====
 
         async function muatUlasan() {
             const summaryDiv = document.getElementById('review-summary');
