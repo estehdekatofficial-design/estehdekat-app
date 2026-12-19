@@ -1092,7 +1092,7 @@
             }
         }
 
-        // ===== REVISI: gambarPinDariData dengan Hybrid Pin Pan (tanpa koreksi setelah popup) =====
+        // ===== REVISI: gambarPinDariData dengan Hybrid Pan + setTimeout =====
         function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
             
@@ -1142,7 +1142,7 @@
                     minWidth: 200
                 });
 
-                // ===== REVISI: Hybrid pan — panBy prediktif dengan safe margin, tanpa koreksi =====
+                // ===== REVISI: Hybrid pan — panBy prediktif + setTimeout untuk openPopup =====
                 marker.on('click', function() {
                     if (mapInstance._popup && mapInstance._popup._source !== marker) {
                         mapInstance.closePopup();
@@ -1152,7 +1152,7 @@
                     const containerHeight = mapInstance.getContainer().clientHeight;
                     const containerWidth = mapInstance.getContainer().clientWidth;
                     
-                    // Estimasi tinggi popup — safe margin (lebih besar)
+                    // Estimasi tinggi popup — safe margin
                     const estimasiTinggiPopup = k.isPremium ? 250 : 180;
                     const estimasiLebarPopup = 260;
                     
@@ -1169,11 +1169,17 @@
                         const selisihX = pinPixel.x - targetX;
                         const selisihY = pinPixel.y - targetY;
                         
-                        mapInstance.once('moveend', function() {
-                            marker.openPopup();
-                        });
+                        // Pan peta dulu
                         mapInstance.panBy([selisihX, selisihY], { animate: true, duration: 0.5 });
+                        
+                        // Tunggu moveend + 100ms buffer, baru buka popup
+                        mapInstance.once('moveend', function() {
+                            setTimeout(() => {
+                                marker.openPopup();
+                            }, 100);
+                        });
                     } else {
+                        // Pin sudah di posisi aman — langsung buka popup
                         marker.openPopup();
                     }
                 });
