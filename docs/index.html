@@ -269,7 +269,9 @@
         .pin-user-icon { width: 18px; height: 18px; fill: white; }
 
         .map-popup-card { font-family: system-ui; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+        /* ===== REVISI: Border avatar popup tipis (1px, hijau tua) ===== */
         .popup-foto-premium { width: 50px; height: 50px; border-radius: 8px; border: 1px solid #064e3b; object-fit: cover; flex-shrink: 0; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        /* ===== AKHIR REVISI ===== */
         .map-popup-content { flex: 1; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 11px; }
@@ -569,8 +571,7 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
- <script type="module">
+    <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -1088,7 +1089,7 @@
             }
         }
 
-        // ===== REVISI: gambarPinDariData — popup persisten + pan prediktif =====
+        // ===== REVISI: gambarPinDariData — popup persisten + panTo instan =====
         function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
             
@@ -1130,7 +1131,6 @@
 
                 const popupContent = `<div class="map-popup-card">${fotoHtml}<div class="map-popup-content"><h4>${k.nama} ${badgeMitra}</h4><p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p><a href="detail.html?id=${k.id}">Lihat Detail</a></div></div>`;
                 
-                // Bind popup dengan opsi tidak autoPan
                 marker.bindPopup(popupContent, {
                     autoPan: false,
                     closeButton: true,
@@ -1138,51 +1138,44 @@
                     minWidth: 200
                 });
 
-                // Nonaktifkan perilaku default Leaflet pada klik marker
-                // agar kita bisa kontrol penuh buka/tutup popup
                 marker.off('click');
                 marker.on('click', function(e) {
                     if (e && e.originalEvent) {
                         L.DomEvent.stopPropagation(e.originalEvent);
                     }
 
-                    // Tutup popup marker lain jika ada
                     if (mapInstance._popup && mapInstance._popup._source !== marker) {
                         mapInstance.closePopup();
                     }
 
-                    const pinPixel = mapInstance.latLngToContainerPoint(marker.getLatLng());
-                    const containerHeight = mapInstance.getContainer().clientHeight;
-                    const containerWidth = mapInstance.getContainer().clientWidth;
+                    const pinLatLng = marker.getLatLng();
+                    const pinPixel = mapInstance.latLngToContainerPoint(pinLatLng);
+                    const container = mapInstance.getContainer();
+                    const containerHeight = container.clientHeight;
+                    const containerWidth = container.clientWidth;
 
-                    const estimasiTinggiPopup = k.isPremium ? 250 : 180;
+                    const estimasiTinggiPopup = 200;
                     const estimasiLebarPopup = 260;
 
-                    const akanTerpotongAtas = pinPixel.y - estimasiTinggiPopup < 0;
-                    const akanTerpotongBawah = pinPixel.y + 30 > containerHeight;
-                    const akanTerpotongKiri = pinPixel.x - estimasiLebarPopup / 2 < 0;
-                    const akanTerpotongKanan = pinPixel.x + estimasiLebarPopup / 2 > containerWidth;
+                    const akanTerpotongAtas = pinPixel.y - estimasiTinggiPopup < 20;
+                    const akanTerpotongKiri = pinPixel.x - estimasiLebarPopup / 2 < 20;
+                    const akanTerpotongKanan = pinPixel.x + estimasiLebarPopup / 2 > containerWidth - 20;
+                    const akanTerpotongBawah = pinPixel.y + 40 > containerHeight - 20;
 
-                    const perluPan = akanTerpotongAtas || akanTerpotongBawah || akanTerpotongKiri || akanTerpotongKanan;
+                    const perluPan = akanTerpotongAtas || akanTerpotongKiri || akanTerpotongKanan || akanTerpotongBawah;
 
                     if (perluPan) {
                         const targetX = containerWidth / 2;
-                        const targetY = containerHeight * 0.45;
-                        const selisihX = pinPixel.x - targetX;
-                        const selisihY = pinPixel.y - targetY;
+                        const targetY = containerHeight * 0.55;
 
-                        // Pan peta dulu
-                        mapInstance.panBy([selisihX, selisihY], { animate: true, duration: 0.5 });
+                        const targetLatLng = mapInstance.containerPointToLatLng(L.point(targetX, targetY));
 
-                        // Setelah peta benar-benar diam, buka popup
-                        mapInstance.once('moveend', function() {
-                            // Delay kecil agar Leaflet selesai render tile/animasi
-                            setTimeout(() => {
-                                marker.openPopup();
-                            }, 150);
-                        });
+                        mapInstance.panTo(targetLatLng, { animate: false });
+
+                        setTimeout(() => {
+                            marker.openPopup();
+                        }, 50);
                     } else {
-                        // Pin sudah di posisi aman — buka popup langsung
                         marker.openPopup();
                     }
                 });
@@ -1738,3 +1731,4 @@
     </script>
 </body>
 </html>
+    
