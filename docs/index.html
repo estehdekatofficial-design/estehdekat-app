@@ -186,6 +186,7 @@
         }
         .cp-menu-price { font-size: 11px; font-weight: 800; color: #0f766e; }
 
+        /* REVISI: Badge BEST SELLER Api Berdenyut di etalase beranda */
         .cp-menu-best-badge {
             position: absolute; top: 2px; left: 2px;
             background: linear-gradient(135deg, #f97316, #dc2626);
@@ -238,6 +239,7 @@
         #peta-wrapper { display: none; position: fixed; top: 170px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
+        /* REVISI: Atribusi aman */
         .leaflet-control-attribution { display: none !important; }
         .leaflet-container::after {
             content: '© SegarDekat • Data © OpenStreetMap';
@@ -269,9 +271,7 @@
         .pin-user-icon { width: 18px; height: 18px; fill: white; }
 
         .map-popup-card { font-family: system-ui; font-size: 14px; display: flex; align-items: center; gap: 10px; }
-        /* ===== REVISI: Border avatar popup tipis (1px, hijau tua) ===== */
-        .popup-foto-premium { width: 50px; height: 50px; border-radius: 8px; border: 1px solid #064e3b; object-fit: cover; flex-shrink: 0; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-        /* ===== AKHIR REVISI ===== */
+        .popup-foto-premium { width: 50px; height: 50px; border-radius: 8px; border: 3px solid #064e3b; object-fit: cover; flex-shrink: 0; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; }
         .map-popup-content { flex: 1; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 11px; }
@@ -571,6 +571,7 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -603,19 +604,6 @@
 
         let cacheKedaiPeta = {};
         let isMemuatPin = false;
-
-        const SITUASIONAL_DEFAULT = {
-            aktif: false,
-            nama: 'Mode Ramadan',
-            ikon: '🌙',
-            deskripsi: 'Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak.',
-            labelJam: 'Jam Operasional Ramadan',
-            placeholderJam: 'Cth: 15.00 - 22.00',
-            badgeTeks: '🌙 RAMADAN',
-            warnaBadge: '#fef3c7',
-            warnaTeks: '#92400e'
-        };
-        let situasionalData = { ...SITUASIONAL_DEFAULT };
 
         const placeholderTexts = [
             "Cari Es Teh...",
@@ -1089,7 +1077,6 @@
             }
         }
 
-        // ===== REVISI: gambarPinDariData — popup persisten + panTo instan =====
         function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
             
@@ -1131,59 +1118,10 @@
 
                 const popupContent = `<div class="map-popup-card">${fotoHtml}<div class="map-popup-content"><h4>${k.nama} ${badgeMitra}</h4><p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p><a href="detail.html?id=${k.id}">Lihat Detail</a></div></div>`;
                 
-                marker.bindPopup(popupContent, {
-                    autoPan: false,
-                    closeButton: true,
-                    maxWidth: 280,
-                    minWidth: 200
-                });
-
-                marker.off('click');
-                marker.on('click', function(e) {
-                    if (e && e.originalEvent) {
-                        L.DomEvent.stopPropagation(e.originalEvent);
-                    }
-
-                    if (mapInstance._popup && mapInstance._popup._source !== marker) {
-                        mapInstance.closePopup();
-                    }
-
-                    const pinLatLng = marker.getLatLng();
-                    const pinPixel = mapInstance.latLngToContainerPoint(pinLatLng);
-                    const container = mapInstance.getContainer();
-                    const containerHeight = container.clientHeight;
-                    const containerWidth = container.clientWidth;
-
-                    const estimasiTinggiPopup = 200;
-                    const estimasiLebarPopup = 260;
-
-                    const akanTerpotongAtas = pinPixel.y - estimasiTinggiPopup < 20;
-                    const akanTerpotongKiri = pinPixel.x - estimasiLebarPopup / 2 < 20;
-                    const akanTerpotongKanan = pinPixel.x + estimasiLebarPopup / 2 > containerWidth - 20;
-                    const akanTerpotongBawah = pinPixel.y + 40 > containerHeight - 20;
-
-                    const perluPan = akanTerpotongAtas || akanTerpotongKiri || akanTerpotongKanan || akanTerpotongBawah;
-
-                    if (perluPan) {
-                        const targetX = containerWidth / 2;
-                        const targetY = containerHeight * 0.55;
-
-                        const targetLatLng = mapInstance.containerPointToLatLng(L.point(targetX, targetY));
-
-                        mapInstance.panTo(targetLatLng, { animate: false });
-
-                        setTimeout(() => {
-                            marker.openPopup();
-                        }, 50);
-                    } else {
-                        marker.openPopup();
-                    }
-                });
-
+                marker.bindPopup(popupContent);
                 markersLayer.addLayer(marker);
             });
         }
-        // ===== AKHIR REVISI =====
 
         window.eksekusiPencarian = async function() {
             const input = document.getElementById('input-search');
@@ -1385,9 +1323,8 @@
             else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
 
             let statusBadge = data.isOpen ? '<span class="cp-badge-buka">BUKA</span>' : '<span class="badge-tutup" style="font-size:8px; padding:2px 5px;">TUTUP</span>';
-            
-            if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
-                statusBadge = `<span class="cp-badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
+            if (data.modeRamadan && data.jamOperasionalRamadan) {
+                statusBadge = '<span class="cp-badge-buka" style="background:#fef3c7; color:#92400e;">🌙 RAMADAN</span>';
             }
 
             let etalaseHtml = data._etalaseHtml || '';
@@ -1427,14 +1364,12 @@
             else { jarakTeks = "📍 ?"; }
             let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
             let infoJam = "";
-            
-            if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
-                statusBadge = `<span class="badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
-                infoJam = `<div style="font-size:11px; color:${situasionalData.warnaTeks}; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
+            if (data.modeRamadan && data.jamOperasionalRamadan) {
+                statusBadge = `<span class="badge-buka" style="background:#fef3c7; color:#92400e;">🌙 RAMADAN</span>`;
+                infoJam = `<div style="font-size:11px; color:#92400e; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
             } else if (data.jamOperasional) {
                 infoJam = `<div style="font-size:11px; color:#6b7280; margin-top:2px;">Buka: ${data.jamOperasional}</div>`;
             }
-            
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
             
             let iconKategori = '🧊';
@@ -1466,23 +1401,7 @@
                 </a>`;
         }
 
-        async function muatSituasionalData() {
-            try {
-                const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
-                if (snap.exists()) {
-                    situasionalData = { ...SITUASIONAL_DEFAULT, ...snap.data() };
-                } else {
-                    situasionalData = { ...SITUASIONAL_DEFAULT };
-                }
-            } catch(e) {
-                console.warn("Gagal muat situasional:", e);
-                situasionalData = { ...SITUASIONAL_DEFAULT };
-            }
-        }
-
         async function muatDataDanLokasi() {
-            await muatSituasionalData();
-
             const container = document.getElementById('daftar-kedai');
             container.innerHTML = '<div class="loading">Memuat data lapak...</div>';
             let daftarKedai = [];
@@ -1499,6 +1418,7 @@
                             });
                             data._totalProduk = menuSnapshot.size;
 
+                            // REVISI: Urutkan Best Seller dulu, lalu terbaru di-update
                             daftarMenu.sort((a, b) => {
                                 const aBest = a.isBestSeller ? 1 : 0;
                                 const bBest = b.isBestSeller ? 1 : 0;
@@ -1510,6 +1430,7 @@
                                 return getTime(b) - getTime(a);
                             });
 
+                            // Ambil 3 teratas + badge Api Berdenyut untuk Best Seller
                             let html = '';
                             daftarMenu.slice(0, 3).forEach(menu => {
                                 const badgeBS = menu.isBestSeller ? '<div class="cp-menu-best-badge">🔥 BEST</div>' : '';
@@ -1731,4 +1652,3 @@
     </script>
 </body>
 </html>
-    
