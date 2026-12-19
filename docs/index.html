@@ -1092,7 +1092,7 @@
             }
         }
 
-        // ===== REVISI: gambarPinDariData dengan Hybrid Pin Pan (pakai panBy) =====
+        // ===== REVISI: gambarPinDariData dengan Hybrid Pin Pan (tanpa koreksi setelah popup) =====
         function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
             
@@ -1142,9 +1142,8 @@
                     minWidth: 200
                 });
 
-                // ===== REVISI: Hybrid pan — pakai panBy (bukan panTo) =====
+                // ===== REVISI: Hybrid pan — panBy prediktif dengan safe margin, tanpa koreksi =====
                 marker.on('click', function() {
-                    // Tutup popup lama jika berbeda sumber
                     if (mapInstance._popup && mapInstance._popup._source !== marker) {
                         mapInstance.closePopup();
                     }
@@ -1153,8 +1152,9 @@
                     const containerHeight = mapInstance.getContainer().clientHeight;
                     const containerWidth = mapInstance.getContainer().clientWidth;
                     
-                    const estimasiTinggiPopup = k.isPremium ? 200 : 150;
-                    const estimasiLebarPopup = 240;
+                    // Estimasi tinggi popup — safe margin (lebih besar)
+                    const estimasiTinggiPopup = k.isPremium ? 250 : 180;
+                    const estimasiLebarPopup = 260;
                     
                     const akanTerpotongAtas = pinPixel.y - estimasiTinggiPopup < 0;
                     const akanTerpotongBawah = pinPixel.y + 30 > containerHeight;
@@ -1164,61 +1164,23 @@
                     const perluPan = akanTerpotongAtas || akanTerpotongBawah || akanTerpotongKiri || akanTerpotongKanan;
                     
                     if (perluPan) {
-                        // Target: pin di tengah horizontal, 45% vertikal
                         const targetX = containerWidth / 2;
                         const targetY = containerHeight * 0.45;
-                        // Selisih pixel: target - posisi pin sekarang
-                        // panBy positif x = geser peta ke kanan → pin bergerak ke kiri
-                        // panBy positif y = geser peta ke bawah → pin bergerak ke atas
-                        // Untuk memindahkan pin ke target, selisih = posisi_pin - target
                         const selisihX = pinPixel.x - targetX;
                         const selisihY = pinPixel.y - targetY;
                         
                         mapInstance.once('moveend', function() {
                             marker.openPopup();
-                            koreksiSetelahPopupPin();
                         });
                         mapInstance.panBy([selisihX, selisihY], { animate: true, duration: 0.5 });
                     } else {
                         marker.openPopup();
-                        koreksiSetelahPopupPin();
                     }
                 });
                 // ===== AKHIR REVISI =====
 
                 markersLayer.addLayer(marker);
             });
-        }
-        // ===== AKHIR REVISI =====
-
-        // ===== REVISI: Fungsi koreksi setelah popup tampil =====
-        function koreksiSetelahPopupPin() {
-            setTimeout(() => {
-                const popupEl = document.querySelector('.leaflet-popup');
-                if (!popupEl || !mapInstance) return;
-                
-                const popupRect = popupEl.getBoundingClientRect();
-                const mapRect = mapInstance.getContainer().getBoundingClientRect();
-                
-                let offsetX = 0;
-                let offsetY = 0;
-                
-                if (popupRect.top < mapRect.top + 10) {
-                    offsetY = popupRect.top - mapRect.top - 10;
-                } else if (popupRect.bottom > mapRect.bottom - 10) {
-                    offsetY = popupRect.bottom - mapRect.bottom + 10;
-                }
-                
-                if (popupRect.left < mapRect.left + 10) {
-                    offsetX = popupRect.left - mapRect.left - 10;
-                } else if (popupRect.right > mapRect.right - 10) {
-                    offsetX = popupRect.right - mapRect.right + 10;
-                }
-                
-                if (offsetX !== 0 || offsetY !== 0) {
-                    mapInstance.panBy([offsetX, offsetY], { animate: true, duration: 0.3 });
-                }
-            }, 150);
         }
         // ===== AKHIR REVISI =====
 
