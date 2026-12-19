@@ -902,14 +902,12 @@
             }
             if (Object.keys(keranjang).length === 0) return;
 
-            // REVISI 1: Reset default ke Ambil di Tempat setiap buka checkout
             const radioAmbil = document.querySelector('input[name="metode_antar"][value="ambil"]');
             if (radioAmbil) radioAmbil.checked = true;
             const containerAlamat = document.getElementById('input-alamat-antars');
             if (containerAlamat) containerAlamat.style.display = 'none';
             const teksOngkir = document.getElementById('teks-ongkir');
             if (teksOngkir) teksOngkir.textContent = '';
-            // ===== REVISI: Reset tampilan field jam ke block =====
             const containerJamReset = document.getElementById('container-jam-ambil');
             if (containerJamReset) containerJamReset.style.display = 'block';
 
@@ -937,7 +935,6 @@
             tutupCheckout();
         };
 
-        // ===== REVISI: toggleAlamatAntar sembunyikan/tampilkan field jam =====
         window.toggleAlamatAntar = function() {
             const metode = document.querySelector('input[name="metode_antar"]:checked').value;
             const containerAlamat = document.getElementById('input-alamat-antars');
@@ -993,18 +990,15 @@
                     }
                     metodeAmbil = 'antar';
                     ongkir = parseInt(dataKedaiLengkap.ongkirKurir) || 0;
-                    // ===== REVISI: untuk antar, jam = "Segera" =====
                     jamFinal = 'Segera';
                 }
             }
 
-            // ===== REVISI: Validasi jam hanya wajib untuk metode ambil =====
             if (!nama || (metodeAmbil === 'tempat' && !jam)) {
                 bukaModal('error', 'Data Belum Lengkap', 'Nama dan Jam Ambil wajib diisi!');
                 return;
             }
 
-            // ===== REVISI: Ambil GPS fresh untuk metode antar =====
             let gpsPemesan = null;
             if (metodeAmbil === 'antar') {
                 statusDiv.textContent = "Mengambil lokasi Anda...";
@@ -1049,11 +1043,9 @@
                     metodePengambilan: metodeAmbil,
                     alamatAntar: alamatAntar,
                     ongkir: ongkir,
-                    // ===== REVISI: Kirim koordinat GPS + statusUntukKonsumen =====
                     latitude: gpsPemesan ? gpsPemesan.lat : null,
                     longitude: gpsPemesan ? gpsPemesan.lng : null,
                     statusUntukKonsumen: 'Menunggu Konfirmasi',
-                    // ===== AKHIR REVISI =====
                     createdAt: serverTimestamp()
                 });
 
@@ -1103,22 +1095,19 @@
             }
         }
 
-        // ===== REVISI: Validasi + modal atur nama sebelum kirim ulasan =====
+        // ===== REVISI: Validasi + modal atur nama + disembunyikan: false =====
         window.kirimUlasan = async function() {
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak dapat memberikan ulasan pada lapak sendiri.');
                 return;
             }
             
-            // ===== REVISI: Konsumen anonim wajib set nama panggilan dulu =====
             if (auth.currentUser && auth.currentUser.isAnonymous && namaPenggunaSekarang === "Pengguna Anonim") {
-                // Buka modal atur nama di tempat (Opsi C)
                 document.getElementById('input-nama-ulasan').value = '';
                 document.getElementById('modalUbahNamaUlasan').classList.add('show');
                 setTimeout(() => document.getElementById('input-nama-ulasan').focus(), 300);
                 return;
             }
-            // ===== AKHIR REVISI =====
             
             const rating = parseInt(document.getElementById('input-rating').value);
             const komentar = document.getElementById('input-komentar').value.trim();
@@ -1132,13 +1121,22 @@
                     rating: rating,
                     komentar: komentar,
                     tanggal: new Date(),
-                    namaPengulas: namaPenggunaSekarang
+                    namaPengulas: namaPenggunaSekarang,
+                    disembunyikan: false  // ===== REVISI =====
                 });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
                 let totalRating = 0; let count = 0;
-                ulasanSnapshot.forEach(doc => { totalRating += doc.data().rating; count++; });
-                const rataRata = totalRating / count;
+                // ===== REVISI: Hanya hitung ulasan yang tidak disembunyikan =====
+                ulasanSnapshot.forEach(doc => {
+                    const d = doc.data();
+                    if (d.disembunyikan !== true) {
+                        totalRating += (d.rating || 0);
+                        count++;
+                    }
+                });
+                const rataRata = count > 0 ? totalRating / count : 0;
+                // ===== AKHIR REVISI =====
 
                 await updateDoc(doc(db, "kedai", kedaiId), { ratingRataRata: rataRata, totalUlasan: count });
 
@@ -1154,7 +1152,6 @@
             }
         };
 
-        // ===== REVISI: Fungsi modal atur nama di tempat (Opsi C) =====
         window.tutupModalNamaUlasan = function() {
             document.getElementById('modalUbahNamaUlasan').classList.remove('show');
         };
@@ -1171,26 +1168,16 @@
             }
             
             try {
-                // Simpan ke users/{uid}.namaPanggilan agar konsisten di semua halaman
                 await setDoc(doc(db, "users", currentUserId), { namaPanggilan: namaBaru, updatedAt: serverTimestamp() }, { merge: true });
-                
-                // Update variabel di memori
                 namaPenggunaSekarang = namaBaru;
-                
-                // Tutup modal
                 tutupModalNamaUlasan();
-                
-                // Lanjut kirim ulasan
-                // (form ulasan tidak hilang karena masih di halaman detail)
                 await kirimUlasanSetelahSetNama();
-                
             } catch(e) {
                 console.error(e);
                 bukaModal('error', 'Gagal', 'Gagal menyimpan nama panggilan.');
             }
         };
 
-        // Fungsi bantu: kirim ulasan setelah nama di-set (dipanggil dari simpanNamaUlasan)
         async function kirimUlasanSetelahSetNama() {
             const rating = parseInt(document.getElementById('input-rating').value);
             const komentar = document.getElementById('input-komentar').value.trim();
@@ -1204,13 +1191,22 @@
                     rating: rating,
                     komentar: komentar,
                     tanggal: new Date(),
-                    namaPengulas: namaPenggunaSekarang
+                    namaPengulas: namaPenggunaSekarang,
+                    disembunyikan: false  // ===== REVISI =====
                 });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
                 let totalRating = 0; let count = 0;
-                ulasanSnapshot.forEach(doc => { totalRating += doc.data().rating; count++; });
-                const rataRata = totalRating / count;
+                // ===== REVISI: Hanya hitung ulasan yang tidak disembunyikan =====
+                ulasanSnapshot.forEach(doc => {
+                    const d = doc.data();
+                    if (d.disembunyikan !== true) {
+                        totalRating += (d.rating || 0);
+                        count++;
+                    }
+                });
+                const rataRata = count > 0 ? totalRating / count : 0;
+                // ===== AKHIR REVISI =====
 
                 await updateDoc(doc(db, "kedai", kedaiId), { ratingRataRata: rataRata, totalUlasan: count });
 
@@ -1227,20 +1223,33 @@
         }
         // ===== AKHIR REVISI =====
 
+        // ===== REVISI: muatUlasan — filter disembunyikan + limit 50 =====
         async function muatUlasan() {
             const summaryDiv = document.getElementById('review-summary');
             const listDiv = document.getElementById('daftar-ulasan');
             try {
-                const q = query(collection(db, "kedai", kedaiId, "ulasan"), orderBy("tanggal", "desc"), limit(20));
+                const q = query(collection(db, "kedai", kedaiId, "ulasan"), orderBy("tanggal", "desc"), limit(50));
                 const snapshot = await getDocs(q);
-                if (snapshot.empty) {
+                
+                // ===== REVISI: Filter ulasan yang disembunyikan admin =====
+                const ulasanTampil = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    if (data.disembunyikan !== true) {
+                        ulasanTampil.push(data);
+                    }
+                });
+                // ===== AKHIR REVISI =====
+                
+                if (ulasanTampil.length === 0) {
                     summaryDiv.innerHTML = '<div style="color:#6b7280;">Belum ada ulasan. Jadilah yang pertama!</div>';
                     listDiv.innerHTML = '';
                     return;
                 }
+                
                 let total = 0; let html = '';
-                snapshot.forEach(doc => {
-                    const data = doc.data(); total += data.rating;
+                ulasanTampil.forEach(data => {
+                    total += data.rating;
                     let stars = '⭐'.repeat(data.rating);
                     let tanggal = "-";
                     try { tanggal = data.tanggal ? data.tanggal.toDate().toLocaleDateString('id-ID') : '-'; } catch(e){}
@@ -1249,14 +1258,15 @@
                     
                     html += `<div class="review-card"><div class="review-header"><div class="review-name">${namaTampil}</div><div class="review-date">${tanggal}</div></div><div style="font-size:14px; margin-bottom:5px;">${stars}</div><div class="review-text">${data.komentar || '-'}</div></div>`;
                 });
-                const rataRata = total / snapshot.size;
-                summaryDiv.innerHTML = `<div class="rating-big">${rataRata.toFixed(1)}</div><div class="rating-stars">${'⭐'.repeat(Math.round(rataRata))}</div><div class="rating-count">Berdasarkan ${snapshot.size} ulasan</div>`;
+                const rataRata = total / ulasanTampil.length;
+                summaryDiv.innerHTML = `<div class="rating-big">${rataRata.toFixed(1)}</div><div class="rating-stars">${'⭐'.repeat(Math.round(rataRata))}</div><div class="rating-count">Berdasarkan ${ulasanTampil.length} ulasan</div>`;
                 listDiv.innerHTML = html;
             } catch(e) {
                 console.error("Error muat ulasan:", e);
                 listDiv.innerHTML = '<div style="color:red;">Gagal memuat ulasan.</div>';
             }
         }
+        // ===== AKHIR REVISI =====
     </script>
 </body>
 </html>
