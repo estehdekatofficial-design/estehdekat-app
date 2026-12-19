@@ -572,8 +572,8 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <script type="module">
-                import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
@@ -1092,7 +1092,7 @@
             }
         }
 
-        // ===== REVISI: gambarPinDariData dengan Hybrid Pin Pan =====
+        // ===== REVISI: gambarPinDariData dengan Hybrid Pin Pan (pakai panBy) =====
         function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
             
@@ -1142,9 +1142,12 @@
                     minWidth: 200
                 });
 
-                // ===== REVISI: Hybrid pan — prediktif + koreksi setelah popup =====
+                // ===== REVISI: Hybrid pan — pakai panBy (bukan panTo) =====
                 marker.on('click', function() {
-                    mapInstance.closePopup();
+                    // Tutup popup lama jika berbeda sumber
+                    if (mapInstance._popup && mapInstance._popup._source !== marker) {
+                        mapInstance.closePopup();
+                    }
                     
                     const pinPixel = mapInstance.latLngToContainerPoint(marker.getLatLng());
                     const containerHeight = mapInstance.getContainer().clientHeight;
@@ -1161,15 +1164,21 @@
                     const perluPan = akanTerpotongAtas || akanTerpotongBawah || akanTerpotongKiri || akanTerpotongKanan;
                     
                     if (perluPan) {
+                        // Target: pin di tengah horizontal, 45% vertikal
                         const targetX = containerWidth / 2;
                         const targetY = containerHeight * 0.45;
-                        const targetLatLng = mapInstance.containerPointToLatLng([targetX, targetY]);
+                        // Selisih pixel: target - posisi pin sekarang
+                        // panBy positif x = geser peta ke kanan → pin bergerak ke kiri
+                        // panBy positif y = geser peta ke bawah → pin bergerak ke atas
+                        // Untuk memindahkan pin ke target, selisih = posisi_pin - target
+                        const selisihX = pinPixel.x - targetX;
+                        const selisihY = pinPixel.y - targetY;
                         
                         mapInstance.once('moveend', function() {
                             marker.openPopup();
                             koreksiSetelahPopupPin();
                         });
-                        mapInstance.panTo(targetLatLng, { animate: true, duration: 0.5 });
+                        mapInstance.panBy([selisihX, selisihY], { animate: true, duration: 0.5 });
                     } else {
                         marker.openPopup();
                         koreksiSetelahPopupPin();
@@ -1502,7 +1511,7 @@
         }
         // ===== AKHIR REVISI =====
 
-        // ===== REVISI: muatSituasionalData + panggil di muatDataDanLokasi =====
+        // ===== REVISI: muatSituasionalData =====
         async function muatSituasionalData() {
             try {
                 const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
@@ -1519,7 +1528,7 @@
         // ===== AKHIR REVISI =====
 
         async function muatDataDanLokasi() {
-            // ===== REVISI: Muat data situasional dulu sebelum render =====
+            // ===== REVISI: Muat data situasional dulu =====
             await muatSituasionalData();
             // ===== AKHIR REVISI =====
 
@@ -1771,3 +1780,4 @@
     </script>
 </body>
 </html>
+        
