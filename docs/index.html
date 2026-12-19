@@ -269,9 +269,7 @@
         .pin-user-icon { width: 18px; height: 18px; fill: white; }
 
         .map-popup-card { font-family: system-ui; font-size: 14px; display: flex; align-items: center; gap: 10px; }
-        /* ===== REVISI: Border avatar popup tipis (1px, hijau tua) ===== */
         .popup-foto-premium { width: 50px; height: 50px; border-radius: 8px; border: 1px solid #064e3b; object-fit: cover; flex-shrink: 0; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-        /* ===== AKHIR REVISI ===== */
         .map-popup-content { flex: 1; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 11px; }
@@ -572,7 +570,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-        <script type="module">
+ <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -605,7 +603,6 @@
         let cacheKedaiPeta = {};
         let isMemuatPin = false;
 
-        // ===== REVISI: Data fitur situasional dari admin =====
         const SITUASIONAL_DEFAULT = {
             aktif: false,
             nama: 'Mode Ramadan',
@@ -618,7 +615,6 @@
             warnaTeks: '#92400e'
         };
         let situasionalData = { ...SITUASIONAL_DEFAULT };
-        // ===== AKHIR REVISI =====
 
         const placeholderTexts = [
             "Cari Es Teh...",
@@ -1092,7 +1088,7 @@
             }
         }
 
-        // ===== REVISI: gambarPinDariData dengan Hybrid Pan + setTimeout =====
+        // ===== REVISI: gambarPinDariData — popup persisten + pan prediktif =====
         function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
             
@@ -1134,7 +1130,7 @@
 
                 const popupContent = `<div class="map-popup-card">${fotoHtml}<div class="map-popup-content"><h4>${k.nama} ${badgeMitra}</h4><p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p><a href="detail.html?id=${k.id}">Lihat Detail</a></div></div>`;
                 
-                // ===== REVISI: autoPan: false =====
+                // Bind popup dengan opsi tidak autoPan
                 marker.bindPopup(popupContent, {
                     autoPan: false,
                     closeButton: true,
@@ -1142,48 +1138,54 @@
                     minWidth: 200
                 });
 
-                // ===== REVISI: Hybrid pan — panBy prediktif + setTimeout untuk openPopup =====
-                marker.on('click', function() {
+                // Nonaktifkan perilaku default Leaflet pada klik marker
+                // agar kita bisa kontrol penuh buka/tutup popup
+                marker.off('click');
+                marker.on('click', function(e) {
+                    if (e && e.originalEvent) {
+                        L.DomEvent.stopPropagation(e.originalEvent);
+                    }
+
+                    // Tutup popup marker lain jika ada
                     if (mapInstance._popup && mapInstance._popup._source !== marker) {
                         mapInstance.closePopup();
                     }
-                    
+
                     const pinPixel = mapInstance.latLngToContainerPoint(marker.getLatLng());
                     const containerHeight = mapInstance.getContainer().clientHeight;
                     const containerWidth = mapInstance.getContainer().clientWidth;
-                    
-                    // Estimasi tinggi popup — safe margin
+
                     const estimasiTinggiPopup = k.isPremium ? 250 : 180;
                     const estimasiLebarPopup = 260;
-                    
+
                     const akanTerpotongAtas = pinPixel.y - estimasiTinggiPopup < 0;
                     const akanTerpotongBawah = pinPixel.y + 30 > containerHeight;
                     const akanTerpotongKiri = pinPixel.x - estimasiLebarPopup / 2 < 0;
                     const akanTerpotongKanan = pinPixel.x + estimasiLebarPopup / 2 > containerWidth;
-                    
+
                     const perluPan = akanTerpotongAtas || akanTerpotongBawah || akanTerpotongKiri || akanTerpotongKanan;
-                    
+
                     if (perluPan) {
                         const targetX = containerWidth / 2;
                         const targetY = containerHeight * 0.45;
                         const selisihX = pinPixel.x - targetX;
                         const selisihY = pinPixel.y - targetY;
-                        
+
                         // Pan peta dulu
                         mapInstance.panBy([selisihX, selisihY], { animate: true, duration: 0.5 });
-                        
-                        // Tunggu moveend + 100ms buffer, baru buka popup
+
+                        // Setelah peta benar-benar diam, buka popup
                         mapInstance.once('moveend', function() {
+                            // Delay kecil agar Leaflet selesai render tile/animasi
                             setTimeout(() => {
                                 marker.openPopup();
-                            }, 100);
+                            }, 150);
                         });
                     } else {
-                        // Pin sudah di posisi aman — langsung buka popup
+                        // Pin sudah di posisi aman — buka popup langsung
                         marker.openPopup();
                     }
                 });
-                // ===== AKHIR REVISI =====
 
                 markersLayer.addLayer(marker);
             });
@@ -1370,7 +1372,6 @@
             container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
         }
 
-        // ===== REVISI: buatHtmlKartuKompak — badge situasional dinamis =====
         function buatHtmlKartuKompak(data) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
@@ -1392,11 +1393,9 @@
 
             let statusBadge = data.isOpen ? '<span class="cp-badge-buka">BUKA</span>' : '<span class="badge-tutup" style="font-size:8px; padding:2px 5px;">TUTUP</span>';
             
-            // ===== REVISI: Badge situasional dinamis =====
             if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
                 statusBadge = `<span class="cp-badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
             }
-            // ===== AKHIR REVISI =====
 
             let etalaseHtml = data._etalaseHtml || '';
             const linkDetail = `detail.html?id=${data.id}`;
@@ -1425,9 +1424,7 @@
                     <div class="cp-footer">Menu Lainnya ></div>
                 </a>`;
         }
-        // ===== AKHIR REVISI =====
 
-        // ===== REVISI: buatHtmlKartu — badge situasional dinamis =====
         function buatHtmlKartu(data, isMitraBlok) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
@@ -1438,14 +1435,12 @@
             let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
             let infoJam = "";
             
-            // ===== REVISI: Badge situasional dinamis =====
             if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
                 statusBadge = `<span class="badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
                 infoJam = `<div style="font-size:11px; color:${situasionalData.warnaTeks}; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
             } else if (data.jamOperasional) {
                 infoJam = `<div style="font-size:11px; color:#6b7280; margin-top:2px;">Buka: ${data.jamOperasional}</div>`;
             }
-            // ===== AKHIR REVISI =====
             
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
             
@@ -1477,9 +1472,7 @@
                     </div>
                 </a>`;
         }
-        // ===== AKHIR REVISI =====
 
-        // ===== REVISI: muatSituasionalData =====
         async function muatSituasionalData() {
             try {
                 const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
@@ -1493,12 +1486,9 @@
                 situasionalData = { ...SITUASIONAL_DEFAULT };
             }
         }
-        // ===== AKHIR REVISI =====
 
         async function muatDataDanLokasi() {
-            // ===== REVISI: Muat data situasional dulu =====
             await muatSituasionalData();
-            // ===== AKHIR REVISI =====
 
             const container = document.getElementById('daftar-kedai');
             container.innerHTML = '<div class="loading">Memuat data lapak...</div>';
@@ -1748,4 +1738,3 @@
     </script>
 </body>
 </html>
-        
