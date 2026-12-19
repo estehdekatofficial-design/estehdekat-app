@@ -269,9 +269,7 @@
         .pin-user-icon { width: 18px; height: 18px; fill: white; }
 
         .map-popup-card { font-family: system-ui; font-size: 14px; display: flex; align-items: center; gap: 10px; }
-        /* ===== REVISI: Border avatar popup tipis (1px, hijau tua) ===== */
         .popup-foto-premium { width: 50px; height: 50px; border-radius: 8px; border: 1px solid #064e3b; object-fit: cover; flex-shrink: 0; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-        /* ===== AKHIR REVISI ===== */
         .map-popup-content { flex: 1; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 11px; }
@@ -354,6 +352,26 @@
         .btn-universal:active { transform: scale(0.96); }
         .btn-universal-utama { background: #0f766e; color: white; }
         .universal-modal-actions.single .btn-universal-batal { display: none; }
+
+        /* === REVISI: KARTU LAPAK TUTUP (REGULER) === */
+        .card.card-closed {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+            filter: grayscale(0.6);
+            opacity: 0.78;
+        }
+        .card.card-closed .card-name { color: #4b5563; }
+        .card.card-closed .card-thumb { filter: grayscale(1); }
+        .card.card-closed .teks-lihat-menu { color: #6b7280; }
+        .card.card-closed .badge-tutup { filter: grayscale(0); }
+
+        body.dark-mode .card.card-closed {
+            background: #1f2937;
+            border-color: #374151;
+            filter: grayscale(0.5);
+            opacity: 0.7;
+        }
+        /* === AKHIR REVISI === */
     </style>
 </head>
 <body>
@@ -573,7 +591,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script type="module">
-                import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
@@ -605,7 +623,6 @@
         let cacheKedaiPeta = {};
         let isMemuatPin = false;
 
-        // ===== REVISI: Data fitur situasional dari admin =====
         const SITUASIONAL_DEFAULT = {
             aktif: false,
             nama: 'Mode Ramadan',
@@ -618,7 +635,6 @@
             warnaTeks: '#92400e'
         };
         let situasionalData = { ...SITUASIONAL_DEFAULT };
-        // ===== AKHIR REVISI =====
 
         const placeholderTexts = [
             "Cari Es Teh...",
@@ -1092,7 +1108,6 @@
             }
         }
 
-        // ===== REVISI: gambarPinDariData — dikembalikan ke awal (tanpa hybrid pan) =====
         function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
             
@@ -1138,7 +1153,6 @@
                 markersLayer.addLayer(marker);
             });
         }
-        // ===== AKHIR REVISI =====
 
         window.eksekusiPencarian = async function() {
             const input = document.getElementById('input-search');
@@ -1287,7 +1301,9 @@
                 if (kategoriAktif !== 'semua') { if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false; }
                 return true;
             });
-            let mitra = hasil.filter(k => k.isPremium && (k.jarak === 99999 || k.jarak <= 5));
+            // ===== REVISI: Filter carousel mitra hanya yang buka =====
+            let mitra = hasil.filter(k => k.isPremium && (k.jarak === 99999 || k.jarak <= 5) && k.isOpen);
+            // ===== AKHIR REVISI =====
             const mitraUntukCarousel = mitra.slice(0, 10);
             const sisaMitra = mitra.slice(10);
             const biasa = hasil.filter(k => !k.isPremium || (!mitraUntukCarousel.includes(k)));
@@ -1320,7 +1336,6 @@
             container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
         }
 
-        // ===== REVISI: buatHtmlKartuKompak — badge situasional dinamis =====
         function buatHtmlKartuKompak(data) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
@@ -1342,11 +1357,9 @@
 
             let statusBadge = data.isOpen ? '<span class="cp-badge-buka">BUKA</span>' : '<span class="badge-tutup" style="font-size:8px; padding:2px 5px;">TUTUP</span>';
             
-            // ===== REVISI: Badge situasional dinamis =====
             if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
                 statusBadge = `<span class="cp-badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
             }
-            // ===== AKHIR REVISI =====
 
             let etalaseHtml = data._etalaseHtml || '';
             const linkDetail = `detail.html?id=${data.id}`;
@@ -1375,9 +1388,8 @@
                     <div class="cp-footer">Menu Lainnya ></div>
                 </a>`;
         }
-        // ===== AKHIR REVISI =====
 
-        // ===== REVISI: buatHtmlKartu — badge situasional dinamis =====
+        // ===== REVISI: buatHtmlKartu — badge BUKA/TUTUP + card-closed untuk reguler =====
         function buatHtmlKartu(data, isMitraBlok) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
@@ -1388,14 +1400,12 @@
             let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
             let infoJam = "";
             
-            // ===== REVISI: Badge situasional dinamis =====
             if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
                 statusBadge = `<span class="badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
                 infoJam = `<div style="font-size:11px; color:${situasionalData.warnaTeks}; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
             } else if (data.jamOperasional) {
                 infoJam = `<div style="font-size:11px; color:#6b7280; margin-top:2px;">Buka: ${data.jamOperasional}</div>`;
             }
-            // ===== AKHIR REVISI =====
             
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
             
@@ -1412,12 +1422,20 @@
             
             const linkDetail = `detail.html?id=${data.id}`;
 
+            // ===== REVISI: cek apakah lapak tutup (non-premium) =====
+            const isTutupReguler = !data.isOpen && !data.isPremium && !(situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan);
+            // ===== AKHIR REVISI =====
+
             return `
-                <a href="${linkDetail}" class="card">
+                <a href="${linkDetail}" class="card ${isTutupReguler ? 'card-closed' : ''}">
                     <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
                     <div class="card-thumb ${thumbClass}">${iconKategori}</div>
                     <div class="card-body">
-                        <div class="card-name">${data.nama} ${data.isPremium ? '<span class="badge-mitra" style="font-size:8px;">👑 MITRA</span>' : ''}</div>
+                        <div class="card-name">
+                            ${data.nama}
+                            ${data.isPremium ? '<span class="badge-mitra" style="font-size:8px;">👑 MITRA</span>' : ''}
+                            ${statusBadge}
+                        </div>
                         <div class="card-meta">
                             <span class="distance-badge ${jarakClass}">${jarakTeks}</span>
                             <span>${rating} • 🗺️ ${data.alamat}</span>
@@ -1429,7 +1447,6 @@
         }
         // ===== AKHIR REVISI =====
 
-        // ===== REVISI: muatSituasionalData =====
         async function muatSituasionalData() {
             try {
                 const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
@@ -1443,12 +1460,9 @@
                 situasionalData = { ...SITUASIONAL_DEFAULT };
             }
         }
-        // ===== AKHIR REVISI =====
 
         async function muatDataDanLokasi() {
-            // ===== REVISI: Muat data situasional dulu =====
             await muatSituasionalData();
-            // ===== AKHIR REVISI =====
 
             const container = document.getElementById('daftar-kedai');
             container.innerHTML = '<div class="loading">Memuat data lapak...</div>';
