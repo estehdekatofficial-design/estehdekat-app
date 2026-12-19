@@ -299,6 +299,74 @@
             font-weight: 600;
             white-space: nowrap;
         }
+
+        /* === POP UP KUSTOM NAVIGASI === */
+        .nav-popup-overlay {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px); z-index: 10000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: 16px;
+        }
+        .nav-popup-overlay.show { opacity: 1; visibility: visible; }
+        .nav-popup-box {
+            background: #ffffff; width: 100%; max-width: 360px;
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            transform: scale(0.85); opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+        }
+        .nav-popup-overlay.show .nav-popup-box { transform: scale(1); opacity: 1; }
+
+        .nav-popup-header {
+            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+            padding: 18px 20px 16px; text-align: center; color: white;
+            position: relative;
+        }
+        .nav-popup-header .nav-popup-icon {
+            font-size: 42px; display: block; margin-bottom: 8px;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+        }
+        .nav-popup-header h3 {
+            margin: 0; font-size: 18px; font-weight: 800; letter-spacing: 0.3px;
+        }
+        .nav-popup-header .nav-popup-sub {
+            margin: 4px 0 0; font-size: 11px; opacity: 0.85;
+            text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+            color: #fcd34d;
+        }
+
+        .nav-popup-body { padding: 18px 20px 16px; text-align: center; }
+        .nav-popup-body p {
+            margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: #475569;
+        }
+        .nav-popup-alamat {
+            background: #f0fdfa; border-left: 4px solid #0f766e;
+            padding: 10px 12px; border-radius: 8px; text-align: left;
+            font-size: 12px; color: #134e4a; margin-bottom: 16px;
+            display: flex; align-items: flex-start; gap: 8px;
+        }
+        .nav-popup-alamat b { color: #0f766e; }
+
+        .nav-popup-actions {
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .nav-popup-btn {
+            width: 100%; padding: 14px; border: none; border-radius: 12px;
+            font-weight: 800; font-size: 15px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: transform 0.1s, opacity 0.1s;
+        }
+        .nav-popup-btn:active { transform: scale(0.97); }
+        .nav-popup-btn-primary {
+            background: #0f766e; color: white;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
+        }
+        .nav-popup-btn-secondary {
+            background: #fef3c7; color: #92400e;
+            border: 1px solid #fcd34d;
+        }
     </style>
 </head>
 <body>
@@ -312,6 +380,25 @@
             <div class="universal-modal-actions" id="universalModalActions">
                 <button class="btn-universal btn-universal-batal" id="universalModalBtnBatal" onclick="tutupModal()">Batal</button>
                 <button class="btn-universal btn-universal-utama" id="universalModalBtnUtama" onclick="eksekusiModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP UP KUSTOM NAVIGASI -->
+    <div class="nav-popup-overlay" id="navPopupOverlay">
+        <div class="nav-popup-box">
+            <div class="nav-popup-header">
+                <span class="nav-popup-icon">🚚</span>
+                <h3>Buka Navigasi?</h3>
+                <div class="nav-popup-sub">SegarDekat Kurir</div>
+            </div>
+            <div class="nav-popup-body">
+                <p>Apakah Anda ingin membuka Google Maps untuk navigasi ke alamat konsumen?</p>
+                <div class="nav-popup-alamat" id="navPopupAlamat"></div>
+                <div class="nav-popup-actions">
+                    <button class="nav-popup-btn nav-popup-btn-primary" id="navPopupBtnMaps">🗺️ Ya, Buka Navigasi</button>
+                    <button class="nav-popup-btn nav-popup-btn-secondary" id="navPopupBtnLangsung">✅ Tidak, Langsung Jalan</button>
+                </div>
             </div>
         </div>
     </div>
@@ -438,7 +525,6 @@
                         <div class="menu-item-right" id="lock-promo">🔒 Premium</div>
                     </a>
 
-                    <!-- ===== REVISI: Menu situasional (Mode Ramadan dinamis) ===== -->
                     <a href="#" class="menu-item" id="menu-situasional" onclick="bukaFormPremium('ramadan')">
                         <div class="menu-item-left">
                             <span class="menu-icon" id="situasional-menu-ikon">🌙</span>
@@ -447,7 +533,6 @@
                         </div>
                         <div class="menu-item-right" id="lock-situasional">🔒 Premium</div>
                     </a>
-                    <!-- ===== AKHIR REVISI ===== -->
 
                     <a href="#" class="menu-item" id="menu-google" onclick="bukaPanduanGoogle()">
                         <div class="menu-item-left"><span class="menu-icon">📍</span> Daftar Google Maps <span id="badge-google" class="badge-premium-active hidden">MITRA</span></div>
@@ -692,7 +777,6 @@
                 <button class="btn-save" onclick="simpanPromo()">Simpan Promo</button>
             </div>
             <div id="form-ramadan-container" class="hidden">
-                <!-- ===== REVISI: Label & placeholder dinamis ===== -->
                 <div class="form-group">
                     <label id="label-status-situasional">Status Mode Ramadan</label>
                     <select id="input-ramadan-status">
@@ -705,7 +789,6 @@
                     <input type="text" id="input-ramadan-jam" placeholder="Cth: 15.00 - 22.00">
                 </div>
                 <button class="btn-save" onclick="simpanRamadan()">Simpan Pengaturan Ramadan</button>
-                <!-- ===== AKHIR REVISI ===== -->
             </div>
             <button class="btn-close" onclick="tutupModalPremium()" style="margin-top: 10px;">Batal</button>
         </div>
@@ -770,7 +853,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script type="module">
-            import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
@@ -805,7 +888,6 @@
         let akademiModulCache = [];
         let currentModulAktifId = null;
 
-        // ===== REVISI: Data fitur situasional dari admin =====
         const SITUASIONAL_DEFAULT = {
             aktif: false,
             nama: 'Mode Ramadan',
@@ -818,7 +900,6 @@
             warnaTeks: '#92400e'
         };
         let situasionalData = { ...SITUASIONAL_DEFAULT };
-        // ===== AKHIR REVISI =====
 
         let audioCtx = null;
         function putarSuaraNotifikasi() {
@@ -897,8 +978,6 @@
         document.getElementById('universalModalBtnUtama').onclick = function() {
             if (window.eksekusiModal) { window.eksekusiModal(); } else { tutupModal(); }
         };
-
-        const eksekusiModalAsli = window.eksekusiModal;
 
         window.bukaSheetKategori = function() {
             document.getElementById('bsOverlay').classList.add('show');
@@ -1202,7 +1281,6 @@
             }
         }
 
-        // ============ AKADEMI DARI FIRESTORE ============
         async function muatAkademiDariFirestore() {
             try {
                 const snap = await getDocs(collection(db, "akademi"));
@@ -1713,7 +1791,6 @@
             };
         };
 
-        // ===== REVISI: bukaFormPremium — pakai data situasional dinamis =====
         window.bukaFormPremium = function(tipe) {
             if (!isPremiumActive) {
                 const namaFitur = tipe === 'promo' ? 'Promo Hari Ini' : (situasionalData.nama || 'Mode Situasional');
@@ -1728,7 +1805,6 @@
                 document.getElementById('form-ramadan-container').classList.add('hidden');
                 document.getElementById('input-promo').value = dataKedaiSekarang.promo || '';
             } else {
-                // Pakai label dari situasionalData
                 document.getElementById('premium-modal-title').textContent = `Atur ${situasionalData.nama || 'Mode Situasional'}`;
                 document.getElementById('label-status-situasional').textContent = `Status ${situasionalData.nama || 'Mode Situasional'}`;
                 document.getElementById('label-jam-situasional').textContent = situasionalData.labelJam || 'Jam Operasional';
@@ -2153,6 +2229,7 @@
             container.innerHTML = html;
         }
 
+        // ===== REVISI: menujuAlamat dengan Pop Up Kustom Navigasi =====
         window.menujuAlamat = async function(pesananId, lat, lng, alamat) {
             const statusMap = {
                 'pending': 'Menunggu Konfirmasi',
@@ -2163,12 +2240,21 @@
                 'sudah_sampai': 'Sudah Sampai',
                 'selesai': 'Selesai'
             };
-            try {
-                await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), {
-                    status: 'dalam_perjalanan',
-                    statusUntukKonsumen: statusMap['dalam_perjalanan']
-                });
 
+            const lanjutJalan = async () => {
+                try {
+                    await updateDoc(doc(db, "kedai", currentUserUid, "pesanan", pesananId), {
+                        status: 'dalam_perjalanan',
+                        statusUntukKonsumen: statusMap['dalam_perjalanan']
+                    });
+                } catch(e) {
+                    console.error(e);
+                    bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.');
+                }
+            };
+
+            const bukaMaps = async () => {
+                await lanjutJalan();
                 let mapsUrl;
                 if (lat && lng) {
                     mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
@@ -2179,11 +2265,27 @@
                     return;
                 }
                 window.open(mapsUrl, '_blank');
-            } catch(e) {
-                console.error(e);
-                bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.');
-            }
+            };
+
+            const alamatTeks = alamat || '(Alamat tidak tersedia)';
+            document.getElementById('navPopupAlamat').innerHTML = `<span>📍</span><span><b>Alamat:</b> ${alamatTeks}</span>`;
+
+            const overlay = document.getElementById('navPopupOverlay');
+            overlay.classList.add('show');
+
+            const btnMaps = document.getElementById('navPopupBtnMaps');
+            const btnLangsung = document.getElementById('navPopupBtnLangsung');
+
+            btnMaps.onclick = async () => {
+                overlay.classList.remove('show');
+                await bukaMaps();
+            };
+            btnLangsung.onclick = async () => {
+                overlay.classList.remove('show');
+                await lanjutJalan();
+            };
         };
+        // ===== AKHIR REVISI =====
 
         window.ubahStatusPesanan = async function(pesananId, statusBaru) {
             const statusMap = {
@@ -2231,7 +2333,6 @@
             } catch(e) { bukaModal('error', 'Gagal', 'Gagal mengubah status pesanan.'); }
         };
 
-        // ===== REVISI: Fungsi muat data situasional dari admin =====
         async function muatSituasionalData() {
             try {
                 const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
@@ -2250,20 +2351,17 @@
             const menuItem = document.getElementById('menu-situasional');
             if (!menuItem) return;
 
-            // Sembunyikan jika admin nonaktifkan fitur
             if (situasionalData.aktif !== true) {
                 menuItem.style.display = 'none';
                 return;
             }
             menuItem.style.display = 'flex';
 
-            // Update nama & ikon dinamis
             const namaEl = document.getElementById('situasional-menu-nama');
             const ikonEl = document.getElementById('situasional-menu-ikon');
             if (namaEl) namaEl.textContent = situasionalData.nama || 'Mode Situasional';
             if (ikonEl) ikonEl.textContent = situasionalData.ikon || '🌙';
         }
-        // ===== AKHIR REVISI =====
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
@@ -2286,15 +2384,11 @@
 
                             cekResetMingguan();
 
-                            // ===== REVISI: muat data situasional dari admin =====
                             await muatSituasionalData();
                             sesuaikanMenuSituasional();
-                            // ===== AKHIR REVISI =====
 
-                            // ===== REVISI: Muat Akademi dari Firestore =====
                             await muatAkademiDariFirestore();
                             await updateProgresAkademiHarian();
-                            // ===== AKHIR REVISI =====
 
                             const toggle = document.getElementById('toggle-buka');
                             const desc = document.getElementById('desc-status');
@@ -2319,7 +2413,6 @@
                             if (isPremiumActive) {
                                 document.getElementById('lock-promo').textContent = "Aktif";
                                 document.getElementById('lock-promo').style.color = "#16a34a";
-                                // ===== REVISI: lock-situasional =====
                                 document.getElementById('lock-situasional').textContent = "Aktif";
                                 document.getElementById('lock-situasional').style.color = "#16a34a";
                                 document.getElementById('badge-promo').classList.remove('hidden');
@@ -2340,7 +2433,6 @@
                                 document.getElementById('menu-upgrade-premium').style.cursor = 'default';
                             } else {
                                 document.getElementById('menu-promo').classList.add('locked');
-                                // ===== REVISI: menu-situasional =====
                                 document.getElementById('menu-situasional').classList.add('locked');
                                 document.getElementById('menu-google').classList.add('locked');
                                 document.getElementById('menu-akademi').classList.add('locked');
