@@ -186,7 +186,6 @@
         }
         .cp-menu-price { font-size: 11px; font-weight: 800; color: #0f766e; }
 
-        /* REVISI: Badge BEST SELLER Api Berdenyut di etalase beranda */
         .cp-menu-best-badge {
             position: absolute; top: 2px; left: 2px;
             background: linear-gradient(135deg, #f97316, #dc2626);
@@ -239,7 +238,6 @@
         #peta-wrapper { display: none; position: fixed; top: 170px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
-        /* REVISI: Atribusi aman */
         .leaflet-control-attribution { display: none !important; }
         .leaflet-container::after {
             content: '© SegarDekat • Data © OpenStreetMap';
@@ -271,7 +269,9 @@
         .pin-user-icon { width: 18px; height: 18px; fill: white; }
 
         .map-popup-card { font-family: system-ui; font-size: 14px; display: flex; align-items: center; gap: 10px; }
-        .popup-foto-premium { width: 50px; height: 50px; border-radius: 8px; border: 3px solid #064e3b; object-fit: cover; flex-shrink: 0; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        /* ===== REVISI: Border avatar popup tipis (1px, hijau tua) ===== */
+        .popup-foto-premium { width: 50px; height: 50px; border-radius: 8px; border: 1px solid #064e3b; object-fit: cover; flex-shrink: 0; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        /* ===== AKHIR REVISI ===== */
         .map-popup-content { flex: 1; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 11px; }
@@ -573,7 +573,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+                import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
@@ -604,6 +604,21 @@
 
         let cacheKedaiPeta = {};
         let isMemuatPin = false;
+
+        // ===== REVISI: Data fitur situasional dari admin =====
+        const SITUASIONAL_DEFAULT = {
+            aktif: false,
+            nama: 'Mode Ramadan',
+            ikon: '🌙',
+            deskripsi: 'Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak.',
+            labelJam: 'Jam Operasional Ramadan',
+            placeholderJam: 'Cth: 15.00 - 22.00',
+            badgeTeks: '🌙 RAMADAN',
+            warnaBadge: '#fef3c7',
+            warnaTeks: '#92400e'
+        };
+        let situasionalData = { ...SITUASIONAL_DEFAULT };
+        // ===== AKHIR REVISI =====
 
         const placeholderTexts = [
             "Cari Es Teh...",
@@ -1077,6 +1092,7 @@
             }
         }
 
+        // ===== REVISI: gambarPinDariData — dikembalikan ke awal (tanpa hybrid pan) =====
         function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
             
@@ -1122,6 +1138,7 @@
                 markersLayer.addLayer(marker);
             });
         }
+        // ===== AKHIR REVISI =====
 
         window.eksekusiPencarian = async function() {
             const input = document.getElementById('input-search');
@@ -1303,6 +1320,7 @@
             container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
         }
 
+        // ===== REVISI: buatHtmlKartuKompak — badge situasional dinamis =====
         function buatHtmlKartuKompak(data) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
@@ -1323,9 +1341,12 @@
             else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
 
             let statusBadge = data.isOpen ? '<span class="cp-badge-buka">BUKA</span>' : '<span class="badge-tutup" style="font-size:8px; padding:2px 5px;">TUTUP</span>';
-            if (data.modeRamadan && data.jamOperasionalRamadan) {
-                statusBadge = '<span class="cp-badge-buka" style="background:#fef3c7; color:#92400e;">🌙 RAMADAN</span>';
+            
+            // ===== REVISI: Badge situasional dinamis =====
+            if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
+                statusBadge = `<span class="cp-badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
             }
+            // ===== AKHIR REVISI =====
 
             let etalaseHtml = data._etalaseHtml || '';
             const linkDetail = `detail.html?id=${data.id}`;
@@ -1354,7 +1375,9 @@
                     <div class="cp-footer">Menu Lainnya ></div>
                 </a>`;
         }
+        // ===== AKHIR REVISI =====
 
+        // ===== REVISI: buatHtmlKartu — badge situasional dinamis =====
         function buatHtmlKartu(data, isMitraBlok) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
@@ -1364,12 +1387,16 @@
             else { jarakTeks = "📍 ?"; }
             let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
             let infoJam = "";
-            if (data.modeRamadan && data.jamOperasionalRamadan) {
-                statusBadge = `<span class="badge-buka" style="background:#fef3c7; color:#92400e;">🌙 RAMADAN</span>`;
-                infoJam = `<div style="font-size:11px; color:#92400e; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
+            
+            // ===== REVISI: Badge situasional dinamis =====
+            if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
+                statusBadge = `<span class="badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
+                infoJam = `<div style="font-size:11px; color:${situasionalData.warnaTeks}; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
             } else if (data.jamOperasional) {
                 infoJam = `<div style="font-size:11px; color:#6b7280; margin-top:2px;">Buka: ${data.jamOperasional}</div>`;
             }
+            // ===== AKHIR REVISI =====
+            
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
             
             let iconKategori = '🧊';
@@ -1400,8 +1427,29 @@
                     </div>
                 </a>`;
         }
+        // ===== AKHIR REVISI =====
+
+        // ===== REVISI: muatSituasionalData =====
+        async function muatSituasionalData() {
+            try {
+                const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
+                if (snap.exists()) {
+                    situasionalData = { ...SITUASIONAL_DEFAULT, ...snap.data() };
+                } else {
+                    situasionalData = { ...SITUASIONAL_DEFAULT };
+                }
+            } catch(e) {
+                console.warn("Gagal muat situasional:", e);
+                situasionalData = { ...SITUASIONAL_DEFAULT };
+            }
+        }
+        // ===== AKHIR REVISI =====
 
         async function muatDataDanLokasi() {
+            // ===== REVISI: Muat data situasional dulu =====
+            await muatSituasionalData();
+            // ===== AKHIR REVISI =====
+
             const container = document.getElementById('daftar-kedai');
             container.innerHTML = '<div class="loading">Memuat data lapak...</div>';
             let daftarKedai = [];
@@ -1418,7 +1466,6 @@
                             });
                             data._totalProduk = menuSnapshot.size;
 
-                            // REVISI: Urutkan Best Seller dulu, lalu terbaru di-update
                             daftarMenu.sort((a, b) => {
                                 const aBest = a.isBestSeller ? 1 : 0;
                                 const bBest = b.isBestSeller ? 1 : 0;
@@ -1430,7 +1477,6 @@
                                 return getTime(b) - getTime(a);
                             });
 
-                            // Ambil 3 teratas + badge Api Berdenyut untuk Best Seller
                             let html = '';
                             daftarMenu.slice(0, 3).forEach(menu => {
                                 const badgeBS = menu.isBestSeller ? '<div class="cp-menu-best-badge">🔥 BEST</div>' : '';
