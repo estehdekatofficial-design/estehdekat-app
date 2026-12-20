@@ -737,7 +737,7 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script type="module">
+        <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -820,6 +820,32 @@
             return data.url;
         }
 
+        // === HAPUS FILE DI R2 ===
+        function urlKeKey(url) {
+            try {
+                const u = new URL(url);
+                if (u.pathname.startsWith('/image/')) return u.pathname.slice('/image/'.length);
+                return u.pathname.replace(/^\//, '');
+            } catch (e) { return null; }
+        }
+
+        async function hapusDariR2(url) {
+            if (!url) return;
+            const key = urlKeKey(url);
+            if (!key) return;
+            try {
+                const res = await fetch(`${R2_WORKER}/delete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key })
+                });
+                if (!res.ok) console.warn('Hapus R2 gagal:', res.status);
+            } catch (e) {
+                console.warn('Gagal hapus file di R2:', e);
+            }
+        }
+
+        // === HANDLER UPLOAD FOTO PROFIL ===
         window.handleUploadFotoProfil = async function(input) {
             const file = input.files[0];
             if (!file) return;
@@ -846,6 +872,12 @@
                 const webpBlob = await kompresKeWebP(file, 800, 0.8);
                 text.textContent = 'Mengupload...';
                 bar.style.width = '60%';
+
+                // Hapus file lama di R2 (kalau ada)
+                if (dataKedaiSekarang.fotoProfil) {
+                    await hapusDariR2(dataKedaiSekarang.fotoProfil);
+                }
+
                 const url = await uploadKeR2(webpBlob, 'profil');
                 bar.style.width = '100%';
                 text.textContent = 'Berhasil!';
@@ -858,7 +890,9 @@
             }
         };
 
+        // === HAPUS FOTO PROFIL ===
         window.hapusFotoProfil = async function() {
+            const oldUrl = dataKedaiSekarang.fotoProfil;
             const preview = document.getElementById('previewFotoProfil');
             const placeholder = document.getElementById('placeholderFotoProfil');
             const actions = document.getElementById('uploadActionsProfil');
@@ -870,8 +904,10 @@
             if (currentUserUid) {
                 try { await updateDoc(doc(db, "kedai", currentUserUid), { fotoProfil: '' }); } catch(e) {}
             }
+            await hapusDariR2(oldUrl);
         };
 
+        // === UPLOAD FOTO MENU ===
         window.klikUploadFotoMenu = function() {
             if (!isPremiumActive) { bukaAjakanPremium('Foto Menu'); return; }
             document.getElementById('inputFotoMenu').click();
@@ -903,6 +939,12 @@
                 const webpBlob = await kompresKeWebP(file, 600, 0.8);
                 text.textContent = 'Mengupload...';
                 bar.style.width = '60%';
+
+                // Hapus file lama di R2 (kalau ada)
+                if (fotoMenuUrlSementara) {
+                    await hapusDariR2(fotoMenuUrlSementara);
+                }
+
                 const url = await uploadKeR2(webpBlob, 'menu');
                 bar.style.width = '100%';
                 text.textContent = 'Berhasil!';
@@ -915,6 +957,7 @@
         };
 
         window.hapusFotoMenu = function() {
+            const oldUrl = fotoMenuUrlSementara;
             const preview = document.getElementById('previewFotoMenu');
             const placeholder = document.getElementById('placeholderFotoMenu');
             const actions = document.getElementById('uploadActionsMenu');
@@ -923,9 +966,10 @@
             placeholder.style.display = 'flex';
             actions.style.display = 'none';
             fotoMenuUrlSementara = null;
+            hapusDariR2(oldUrl);
         };
 
-        // === SISA KODE ASLI BOS (dari owner2.txt) ===
+        // === SUARA NOTIFIKASI ===
         let audioCtx = null;
         function putarSuaraNotifikasi() {
             try {
@@ -946,6 +990,7 @@
             } catch (e) { console.warn("Audio diblokir browser", e); }
         }
 
+        // === MODAL UNIVERSAL ===
         let modalCallback = null, modalCancelCallback = null;
         window.bukaModal = function(mode, title, desc, btnText='OK', btnClass='btn-universal-utama', defaultValue='', callback=null, cancelCallback=null) {
             const iconEl = document.getElementById('universalModalIcon');
@@ -982,6 +1027,7 @@
         document.getElementById('universalModalBtnBatal').onclick = window.eksekusiModalBatal;
         document.getElementById('universalModalBtnUtama').onclick = function(){ if (window.eksekusiModal) window.eksekusiModal(); else tutupModal(); };
 
+        // === SHEET KATEGORI ===
         window.bukaSheetKategori = function() {
             document.getElementById('bsOverlay').classList.add('show');
             document.getElementById('bsKategori').classList.add('show');
@@ -997,6 +1043,7 @@
             element.classList.add('selected'); tutupSheetKategori();
         };
 
+        // === AUTH ===
         window.togglePassword = function() {
             const input = document.getElementById('login-password');
             const btn = document.getElementById('btn-toggle-pass');
@@ -1042,6 +1089,7 @@
         };
         window.logout = async function() { await signOut(auth); };
 
+        // === NOTIFIKASI & AKADEMI ===
         function cekResetMingguan() {
             const tujuhHari = 7*24*60*60*1000;
             const lastReset = dataKedaiSekarang.ordersResetAt?.toDate ? dataKedaiSekarang.ordersResetAt.toDate() : (dataKedaiSekarang.ordersResetAt ? new Date(dataKedaiSekarang.ordersResetAt) : null);
@@ -1236,6 +1284,7 @@
             window.eksekusiModal = function(){ window.eksekusiModal=asli; tutupModal(); gantiOwnerMenu('upgrade',document.querySelector('[data-owner-menu=akun]')); };
         };
 
+        // === MENU NAVIGASI OWNER ===
         window.gantiOwnerMenu = function(menu, element) {
             document.querySelectorAll('.page-view').forEach(page=>page.classList.remove('active'));
             document.getElementById('view-'+menu).classList.add('active');
@@ -1290,6 +1339,7 @@
             };
         };
 
+        // === STATUS & MAP ===
         window.ubahStatus = async function() {
             const isOpen=document.getElementById('toggle-buka').checked;
             const desc=document.getElementById('desc-status');
@@ -1348,6 +1398,7 @@
             else initMapPin(null,null);
         }
 
+        // === MODAL PROFIL ===
         window.bukaModalProfil = function() {
             document.getElementById('edit-nama').value = dataKedaiSekarang.nama||'';
             document.getElementById('edit-alamat').value = dataKedaiSekarang.alamat||'';
@@ -1420,6 +1471,7 @@
             } catch(e){ bukaModal('error','Gagal Menyimpan','Terjadi kesalahan saat menyimpan data: '+e.message); }
         };
 
+        // === PREMIUM ===
         window.bukaAjakanPremium = function(namaFitur) {
             const iconEl=document.getElementById('universalModalIcon');
             const titleEl=document.getElementById('universalModalTitle');
@@ -1521,6 +1573,7 @@
             } catch(e){ console.error('Gagal memuat panduan:',e); descEl.innerHTML='<p style="text-align:center;color:#dc2626;">Gagal memuat panduan.</p>'; }
         };
 
+        // === MENU & HARGA ===
         window.bukaModalMenu = function() {
             document.getElementById('modal-menu-title').textContent = "Tambah Menu Baru";
             document.getElementById('menu-id-edit').value = '';
@@ -1528,7 +1581,6 @@
             document.getElementById('menu-harga').value = '';
             document.getElementById('menu-deskripsi').value = '';
             document.getElementById('menu-bestseller').checked = false;
-            // Reset foto menu
             const previewM = document.getElementById('previewFotoMenu');
             const placeholderM = document.getElementById('placeholderFotoMenu');
             const actionsM = document.getElementById('uploadActionsMenu');
@@ -1558,7 +1610,6 @@
             document.getElementById('menu-deskripsi').value = deskripsi || '';
             document.getElementById('menu-bestseller').checked = isBestSeller || false;
 
-            // Prefill foto menu
             const previewM = document.getElementById('previewFotoMenu');
             const placeholderM = document.getElementById('placeholderFotoMenu');
             const actionsM = document.getElementById('uploadActionsMenu');
@@ -1655,6 +1706,7 @@
             }
         });
 
+        // === PESANAN ===
         window.gantiTabPesanan = function(tab) {
             tabPesananAktif = tab;
             document.getElementById('tab-aktif').classList.toggle('active', tab==='aktif');
@@ -1743,6 +1795,7 @@
             if (ikonEl) ikonEl.textContent = situasionalData.ikon||'🌙';
         }
 
+        // === AUTH STATE ===
         onAuthStateChanged(auth, async user => {
             if (user){
                 const isAnonim = user.isAnonymous;
