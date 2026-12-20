@@ -737,7 +737,7 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-        <script type="module">
+           <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -773,7 +773,13 @@
         let filterNotifAktif = 'semua';
         let akademiModulCache = [];
         let currentModulAktifId = null;
-        let fotoMenuUrlSementara = null;
+
+        // === PENDING STATE FOTO ===
+        let fotoProfilBlobSementara = null;
+        let fotoProfilAkanDihapus = false;
+        let fotoMenuBlobSementara = null;
+        let fotoMenuUrlLama = null;
+        let fotoMenuAkanDihapus = false;
 
         const SITUASIONAL_DEFAULT = {
             aktif: false, nama: 'Mode Ramadan', ikon: '🌙',
@@ -820,7 +826,6 @@
             return data.url;
         }
 
-        // === HAPUS FILE DI R2 ===
         function urlKeKey(url) {
             try {
                 const u = new URL(url);
@@ -845,7 +850,7 @@
             }
         }
 
-        // === HANDLER UPLOAD FOTO PROFIL ===
+        // === HANDLER FOTO PROFIL (PENDING) ===
         window.handleUploadFotoProfil = async function(input) {
             const file = input.files[0];
             if (!file) return;
@@ -866,33 +871,22 @@
             progress.classList.add('show');
             text.classList.add('show');
             text.textContent = 'Mengompres...';
-            bar.style.width = '20%';
+            bar.style.width = '30%';
 
             try {
                 const webpBlob = await kompresKeWebP(file, 800, 0.8);
-                text.textContent = 'Mengupload...';
-                bar.style.width = '60%';
-
-                // Hapus file lama di R2 (kalau ada)
-                if (dataKedaiSekarang.fotoProfil) {
-                    await hapusDariR2(dataKedaiSekarang.fotoProfil);
-                }
-
-                const url = await uploadKeR2(webpBlob, 'profil');
+                fotoProfilBlobSementara = webpBlob;
+                fotoProfilAkanDihapus = false;
                 bar.style.width = '100%';
-                text.textContent = 'Berhasil!';
-                dataKedaiSekarang.fotoProfil = url;
-                await updateDoc(doc(db, "kedai", currentUserUid), { fotoProfil: url, lastActivityAt: serverTimestamp() });
-                setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 800);
+                text.textContent = 'Siap disimpan (klik Simpan Perubahan)';
+                setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 1200);
             } catch (e) {
                 text.textContent = 'Gagal: ' + e.message;
-                bukaModal('error', 'Gagal Upload', e.message);
+                bukaModal('error', 'Gagal Kompres', e.message);
             }
         };
 
-        // === HAPUS FOTO PROFIL ===
-        window.hapusFotoProfil = async function() {
-            const oldUrl = dataKedaiSekarang.fotoProfil;
+        window.hapusFotoProfil = function() {
             const preview = document.getElementById('previewFotoProfil');
             const placeholder = document.getElementById('placeholderFotoProfil');
             const actions = document.getElementById('uploadActionsProfil');
@@ -900,14 +894,11 @@
             preview.src = '';
             placeholder.style.display = 'flex';
             actions.style.display = 'none';
-            dataKedaiSekarang.fotoProfil = '';
-            if (currentUserUid) {
-                try { await updateDoc(doc(db, "kedai", currentUserUid), { fotoProfil: '' }); } catch(e) {}
-            }
-            await hapusDariR2(oldUrl);
+            fotoProfilBlobSementara = null;
+            fotoProfilAkanDihapus = true;
         };
 
-        // === UPLOAD FOTO MENU ===
+        // === HANDLER FOTO MENU (PENDING) ===
         window.klikUploadFotoMenu = function() {
             if (!isPremiumActive) { bukaAjakanPremium('Foto Menu'); return; }
             document.getElementById('inputFotoMenu').click();
@@ -933,31 +924,22 @@
             progress.classList.add('show');
             text.classList.add('show');
             text.textContent = 'Mengompres...';
-            bar.style.width = '20%';
+            bar.style.width = '30%';
 
             try {
                 const webpBlob = await kompresKeWebP(file, 600, 0.8);
-                text.textContent = 'Mengupload...';
-                bar.style.width = '60%';
-
-                // Hapus file lama di R2 (kalau ada)
-                if (fotoMenuUrlSementara) {
-                    await hapusDariR2(fotoMenuUrlSementara);
-                }
-
-                const url = await uploadKeR2(webpBlob, 'menu');
+                fotoMenuBlobSementara = webpBlob;
+                fotoMenuAkanDihapus = false;
                 bar.style.width = '100%';
-                text.textContent = 'Berhasil!';
-                fotoMenuUrlSementara = url;
-                setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 800);
+                text.textContent = 'Siap disimpan (klik Simpan Menu)';
+                setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 1200);
             } catch (e) {
                 text.textContent = 'Gagal: ' + e.message;
-                bukaModal('error', 'Gagal Upload', e.message);
+                bukaModal('error', 'Gagal Kompres', e.message);
             }
         };
 
         window.hapusFotoMenu = function() {
-            const oldUrl = fotoMenuUrlSementara;
             const preview = document.getElementById('previewFotoMenu');
             const placeholder = document.getElementById('placeholderFotoMenu');
             const actions = document.getElementById('uploadActionsMenu');
@@ -965,8 +947,8 @@
             preview.src = '';
             placeholder.style.display = 'flex';
             actions.style.display = 'none';
-            fotoMenuUrlSementara = null;
-            hapusDariR2(oldUrl);
+            fotoMenuBlobSementara = null;
+            fotoMenuAkanDihapus = true;
         };
 
         // === SUARA NOTIFIKASI ===
@@ -1400,6 +1382,10 @@
 
         // === MODAL PROFIL ===
         window.bukaModalProfil = function() {
+            // Reset pending state foto
+            fotoProfilBlobSementara = null;
+            fotoProfilAkanDihapus = false;
+
             document.getElementById('edit-nama').value = dataKedaiSekarang.nama||'';
             document.getElementById('edit-alamat').value = dataKedaiSekarang.alamat||'';
             document.getElementById('edit-kecamatan').value = dataKedaiSekarang.kecamatan||'';
@@ -1423,7 +1409,7 @@
             if (isPremiumActive){ containerPlaceId.classList.remove('hidden'); document.getElementById('edit-place-id').value = dataKedaiSekarang.placeId||''; }
             else { containerPlaceId.classList.add('hidden'); }
 
-            // Prefill foto profil
+            // Prefill foto profil dari data tersimpan
             const previewP = document.getElementById('previewFotoProfil');
             const placeholderP = document.getElementById('placeholderFotoProfil');
             const actionsP = document.getElementById('uploadActionsProfil');
@@ -1445,7 +1431,11 @@
             else setTimeout(()=>{ getLocationOnce(); },200);
             setTimeout(()=>{ if(mapPin) mapPin.invalidateSize(); },300);
         };
-        window.tutupModalProfil = function() { document.getElementById('modal-profil').style.display='none'; };
+        window.tutupModalProfil = function() {
+            fotoProfilBlobSementara = null;
+            fotoProfilAkanDihapus = false;
+            document.getElementById('modal-profil').style.display='none';
+        };
 
         window.simpanProfil = async function() {
             const nama=document.getElementById('edit-nama').value.trim();
@@ -1461,12 +1451,40 @@
             const ongkirKurir=document.getElementById('edit-ongkir').value;
             if (!nama||!alamat||!kecamatan||!kabupaten){ bukaModal('error','Data Belum Lengkap','Nama Kedai, Alamat Lengkap, Kecamatan, dan Kabupaten wajib diisi.'); return; }
             if (pendingLat===null||pendingLng===null){ bukaModal('error','Lokasi Belum Ditentukan','Silakan tentukan lokasi lapak Anda di peta dengan menggeser pin atau mengklik peta.'); return; }
-            const payload={nama,alamat,kecamatan,kabupaten,kategori,jamOperasional:jam,latitude:pendingLat,longitude:pendingLng,ownerUid:currentUserUid,hasKurir,radiusKurir,ongkirKurir,lastActivityAt:serverTimestamp()};
+
+            // === PROSES FOTO PROFIL ===
+            let fotoProfilBaru = dataKedaiSekarang.fotoProfil || '';
+            const progress = document.getElementById('uploadProgressProfil');
+            const bar = document.getElementById('uploadProgressBarProfil');
+            const text = document.getElementById('uploadProgressTextProfil');
+            try {
+                if (fotoProfilBlobSementara) {
+                    progress.classList.add('show'); text.classList.add('show');
+                    text.textContent = 'Mengupload foto...'; bar.style.width = '50%';
+                    const urlBaru = await uploadKeR2(fotoProfilBlobSementara, 'profil');
+                    if (dataKedaiSekarang.fotoProfil) await hapusDariR2(dataKedaiSekarang.fotoProfil);
+                    fotoProfilBaru = urlBaru;
+                    fotoProfilBlobSementara = null;
+                    fotoProfilAkanDihapus = false;
+                    bar.style.width = '100%'; text.textContent = 'Foto terupload!';
+                } else if (fotoProfilAkanDihapus) {
+                    if (dataKedaiSekarang.fotoProfil) await hapusDariR2(dataKedaiSekarang.fotoProfil);
+                    fotoProfilBaru = '';
+                    fotoProfilAkanDihapus = false;
+                }
+            } catch (e) {
+                text.textContent = 'Gagal upload foto';
+                bukaModal('error','Gagal Upload Foto', e.message);
+                return;
+            }
+
+            const payload={nama,alamat,kecamatan,kabupaten,kategori,jamOperasional:jam,latitude:pendingLat,longitude:pendingLng,ownerUid:currentUserUid,hasKurir,radiusKurir,ongkirKurir,fotoProfil:fotoProfilBaru,lastActivityAt:serverTimestamp()};
             if (isPremiumActive && placeId) payload.placeId=placeId;
             try {
                 await setDoc(doc(db,"kedai",currentUserUid),payload,{merge:true});
                 if (wa) await setDoc(doc(db,"kedai",currentUserUid,"kontakPrivat","dataKontak"),{nomorWA:wa},{merge:true});
                 Object.assign(dataKedaiSekarang,payload);
+                setTimeout(()=>{ progress.classList.remove('show'); text.classList.remove('show'); bar.style.width='0%'; }, 800);
                 bukaModal('info','Berhasil Disimpan!','Data profil kedai Anda telah berhasil diperbarui di sistem SegarDekat.','Selesai','btn-universal-utama','',()=>{ tutupModalProfil(); renderNotifikasi(); });
             } catch(e){ bukaModal('error','Gagal Menyimpan','Terjadi kesalahan saat menyimpan data: '+e.message); }
         };
@@ -1573,7 +1591,7 @@
             } catch(e){ console.error('Gagal memuat panduan:',e); descEl.innerHTML='<p style="text-align:center;color:#dc2626;">Gagal memuat panduan.</p>'; }
         };
 
-        // === MENU & HARGA ===
+        // === MENU & HARGA (PENDING FOTO MENU) ===
         window.bukaModalMenu = function() {
             document.getElementById('modal-menu-title').textContent = "Tambah Menu Baru";
             document.getElementById('menu-id-edit').value = '';
@@ -1581,12 +1599,17 @@
             document.getElementById('menu-harga').value = '';
             document.getElementById('menu-deskripsi').value = '';
             document.getElementById('menu-bestseller').checked = false;
+
+            // Reset pending state foto menu
+            fotoMenuBlobSementara = null;
+            fotoMenuUrlLama = null;
+            fotoMenuAkanDihapus = false;
+
             const previewM = document.getElementById('previewFotoMenu');
             const placeholderM = document.getElementById('placeholderFotoMenu');
             const actionsM = document.getElementById('uploadActionsMenu');
             previewM.style.display = 'none'; previewM.src = '';
             placeholderM.style.display = 'flex'; actionsM.style.display = 'none';
-            fotoMenuUrlSementara = null;
 
             if (!isPremiumActive) {
                 const currentMenuCount = document.querySelectorAll('#daftar-menu-container .product-card').length;
@@ -1610,17 +1633,20 @@
             document.getElementById('menu-deskripsi').value = deskripsi || '';
             document.getElementById('menu-bestseller').checked = isBestSeller || false;
 
+            // Reset pending state foto menu
+            fotoMenuBlobSementara = null;
+            fotoMenuAkanDihapus = false;
+            fotoMenuUrlLama = fotoMenu || null;
+
             const previewM = document.getElementById('previewFotoMenu');
             const placeholderM = document.getElementById('placeholderFotoMenu');
             const actionsM = document.getElementById('uploadActionsMenu');
             if (fotoMenu) {
                 previewM.src = fotoMenu; previewM.style.display = 'block';
                 placeholderM.style.display = 'none'; actionsM.style.display = 'flex';
-                fotoMenuUrlSementara = fotoMenu;
             } else {
                 previewM.style.display = 'none'; previewM.src = '';
                 placeholderM.style.display = 'flex'; actionsM.style.display = 'none';
-                fotoMenuUrlSementara = null;
             }
 
             if (!isPremiumActive) {
@@ -1634,7 +1660,12 @@
             }
             document.getElementById('modal-menu').style.display = 'block';
         };
-        window.tutupModalMenu = function() { document.getElementById('modal-menu').style.display='none'; };
+        window.tutupModalMenu = function() {
+            fotoMenuBlobSementara = null;
+            fotoMenuUrlLama = null;
+            fotoMenuAkanDihapus = false;
+            document.getElementById('modal-menu').style.display='none';
+        };
 
         window.simpanMenu = async function() {
             const idEdit = document.getElementById('menu-id-edit').value;
@@ -1645,11 +1676,41 @@
             const statusDiv = document.getElementById('modal-menu-status');
             if (!nama || !hargaFormatted) { statusDiv.textContent = "Nama dan Harga wajib!"; statusDiv.className = "status error"; return; }
             const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
+
+            // === PROSES FOTO MENU ===
+            let fotoMenuUrlBaru = fotoMenuUrlLama || '';
+            const progressM = document.getElementById('uploadProgressMenu');
+            const barM = document.getElementById('uploadProgressBarMenu');
+            const textM = document.getElementById('uploadProgressTextMenu');
+            if (isPremiumActive) {
+                try {
+                    if (fotoMenuBlobSementara) {
+                        progressM.classList.add('show'); textM.classList.add('show');
+                        textM.textContent = 'Mengupload foto...'; barM.style.width = '50%';
+                        const urlBaru = await uploadKeR2(fotoMenuBlobSementara, 'menu');
+                        if (fotoMenuUrlLama) await hapusDariR2(fotoMenuUrlLama);
+                        fotoMenuUrlBaru = urlBaru;
+                        fotoMenuBlobSementara = null;
+                        fotoMenuAkanDihapus = false;
+                        barM.style.width = '100%'; textM.textContent = 'Foto terupload!';
+                    } else if (fotoMenuAkanDihapus) {
+                        if (fotoMenuUrlLama) await hapusDariR2(fotoMenuUrlLama);
+                        fotoMenuUrlBaru = '';
+                        fotoMenuAkanDihapus = false;
+                    }
+                } catch (e) {
+                    textM.textContent = 'Gagal upload foto';
+                    statusDiv.textContent = "Gagal upload foto: " + e.message;
+                    statusDiv.className = "status error";
+                    return;
+                }
+            }
+
             const payload = { nama, harga: hargaAsli };
             if (isPremiumActive) {
                 payload.deskripsi = deskripsi;
                 payload.isBestSeller = isBestSeller;
-                payload.fotoMenu = fotoMenuUrlSementara || '';
+                payload.fotoMenu = fotoMenuUrlBaru;
             }
             try {
                 if (idEdit) {
@@ -1661,7 +1722,11 @@
                     statusDiv.textContent = "Menu ditambahkan!"; statusDiv.className = "status success";
                 }
                 try { await updateDoc(doc(db,"kedai",currentUserUid),{lastActivityAt:serverTimestamp()}); } catch(e){}
-                setTimeout(async()=>{ tutupModalMenu(); statusDiv.textContent=""; await muatDaftarMenu(); if(isPremiumActive) await updateHasBestSeller(); renderNotifikasi(); },1200);
+                setTimeout(async()=>{
+                    progressM.classList.remove('show'); textM.classList.remove('show'); barM.style.width='0%';
+                    tutupModalMenu(); statusDiv.textContent="";
+                    await muatDaftarMenu(); if(isPremiumActive) await updateHasBestSeller(); renderNotifikasi();
+                },1200);
             } catch(e){ statusDiv.textContent="Gagal menyimpan."; statusDiv.className="status error"; }
         };
 
