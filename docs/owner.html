@@ -367,141 +367,6 @@
             background: #fef3c7; color: #92400e;
             border: 1px solid #fcd34d;
         }
-                /* === FITUR UPLOAD GAMBAR === */
-        .upload-area {
-            position: relative;
-            width: 100%;
-            min-height: 140px;
-            border: 2px dashed #cbd5e1;
-            border-radius: 12px;
-            background: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            overflow: hidden;
-            transition: border-color 0.2s, background 0.2s;
-        }
-        .upload-area:hover {
-            border-color: #0f766e;
-            background: #f0fdfa;
-        }
-        .upload-area.has-image {
-            border-style: solid;
-            border-color: #0f766e;
-            background: #ffffff;
-        }
-        .upload-area img {
-            width: 100%;
-            max-height: 200px;
-            object-fit: cover;
-            display: block;
-        }
-        .upload-area .upload-placeholder {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            color: #6b7280;
-            font-size: 13px;
-            padding: 20px;
-            text-align: center;
-        }
-        .upload-area .upload-placeholder .upload-icon {
-            font-size: 32px;
-        }
-        .upload-area .upload-placeholder .upload-hint {
-            font-size: 11px;
-            color: #9ca3af;
-        }
-        .upload-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 8px;
-        }
-        .btn-upload-remove {
-            flex: 1;
-            background: #fee2e2;
-            color: #dc2626;
-            border: none;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .btn-upload-change {
-            flex: 1;
-            background: #e0f2fe;
-            color: #0369a1;
-            border: none;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .upload-progress {
-            display: none;
-            margin-top: 8px;
-            background: #f3f4f6;
-            border-radius: 6px;
-            overflow: hidden;
-            height: 8px;
-        }
-        .upload-progress.show { display: block; }
-        .upload-progress-bar {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #0f766e, #16a34a);
-            transition: width 0.3s ease;
-        }
-        .upload-progress-text {
-            display: none;
-            font-size: 11px;
-            color: #0f766e;
-            font-weight: 700;
-            margin-top: 4px;
-            text-align: center;
-        }
-        .upload-progress-text.show { display: block; }
-
-        /* Foto menu di kartu produk */
-        .product-card { flex-wrap: wrap; }
-        .product-card .product-info { flex: 1; min-width: 0; }
-        .product-card .product-thumb {
-            width: 70px;
-            height: 70px;
-            border-radius: 10px;
-            object-fit: cover;
-            flex-shrink: 0;
-            margin-right: 10px;
-            background: #f3f4f6;
-        }
-        .product-card .product-thumb-empty {
-            width: 70px;
-            height: 70px;
-            border-radius: 10px;
-            background: #f3f4f6;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            color: #cbd5e1;
-            flex-shrink: 0;
-            margin-right: 10px;
-        }
-        .menu-locked-badge {
-            font-size: 10px;
-            background: #fef3c7;
-            color: #92400e;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 700;
-            margin-left: 6px;
-            display: inline-block;
-        }
     </style>
 </head>
 <body>
@@ -857,42 +722,6 @@
         <div class="modal-content">
             <h2>Edit Profil Kedai</h2>
             <div id="modal-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
-            <div class="form-group">
-    <label>Foto Kedai</label>
-    <div class="upload-area" id="uploadAreaProfil" onclick="document.getElementById('inputFotoProfil').click()">
-        <div class="upload-placeholder" id="placeholderFotoProfil">
-            <span class="upload-icon">📷</span>
-            <span>Klik untuk upload foto kedai</span>
-            <span class="upload-hint">JPG / PNG / WebP • Maks 2 MB</span>
-        </div>
-        <img id="previewFotoProfil" style="display:none;" alt="Foto Kedai">
-    </div>
-    <input type="file" id="inputFotoProfil" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="handleUploadFotoProfil(this)">
-    <div class="upload-actions" id="uploadActionsProfil" style="display:none;">
-        <button type="button" class="btn-upload-change" onclick="document.getElementById('inputFotoProfil').click()">Ganti Foto</button>
-        <button type="button" class="btn-upload-remove" onclick="hapusFotoProfil()">Hapus Foto</button>
-    </div>
-    <div class="upload-progress" id="uploadProgressProfil"><div class="upload-progress-bar" id="uploadProgressBarProfil"></div></div>
-    <div class="upload-progress-text" id="uploadProgressTextProfil"></div>
-</div>
-                        <div class="form-group">
-                <label>Foto Kedai</label>
-                <div class="upload-area" id="uploadAreaProfil" onclick="document.getElementById('inputFotoProfil').click()">
-                    <div class="upload-placeholder" id="placeholderFotoProfil">
-                        <span class="upload-icon">📷</span>
-                        <span>Klik untuk upload foto kedai</span>
-                        <span class="upload-hint">JPG / PNG / WebP • Maks 2 MB</span>
-                    </div>
-                    <img id="previewFotoProfil" style="display:none;" alt="Foto Kedai">
-                </div>
-                <input type="file" id="inputFotoProfil" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="handleUploadFotoProfil(this)">
-                <div class="upload-actions" id="uploadActionsProfil" style="display:none;">
-                    <button type="button" class="btn-upload-change" onclick="document.getElementById('inputFotoProfil').click()">Ganti Foto</button>
-                    <button type="button" class="btn-upload-remove" onclick="hapusFotoProfil()">Hapus Foto</button>
-                </div>
-                <div class="upload-progress" id="uploadProgressProfil"><div class="upload-progress-bar" id="uploadProgressBarProfil"></div></div>
-                <div class="upload-progress-text" id="uploadProgressTextProfil"></div>
-            </div>
             <div class="form-group"><label>Nama Kedai *</label><input type="text" id="edit-nama"></div>
             <div class="form-group">
                 <label>Alamat Lengkap *</label>
@@ -995,44 +824,6 @@
             <h2 id="modal-menu-title">Tambah Menu Baru</h2>
             <div id="modal-menu-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
             <input type="hidden" id="menu-id-edit">
-            <div class="form-group" id="container-foto-menu">
-    <label>Foto Menu (Khusus Premium)</label>
-    <div class="upload-area" id="uploadAreaMenu" onclick="klikUploadFotoMenu()">
-        <div class="upload-placeholder" id="placeholderFotoMenu">
-            <span class="upload-icon">🍹</span>
-            <span>Klik untuk upload foto menu</span>
-            <span class="upload-hint">JPG / PNG / WebP • Maks 2 MB</span>
-        </div>
-        <img id="previewFotoMenu" style="display:none;" alt="Foto Menu">
-    </div>
-    <input type="file" id="inputFotoMenu" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="handleUploadFotoMenu(this)">
-    <div class="upload-actions" id="uploadActionsMenu" style="display:none;">
-        <button type="button" class="btn-upload-change" onclick="document.getElementById('inputFotoMenu').click()">Ganti Foto</button>
-        <button type="button" class="btn-upload-remove" onclick="hapusFotoMenu()">Hapus Foto</button>
-    </div>
-    <div class="upload-progress" id="uploadProgressMenu"><div class="upload-progress-bar" id="uploadProgressBarMenu"></div></div>
-    <div class="upload-progress-text" id="uploadProgressTextMenu"></div>
-    <div style="font-size:11px; color:#9ca3af; margin-top:6px;">💡 Foto menu hanya tersedia untuk Mitra Premium.</div>
-</div>
-                        <div class="form-group" id="container-foto-menu">
-                <label>Foto Menu (Khusus Premium)</label>
-                <div class="upload-area" id="uploadAreaMenu" onclick="klikUploadFotoMenu()">
-                    <div class="upload-placeholder" id="placeholderFotoMenu">
-                        <span class="upload-icon">🍹</span>
-                        <span>Klik untuk upload foto menu</span>
-                        <span class="upload-hint">JPG / PNG / WebP • Maks 2 MB</span>
-                    </div>
-                    <img id="previewFotoMenu" style="display:none;" alt="Foto Menu">
-                </div>
-                <input type="file" id="inputFotoMenu" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="handleUploadFotoMenu(this)">
-                <div class="upload-actions" id="uploadActionsMenu" style="display:none;">
-                    <button type="button" class="btn-upload-change" onclick="document.getElementById('inputFotoMenu').click()">Ganti Foto</button>
-                    <button type="button" class="btn-upload-remove" onclick="hapusFotoMenu()">Hapus Foto</button>
-                </div>
-                <div class="upload-progress" id="uploadProgressMenu"><div class="upload-progress-bar" id="uploadProgressBarMenu"></div></div>
-                <div class="upload-progress-text" id="uploadProgressTextMenu"></div>
-                <div style="font-size:11px; color:#9ca3af; margin-top:6px;">💡 Foto menu hanya tersedia untuk Mitra Premium.</div>
-            </div>
             <div class="form-group"><label>Nama Menu</label><input type="text" id="menu-nama" placeholder="Cth: Es Teh Jumbo Original"></div>
             <div class="form-group"><label>Harga (Rp)</label><input type="text" id="menu-harga" placeholder="Cth: 8.000" oninput="formatRupiah(this)"></div>
             <div class="form-group" id="container-deskripsi">
@@ -1891,7 +1682,7 @@
             else { initMapPin(null, null); }
         }
 
-               window.bukaModalProfil = function() {
+        window.bukaModalProfil = function() {
             document.getElementById('edit-nama').value = dataKedaiSekarang.nama || '';
             document.getElementById('edit-alamat').value = dataKedaiSekarang.alamat || '';
             document.getElementById('edit-kecamatan').value = dataKedaiSekarang.kecamatan || '';
@@ -1914,18 +1705,6 @@
             const containerPlaceId = document.getElementById('container-place-id');
             if (isPremiumActive) { containerPlaceId.classList.remove('hidden'); document.getElementById('edit-place-id').value = dataKedaiSekarang.placeId || ''; }
             else { containerPlaceId.classList.add('hidden'); }
-
-            // Preview foto profil
-            const imgP = document.getElementById('previewFotoProfil');
-            const phP = document.getElementById('placeholderFotoProfil');
-            const actP = document.getElementById('uploadActionsProfil');
-            if (dataKedaiSekarang.fotoProfil) {
-                tampilkanPreview(imgP, phP, actP, dataKedaiSekarang.fotoProfil);
-            } else {
-                resetPreview(imgP, phP, actP);
-            }
-            setProgress(document.getElementById('uploadProgressBarProfil'), document.getElementById('uploadProgressTextProfil'), null);
-
             document.getElementById('modal-profil').style.display = 'block';
             const lat = dataKedaiSekarang.latitude || null; const lng = dataKedaiSekarang.longitude || null;
             if (lat && lng) {
@@ -2160,160 +1939,72 @@
             }
         };
 
-               window.bukaModalMenu = function() {
+        window.bukaModalMenu = function() {
             document.getElementById('modal-menu-title').textContent = "Tambah Menu Baru";
             document.getElementById('menu-id-edit').value = '';
             document.getElementById('menu-nama').value = '';
             document.getElementById('menu-harga').value = '';
             document.getElementById('menu-deskripsi').value = '';
             document.getElementById('menu-bestseller').checked = false;
-
-            // Reset foto menu
-            fotoMenuPending = null;
-            fotoMenuDihapus = false;
-            resetPreview(
-                document.getElementById('previewFotoMenu'),
-                document.getElementById('placeholderFotoMenu'),
-                document.getElementById('uploadActionsMenu')
-            );
-            setProgress(document.getElementById('uploadProgressBarMenu'), document.getElementById('uploadProgressTextMenu'), null);
-
             if (!isPremiumActive) {
                 const currentMenuCount = document.querySelectorAll('#daftar-menu-container .product-card').length;
                 if (currentMenuCount >= 5) { bukaModal('error', 'Batas Menu Tercapai', 'Akun Gratis hanya dapat menambahkan maksimal 5 menu. Upgrade ke Premium untuk menu tanpa batas.'); return; }
                 document.getElementById('container-deskripsi').style.display = 'none';
                 document.getElementById('container-bestseller').style.display = 'none';
-                const cFoto = document.getElementById('container-foto-menu');
-                if (cFoto) cFoto.style.display = 'none';
             } else {
                 document.getElementById('container-deskripsi').style.display = 'block';
                 document.getElementById('container-bestseller').style.display = 'flex';
-                const cFoto = document.getElementById('container-foto-menu');
-                if (cFoto) cFoto.style.display = 'block';
             }
             document.getElementById('modal-menu').style.display = 'block';
         };
 
-                window.bukaModalEditMenu = function(id, nama, harga, deskripsi, isBestSeller, fotoUrl) {
+        window.bukaModalEditMenu = function(id, nama, harga, deskripsi, isBestSeller) {
             document.getElementById('modal-menu-title').textContent = "Edit Menu";
             document.getElementById('menu-id-edit').value = id;
             document.getElementById('menu-nama').value = nama;
             document.getElementById('menu-harga').value = harga.toLocaleString('id-ID');
             document.getElementById('menu-deskripsi').value = deskripsi || '';
             document.getElementById('menu-bestseller').checked = isBestSeller || false;
-
-            // Reset state foto
-            fotoMenuPending = null;
-            fotoMenuDihapus = false;
-            const imgM = document.getElementById('previewFotoMenu');
-            const phM = document.getElementById('placeholderFotoMenu');
-            const actM = document.getElementById('uploadActionsMenu');
-            if (fotoUrl) {
-                tampilkanPreview(imgM, phM, actM, fotoUrl);
-            } else {
-                resetPreview(imgM, phM, actM);
-            }
-            setProgress(document.getElementById('uploadProgressBarMenu'), document.getElementById('uploadProgressTextMenu'), null);
-
             if (!isPremiumActive) {
                 document.getElementById('container-deskripsi').style.display = 'none';
                 document.getElementById('container-bestseller').style.display = 'none';
-                const cFoto = document.getElementById('container-foto-menu');
-                if (cFoto) cFoto.style.display = 'none';
             } else {
                 document.getElementById('container-deskripsi').style.display = 'block';
                 document.getElementById('container-bestseller').style.display = 'flex';
-                const cFoto = document.getElementById('container-foto-menu');
-                if (cFoto) cFoto.style.display = 'block';
             }
             document.getElementById('modal-menu').style.display = 'block';
         };
+
         window.tutupModalMenu = function() { document.getElementById('modal-menu').style.display = 'none'; };
 
-                window.simpanMenu = async function() {
+        window.simpanMenu = async function() {
             const idEdit = document.getElementById('menu-id-edit').value;
             const nama = document.getElementById('menu-nama').value.trim();
             const hargaFormatted = document.getElementById('menu-harga').value;
             const deskripsi = document.getElementById('menu-deskripsi').value.trim();
             const isBestSeller = document.getElementById('menu-bestseller').checked;
             const statusDiv = document.getElementById('modal-menu-status');
-
             if (!nama || !hargaFormatted) { statusDiv.textContent = "Nama dan Harga wajib!"; statusDiv.className = "status error"; return; }
             const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
-
-            // Simpan tombol supaya tidak dobel
-            const btnSimpan = document.querySelector('#modal-menu .btn-save');
-            btnSimpan.disabled = true;
-            btnSimpan.textContent = 'Menyimpan...';
-
+            const payload = { nama, harga: hargaAsli };
+            if (isPremiumActive) { payload.deskripsi = deskripsi; payload.isBestSeller = isBestSeller; }
             try {
-                const menuRef = idEdit
-                    ? doc(db, "kedai", currentUserUid, "produk", idEdit)
-                    : doc(collection(db, "kedai", currentUserUid, "produk"));
-                const produkId = menuRef.id;
-
-                // Upload foto menu dulu jika ada pending
-                let urlFoto = undefined;
-                if (isPremiumActive && fotoMenuPending) {
-                    const barEl = document.getElementById('uploadProgressBarMenu');
-                    const textEl = document.getElementById('uploadProgressTextMenu');
-                    setProgress(barEl, textEl, 5, 'Mengompres...');
-                    try {
-                        const fileKompres = await kompresGambar(fotoMenuPending, 800, 0.82);
-                        setProgress(barEl, textEl, 15, 'Mengupload...');
-                        urlFoto = await uploadKeWorker(fileKompres, 'menu', produkId, (pct) => {
-                            setProgress(barEl, textEl, 15 + Math.round(pct * 0.8), 'Mengupload ' + pct + '%');
-                        });
-                        setProgress(barEl, textEl, 100, '✓ Foto terupload');
-                    } catch (e) {
-                        setProgress(barEl, textEl, null);
-                        statusDiv.textContent = "Gagal upload foto: " + (e.message || '');
-                        statusDiv.className = "status error";
-                        btnSimpan.disabled = false;
-                        btnSimpan.textContent = 'Simpan Menu';
-                        return;
-                    }
-                }
-
-                // Siapkan payload
-                const payload = { nama, harga: hargaAsli };
-                if (isPremiumActive) {
-                    payload.deskripsi = deskripsi;
-                    payload.isBestSeller = isBestSeller;
-                    if (urlFoto !== undefined) payload.fotoUrl = urlFoto;
-                    if (fotoMenuDihapus && !fotoMenuPending) payload.fotoUrl = null;
-                }
-                if (!idEdit) payload.createdAt = serverTimestamp();
-
-                // Simpan ke Firestore
                 if (idEdit) {
-                    await updateDoc(menuRef, payload);
+                    await updateDoc(doc(db, "kedai", currentUserUid, "produk", idEdit), payload);
                     statusDiv.textContent = "Menu berhasil diperbarui!"; statusDiv.className = "status success";
                 } else {
-                    await setDoc(menuRef, payload);
+                    payload.createdAt = serverTimestamp();
+                    await addDoc(collection(db, "kedai", currentUserUid, "produk"), payload);
                     statusDiv.textContent = "Menu ditambahkan!"; statusDiv.className = "status success";
                 }
                 try { await updateDoc(doc(db, "kedai", currentUserUid), { lastActivityAt: serverTimestamp() }); } catch(e) {}
-
-                // Reset state pending
-                fotoMenuPending = null;
-                fotoMenuDihapus = false;
-
                 setTimeout(async () => {
-                    btnSimpan.disabled = false;
-                    btnSimpan.textContent = 'Simpan Menu';
-                    tutupModalMenu(); statusDiv.textContent = "";
+                    tutupModalMenu(); statusDiv.textContent="";
                     await muatDaftarMenu();
                     if (isPremiumActive) await updateHasBestSeller();
                     renderNotifikasi();
                 }, 1200);
-            } catch(e) {
-                console.error(e);
-                btnSimpan.disabled = false;
-                btnSimpan.textContent = 'Simpan Menu';
-                statusDiv.textContent = "Gagal menyimpan: " + (e.message || '');
-                statusDiv.className = "status error";
-            }
+            } catch(e) { statusDiv.textContent = "Gagal menyimpan."; statusDiv.className = "status error"; }
         };
 
         async function updateHasBestSeller() {
@@ -2328,7 +2019,7 @@
             } catch(e) {}
         }
 
-                async function muatDaftarMenu() {
+        async function muatDaftarMenu() {
             const container = document.getElementById('daftar-menu-container');
             container.innerHTML = '<div class="empty-state">Memuat menu...</div>';
             try {
@@ -2341,36 +2032,6 @@
                     if (isPremiumActive) {
                         starHtml = `<button class="btn-bestseller" onclick="toggleBestSeller('${doc.id}', ${data.isBestSeller || false})" title="Tandai Best Seller">${data.isBestSeller ? '⭐' : '☆'}</button>`;
                     }
-
-                    // Thumbnail foto menu
-                    let thumbHtml = '';
-                    if (data.fotoUrl) {
-                        thumbHtml = `<img src="${data.fotoUrl}" class="product-thumb" alt="${data.nama}">`;
-                    } else {
-                        thumbHtml = `<div class="product-thumb-empty">🍹</div>`;
-                    }
-
-                    const deskripsiEsc = (data.deskripsi || '').replace(/'/g, "\\'");
-                    const fotoUrlEsc = (data.fotoUrl || '').replace(/'/g, "\\'");
-
-                    html += `
-                        <div class="product-card">
-                            ${thumbHtml}
-                            <div class="product-info">
-                                <h4>${data.nama}</h4>
-                                <p>Rp ${data.harga.toLocaleString('id-ID')}</p>
-                            </div>
-                            <div style="display: flex; gap: 5px; align-items: center;">
-                                ${starHtml}
-                                <button class="btn-edit-menu" onclick="bukaModalEditMenu('${doc.id}', '${data.nama.replace(/'/g, "\\'")}', ${data.harga}, '${deskripsiEsc}', ${data.isBestSeller || false}, '${fotoUrlEsc}')">Edit</button>
-                                <button class="btn-hapus" onclick="konfirmasiHapus('${doc.id}', '${data.nama.replace(/'/g, "\\'")}')">Hapus</button>
-                            </div>
-                        </div>
-                    `;
-                });
-                container.innerHTML = html;
-            } catch (error) { container.innerHTML = '<div class="empty-state">Gagal memuat menu.</div>'; }
-        }
                     html += `
                         <div class="product-card">
                             <div class="product-info">
@@ -2702,253 +2363,6 @@
             if (ikonEl) ikonEl.textContent = situasionalData.ikon || '🌙';
         }
 
-                // ============================================================
-        // FITUR UPLOAD GAMBAR (Cloudflare R2 via Worker)
-        // ============================================================
-        const WORKER_UPLOAD_URL = 'https://throbbing-smoke-2c31.admin-segardekat.workers.dev/upload';
-        const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB
-        const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-
-        // State sementara untuk foto yang belum di-upload
-        let fotoProfilPending = null;  // File object atau null
-        let fotoMenuPending = null;    // File object atau null
-        let fotoMenuDihapus = false;   // flag: apakah user klik hapus foto menu (existing)
-
-        // Kompresi gambar via canvas (auto-resize + quality)
-        function kompresGambar(file, maxWidth = 800, quality = 0.8) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onerror = () => reject(new Error('Gagal membaca file'));
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onerror = () => reject(new Error('Gagal memuat gambar'));
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        let { width, height } = img;
-                        if (width > maxWidth) {
-                            height = Math.round(height * (maxWidth / width));
-                            width = maxWidth;
-                        }
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-                        canvas.toBlob((blob) => {
-                            if (!blob) { reject(new Error('Gagal kompres gambar')); return; }
-                            resolve(new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
-                        }, 'image/jpeg', quality);
-                    };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        // Upload file ke Worker (dengan progress callback)
-        async function uploadKeWorker(file, category, produkId = null, onProgress = null) {
-            const user = auth.currentUser;
-            if (!user) throw new Error('Anda belum login');
-            const idToken = await user.getIdToken();
-
-            const formData = new FormData();
-            formData.append('file', file);
-            formData.append('uid', user.uid);
-            formData.append('category', category);
-            if (produkId) formData.append('produkId', produkId);
-
-            return new Promise((resolve, reject) => {
-                const xhr = new XMLHttpRequest();
-                xhr.open('POST', WORKER_UPLOAD_URL, true);
-                xhr.setRequestHeader('Authorization', 'Bearer ' + idToken);
-
-                xhr.upload.onprogress = (e) => {
-                    if (e.lengthComputable && onProgress) {
-                        const pct = Math.round((e.loaded / e.total) * 100);
-                        onProgress(pct);
-                    }
-                };
-
-                xhr.onload = () => {
-                    try {
-                        const res = JSON.parse(xhr.responseText);
-                        if (xhr.status >= 200 && xhr.status < 300 && res.success) {
-                            resolve(res.url);
-                        } else {
-                            reject(new Error(res.error || 'Upload gagal'));
-                        }
-                    } catch (e) {
-                        reject(new Error('Respons tidak valid dari server'));
-                    }
-                };
-                xhr.onerror = () => reject(new Error('Gagal koneksi ke server upload'));
-                xhr.send(formData);
-            });
-        }
-
-        // Tampilkan preview gambar di area upload
-        function tampilkanPreview(imgEl, placeholderEl, actionsEl, url) {
-            imgEl.src = url;
-            imgEl.style.display = 'block';
-            placeholderEl.style.display = 'none';
-            actionsEl.style.display = 'flex';
-        }
-        function resetPreview(imgEl, placeholderEl, actionsEl) {
-            imgEl.src = '';
-            imgEl.style.display = 'none';
-            placeholderEl.style.display = 'flex';
-            actionsEl.style.display = 'none';
-        }
-        function setProgress(barEl, textEl, pct, pesan) {
-            if (pct === null) {
-                barEl.parentElement.classList.remove('show');
-                textEl.classList.remove('show');
-                return;
-            }
-            barEl.parentElement.classList.add('show');
-            barEl.style.width = pct + '%';
-            textEl.classList.add('show');
-            textEl.textContent = pesan || (pct + '%');
-        }
-
-        // ============ FOTO PROFIL KEDAI ============
-        window.handleUploadFotoProfil = async function(input) {
-            const file = input.files[0];
-            if (!file) return;
-
-            if (!ALLOWED_TYPES.includes(file.type)) {
-                bukaModal('error', 'Format Salah', 'Hanya JPG, PNG, atau WebP yang diizinkan.');
-                input.value = '';
-                return;
-            }
-            if (file.size > MAX_FILE_SIZE) {
-                bukaModal('error', 'File Terlalu Besar', 'Ukuran maksimal 2 MB. Kompres dulu atau pilih gambar lain.');
-                input.value = '';
-                return;
-            }
-
-            const imgEl = document.getElementById('previewFotoProfil');
-            const placeholderEl = document.getElementById('placeholderFotoProfil');
-            const actionsEl = document.getElementById('uploadActionsProfil');
-            const barEl = document.getElementById('uploadProgressBarProfil');
-            const textEl = document.getElementById('uploadProgressTextProfil');
-
-            try {
-                // Preview lokal dulu
-                const urlLokal = URL.createObjectURL(file);
-                tampilkanPreview(imgEl, placeholderEl, actionsEl, urlLokal);
-
-                setProgress(barEl, textEl, 5, 'Mengompres gambar...');
-                const fileKompres = await kompresGambar(file, 600, 0.82);
-
-                setProgress(barEl, textEl, 20, 'Mengupload...');
-                const urlPublik = await uploadKeWorker(fileKompres, 'profil', null, (pct) => {
-                    setProgress(barEl, textEl, 20 + Math.round(pct * 0.7), 'Mengupload ' + pct + '%');
-                });
-
-                setProgress(barEl, textEl, 95, 'Menyimpan...');
-                await updateDoc(doc(db, "kedai", currentUserUid), {
-                    fotoProfil: urlPublik,
-                    lastActivityAt: serverTimestamp()
-                });
-                dataKedaiSekarang.fotoProfil = urlPublik;
-
-                setProgress(barEl, textEl, 100, '✓ Selesai');
-                setTimeout(() => setProgress(barEl, textEl, null), 1500);
-
-                fotoProfilPending = null;
-                input.value = '';
-            } catch (e) {
-                console.error(e);
-                setProgress(barEl, textEl, null);
-                bukaModal('error', 'Gagal Upload', e.message || 'Terjadi kesalahan.');
-                // Kembali ke preview lama kalau ada
-                if (dataKedaiSekarang.fotoProfil) {
-                    tampilkanPreview(imgEl, placeholderEl, actionsEl, dataKedaiSekarang.fotoProfil);
-                } else {
-                    resetPreview(imgEl, placeholderEl, actionsEl);
-                }
-                input.value = '';
-            }
-        };
-
-        window.hapusFotoProfil = async function() {
-            bukaModal('confirm', 'Hapus Foto Kedai?', 'Foto kedai akan dihapus dari profil.', 'Ya, Hapus', 'btn-universal-merah', '', async () => {
-                try {
-                    await updateDoc(doc(db, "kedai", currentUserUid), {
-                        fotoProfil: null
-                    });
-                    dataKedaiSekarang.fotoProfil = null;
-                    resetPreview(
-                        document.getElementById('previewFotoProfil'),
-                        document.getElementById('placeholderFotoProfil'),
-                        document.getElementById('uploadActionsProfil')
-                    );
-                    bukaModal('info', 'Berhasil', 'Foto kedai dihapus.');
-                } catch (e) {
-                    bukaModal('error', 'Gagal', 'Gagal menghapus foto: ' + e.message);
-                }
-            });
-        };
-
-        // ============ FOTO MENU (PREMIUM SAJA) ============
-        window.klikUploadFotoMenu = function() {
-            if (!isPremiumActive) {
-                bukaAjakanPremium('Foto Menu / Etalase Eksklusif');
-                return;
-            }
-            document.getElementById('inputFotoMenu').click();
-        };
-
-        window.handleUploadFotoMenu = async function(input) {
-            const file = input.files[0];
-            if (!file) return;
-
-            if (!isPremiumActive) {
-                bukaAjakanPremium('Foto Menu / Etalase Eksklusif');
-                input.value = '';
-                return;
-            }
-            if (!ALLOWED_TYPES.includes(file.type)) {
-                bukaModal('error', 'Format Salah', 'Hanya JPG, PNG, atau WebP yang diizinkan.');
-                input.value = '';
-                return;
-            }
-            if (file.size > MAX_FILE_SIZE) {
-                bukaModal('error', 'File Terlalu Besar', 'Ukuran maksimal 2 MB.');
-                input.value = '';
-                return;
-            }
-
-            // Simpan sebagai pending (belum upload sampai menu disimpan)
-            try {
-                const fileKompres = await kompresGambar(file, 800, 0.82);
-                fotoMenuPending = fileKompres;
-                fotoMenuDihapus = false;
-
-                const urlLokal = URL.createObjectURL(fileKompres);
-                tampilkanPreview(
-                    document.getElementById('previewFotoMenu'),
-                    document.getElementById('placeholderFotoMenu'),
-                    document.getElementById('uploadActionsMenu'),
-                    urlLokal
-                );
-                input.value = '';
-            } catch (e) {
-                bukaModal('error', 'Gagal Memproses', e.message || 'Gagal mengompres gambar.');
-                input.value = '';
-            }
-        };
-
-        window.hapusFotoMenu = function() {
-            fotoMenuPending = null;
-            fotoMenuDihapus = true;
-            resetPreview(
-                document.getElementById('previewFotoMenu'),
-                document.getElementById('placeholderFotoMenu'),
-                document.getElementById('uploadActionsMenu')
-            );
-        };
-        
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 const isAnonim = user.isAnonymous;
