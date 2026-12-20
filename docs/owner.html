@@ -367,6 +367,141 @@
             background: #fef3c7; color: #92400e;
             border: 1px solid #fcd34d;
         }
+                /* === FITUR UPLOAD GAMBAR === */
+        .upload-area {
+            position: relative;
+            width: 100%;
+            min-height: 140px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .upload-area:hover {
+            border-color: #0f766e;
+            background: #f0fdfa;
+        }
+        .upload-area.has-image {
+            border-style: solid;
+            border-color: #0f766e;
+            background: #ffffff;
+        }
+        .upload-area img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .upload-area .upload-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: #6b7280;
+            font-size: 13px;
+            padding: 20px;
+            text-align: center;
+        }
+        .upload-area .upload-placeholder .upload-icon {
+            font-size: 32px;
+        }
+        .upload-area .upload-placeholder .upload-hint {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+        .upload-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .btn-upload-remove {
+            flex: 1;
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .btn-upload-change {
+            flex: 1;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .upload-progress {
+            display: none;
+            margin-top: 8px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 8px;
+        }
+        .upload-progress.show { display: block; }
+        .upload-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0f766e, #16a34a);
+            transition: width 0.3s ease;
+        }
+        .upload-progress-text {
+            display: none;
+            font-size: 11px;
+            color: #0f766e;
+            font-weight: 700;
+            margin-top: 4px;
+            text-align: center;
+        }
+        .upload-progress-text.show { display: block; }
+
+        /* Foto menu di kartu produk */
+        .product-card { flex-wrap: wrap; }
+        .product-card .product-info { flex: 1; min-width: 0; }
+        .product-card .product-thumb {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            margin-right: 10px;
+            background: #f3f4f6;
+        }
+        .product-card .product-thumb-empty {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #cbd5e1;
+            flex-shrink: 0;
+            margin-right: 10px;
+        }
+        .menu-locked-badge {
+            font-size: 10px;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-left: 6px;
+            display: inline-block;
+        }
     </style>
 </head>
 <body>
