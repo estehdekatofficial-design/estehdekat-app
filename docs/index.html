@@ -280,22 +280,25 @@
         .pin-user-body { background-color: #3b82f6; width: 32px; height: 32px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; }
         .pin-user-icon { width: 18px; height: 18px; fill: white; }
 
-        .map-popup-card { font-family: system-ui; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+        /* ===== REVISI: Popup peta premium — foto profil potret 3:4 ===== */
+        .map-popup-card { font-family: system-ui; font-size: 14px; display: flex; align-items: center; gap: 10px; min-width: 240px; padding: 6px 2px; }
         .popup-foto-premium {
-            width: 50px; height: 50px; border-radius: 8px; border: 1px solid #0f766e;
+            width: 60px; height: 80px; border-radius: 10px; border: 1px solid #0f766e;
             object-fit: cover; flex-shrink: 0; background: #ccfbf1;
             display: flex; align-items: center; justify-content: center; font-size: 24px;
             overflow: hidden;
+            box-shadow: 0 2px 6px rgba(15,118,110,0.25);
         }
         .popup-foto-premium img {
             width: 100%; height: 100%; object-fit: cover; display: block;
-            border-radius: 8px; border: 1px solid #0f766e;
+            border-radius: 10px;
         }
-        .map-popup-content { flex: 1; }
+        .map-popup-content { flex: 1; min-width: 0; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 11px; }
         .map-popup-card a { background: #0f766e; color: white; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; display: inline-block;}
         .popup-badge-mitra { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 3px; }
+        /* ===== AKHIR REVISI ===== */
 
         .account-page { padding: 10px 0; }
         .profile-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding: 15px; background: white; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
@@ -1163,7 +1166,7 @@
 
                 const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">👑 MITRA</span>' : '';
                 
-                // ===== REVISI: Foto profil di popup khusus premium =====
+                // ===== REVISI: Foto profil di popup khusus premium (potret 3:4) =====
                 let fotoHtml = '';
                 if (k.isPremium) {
                     if (k.fotoProfil) {
@@ -1527,12 +1530,8 @@
                             let html = '';
                             daftarMenu.slice(0, 3).forEach(menu => {
                                 const badgeBS = menu.isBestSeller ? '<div class="cp-menu-best-badge">🔥 BEST</div>' : '';
-                                // ===== REVISI: foto menu di etalase premium =====
-                                const fotoMenuHtml = menu.fotoMenu
-                                    ? `<img src="${menu.fotoMenu}" class="menu-thumb-img" alt="${menu.nama || 'Menu'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='${badgeBS}🧊';">`
-                                    : `${badgeBS}🧊`;
                                 html += `<div class="cp-menu-item">
-                                    <div class="cp-menu-thumb">${badgeBS ? `<div class="cp-menu-best-badge">🔥 BEST</div>` : ''}${menu.fotoMenu ? `<img src="${menu.fotoMenu}" class="menu-thumb-img" alt="${menu.nama || 'Menu'}" loading="lazy" onerror="this.style.display='none';">` : '🧊'}</div>
+                                    <div class="cp-menu-thumb">${badgeBS}${menu.fotoMenu ? `<img src="${menu.fotoMenu}" class="menu-thumb-img" alt="${menu.nama || 'Menu'}" loading="lazy" onerror="this.style.display='none';">` : '🧊'}</div>
                                     <div class="cp-menu-name">${menu.nama}</div>
                                     <div class="cp-menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
                                 </div>`;
