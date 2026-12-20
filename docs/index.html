@@ -353,7 +353,6 @@
         .btn-universal-utama { background: #0f766e; color: white; }
         .universal-modal-actions.single .btn-universal-batal { display: none; }
 
-        /* === REVISI: KARTU LAPAK TUTUP (REGULER) === */
         .card.card-closed {
             background: #f3f4f6;
             border-color: #d1d5db;
@@ -371,7 +370,17 @@
             filter: grayscale(0.5);
             opacity: 0.7;
         }
-        /* === AKHIR REVISI === */
+
+        /* ===== REVISI: Gaya popup Leaflet agar tidak terpotong ===== */
+        .popup-segardekat .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .popup-segardekat .leaflet-popup-content {
+            margin: 12px;
+            min-width: 220px;
+            max-width: 260px;
+        }
     </style>
 </head>
 <body>
@@ -622,6 +631,18 @@
 
         let cacheKedaiPeta = {};
         let isMemuatPin = false;
+
+        // ===== REVISI: Opsi pop-up auto-pan =====
+        // Pop-up akan otomatis menggeser peta agar tidak terpotong.
+        // Padding atas 110px = tinggi header + search + filter bar.
+        const POPUP_OPTIONS = {
+            autoPan: true,
+            autoPanPaddingTopLeft: [24, 110],
+            autoPanPaddingBottomRight: [24, 24],
+            maxWidth: 260,
+            className: 'popup-segardekat'
+        };
+        // ===== AKHIR REVISI =====
 
         const SITUASIONAL_DEFAULT = {
             aktif: false,
@@ -1050,7 +1071,7 @@
                 
                 L.marker([userLocation.lat, userLocation.lng], { icon: iconUser })
                  .addTo(mapInstance)
-                 .bindPopup("Posisi Anda saat ini");
+                 .bindPopup("Posisi Anda saat ini", POPUP_OPTIONS);
                  
                 mapInstance.setView([userLocation.lat, userLocation.lng], 14);
             }
@@ -1058,6 +1079,13 @@
             mapInstance.on('moveend', function() {
                 muatPinBoundingBox();
             });
+
+            // ===== REVISI: Auto-close pop-up saat peta digeser =====
+            // Ini mencegah pop-up terlihat terpotong saat user menggeser peta.
+            mapInstance.on('dragstart', function() {
+                mapInstance.closePopup();
+            });
+            // ===== AKHIR REVISI =====
 
             muatPinBoundingBox();
         }
@@ -1149,7 +1177,9 @@
 
                 const popupContent = `<div class="map-popup-card">${fotoHtml}<div class="map-popup-content"><h4>${k.nama} ${badgeMitra}</h4><p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p><a href="detail.html?id=${k.id}">Lihat Detail</a></div></div>`;
                 
-                marker.bindPopup(popupContent);
+                // ===== REVISI: Gunakan POPUP_OPTIONS (auto-pan) =====
+                marker.bindPopup(popupContent, POPUP_OPTIONS);
+                // ===== AKHIR REVISI =====
                 markersLayer.addLayer(marker);
             });
         }
@@ -1301,9 +1331,7 @@
                 if (kategoriAktif !== 'semua') { if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false; }
                 return true;
             });
-            // ===== REVISI: Filter carousel mitra hanya yang buka =====
             let mitra = hasil.filter(k => k.isPremium && (k.jarak === 99999 || k.jarak <= 5) && k.isOpen);
-            // ===== AKHIR REVISI =====
             const mitraUntukCarousel = mitra.slice(0, 10);
             const sisaMitra = mitra.slice(10);
             const biasa = hasil.filter(k => !k.isPremium || (!mitraUntukCarousel.includes(k)));
@@ -1389,7 +1417,6 @@
                 </a>`;
         }
 
-        // ===== REVISI: buatHtmlKartu — badge BUKA/TUTUP + card-closed untuk reguler =====
         function buatHtmlKartu(data, isMitraBlok) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
@@ -1422,9 +1449,7 @@
             
             const linkDetail = `detail.html?id=${data.id}`;
 
-            // ===== REVISI: cek apakah lapak tutup (non-premium) =====
             const isTutupReguler = !data.isOpen && !data.isPremium && !(situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan);
-            // ===== AKHIR REVISI =====
 
             return `
                 <a href="${linkDetail}" class="card ${isTutupReguler ? 'card-closed' : ''}">
@@ -1445,7 +1470,6 @@
                     </div>
                 </a>`;
         }
-        // ===== AKHIR REVISI =====
 
         async function muatSituasionalData() {
             try {
