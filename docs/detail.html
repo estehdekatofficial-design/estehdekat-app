@@ -19,6 +19,12 @@
         .detail-hero.premium-hero::before { content: ''; position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px; border-radius: 16px; pointer-events: none; }
         
         .detail-hero .thumb { width: 80px; height: 80px; border-radius: 20px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px; }
+        .detail-hero .thumb { overflow: hidden; position: relative; }
+        .detail-hero .thumb img.foto-profil-hero {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    border-radius: 20px; border: 1px solid #0f766e;
+    cursor: zoom-in;
+}
         .detail-hero h1 { margin: 0 0 5px 0; font-size: 22px; color: #1e293b; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
         .detail-hero .meta { color: #6b7280; font-size: 14px; margin-bottom: 15px; line-height: 1.5; }
         
@@ -334,7 +340,10 @@
 
         <div id="konten-detail" style="display: none;">
             <div class="detail-hero" id="detail-hero-box">
-                <div class="thumb" id="detail-thumb">🥤</div>
+                <div class="thumb" id="detail-thumb">
+    <span id="detail-thumb-emoji">🥤</span>
+    <img id="detail-thumb-img" class="foto-profil-hero" style="display:none;" alt="Foto Kedai" onclick="zoomFoto(this.src)">
+</div>
                 <h1 id="detail-nama">Memuat...</h1>
                 <div class="meta">
                     <div id="detail-alamat">-</div>
@@ -691,11 +700,23 @@
                 }
 
                 let iconHero = '🧊';
-                if (dataKedaiLengkap.kategori === 'jus') iconHero = '🍹';
-                else if (dataKedaiLengkap.kategori === 'sop_buah') iconHero = '🍧';
-                else if (dataKedaiLengkap.kategori === 'es_kekinian') iconHero = '🧋';
-                else if (dataKedaiLengkap.kategori === 'lainnya') iconHero = '🥤';
-                document.getElementById('detail-thumb').textContent = iconHero;
+if (dataKedaiLengkap.kategori === 'jus') iconHero = '🍹';
+else if (dataKedaiLengkap.kategori === 'sop_buah') iconHero = '🍧';
+else if (dataKedaiLengkap.kategori === 'es_kekinian') iconHero = '🧋';
+else if (dataKedaiLengkap.kategori === 'lainnya') iconHero = '🥤';
+
+const thumbEmoji = document.getElementById('detail-thumb-emoji');
+const thumbImg = document.getElementById('detail-thumb-img');
+if (dataKedaiLengkap.fotoProfil) {
+    thumbEmoji.style.display = 'none';
+    thumbImg.src = dataKedaiLengkap.fotoProfil;
+    thumbImg.style.display = 'block';
+} else {
+    thumbImg.style.display = 'none';
+    thumbImg.src = '';
+    thumbEmoji.style.display = 'inline';
+    thumbEmoji.textContent = iconHero;
+}
 
                 const heroBox = document.getElementById('detail-hero-box');
                 const sectionMenuBox = document.getElementById('section-menu-box');
