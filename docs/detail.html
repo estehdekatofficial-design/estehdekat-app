@@ -60,6 +60,12 @@
             width: 100%; aspect-ratio: 1 / 1; background: #ccfbf1; border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-size: 40px; margin-bottom: 10px; position: relative;
+            overflow: hidden;
+        }
+
+        .img-wrapper-premium img.menu-foto-premium {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            border-radius: 10px; border: 1px solid #0f766e;
         }
 
         .badge-best-seller-card {
@@ -113,9 +119,15 @@
 
         .bs-detail-handle { width: 40px; height: 5px; background: #d1d5db; border-radius: 5px; margin: 0 auto 20px auto; }
 
-        .detail-img { width: 100%; height: 200px; background: #ccfbf1; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 80px; margin-bottom: 20px; position: relative; }
-        
-        .badge-group { position: absolute; top: 15px; left: 15px; display: flex; flex-direction: column; gap: 5px; }
+        .detail-img { width: 100%; height: 200px; background: #ccfbf1; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 80px; margin-bottom: 20px; position: relative; overflow: hidden; }
+
+        .detail-img img.detail-img-foto {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; border-radius: 16px; border: 1px solid #0f766e;
+            z-index: 1; cursor: zoom-in;
+        }
+
+        .badge-group { position: absolute; top: 15px; left: 15px; display: flex; flex-direction: column; gap: 5px; z-index: 2; }
 
         .badge-premium-menu { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 6px; box-shadow: 0 2px 5px rgba(245,158,11,0.4); letter-spacing: 0.5px; width: fit-content; }
 
@@ -130,7 +142,7 @@
             animation: pulse-flame 1.5s infinite;
         }
 
-        .btn-close-detail { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.8); backdrop-filter: blur(4px); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1e293b; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn-close-detail { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.8); backdrop-filter: blur(4px); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1e293b; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 3; }
 
         .detail-title { margin: 0 0 8px 0; font-size: 22px; font-weight: 800; color: #0f766e; }
         .detail-price { font-size: 18px; font-weight: 800; color: #1e293b; margin-bottom: 15px; }
@@ -217,6 +229,27 @@
         .btn-universal-utama { background: #0f766e; color: white; }
         .btn-universal-merah { background: #dc2626; color: white; }
         .universal-modal-actions.single .btn-universal-batal { display: none; }
+
+        /* ===== LIGHTBOX ZOOM FOTO ===== */
+        .lightbox-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            z-index: 10001; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease;
+            padding: 20px; cursor: zoom-out;
+        }
+        .lightbox-overlay.show { opacity: 1; visibility: visible; }
+        .lightbox-overlay img {
+            max-width: 100%; max-height: 100%; object-fit: contain;
+            border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            transform: scale(0.9); transition: transform 0.25s ease;
+        }
+        .lightbox-overlay.show img { transform: scale(1); }
+        .lightbox-close {
+            position: absolute; top: 20px; right: 20px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.15); color: white; border: none;
+            font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
     </style>
 </head>
 <body>
@@ -233,7 +266,13 @@
         </div>
     </div>
 
-    <!-- ===== REVISI: Modal Ubah Nama Panggilan (Opsi C) ===== -->
+    <!-- ===== LIGHTBOX ZOOM FOTO ===== -->
+    <div class="lightbox-overlay" id="lightboxOverlay" onclick="tutupLightbox()">
+        <button class="lightbox-close" onclick="tutupLightbox()">✕</button>
+        <img id="lightboxImg" src="" alt="Foto Menu">
+    </div>
+
+    <!-- Modal Ubah Nama Panggilan -->
     <div class="universal-modal-overlay" id="modalUbahNamaUlasan">
         <div class="universal-modal-box">
             <span class="universal-modal-icon">✏️</span>
@@ -246,13 +285,13 @@
             </div>
         </div>
     </div>
-    <!-- ===== AKHIR REVISI ===== -->
 
     <div class="bs-detail-overlay" id="bsDetailOverlay" onclick="tutupDetailMenu()"></div>
     <div class="bs-detail-content" id="bsDetailContent">
         <div class="bs-detail-handle"></div>
         <div class="detail-img">
             <span id="detailMenuIcon">🧊</span>
+            <img id="detailMenuImg" class="detail-img-foto" style="display:none;" alt="Foto Menu" onclick="zoomFoto(this.src)">
             <div class="badge-group">
                 <div class="badge-premium-menu">MITRA</div>
                 <div class="badge-best-seller-flame" id="badgeBestSellerMenu" style="display:none;">🔥 BEST SELLER</div>
@@ -394,12 +433,10 @@
                 </div>
             </div>
 
-            <!-- ===== REVISI: Bungkus field jam dengan id container-jam-ambil ===== -->
             <div class="form-group" id="container-jam-ambil">
                 <label>Jam Ambil *</label>
                 <input type="time" id="order-jam">
             </div>
-            <!-- ===== AKHIR REVISI ===== -->
 
             <div class="form-group">
                 <label>Catatan (Opsional)</label>
@@ -490,6 +527,17 @@
             tutupModal();
         };
 
+        // ===== LIGHTBOX ZOOM =====
+        window.zoomFoto = function(src) {
+            if (!src) return;
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxOverlay').classList.add('show');
+        };
+        window.tutupLightbox = function() {
+            document.getElementById('lightboxOverlay').classList.remove('show');
+            setTimeout(() => { document.getElementById('lightboxImg').src = ''; }, 250);
+        };
+
         function hitungJarak(lat1, lon1, lat2, lon2) {
             const R = 6371;
             const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -523,7 +571,6 @@
             el.textContent = jarak < 1 ? `📍 ${Math.round(jarak * 1000)} m dari lokasi Anda` : `📍 ${jarak.toFixed(1)} km dari lokasi Anda`;
         }
 
-        // ===== REVISI: Fungsi baru untuk ambil GPS fresh saat kirim pesanan =====
         function ambilGPSSekarang() {
             return new Promise((resolve) => {
                 if (!navigator.geolocation) {
@@ -543,9 +590,7 @@
                 );
             });
         }
-        // ===== AKHIR REVISI =====
 
-        // ===== REVISI: Fungsi samarkan email (Opsi A — minimal 2 karakter di depan) =====
         function samarkanEmail(email) {
             if (!email) return "Pengguna Anonim";
             const nama = email.split('@')[0];
@@ -553,7 +598,6 @@
             if (nama.length <= 4) return nama.substring(0, 1) + "***";
             return nama.substring(0, nama.length - 3) + "***";
         }
-        // ===== AKHIR REVISI =====
 
         if (!kedaiId) {
             document.getElementById('tampilan-error').style.display = 'block';
@@ -565,14 +609,12 @@
             muatDetailKedai();
             muatUlasan();
 
-            // ===== REVISI: Prioritas nama pengguna (users → kedai → email disamarkan → fallback) =====
             onAuthStateChanged(auth, async (user) => {
                 if (user) {
                     currentUserId = user.uid;
                     
                     let namaTerisi = false;
                     
-                    // Prioritas 1: nama panggilan dari users/{uid}
                     try {
                         const userSnap = await getDoc(doc(db, "users", currentUserId));
                         if (userSnap.exists() && userSnap.data().namaPanggilan) {
@@ -581,7 +623,6 @@
                         }
                     } catch(e) { console.log("Gagal load nama user"); }
                     
-                    // Prioritas 2: nama lapak dari kedai/{uid} (jika Owner)
                     if (!namaTerisi) {
                         try {
                             const kedaiSnap = await getDoc(doc(db, "kedai", currentUserId));
@@ -592,13 +633,11 @@
                         } catch(e) { console.log("Gagal load nama kedai"); }
                     }
                     
-                    // Prioritas 3: email disamarkan (fallback Owner)
                     if (!namaTerisi && user.email) {
                         namaPenggunaSekarang = samarkanEmail(user.email);
                         namaTerisi = true;
                     }
                     
-                    // Prioritas 4: fallback terakhir
                     if (!namaTerisi) {
                         namaPenggunaSekarang = "Pengguna Anonim";
                     }
@@ -614,7 +653,6 @@
                     if (kedaiId) document.getElementById('form-ulasan-container').style.display = 'block';
                 }
             });
-            // ===== AKHIR REVISI =====
         }
 
         async function muatDetailKedai() {
@@ -727,12 +765,15 @@
                     html = '<div class="menu-grid-premium">';
                     daftarMenuLengkap.forEach(menu => {
                         let badgeBestSeller = menu.isBestSeller ? '<div class="badge-best-seller-card">🔥 BEST SELLER</div>' : '';
+                        const fotoHtml = menu.fotoMenu
+                            ? `<img src="${menu.fotoMenu}" class="menu-foto-premium" alt="${menu.nama || 'Menu'}" loading="lazy" onerror="this.style.display='none'">`
+                            : `🧊`;
                         
                         html += `
                             <div class="menu-card-premium" onclick="bukaDetailMenu('${menu.id}')">
                                 <div class="img-wrapper-premium">
                                     ${badgeBestSeller}
-                                    🧊
+                                    ${fotoHtml}
                                 </div>
                                 <div class="info-premium">
                                     <div class="menu-name-premium">${menu.nama}</div>
@@ -773,7 +814,20 @@
             menuDetailAktif = menu;
             qtyDetail = 1;
 
-            document.getElementById('detailMenuIcon').textContent = '🧊';
+            const iconEl = document.getElementById('detailMenuIcon');
+            const imgEl = document.getElementById('detailMenuImg');
+
+            if (menu.fotoMenu) {
+                iconEl.style.display = 'none';
+                imgEl.src = menu.fotoMenu;
+                imgEl.style.display = 'block';
+            } else {
+                imgEl.style.display = 'none';
+                imgEl.src = '';
+                iconEl.style.display = 'inline';
+                iconEl.textContent = '🧊';
+            }
+
             document.getElementById('detailMenuNama').textContent = menu.nama;
             document.getElementById('detailMenuHarga').textContent = `Rp ${menu.harga.toLocaleString('id-ID')}`;
             document.getElementById('detailMenuDesk').textContent = menu.deskripsi || "Belum ada deskripsi untuk menu ini.";
@@ -1095,7 +1149,6 @@
             }
         }
 
-        // ===== REVISI: Validasi + modal atur nama + disembunyikan: false =====
         window.kirimUlasan = async function() {
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak dapat memberikan ulasan pada lapak sendiri.');
@@ -1122,12 +1175,11 @@
                     komentar: komentar,
                     tanggal: new Date(),
                     namaPengulas: namaPenggunaSekarang,
-                    disembunyikan: false  // ===== REVISI =====
+                    disembunyikan: false
                 });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
                 let totalRating = 0; let count = 0;
-                // ===== REVISI: Hanya hitung ulasan yang tidak disembunyikan =====
                 ulasanSnapshot.forEach(doc => {
                     const d = doc.data();
                     if (d.disembunyikan !== true) {
@@ -1136,7 +1188,6 @@
                     }
                 });
                 const rataRata = count > 0 ? totalRating / count : 0;
-                // ===== AKHIR REVISI =====
 
                 await updateDoc(doc(db, "kedai", kedaiId), { ratingRataRata: rataRata, totalUlasan: count });
 
@@ -1192,12 +1243,11 @@
                     komentar: komentar,
                     tanggal: new Date(),
                     namaPengulas: namaPenggunaSekarang,
-                    disembunyikan: false  // ===== REVISI =====
+                    disembunyikan: false
                 });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
                 let totalRating = 0; let count = 0;
-                // ===== REVISI: Hanya hitung ulasan yang tidak disembunyikan =====
                 ulasanSnapshot.forEach(doc => {
                     const d = doc.data();
                     if (d.disembunyikan !== true) {
@@ -1206,7 +1256,6 @@
                     }
                 });
                 const rataRata = count > 0 ? totalRating / count : 0;
-                // ===== AKHIR REVISI =====
 
                 await updateDoc(doc(db, "kedai", kedaiId), { ratingRataRata: rataRata, totalUlasan: count });
 
@@ -1221,9 +1270,7 @@
                 statusDiv.style.color = "#dc2626";
             }
         }
-        // ===== AKHIR REVISI =====
 
-        // ===== REVISI: muatUlasan — filter disembunyikan + limit 50 =====
         async function muatUlasan() {
             const summaryDiv = document.getElementById('review-summary');
             const listDiv = document.getElementById('daftar-ulasan');
@@ -1231,7 +1278,6 @@
                 const q = query(collection(db, "kedai", kedaiId, "ulasan"), orderBy("tanggal", "desc"), limit(50));
                 const snapshot = await getDocs(q);
                 
-                // ===== REVISI: Filter ulasan yang disembunyikan admin =====
                 const ulasanTampil = [];
                 snapshot.forEach(doc => {
                     const data = doc.data();
@@ -1239,7 +1285,6 @@
                         ulasanTampil.push(data);
                     }
                 });
-                // ===== AKHIR REVISI =====
                 
                 if (ulasanTampil.length === 0) {
                     summaryDiv.innerHTML = '<div style="color:#6b7280;">Belum ada ulasan. Jadilah yang pertama!</div>';
@@ -1266,7 +1311,6 @@
                 listDiv.innerHTML = '<div style="color:red;">Gagal memuat ulasan.</div>';
             }
         }
-        // ===== AKHIR REVISI =====
     </script>
 </body>
 </html>
