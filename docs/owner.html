@@ -51,13 +51,42 @@
         .menu-item.locked { opacity: 0.6; }
         .menu-item.locked .menu-item-right { color: #ef4444; font-weight: bold; font-size: 14px; }
         .badge-premium-active { background: #f59e0b; color: white; font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: bold; margin-left: 10px; }
-        .product-card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #0f766e; flex-wrap: wrap; gap: 8px; }
-        .product-info h4 { margin: 0 0 4px 0; font-size: 16px; color: #1e293b; }
-        .product-info p { margin: 0; font-size: 15px; font-weight: bold; color: #0f766e; }
-        .btn-hapus { background: #fee2e2; color: #dc2626; border: none; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
-        .btn-edit-menu { background: #e0f2fe; color: #0369a1; border: none; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
-        .btn-bestseller { background: none; border: none; font-size: 20px; cursor: pointer; padding: 0 5px; transition: transform 0.2s; }
+
+        /* ===== REVISI: KARTU PRODUK — tombol turun ke bawah, nama tidak terpotong ===== */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #0f766e;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .product-card-top {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .product-card-bottom {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            padding-top: 8px;
+            border-top: 1px dashed #f3f4f6;
+        }
+        .product-card .product-thumb { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #f3f4f6; }
+        .product-card .product-thumb-empty { width: 64px; height: 64px; border-radius: 10px; background: #f3f4f6; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #cbd5e1; flex-shrink: 0; }
+        .product-info { flex: 1; min-width: 0; }
+        .product-info h4 { margin: 0 0 4px 0; font-size: 15px; color: #1e293b; line-height: 1.3; word-break: break-word; }
+        .product-info p { margin: 0; font-size: 14px; font-weight: bold; color: #0f766e; }
+        .btn-hapus { background: #fee2e2; color: #dc2626; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .btn-edit-menu { background: #e0f2fe; color: #0369a1; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .btn-bestseller { background: none; border: none; font-size: 20px; cursor: pointer; padding: 0; transition: transform 0.2s; margin-left: auto; }
         .btn-bestseller:active { transform: scale(1.2); }
+        /* ===== AKHIR REVISI ===== */
+
         .btn-add-menu { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; border: none; cursor: pointer; }
         .empty-state { text-align: center; color: #9ca3af; padding: 30px 10px; font-style: italic; background: white; border-radius: 12px; }
         .btn-kembali-konsumen { display: block; width: 100%; text-align: center; background: #f1f5f9; color: #0f766e; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 15px; margin-top: 30px; border: 1px solid #cbd5e1; transition: background 0.2s, transform 0.1s; }
@@ -78,6 +107,7 @@
         .modal-actions { display: flex; gap: 10px; margin-top: 10px; }
         .btn-danger { background: #dc2626; color: white; border: none; padding: 14px; flex: 1; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
         .btn-batal { background: #f3f4f6; color: #1e293b; border: none; padding: 14px; flex: 1; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+
         .login-container { width: 100%; max-width: 480px; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 40px auto; }
         .login-container h1 { color: #0f766e; text-align: center; font-size: 26px; margin-bottom: 8px; font-weight: 800; }
         .login-container h2 { font-size: 20px; text-align: center; color: #1e293b; margin-top: 0; margin-bottom: 20px; }
@@ -96,8 +126,9 @@
         .error { color: #dc2626; }
         .success { color: #16a34a; }
         .hidden { display: none !important; }
+
         .order-card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #f59e0b; }
-        .order-header { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 10px; }
+        .order-header { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 10px;}
         .order-name { font-weight: 800; font-size: 16px; color: #1e293b; }
         .order-time { font-size: 12px; color: #6b7280; }
         .order-items { font-size: 14px; color: #4b5563; margin-bottom: 10px; }
@@ -106,7 +137,7 @@
         .btn-proses { background: #3b82f6; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
         .btn-siap { background: #f59e0b; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
         .btn-selesai { background: #10b981; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; cursor: pointer; }
-        .btn-wa-konsumen { background: #0f766e; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; font-size: 14px; }
+        .btn-wa-konsumen { background: #0f766e; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; font-size: 14px;}
         .btn-wa-konsumen svg { width: 16px; height: 16px; fill: white; }
         .badge-pending { background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .badge-diproses { background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
@@ -121,6 +152,7 @@
         .tabs-container { display: flex; background: white; border-radius: 10px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .tab-btn { flex: 1; padding: 15px; text-align: center; font-weight: bold; color: #6b7280; cursor: pointer; border-bottom: 3px solid transparent; background: none; border: none; }
         .tab-btn.active { color: #0f766e; border-bottom: 3px solid #0f766e; background: #f0fdfa; }
+
         .bottom-nav-owner { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 20; }
         .nav-item-owner { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 11px; font-weight: 600; transition: color 0.2s; position: relative; }
         .nav-item-owner.active { color: #0f766e; }
@@ -128,11 +160,14 @@
         .badge-transaksi-owner { position: absolute; top: -2px; right: 5px; width: 10px; height: 10px; background: #10b981; border-radius: 50%; display: none; }
         .badge-transaksi-owner.show { display: block; animation: pulse-green 1.5s infinite; }
         @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+
         .info-premium-banner { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; color: #92400e; text-align: center; }
+
         .custom-select-trigger { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; background: white; color: #1e293b; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; }
         .custom-select-trigger:focus, .custom-select-trigger.active { border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15,118,110,0.1); outline: none; }
         .chevron { font-size: 12px; color: #6b7280; transition: transform 0.2s; }
         .custom-select-trigger.active .chevron { transform: rotate(180deg); }
+
         .bs-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s; }
         .bs-overlay.show { opacity: 1; visibility: visible; }
         .bottom-sheet-kategori { position: fixed; bottom: -100%; left: 0; right: 0; background: white; border-radius: 20px 20px 0 0; z-index: 101; padding: 20px; transition: bottom 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width: 500px; margin: 0 auto; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); }
@@ -148,6 +183,7 @@
         .bs-option.selected .bs-radio { border-color: #0f766e; }
         .bs-option.selected .bs-radio::after { content: ''; width: 10px; height: 10px; background: #0f766e; border-radius: 50%; }
         .bs-close-btn { width: 100%; padding: 15px; background: #f3f4f6; color: #4b5563; border: none; border-radius: 12px; font-weight: bold; font-size: 16px; margin-top: 10px; cursor: pointer; }
+
         .universal-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; }
         .universal-modal-overlay.show { opacity: 1; visibility: visible; }
         .universal-modal-box { background: white; width: 90%; max-width: 350px; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.85); opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease; }
@@ -164,10 +200,15 @@
         .btn-universal-utama { background: #0f766e; color: white; }
         .btn-universal-merah { background: #dc2626; color: white; }
         .universal-modal-actions.single .btn-universal-batal { display: none; }
+
         .btn-current-loc { display: block; width: 100%; background: #e0f2fe; color: #0369a1; border: 1px dashed #7dd3fc; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-bottom: 10px; cursor: pointer; text-align: center; transition: transform 0.1s, opacity 0.1s; }
-        .btn-save:active, .btn-current-loc:active, .btn-close:active, .btn-add-menu:active, .btn-primary-login:active, .btn-google-login:active, .btn-proses:active, .btn-siap:active, .btn-selesai:active, .btn-hapus:active, .btn-edit-menu:active, .btn-kembali-konsumen:active, .btn-menuju:active, .btn-sudah-sampai:active { transform: scale(0.96); opacity: 0.9; }
+
+        .btn-save:active, .btn-current-loc:active, .btn-close:active, .btn-add-menu:active, .btn-primary-login:active, .btn-google-login:active, .btn-proses:active, .btn-siap:active, .btn-selesai:active, .btn-hapus:active, .btn-edit-menu:active, .btn-kembali-konsumen:active, .btn-menuju:active, .btn-sudah-sampai:active {
+            transform: scale(0.96); opacity: 0.9;
+        }
         .btn-logout-akun { width: 100%; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: background 0.2s, transform 0.1s; }
         .btn-logout-akun:active { background: #fecaca; transform: scale(0.98); }
+
         .notif-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
         .notif-bell-wrap { position: relative; cursor: pointer; }
         .notif-bell-wrap .bell-icon { font-size: 24px; }
@@ -194,67 +235,306 @@
         .notif-time { font-size: 11px; color: #9ca3af; margin-top: 6px; }
         .notif-card .unread-dot { position: absolute; top: 16px; right: 16px; width: 8px; height: 8px; background: #dc2626; border-radius: 50%; }
         .btn-mark-all { width: 100%; background: #f3f4f6; color: #4b5563; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 8px; margin-bottom: 20px; }
+
         .akademi-modul { background: white; border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 12px; align-items: center; cursor: pointer; }
         .akademi-icon { width: 50px; height: 50px; border-radius: 12px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
         .akademi-info { flex: 1; }
         .akademi-title { font-size: 14px; font-weight: 800; color: #1e293b; margin-bottom: 3px; }
         .akademi-desc { font-size: 11px; color: #6b7280; line-height: 1.4; }
         .akademi-badge { font-size: 10px; font-weight: 700; color: #0f766e; margin-top: 4px; }
+
         .notif-filter-bar { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
         .notif-filter-bar::-webkit-scrollbar { display: none; }
         .notif-filter-btn { flex: 0 0 auto; padding: 7px 14px; border: 1px solid #e5e7eb; background: white; font-size: 12px; font-weight: 700; color: #6b7280; border-radius: 20px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
         .notif-filter-btn.active { background: #0f766e; color: white; border-color: #0f766e; }
+
         .akademi-progress-badge { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
         .akademi-progress-badge.done { background: #dcfce7; color: #166534; }
         .akademi-progress-badge.today { background: #fef3c7; color: #92400e; }
         .akademi-progress-badge.locked { background: #e5e7eb; color: #4b5563; }
         .akademi-modul.locked { opacity: 0.7; }
         .akademi-modul.today { border-left: 4px solid #f59e0b; }
-        .checklist-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px dashed #f3f4f6; cursor: pointer; }
-        .checklist-item:last-child { border-bottom: none; }
-        .checklist-box { width: 18px; height: 18px; border: 2px solid #0f766e; border-radius: 4px; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; transition: background 0.2s; }
-        .checklist-box.checked { background: #0f766e; }
-        .checklist-text { flex: 1; }
-        .checklist-text.checked { text-decoration: line-through; color: #9ca3af; }
+
+        .checklist-item { display:flex; align-items:flex-start; gap:8px; padding:6px 0; border-bottom:1px dashed #f3f4f6; cursor:pointer; }
+        .checklist-item:last-child { border-bottom:none; }
+        .checklist-box { width:18px; height:18px; border:2px solid #0f766e; border-radius:4px; flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center; font-size:12px; color:white; transition: background 0.2s; }
+        .checklist-box.checked { background:#0f766e; }
+        .checklist-text { flex:1; }
+        .checklist-text.checked { text-decoration: line-through; color:#9ca3af; }
+
         .leaflet-control-attribution { display: none !important; }
-        .leaflet-container::after { content: '© SegarDekat • Data © OpenStreetMap'; position: absolute; bottom: 6px; right: 10px; font-size: 9.5px; color: #6b7280; background: rgba(255,255,255,0.9); padding: 3px 8px; border-radius: 6px; z-index: 500; font-family: system-ui, -apple-system, sans-serif; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.12); font-weight: 600; white-space: nowrap; }
-        .nav-popup-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 10000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; padding: 16px; }
+        .leaflet-container::after {
+            content: '© SegarDekat • Data © OpenStreetMap';
+            position: absolute;
+            bottom: 6px;
+            right: 10px;
+            font-size: 9.5px;
+            color: #6b7280;
+            background: rgba(255,255,255,0.9);
+            padding: 3px 8px;
+            border-radius: 6px;
+            z-index: 500;
+            font-family: system-ui, -apple-system, sans-serif;
+            pointer-events: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .nav-popup-overlay {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px); z-index: 10000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: 16px;
+        }
         .nav-popup-overlay.show { opacity: 1; visibility: visible; }
-        .nav-popup-box { background: #ffffff; width: 100%; max-width: 360px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35); transform: scale(0.85); opacity: 0; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease; }
+        .nav-popup-box {
+            background: #ffffff; width: 100%; max-width: 360px;
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            transform: scale(0.85); opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+        }
         .nav-popup-overlay.show .nav-popup-box { transform: scale(1); opacity: 1; }
-        .nav-popup-header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); padding: 18px 20px 16px; text-align: center; color: white; position: relative; }
-        .nav-popup-header .nav-popup-icon { font-size: 42px; display: block; margin-bottom: 8px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25)); }
-        .nav-popup-header h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
-        .nav-popup-header .nav-popup-sub { margin: 4px 0 0; font-size: 11px; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: #fcd34d; }
+
+        .nav-popup-header {
+            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+            padding: 18px 20px 16px; text-align: center; color: white;
+            position: relative;
+        }
+        .nav-popup-header .nav-popup-icon {
+            font-size: 42px; display: block; margin-bottom: 8px;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+        }
+        .nav-popup-header h3 {
+            margin: 0; font-size: 18px; font-weight: 800; letter-spacing: 0.3px;
+        }
+        .nav-popup-header .nav-popup-sub {
+            margin: 4px 0 0; font-size: 11px; opacity: 0.85;
+            text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+            color: #fcd34d;
+        }
+
         .nav-popup-body { padding: 18px 20px 16px; text-align: center; }
-        .nav-popup-body p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: #475569; }
-        .nav-popup-alamat { background: #f0fdfa; border-left: 4px solid #0f766e; padding: 10px 12px; border-radius: 8px; text-align: left; font-size: 12px; color: #134e4a; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 8px; }
+        .nav-popup-body p {
+            margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: #475569;
+        }
+        .nav-popup-alamat {
+            background: #f0fdfa; border-left: 4px solid #0f766e;
+            padding: 10px 12px; border-radius: 8px; text-align: left;
+            font-size: 12px; color: #134e4a; margin-bottom: 16px;
+            display: flex; align-items: flex-start; gap: 8px;
+        }
         .nav-popup-alamat b { color: #0f766e; }
-        .nav-popup-actions { display: flex; flex-direction: column; gap: 8px; }
-        .nav-popup-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.1s, opacity 0.1s; }
+
+        .nav-popup-actions {
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .nav-popup-btn {
+            width: 100%; padding: 14px; border: none; border-radius: 12px;
+            font-weight: 800; font-size: 15px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: transform 0.1s, opacity 0.1s;
+        }
         .nav-popup-btn:active { transform: scale(0.97); }
-        .nav-popup-btn-primary { background: #0f766e; color: white; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35); }
-        .nav-popup-btn-secondary { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .nav-popup-btn-primary {
+            background: #0f766e; color: white;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
+        }
+        .nav-popup-btn-secondary {
+            background: #fef3c7; color: #92400e;
+            border: 1px solid #fcd34d;
+        }
 
         /* === TAMBAHAN: Upload Foto === */
-        .upload-area { position: relative; width: 100%; min-height: 140px; border: 2px dashed #cbd5e1; border-radius: 12px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; transition: border-color 0.2s, background 0.2s; }
-        .upload-area:hover { border-color: #0f766e; background: #f0fdfa; }
-        .upload-area.has-image { border-style: solid; border-color: #0f766e; background: #ffffff; }
-        .upload-area img { width: 100%; max-height: 200px; object-fit: cover; display: block; }
-        .upload-area .upload-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #6b7280; font-size: 13px; padding: 20px; text-align: center; }
-        .upload-area .upload-placeholder .upload-icon { font-size: 32px; }
-        .upload-area .upload-placeholder .upload-hint { font-size: 11px; color: #9ca3af; }
-        .upload-actions { display: flex; gap: 8px; margin-top: 8px; }
-        .btn-upload-remove { flex: 1; background: #fee2e2; color: #dc2626; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
-        .btn-upload-change { flex: 1; background: #e0f2fe; color: #0369a1; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
-        .upload-progress { display: none; margin-top: 8px; background: #f3f4f6; border-radius: 6px; overflow: hidden; height: 8px; }
+        .upload-area {
+            position: relative;
+            width: 100%;
+            min-height: 140px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .upload-area:hover {
+            border-color: #0f766e;
+            background: #f0fdfa;
+        }
+        .upload-area.has-image {
+            border-style: solid;
+            border-color: #0f766e;
+            background: #ffffff;
+        }
+        .upload-area img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .upload-area .upload-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: #6b7280;
+            font-size: 13px;
+            padding: 20px;
+            text-align: center;
+        }
+        .upload-area .upload-placeholder .upload-icon {
+            font-size: 32px;
+        }
+        .upload-area .upload-placeholder .upload-hint {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+        .upload-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .btn-upload-remove {
+            flex: 1;
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .btn-upload-change {
+            flex: 1;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .upload-progress {
+            display: none;
+            margin-top: 8px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 8px;
+        }
         .upload-progress.show { display: block; }
-        .upload-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #0f766e, #16a34a); transition: width 0.3s ease; }
-        .upload-progress-text { display: none; font-size: 11px; color: #0f766e; font-weight: 700; margin-top: 4px; text-align: center; }
+        .upload-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0f766e, #16a34a);
+            transition: width 0.3s ease;
+        }
+        .upload-progress-text {
+            display: none;
+            font-size: 11px;
+            color: #0f766e;
+            font-weight: 700;
+            margin-top: 4px;
+            text-align: center;
+        }
         .upload-progress-text.show { display: block; }
-        .product-card .product-info { flex: 1; min-width: 0; }
-        .product-card .product-thumb { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; flex-shrink: 0; margin-right: 10px; background: #f3f4f6; }
-        .product-card .product-thumb-empty { width: 70px; height: 70px; border-radius: 10px; background: #f3f4f6; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #cbd5e1; flex-shrink: 0; margin-right: 10px; }
+
+        /* ===== TAMBAHAN: PREVIEW PROMO ===== */
+        .promo-preview-box {
+            margin-top: 10px;
+            background: #f5f5f5;
+            border: 1px dashed #d1d5db;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .promo-preview-label {
+            font-size: 10px; font-weight: 800; color: #6b7280;
+            text-transform: uppercase; letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .promo-preview-card {
+            background: white; border-radius: 12px;
+            border: 1.5px solid #f59e0b;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+            padding: 10px 12px;
+        }
+        .promo-preview-row {
+            display: flex; gap: 10px; align-items: center;
+        }
+        .promo-preview-thumb {
+            width: 36px; height: 36px; border-radius: 8px;
+            background: #ccfbf1; border: 1.5px solid #0f766e;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .promo-preview-info { flex: 1; min-width: 0; }
+        .promo-preview-name {
+            font-size: 12px; font-weight: 800; color: #1e293b;
+            display: flex; align-items: center; gap: 4px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .promo-preview-badge {
+            background: #f59e0b; color: white; font-size: 8px; font-weight: 800;
+            padding: 1px 5px; border-radius: 3px; text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .promo-preview-meta {
+            font-size: 10px; color: #6b7280; margin-top: 2px;
+        }
+        .promo-preview-chips {
+            display: flex; flex-wrap: wrap; gap: 5px;
+            margin-top: 8px;
+        }
+        .promo-preview-chip-umum {
+            background: #fef3c7; color: #92400e;
+            font-size: 9px; font-weight: 700;
+            padding: 3px 7px; border-radius: 5px;
+            max-width: 100%;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .promo-preview-chip-app {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            font-size: 9px; font-weight: 800;
+            padding: 3px 7px; border-radius: 5px;
+            box-shadow: 0 1px 4px rgba(245,158,11,0.4);
+            max-width: 100%;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .promo-char-counter {
+            position: absolute; right: 12px; top: 38px;
+            font-size: 11px; font-weight: 700;
+            color: #9ca3af;
+            background: rgba(255,255,255,0.9);
+            padding: 2px 6px; border-radius: 5px;
+        }
+        .promo-char-counter.warn { color: #f59e0b; }
+        .promo-char-counter.max { color: #dc2626; }
+        .promo-warn-text {
+            display: none;
+            font-size: 11px; color: #92400e; background: #fef3c7;
+            border: 1px dashed #f59e0b;
+            padding: 6px 8px; border-radius: 6px;
+            margin-top: 6px;
+        }
+        .promo-warn-text.show { display: block; }
+        .form-group-promo-app {
+            background: #fffbeb;
+            border: 1.5px dashed #f59e0b;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            position: relative;
+        }
     </style>
 </head>
 <body>
@@ -367,6 +647,7 @@
                         <span class="bell-badge" id="badge-notif-count" style="display:none;">0</span>
                     </div>
                 </div>
+
                 <div class="status-card">
                     <div class="status-info">
                         <h2 id="label-status">Status Kedai</h2>
@@ -377,6 +658,7 @@
                         <span class="slider"></span>
                     </label>
                 </div>
+
                 <div class="premium-banner" id="banner-premium-dasbor" style="display: none;" onclick="gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">
                     <div class="badge-premium">👑 PREMIUM</div>
                     <h3>Tingkatkan Lapak Anda ke <span>Premium!</span></h3>
@@ -390,11 +672,15 @@
                     </div>
                     <button class="btn-upgrade-pulse" onclick="event.stopPropagation(); gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))">Upgrade Sekarang</button>
                 </div>
+
                 <div class="stats-grid" id="grid-statistik">
                     <div class="stat-box"><h3 id="stat-views">0</h3><p>Dilihat</p></div>
                     <div class="stat-box"><h3 id="stat-wa">0</h3><p>Klik WhatsApp</p></div>
-                    <div class="stat-box premium-stat" id="stat-favorit-box"><h3 id="stat-favorit">0</h3><p>Disukai</p></div>
+                    <div class="stat-box premium-stat" id="stat-favorit-box">
+                        <h3 id="stat-favorit">0</h3><p>Disukai</p>
+                    </div>
                 </div>
+
                 <div class="menu-section">
                     <h2>Pengaturan Lapak</h2>
                     <a href="#" class="menu-item" onclick="bukaModalProfil()">
@@ -405,6 +691,7 @@
                         <div class="menu-item-left"><span class="menu-icon">🎉</span> Promo Hari Ini <span id="badge-promo" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-promo">🔒 Premium</div>
                     </a>
+
                     <a href="#" class="menu-item" id="menu-situasional" onclick="bukaFormPremium('ramadan')">
                         <div class="menu-item-left">
                             <span class="menu-icon" id="situasional-menu-ikon">🌙</span>
@@ -413,6 +700,7 @@
                         </div>
                         <div class="menu-item-right" id="lock-situasional">🔒 Premium</div>
                     </a>
+
                     <a href="#" class="menu-item" id="menu-google" onclick="bukaPanduanGoogle()">
                         <div class="menu-item-left"><span class="menu-icon">📍</span> Daftar Google Maps <span id="badge-google" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-google">🔒 Premium</div>
@@ -426,21 +714,45 @@
                         <div class="menu-item-right">›</div>
                     </a>
                 </div>
+
                 <div id="blok-benefit-premium" style="margin-top: 18px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 14px 16px;">
-                    <div style="font-size: 13px; font-weight: 800; color: #0f766e; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">👑 Benefit Mitra Premium</div>
+                    <div style="font-size: 13px; font-weight: 800; color: #0f766e; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        👑 Benefit Mitra Premium
+                    </div>
                     <ul style="margin: 0; padding: 0; list-style: none;">
-                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;"><span style="color: #0f766e; font-weight: 800;">✓</span> Prioritas tampil di Carousel Beranda</li>
-                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;"><span style="color: #0f766e; font-weight: 800;">✓</span> Etalase 3 Menu + Badge Best Seller</li>
-                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;"><span style="color: #0f766e; font-weight: 800;">✓</span> Akademi SegarDekat (tips & trik penjualan)</li>
-                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;"><span style="color: #0f766e; font-weight: 800;">✓</span> Daftar Menu / Etalase Eksklusif</li>
-                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;"><span style="color: #0f766e; font-weight: 800;">✓</span> Promo Hari Ini</li>
-                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;"><span style="color: #0f766e; font-weight: 800;">✓</span> Daftar Google Maps (rute akurat)</li>
-                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;"><span style="color: #0f766e; font-weight: 800;">✓</span> Statistik Penjualan & Analisis Bisnis</li>
-                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;"><span style="color: #0f766e; font-weight: 800;">✓</span> Sistem Broadcast Promo Terpusat</li>
-                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; display: flex; align-items: flex-start; gap: 6px;"><span style="color: #0f766e; font-weight: 800;">✓</span> Dan Banyak Lagi Keuntungan Lainnya</li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Prioritas tampil di Carousel Beranda
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Etalase 3 Menu + Badge Best Seller
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Akademi SegarDekat (tips & trik penjualan)
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Daftar Menu / Etalase Eksklusif
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Promo Hari Ini
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Daftar Google Maps (rute akurat)
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Statistik Penjualan & Analisis Bisnis
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Sistem Broadcast Promo Terpusat
+                        </li>
+                        <li style="font-size: 12px; color: #134e4a; line-height: 1.6; display: flex; align-items: flex-start; gap: 6px;">
+                            <span style="color: #0f766e; font-weight: 800;">✓</span> Dan Banyak Lagi Keuntungan Lainnya
+                        </li>
                     </ul>
-                    <button class="btn-save" onclick="gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))" style="margin-top: 12px; margin-bottom: 0; font-size: 13px; padding: 10px;">👑 Upgrade Sekarang</button>
+                    <button class="btn-save" onclick="gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'))" style="margin-top: 12px; margin-bottom: 0; font-size: 13px; padding: 10px;">
+                        👑 Upgrade Sekarang
+                    </button>
                 </div>
+
                 <a href="index.html" class="btn-kembali-konsumen">← Kembali ke Halaman Konsumen</a>
             </div>
 
@@ -558,17 +870,27 @@
     </div>
 
     <div class="bottom-nav-owner hidden" id="nav-owner">
-        <a href="#" class="nav-item-owner active" data-owner-menu="utama" onclick="gantiOwnerMenu('utama', this)"><span class="nav-icon-owner">🏠</span> Dasbor</a>
-        <a href="#" class="nav-item-owner" data-owner-menu="menu" onclick="gantiOwnerMenu('menu', this)"><span class="nav-icon-owner">📋</span> Menu & Harga</a>
-        <a href="#" class="nav-item-owner" data-owner-menu="pesanan" onclick="gantiOwnerMenu('pesanan', this)"><span class="nav-icon-owner">🛍️</span> Transaksi<div class="badge-transaksi-owner" id="badge-transaksi-owner"></div></a>
-        <a href="#" class="nav-item-owner" data-owner-menu="akun" onclick="gantiOwnerMenu('akun', this)"><span class="nav-icon-owner">👤</span> Akun</a>
+        <a href="#" class="nav-item-owner active" data-owner-menu="utama" onclick="gantiOwnerMenu('utama', this)">
+            <span class="nav-icon-owner">🏠</span> Dasbor
+        </a>
+        <a href="#" class="nav-item-owner" data-owner-menu="menu" onclick="gantiOwnerMenu('menu', this)">
+            <span class="nav-icon-owner">📋</span> Menu & Harga
+        </a>
+        <a href="#" class="nav-item-owner" data-owner-menu="pesanan" onclick="gantiOwnerMenu('pesanan', this)">
+            <span class="nav-icon-owner">🛍️</span> Transaksi
+            <div class="badge-transaksi-owner" id="badge-transaksi-owner"></div>
+        </a>
+        <a href="#" class="nav-item-owner" data-owner-menu="akun" onclick="gantiOwnerMenu('akun', this)">
+            <span class="nav-icon-owner">👤</span> Akun
+        </a>
     </div>
 
     <div id="modal-profil" class="modal">
         <div class="modal-content">
             <h2>Edit Profil Kedai</h2>
             <div id="modal-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
-            <!-- TAMBAHAN: Upload Foto Profil -->
+
+            <!-- Upload Foto Profil -->
             <div class="form-group">
                 <label>Foto Kedai</label>
                 <div class="upload-area" id="uploadAreaProfil" onclick="document.getElementById('inputFotoProfil').click()">
@@ -587,6 +909,7 @@
                 <div class="upload-progress" id="uploadProgressProfil"><div class="upload-progress-bar" id="uploadProgressBarProfil"></div></div>
                 <div class="upload-progress-text" id="uploadProgressTextProfil"></div>
             </div>
+
             <div class="form-group"><label>Nama Kedai *</label><input type="text" id="edit-nama"></div>
             <div class="form-group">
                 <label>Alamat Lengkap *</label>
@@ -605,6 +928,58 @@
                 <input type="hidden" id="edit-kategori" value="es_teh">
             </div>
             <div class="form-group"><label>Jam Operasional Normal</label><input type="text" id="edit-jam" placeholder="Cth: 10.00 - 21.00"></div>
+
+            <!-- ===== REVISI: Promo Umum + Preview ===== -->
+            <div class="form-group">
+                <label>🎉 Promo Umum <span style="font-weight: 500; font-size: 11px; color: #9ca3af;">(berlaku semua channel, maks 60 karakter)</span></label>
+                <input type="text" id="edit-promo-umum" maxlength="60" placeholder="Cth: Beli 2 Jumbo gratis topping!" oninput="updatePromoPreview()">
+                <div class="promo-preview-box" id="promoPreviewUmumBox" style="display:none;">
+                    <div class="promo-preview-label">📱 Preview di kartu beranda:</div>
+                    <div class="promo-preview-chip-umum" id="previewChipUmum">-</div>
+                </div>
+            </div>
+
+            <!-- ===== REVISI: Promo Khusus Aplikasi + Preview ===== -->
+            <div class="form-group-promo-app" id="containerPromoApp">
+                <label style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    🎁 Promo Khusus Aplikasi
+                    <span style="font-weight: 500; font-size: 11px; color: #9ca3af;">(opsional, maks 60 karakter)</span>
+                    <span style="background: #fef3c7; color: #92400e; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">MITRA</span>
+                </label>
+                <div style="position: relative;">
+                    <input type="text" id="edit-promo-aplikasi" maxlength="60"
+                           placeholder="Cth: Gratis topping / Potongan Rp 500 / Prioritas antrean"
+                           oninput="updatePromoPreview()"
+                           style="padding-right: 55px;">
+                    <span class="promo-char-counter" id="counterPromoApp">0/60</span>
+                </div>
+                <div style="font-size: 11px; color: #6b7280; margin-top: 6px; line-height: 1.5;">
+                    Hanya tampil untuk konsumen yang memilih <b style="color:#0f766e;">order via aplikasi</b>.
+                    Insentif kecil (Rp 500–1.000) efektif mendorong konsumen pindah dari WA ke aplikasi.
+                </div>
+                <div class="promo-warn-text" id="promoWarnApp">⚠️ Teks terlalu panjang (mendekati 60 karakter). Bisa terpotong di layar kecil.</div>
+
+                <div class="promo-preview-box" id="promoPreviewAppBox" style="display:none;">
+                    <div class="promo-preview-label">📱 Preview di kartu beranda:</div>
+                    <div class="promo-preview-card">
+                        <div class="promo-preview-row">
+                            <div class="promo-preview-thumb">🍹</div>
+                            <div class="promo-preview-info">
+                                <div class="promo-preview-name">
+                                    <span id="previewNamaLapak">Nama Lapak</span>
+                                    <span class="promo-preview-badge">👑 MITRA</span>
+                                </div>
+                                <div class="promo-preview-meta">📍 242 m • ⭐ 5.0 (4) • BUKA</div>
+                            </div>
+                        </div>
+                        <div class="promo-preview-chips">
+                            <div class="promo-preview-chip-umum" id="previewChipUmum2" style="display:none;">-</div>
+                            <div class="promo-preview-chip-app" id="previewChipApp">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="form-group" style="background: #f0fdf4; padding: 12px; border-radius: 8px; border: 1px dashed #86efac;">
                 <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
                     <input type="checkbox" id="edit-kurir" onchange="toggleKurir()" style="width: auto; margin: 0;">
@@ -689,7 +1064,6 @@
             <h2 id="modal-menu-title">Tambah Menu Baru</h2>
             <div id="modal-menu-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
             <input type="hidden" id="menu-id-edit">
-            <!-- TAMBAHAN: Upload Foto Menu (Khusus Premium) -->
             <div class="form-group" id="container-foto-menu">
                 <label>Foto Menu (Khusus Premium)</label>
                 <div class="upload-area" id="uploadAreaMenu" onclick="klikUploadFotoMenu()">
@@ -737,7 +1111,7 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-           <script type="module">
+    <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -1095,7 +1469,7 @@
         function generateNotifikasi() {
             const notifs=[]; const today=new Date().toISOString().slice(0,10);
             const orders7d=dataKedaiSekarang.ordersCompleted7d||0; const skor=hitungSkorKeaktifan();
-            if (!isPremiumActive && orders7d<5) notifs.push({id:`challenge-preorder-${today}`,tipe:'challenge',ikon:'🎯',judul:'Tantangan Minggu Ini',pesan:`Selesaikan 5 Pre Order minggu ini untuk dapat Premium gratis 7 hari!`,progress:{current:orders7d,max:5},aksi:{label:'Lihat Detail',target:'pesanan'}});
+            if (!isPremiumActive && orders7d<5) notifs.push({id:`challenge-preorder-${today}`,tipe:'challenge',ikon:'🎯',judul:'Tantangan Minggu Ini',pesan:`Selesaikan 5 Order minggu ini untuk dapat Premium gratis 7 hari!`,progress:{current:orders7d,max:5},aksi:{label:'Lihat Detail',target:'pesanan'}});
             if (isPremiumActive && skor>=80) notifs.push({id:`achievement-carousel-${today}`,tipe:'achievement',ikon:'👑',judul:'Selamat! Anda Masuk Carousel!',pesan:'Lapak Anda terpilih masuk 10 Mitra Teraktif hari ini.',aksi:{label:'Lihat Carousel',target:'utama'}});
             if (!dataKedaiSekarang.isOpen) notifs.push({id:`warning-tutup-${today}`,tipe:'warning',ikon:'⚠️',judul:'Lapak Anda Tutup Hari Ini',pesan:'Lapak yang tutup tidak masuk rekomendasi. Buka sekarang agar konsumen bisa menemukan Anda!',aksi:{label:'Buka Lapak Sekarang',target:'buka'}});
             if (isPremiumActive && skor<80) notifs.push({id:`challenge-skor-${today}`,tipe:'challenge',ikon:'📊',judul:'Tingkatkan Skor Keaktifan',pesan:`Skor Anda ${skor}, butuh ${80-skor} poin lagi untuk masuk Carousel Mitra.`,progress:{current:skor,max:80},aksi:{label:'Tambah Menu Best Seller',target:'menu'}});
@@ -1409,7 +1783,18 @@
             if (isPremiumActive){ containerPlaceId.classList.remove('hidden'); document.getElementById('edit-place-id').value = dataKedaiSekarang.placeId||''; }
             else { containerPlaceId.classList.add('hidden'); }
 
-            // Prefill foto profil dari data tersimpan
+            // Prefill promo
+            document.getElementById('edit-promo-umum').value = dataKedaiSekarang.promo||'';
+            const containerPromoApp = document.getElementById('containerPromoApp');
+            if (isPremiumActive) {
+                containerPromoApp.style.display = 'block';
+                document.getElementById('edit-promo-aplikasi').value = dataKedaiSekarang.promoAplikasi||'';
+            } else {
+                containerPromoApp.style.display = 'none';
+            }
+            updatePromoPreview();
+
+            // Prefill foto profil
             const previewP = document.getElementById('previewFotoProfil');
             const placeholderP = document.getElementById('placeholderFotoProfil');
             const actionsP = document.getElementById('uploadActionsProfil');
@@ -1437,6 +1822,58 @@
             document.getElementById('modal-profil').style.display='none';
         };
 
+        // === REVISI: Update preview promo ===
+        window.updatePromoPreview = function() {
+            const promoUmum = document.getElementById('edit-promo-umum').value.trim();
+            const promoApp = document.getElementById('edit-promo-aplikasi').value.trim();
+            const counter = document.getElementById('counterPromoApp');
+            const warn = document.getElementById('promoWarnApp');
+
+            // Counter & warn untuk promoAplikasi
+            if (counter) {
+                const len = promoApp.length;
+                counter.textContent = `${len}/60`;
+                counter.classList.remove('warn', 'max');
+                if (len >= 60) counter.classList.add('max');
+                else if (len >= 50) counter.classList.add('warn');
+            }
+            if (warn) {
+                if (promoApp.length >= 50) warn.classList.add('show');
+                else warn.classList.remove('show');
+            }
+
+            // Preview chip umum (di box kecil)
+            const previewChipUmum = document.getElementById('previewChipUmum');
+            const previewUmumBox = document.getElementById('promoPreviewUmumBox');
+            if (promoUmum) {
+                previewUmumBox.style.display = 'block';
+                previewChipUmum.textContent = '🎉 ' + promoUmum;
+            } else {
+                previewUmumBox.style.display = 'none';
+            }
+
+            // Preview kartu lengkap untuk promoAplikasi
+            const previewAppBox = document.getElementById('promoPreviewAppBox');
+            const previewNama = document.getElementById('previewNamaLapak');
+            const previewChipApp = document.getElementById('previewChipApp');
+            const previewChipUmum2 = document.getElementById('previewChipUmum2');
+
+            if (promoApp) {
+                previewAppBox.style.display = 'block';
+                previewNama.textContent = dataKedaiSekarang.nama || 'Nama Lapak';
+                previewChipApp.textContent = '🎁 ' + promoApp;
+                previewChipApp.style.display = 'inline-block';
+                if (promoUmum) {
+                    previewChipUmum2.textContent = '🎉 ' + promoUmum;
+                    previewChipUmum2.style.display = 'inline-block';
+                } else {
+                    previewChipUmum2.style.display = 'none';
+                }
+            } else {
+                previewAppBox.style.display = 'none';
+            }
+        };
+
         window.simpanProfil = async function() {
             const nama=document.getElementById('edit-nama').value.trim();
             const alamat=document.getElementById('edit-alamat').value.trim();
@@ -1449,10 +1886,13 @@
             const hasKurir=document.getElementById('edit-kurir').checked;
             const radiusKurir=document.getElementById('edit-radius').value;
             const ongkirKurir=document.getElementById('edit-ongkir').value;
+            const promoUmum = document.getElementById('edit-promo-umum').value.trim();
+            const promoApp = document.getElementById('edit-promo-aplikasi').value.trim();
+
             if (!nama||!alamat||!kecamatan||!kabupaten){ bukaModal('error','Data Belum Lengkap','Nama Kedai, Alamat Lengkap, Kecamatan, dan Kabupaten wajib diisi.'); return; }
             if (pendingLat===null||pendingLng===null){ bukaModal('error','Lokasi Belum Ditentukan','Silakan tentukan lokasi lapak Anda di peta dengan menggeser pin atau mengklik peta.'); return; }
 
-            // === PROSES FOTO PROFIL ===
+            // Proses foto profil
             let fotoProfilBaru = dataKedaiSekarang.fotoProfil || '';
             const progress = document.getElementById('uploadProgressProfil');
             const bar = document.getElementById('uploadProgressBarProfil');
@@ -1478,8 +1918,11 @@
                 return;
             }
 
-            const payload={nama,alamat,kecamatan,kabupaten,kategori,jamOperasional:jam,latitude:pendingLat,longitude:pendingLng,ownerUid:currentUserUid,hasKurir,radiusKurir,ongkirKurir,fotoProfil:fotoProfilBaru,lastActivityAt:serverTimestamp()};
-            if (isPremiumActive && placeId) payload.placeId=placeId;
+            const payload={nama,alamat,kecamatan,kabupaten,kategori,jamOperasional:jam,latitude:pendingLat,longitude:pendingLng,ownerUid:currentUserUid,hasKurir,radiusKurir,ongkirKurir,fotoProfil:fotoProfilBaru,promo:promoUmum,lastActivityAt:serverTimestamp()};
+            if (isPremiumActive) {
+                payload.promoAplikasi = promoApp;
+                if (placeId) payload.placeId = placeId;
+            }
             try {
                 await setDoc(doc(db,"kedai",currentUserUid),payload,{merge:true});
                 if (wa) await setDoc(doc(db,"kedai",currentUserUid,"kontakPrivat","dataKontak"),{nomorWA:wa},{merge:true});
@@ -1752,7 +2195,22 @@
                     const thumbHtml = (data.fotoMenu && isPremiumActive)
                         ? `<img src="${data.fotoMenu}" class="product-thumb" alt="Foto Menu" onerror="this.style.display='none'">`
                         : `<div class="product-thumb-empty">🍹</div>`;
-                    html += `<div class="product-card">${thumbHtml}<div class="product-info"><h4>${data.nama}</h4><p>Rp ${data.harga.toLocaleString('id-ID')}</p></div><div style="display:flex;gap:5px;align-items:center;">${starHtml}<button class="btn-edit-menu" onclick="bukaModalEditMenu('${doc.id}', '${data.nama}', ${data.harga}, '${(data.deskripsi||'').replace(/'/g,"\\'")}', ${data.isBestSeller||false}, '${data.fotoMenu||''}')">Edit</button><button class="btn-hapus" onclick="konfirmasiHapus('${doc.id}', '${data.nama}')">Hapus</button></div></div>`;
+
+                    // REVISI: tombol aksi di bawah, nama tidak terpotong
+                    html += `<div class="product-card">
+                        <div class="product-card-top">
+                            ${thumbHtml}
+                            <div class="product-info">
+                                <h4>${data.nama}</h4>
+                                <p>Rp ${data.harga.toLocaleString('id-ID')}</p>
+                            </div>
+                            ${starHtml}
+                        </div>
+                        <div class="product-card-bottom">
+                            <button class="btn-edit-menu" onclick="bukaModalEditMenu('${doc.id}', '${data.nama.replace(/'/g,"\\'")}', ${data.harga}, '${(data.deskripsi||'').replace(/'/g,"\\'")}', ${data.isBestSeller||false}, '${data.fotoMenu||''}')">✏️ Edit</button>
+                            <button class="btn-hapus" onclick="konfirmasiHapus('${doc.id}', '${data.nama.replace(/'/g,"\\'")}')">🗑️ Hapus</button>
+                        </div>
+                    </div>`;
                 });
                 container.innerHTML = html;
             } catch(error){ container.innerHTML='<div class="empty-state">Gagal memuat menu.</div>'; }
