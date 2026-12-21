@@ -39,73 +39,17 @@
         }
         .search-box button svg { width: 18px; height: 18px; fill: white; }
 
-        /* ===== REVISI: FILTER PIL COMPACT + TRANSPARAN + FADE ===== */
-        .filter-wrap {
-            position: relative;
-            background: #f5f5f5;
-        }
-        .filter-main-container {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            overflow-x: auto;
-            padding: 8px 16px 10px;
-            background: transparent;
-            box-shadow: none;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
-        }
+        .filter-wrap { position: relative; background: #f5f5f5; }
+        .filter-main-container { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 8px 16px 10px; background: transparent; box-shadow: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .filter-main-container::-webkit-scrollbar { display: none; }
-        .filter-wrap::after {
-            content: "";
-            position: absolute;
-            top: 0; right: 0;
-            width: 30px; height: 100%;
-            background: linear-gradient(to left, #f5f5f5 25%, transparent);
-            pointer-events: none;
-        }
+        .filter-wrap::after { content: ""; position: absolute; top: 0; right: 0; width: 30px; height: 100%; background: linear-gradient(to left, #f5f5f5 25%, transparent); pointer-events: none; }
         body.dark-mode .filter-wrap { background: #111827; }
         body.dark-mode .filter-wrap::after { background: linear-gradient(to left, #111827 25%, transparent); }
 
-        .filter-chip {
-            background: white;
-            color: #6b7280;
-            border: 1px solid #e5e7eb;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 11.5px;
-            font-weight: 700;
-            line-height: 1.2;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-        }
-        .filter-chip.active {
-            background: #0f766e;
-            color: white;
-            border-color: #0f766e;
-            box-shadow: 0 2px 6px rgba(15,118,110,0.25);
-        }
-        .btn-open-sheet {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: white;
-            border: 1px solid #d97706;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 11.5px;
-            font-weight: 800;
-            line-height: 1.2;
-            white-space: nowrap;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
-        }
+        .filter-chip { background: white; color: #6b7280; border: 1px solid #e5e7eb; padding: 5px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+        .filter-chip.active { background: #0f766e; color: white; border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,0.25); }
+        .btn-open-sheet { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; border: 1px solid #d97706; padding: 5px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 4px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35); }
         .separator { width: 1px; height: 18px; background-color: #d1d5db; margin: 0 2px; flex-shrink: 0; }
-        /* ===== AKHIR REVISI FILTER ===== */
 
         .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s; }
         .overlay.show { opacity: 1; visibility: visible; }
@@ -124,10 +68,7 @@
         .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 15px; position: relative; cursor: pointer; transition: transform 0.1s; border: 1px solid #e5e7eb; text-decoration: none; color: inherit; }
         .card:active { transform: scale(0.98); }
         .card-thumb { width: 70px; height: 70px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; overflow: hidden; }
-        .card-thumb img.foto-profil-kartu {
-            width: 100%; height: 100%; object-fit: cover; display: block;
-            border-radius: 12px; border: 1px solid #0f766e;
-        }
+        .card-thumb img.foto-profil-kartu { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px; border: 1px solid #0f766e; }
         
         .thumb-teh { background: #ccfbf1; }
         .thumb-jus { background: #ffedd5; }
@@ -162,157 +103,42 @@
 
         .btn-fav { background: none; border: none; font-size: 24px; cursor: pointer; padding: 0; position: absolute; top: 15px; right: 15px; z-index: 2;}
         
-        #daftar-mitra {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: 15px;
-            padding-bottom: 10px;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
+        #daftar-mitra { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 15px; padding-bottom: 10px; scrollbar-width: none; -ms-overflow-style: none; }
         #daftar-mitra::-webkit-scrollbar { display: none; }
-        #daftar-mitra .card-premium {
-            flex: 0 0 90%;
-            height: 270px;
-            background: white;
-            border-radius: 14px;
-            border: 2px solid #f59e0b;
-            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
-            padding: 12px 14px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            scroll-snap-align: start;
-            position: relative;
-            overflow: hidden;
-            text-decoration: none;
-            color: inherit;
-        }
+        #daftar-mitra .card-premium { flex: 0 0 90%; height: 270px; background: white; border-radius: 14px; border: 2px solid #f59e0b; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2); padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; scroll-snap-align: start; position: relative; overflow: hidden; text-decoration: none; color: inherit; }
         #daftar-mitra .card-premium:active { transform: scale(0.98); }
         
         .cp-header { display: flex; gap: 12px; align-items: center; }
 
-        /* ===== REVISI: AVATAR OPSI B (frame emas 2px, hijau luar saja) ===== */
-        .cp-thumb {
-            width: 56px;
-            height: 56px;
-            border-radius: 12px;
-            position: relative;
-            flex-shrink: 0;
-            padding: 2px;
-            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%);
-            box-shadow:
-                0 0 0 1px #0f766e,
-                0 0 0 3px rgba(245, 158, 11, 0.25),
-                0 3px 10px rgba(15, 118, 110, 0.25);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 24px;
-            overflow: hidden;
-        }
-        .cp-thumb::before {
-            content: '';
-            position: absolute;
-            inset: -8px;
-            border-radius: 16px;
-            background: radial-gradient(circle, rgba(245,158,11,0.30), transparent 70%);
-            z-index: -1;
-            pointer-events: none;
-        }
-        .cp-thumb img.foto-profil-kartu {
-            width: 100%; height: 100%; object-fit: cover; display: block;
-            border-radius: 10px;
-            border: none;
-            background: #ccfbf1;
-        }
-        /* ===== AKHIR REVISI AVATAR ===== */
+        .cp-thumb { width: 56px; height: 56px; border-radius: 12px; position: relative; flex-shrink: 0; padding: 2px; background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%); box-shadow: 0 0 0 1px #0f766e, 0 0 0 3px rgba(245, 158, 11, 0.25), 0 3px 10px rgba(15, 118, 110, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px; overflow: hidden; }
+        .cp-thumb::before { content: ''; position: absolute; inset: -8px; border-radius: 16px; background: radial-gradient(circle, rgba(245,158,11,0.30), transparent 70%); z-index: -1; pointer-events: none; }
+        .cp-thumb img.foto-profil-kartu { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; border: none; background: #ccfbf1; }
 
         .cp-info { flex: 1; min-width: 0; }
-        .cp-name {
-            font-size: 15px; font-weight: 800; color: #1e293b;
-            display: flex; align-items: center; gap: 5px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .cp-badge-mitra {
-            background: #f59e0b; color: white; font-size: 9px; font-weight: 800;
-            padding: 2px 6px; border-radius: 4px; text-transform: uppercase;
-            display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0;
-        }
-        .cp-badge-buka {
-            background: #dcfce7; color: #166534; font-size: 9px; font-weight: 800;
-            padding: 2px 6px; border-radius: 4px; flex-shrink: 0;
-        }
-        .cp-meta {
-            font-size: 11px; color: #6b7280; margin-top: 3px;
-            display: flex; align-items: center; gap: 6px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
+        .cp-name { font-size: 15px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cp-badge-mitra { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; }
+        .cp-badge-buka { background: #dcfce7; color: #166534; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+        .cp-meta { font-size: 11px; color: #6b7280; margin-top: 3px; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .cp-meta b { color: #0369a1; }
 
-        .cp-promo {
-            background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 600;
-            padding: 4px 8px; border-radius: 6px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            margin-top: 4px;
-        }
+        .cp-promo { background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
+        .cp-promo-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+        .cp-promo-app-chip { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px; box-shadow: 0 2px 5px rgba(245,158,11,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
-        .cp-etalase {
-            display: flex; gap: 8px;
-            border-top: 1px dashed #e5e7eb; padding-top: 10px;
-        }
-        .cp-menu-item {
-            flex: 1; min-width: 0; text-align: center;
-            background: #f9fafb; padding: 8px 6px; border-radius: 8px;
-            border: 1px solid #f3f4f6;
-            display: flex; flex-direction: column; justify-content: space-between;
-            min-height: 96px;
-        }
-        .cp-menu-thumb {
-            width: 100%; height: 48px;
-            border-radius: 6px; background: #ccfbf1;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 26px; margin-bottom: 5px;
-            position: relative; overflow: hidden;
-        }
-        .cp-menu-thumb img.menu-thumb-img {
-            width: 100%; height: 100%; object-fit: cover; display: block;
-            border-radius: 6px; border: 1px solid #0f766e;
-        }
-        .cp-menu-name {
-            font-size: 10px; font-weight: 600; color: #1e293b;
-            line-height: 1.2; margin-bottom: 3px;
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-            min-height: 24px;
-        }
+        .cp-etalase { display: flex; gap: 8px; border-top: 1px dashed #e5e7eb; padding-top: 10px; }
+        .cp-menu-item { flex: 1; min-width: 0; text-align: center; background: #f9fafb; padding: 8px 6px; border-radius: 8px; border: 1px solid #f3f4f6; display: flex; flex-direction: column; justify-content: space-between; min-height: 96px; }
+        .cp-menu-thumb { width: 100%; height: 48px; border-radius: 6px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 5px; position: relative; overflow: hidden; }
+        .cp-menu-thumb img.menu-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 6px; border: 1px solid #0f766e; }
+        .cp-menu-name { font-size: 10px; font-weight: 600; color: #1e293b; line-height: 1.2; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 24px; }
         .cp-menu-price { font-size: 11px; font-weight: 800; color: #0f766e; }
 
-        .cp-menu-best-badge {
-            position: absolute; top: 2px; left: 2px;
-            background: linear-gradient(135deg, #f97316, #dc2626);
-            color: white; font-size: 7px; font-weight: 800;
-            padding: 2px 6px 2px 4px;
-            border-radius: 10px 10px 10px 3px;
-            display: inline-flex; align-items: center; gap: 2px;
-            box-shadow: 0 2px 5px rgba(220,38,38,0.4);
-            z-index: 2;
-            animation: pulse-flame 1.5s infinite;
-            text-transform: uppercase;
-            letter-spacing: 0.2px;
-        }
-        @keyframes pulse-flame {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
-        }
+        .cp-menu-best-badge { position: absolute; top: 2px; left: 2px; background: linear-gradient(135deg, #f97316, #dc2626); color: white; font-size: 7px; font-weight: 800; padding: 2px 6px 2px 4px; border-radius: 10px 10px 10px 3px; display: inline-flex; align-items: center; gap: 2px; box-shadow: 0 2px 5px rgba(220,38,38,0.4); z-index: 2; animation: pulse-flame 1.5s infinite; text-transform: uppercase; letter-spacing: 0.2px; }
+        @keyframes pulse-flame { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
-        .cp-footer {
-            text-align: right; font-size: 11px; font-weight: 700; color: #f59e0b;
-            margin-top: 4px;
-        }
+        .cp-footer { text-align: right; font-size: 11px; font-weight: 700; color: #f59e0b; margin-top: 4px; }
 
         .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
-        .carousel-dot {
-            width: 7px; height: 7px; border-radius: 50%; background: #d1d5db; transition: all 0.3s;
-        }
+        .carousel-dot { width: 7px; height: 7px; border-radius: 50%; background: #d1d5db; transition: all 0.3s; }
         .carousel-dot.active { background: #f59e0b; width: 18px; border-radius: 4px; }
 
         .loading { text-align: center; color: #6b7280; font-style: italic; margin-top: 20px; }
@@ -339,23 +165,7 @@
         #peta-container { width: 100%; height: 100%; }
         
         .leaflet-control-attribution { display: none !important; }
-        .leaflet-container::after {
-            content: '© SegarDekat • Data © OpenStreetMap';
-            position: absolute;
-            bottom: 6px;
-            right: 10px;
-            font-size: 9.5px;
-            color: #6b7280;
-            background: rgba(255,255,255,0.9);
-            padding: 3px 8px;
-            border-radius: 6px;
-            z-index: 500;
-            font-family: system-ui, -apple-system, sans-serif;
-            pointer-events: none;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-            font-weight: 600;
-            white-space: nowrap;
-        }
+        .leaflet-container::after { content: '© SegarDekat • Data © OpenStreetMap'; position: absolute; bottom: 6px; right: 10px; font-size: 9.5px; color: #6b7280; background: rgba(255,255,255,0.9); padding: 3px 8px; border-radius: 6px; z-index: 500; font-family: system-ui, -apple-system, sans-serif; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.12); font-weight: 600; white-space: nowrap; }
 
         .pin-wrapper { position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
         .pin-body { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid white; position: absolute; top: 2px; box-shadow: 0 3px 6px rgba(0,0,0,0.3); background-color: #0d9488; display: flex; align-items: center; justify-content: center;}
@@ -368,19 +178,9 @@
         .pin-user-body { background-color: #3b82f6; width: 32px; height: 32px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; }
         .pin-user-icon { width: 18px; height: 18px; fill: white; }
 
-        /* ===== Popup peta premium — foto profil potret 3:4 (TIDAK DIUBAH) ===== */
         .map-popup-card { font-family: system-ui; font-size: 14px; display: flex; align-items: center; gap: 10px; min-width: 240px; padding: 6px 2px; }
-        .popup-foto-premium {
-            width: 60px; height: 80px; border-radius: 10px; border: 1px solid #0f766e;
-            object-fit: cover; flex-shrink: 0; background: #ccfbf1;
-            display: flex; align-items: center; justify-content: center; font-size: 24px;
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(15,118,110,0.25);
-        }
-        .popup-foto-premium img {
-            width: 100%; height: 100%; object-fit: cover; display: block;
-            border-radius: 10px;
-        }
+        .popup-foto-premium { width: 60px; height: 80px; border-radius: 10px; border: 1px solid #0f766e; object-fit: cover; flex-shrink: 0; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 24px; overflow: hidden; box-shadow: 0 2px 6px rgba(15,118,110,0.25); }
+        .popup-foto-premium img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; }
         .map-popup-content { flex: 1; min-width: 0; }
         .map-popup-card h4 { margin: 0 0 5px 0; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
         .map-popup-card p { margin: 0 0 8px 0; color: #6b7280; font-size: 11px; }
@@ -406,32 +206,14 @@
         input:checked + .slider { background-color: #0f766e; }
         input:checked + .slider:before { transform: translateX(20px); }
 
-        .banner-owner-cta {
-            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
-            color: white;
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-        }
-        .banner-owner-cta::before {
-            content: '🏪'; position: absolute; font-size: 120px; right: -30px; bottom: -30px; opacity: 0.1; transform: rotate(-15deg);
-        }
+        .banner-owner-cta { background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25); color: white; position: relative; overflow: hidden; text-align: center; }
+        .banner-owner-cta::before { content: '🏪'; position: absolute; font-size: 120px; right: -30px; bottom: -30px; opacity: 0.1; transform: rotate(-15deg); }
         .banner-owner-cta h3 { margin: 0 0 8px 0; font-size: 20px; font-weight: 800; position: relative; z-index: 1; }
         .banner-owner-cta p { margin: 0 0 15px 0; font-size: 14px; opacity: 0.9; line-height: 1.5; position: relative; z-index: 1; }
         .benefit-list { text-align: left; margin-bottom: 15px; position: relative; z-index: 1; display: inline-block; }
         .benefit-item { font-size: 13px; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
         .benefit-item span { font-weight: bold; color: #fcd34d; }
-        .btn-banner-cta {
-            display: inline-block;
-            background: white; color: #0f766e; padding: 12px 30px; border-radius: 10px;
-            font-weight: bold; font-size: 16px; text-decoration: none;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            position: relative; z-index: 1; transition: transform 0.1s;
-        }
+        .btn-banner-cta { display: inline-block; background: white; color: #0f766e; padding: 12px 30px; border-radius: 10px; font-weight: bold; font-size: 16px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.15); position: relative; z-index: 1; transition: transform 0.1s; }
         .btn-banner-cta:active { transform: scale(0.96); }
 
         .btn-owner-cta { display: none; }
@@ -465,23 +247,55 @@
         .universal-modal-actions.single .btn-universal-batal { display: none; }
 
         /* === KARTU LAPAK TUTUP (REGULER) === */
-        .card.card-closed {
-            background: #f3f4f6;
-            border-color: #d1d5db;
-            filter: grayscale(0.6);
-            opacity: 0.78;
-        }
+        .card.card-closed { background: #f3f4f6; border-color: #d1d5db; filter: grayscale(0.6); opacity: 0.78; }
         .card.card-closed .card-name { color: #4b5563; }
         .card.card-closed .card-thumb { filter: grayscale(1); }
         .card.card-closed .teks-lihat-menu { color: #6b7280; }
         .card.card-closed .badge-tutup { filter: grayscale(0); }
+        body.dark-mode .card.card-closed { background: #1f2937; border-color: #374151; filter: grayscale(0.5); opacity: 0.7; }
 
-        body.dark-mode .card.card-closed {
-            background: #1f2937;
-            border-color: #374151;
-            filter: grayscale(0.5);
-            opacity: 0.7;
-        }
+        /* ===== USER ID SYSTEM ===== */
+        .member-card-wrap { margin-bottom: 16px; }
+        .member-card { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1.586 / 1; background: #ffffff; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 30px rgba(22, 163, 74, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08); border: 1.5px solid #d1fae5; margin: 0 auto; font-family: system-ui, -apple-system, sans-serif; }
+        .member-card .bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .card-content { position: relative; z-index: 1; width: 100%; height: 100%; padding: 5% 5% 4% 5%; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-logo { width: 62%; max-width: 260px; margin-left: 14%; margin-top: -1%; }
+        .card-logo img { width: 100%; height: auto; display: block; }
+        .card-id-row { display: flex; align-items: center; gap: 3%; margin-top: auto; }
+        .card-avatar { width: 20%; aspect-ratio: 1 / 1; border-radius: 50%; background: #ffffff; border: 2.5px solid #86efac; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #16a34a; }
+        .card-avatar svg { width: 70%; height: 70%; fill: #16a34a; }
+        .card-id-pill { flex: 1; background: #16a34a; border-radius: 30px; padding: 2% 3% 2% 5%; display: flex; flex-direction: column; position: relative; overflow: hidden; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25); }
+        .card-id-pill .id-label { color: #ffffff; font-size: clamp(8px, 1.8vw, 10px); font-weight: 700; letter-spacing: 0.3px; margin-bottom: 1%; text-align: center; }
+        .card-id-pill .id-value { background: #ffffff; color: #16a34a; font-family: 'Courier New', monospace; font-size: clamp(10px, 2.4vw, 13px); font-weight: 900; padding: 2% 3%; border-radius: 20px; letter-spacing: 1.5px; text-align: center; }
+        .card-copy-btn { display: flex; align-items: center; justify-content: center; gap: 3px; background: #f0fdf4; color: #16a34a; border: 1.5px solid #86efac; padding: 5px 8px; border-radius: 8px; font-size: clamp(8px, 1.6vw, 10px); font-weight: 800; cursor: pointer; flex-shrink: 0; transition: all 0.15s; box-shadow: 0 2px 4px rgba(22,163,74,0.15); }
+        .card-copy-btn:active { transform: scale(0.94); background: #dcfce7; }
+        .card-copy-btn.copied { background: #16a34a; color: white; border-color: #16a34a; }
+        .card-copy-btn svg { width: 11px; height: 11px; fill: currentColor; }
+        .card-info-row { display: flex; align-items: center; gap: 3%; margin-top: 2.5%; }
+        .card-info-icon { width: 7%; flex-shrink: 0; color: #16a34a; display: flex; align-items: center; justify-content: center; }
+        .card-info-icon svg { width: 100%; height: auto; fill: #16a34a; }
+        .card-info-text { display: flex; flex-direction: column; line-height: 1.15; }
+        .card-info-text .lbl { font-size: clamp(7px, 1.6vw, 9px); color: #16a34a; font-weight: 600; }
+        .card-info-text .val { font-size: clamp(10px, 2.4vw, 13px); color: #16a34a; font-weight: 900; }
+
+        .userid-banner { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); border-radius: 16px; padding: 18px 16px; color: white; box-shadow: 0 8px 22px rgba(15, 118, 110, 0.3); position: relative; overflow: hidden; margin-bottom: 14px; }
+        .userid-banner::before { content: '🪪'; position: absolute; font-size: 110px; right: -20px; bottom: -30px; opacity: 0.12; transform: rotate(-12deg); }
+        .userid-banner .banner-title { font-size: 16px; font-weight: 800; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; position: relative; z-index: 1; }
+        .userid-banner p { margin: 0 0 12px; font-size: 12.5px; opacity: 0.92; line-height: 1.5; position: relative; z-index: 1; }
+        .userid-banner button { background: white; color: #0f766e; border: none; padding: 11px 20px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; position: relative; z-index: 1; box-shadow: 0 4px 10px rgba(0,0,0,0.15); width: 100%; }
+
+        .userid-warning { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 12px; font-size: 11.5px; color: #92400e; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; margin-top: 12px; margin-bottom: 12px; }
+        .userid-actions { display: flex; gap: 8px; margin-bottom: 14px; }
+        .btn-userid-action { flex: 1; background: white; color: #0f766e; border: 1.5px solid #0f766e; padding: 11px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .btn-userid-action:active { background: #f0fdfa; transform: scale(0.98); }
+
+        .userid-input-wrap input { font-size: 16px; font-weight: 800; letter-spacing: 2px; text-align: center; font-family: 'Courier New', monospace; text-transform: uppercase; }
+        .pin-input-wrap input { font-size: 18px; font-weight: 800; letter-spacing: 6px; text-align: center; font-family: 'Courier New', monospace; }
+        .universal-modal-box .form-group { margin-bottom: 14px; text-align: left; }
+        .universal-modal-box .form-group input { text-align: center; }
+
+        .toast-floating { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.3); z-index: 9999; text-align: center; animation: slideUp 0.25s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateX(-50%) translateY(10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
     </style>
 </head>
 <body>
@@ -498,10 +312,9 @@
     </div>
 
     <header id="main-header">
-    <div class="brand-row">
-        <img src="logosegardekat.jpg" alt="SegarDekat" class="brand-logo-img">
-    </div>
-        
+        <div class="brand-row">
+            <img src="logosegardekat.jpg" alt="SegarDekat" class="brand-logo-img">
+        </div>
         <div class="search-box" id="search-container">
             <input type="text" id="input-search" class="input-search" placeholder="Cari lapak, es teh, jus, wilayah..." onkeydown="if(event.key === 'Enter'){ event.preventDefault(); eksekusiPencarian(); }">
             <button onclick="eksekusiPencarian()">
@@ -512,7 +325,6 @@
         </div>
     </header>
 
-    <!-- ===== FILTER COMPACT + FADE KANAN ===== -->
     <div class="filter-wrap">
         <div class="filter-main-container" id="filter-main-bar">
             <button class="btn-open-sheet" onclick="bukaSheet()">
@@ -548,16 +360,12 @@
 
     <div id="page-transaksi" class="container page-content">
         <div id="transaksi-loading" class="loading" style="display:none;">Memuat pesanan Anda...</div>
-        
         <div id="transaksi-pesan-owner" style="display: none; text-align: center; padding: 40px 20px;">
             <div style="font-size: 60px; margin-bottom: 15px;">🏪</div>
             <h2 style="color: #1e293b; margin-bottom: 10px;">Halaman Khusus Konsumen</h2>
             <p style="color: #6b7280; margin-bottom: 25px; font-size: 14px; line-height: 1.6;">Anda login sebagai Owner. Untuk mengelola pesanan dan melihat transaksi yang masuk ke lapak Anda, silakan masuk ke Dasbor Owner.</p>
-            <a href="owner.html?tab=transaksi" style="display: inline-block; background: #0f766e; color: white; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 10px rgba(15,118,110,0.3);">
-                Buka Dasbor Transaksi
-            </a>
+            <a href="owner.html?tab=transaksi" style="display: inline-block; background: #0f766e; color: white; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 10px rgba(15,118,110,0.3);">Buka Dasbor Transaksi</a>
         </div>
-
         <div id="transaksi-konten"></div>
     </div>
 
@@ -568,6 +376,66 @@
                 <div class="profile-info">
                     <h2 id="nama-pengguna">Pengguna SegarDekat</h2>
                     <button class="btn-edit-nama" onclick="ubahNama()">Ubah Nama</button>
+                </div>
+            </div>
+
+            <!-- ===== USER ID SECTION ===== -->
+            <div id="useridSection">
+                <div class="userid-banner" id="useridBanner">
+                    <div class="banner-title">🔐 Amankan Akun Kamu</div>
+                    <p>Data pesanan & favoritmu akan hilang kalau ganti HP. Buat User ID agar tetap aman dan bisa login lagi di device lain.</p>
+                    <button onclick="bukaModalBuatUserID()">Buat User ID Sekarang →</button>
+                </div>
+
+                <div id="useridCardWrap" style="display:none;">
+                    <div class="member-card-wrap">
+                        <div class="member-card">
+                            <svg class="bg-svg" viewBox="0 0 400 252" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="gradGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16a34a"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
+                                    <linearGradient id="gradYellow" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#facc15"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+                                </defs>
+                                <path d="M 0,0 L 110,0 C 70,35 25,70 0,95 Z" fill="url(#gradGreen)"/>
+                                <path d="M 0,55 C 40,45 80,25 115,0 L 130,0 C 85,40 35,72 0,90 Z" fill="url(#gradYellow)" opacity="0.95"/>
+                                <path d="M 400,140 C 320,155 220,190 130,220 C 95,232 60,245 30,252 L 400,252 Z" fill="url(#gradGreen)"/>
+                                <path d="M 400,120 C 340,140 250,175 145,205 C 110,216 70,235 45,245 L 30,252 C 60,245 95,232 130,220 C 220,190 320,155 400,140 Z" fill="url(#gradYellow)" opacity="0.95"/>
+                            </svg>
+                            <div class="card-content">
+                                <div class="card-logo">
+                                    <img src="logosegardekat.jpg" alt="SegarDekat" onerror="this.outerHTML='<div style=\'font-size:clamp(14px,3.2vw,18px);font-weight:900;letter-spacing:-.5px;\'><span style=\'color:#16a34a\'>Segar</span><span style=\'color:#f97316;font-style:italic\'>Dekat</span></div>'">
+                                </div>
+                                <div class="card-id-row">
+                                    <div class="card-avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                                    <div class="card-id-pill">
+                                        <div class="id-label">Member ID</div>
+                                        <div class="id-value" id="memberIdText">SDK-XXXX-XXXX</div>
+                                    </div>
+                                    <button class="card-copy-btn" onclick="copyMemberId()" id="copyBtn">
+                                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                        <span id="copyBtnText">Copy</span>
+                                    </button>
+                                </div>
+                                <div class="card-info-row">
+                                    <div class="card-info-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                                    <div class="card-info-text"><span class="lbl">Nama Member</span><span class="val" id="memberNameText">-</span></div>
+                                </div>
+                                <div class="card-info-row">
+                                    <div class="card-info-icon"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg></div>
+                                    <div class="card-info-text"><span class="lbl">Bergabung Sejak</span><span class="val" id="memberSinceText">-</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="userid-warning">
+                        <span style="font-size:14px; flex-shrink: 0;">⚠️</span>
+                        <span><b>Simpan User ID & PIN kamu baik-baik.</b> Dibutuhkan untuk login di HP baru. Kalau lupa PIN, hubungi Admin.</span>
+                    </div>
+
+                    <div class="userid-actions">
+                        <button class="btn-userid-action" onclick="bukaModalGantiPIN()">🔒 Ganti PIN</button>
+                        <button class="btn-userid-action" onclick="bukaModalLoginUserID()">🔓 Login di HP Lain</button>
+                    </div>
                 </div>
             </div>
 
@@ -584,43 +452,16 @@
             </div>
 
             <div class="settings-list">
-                <a href="#" class="settings-item" onclick="gantiMenu('transaksi', document.querySelector('[data-menu=transaksi]'))">
-                    <div class="settings-item-left"><span class="settings-icon">🧾</span> Transaksi Saya</div>
-                    <span>›</span>
-                </a>
-                <a href="#" class="settings-item" onclick="gantiMenu('favorit', document.querySelector('[data-menu=favorit]'))">
-                    <div class="settings-item-left"><span class="settings-icon">❤️</span> Lapak Favorit</div>
-                    <span>›</span>
-                </a>
-                <div class="settings-item" onclick="toggleDarkMode()">
-                    <div class="settings-item-left"><span class="settings-icon">🌙</span> Mode Gelap</div>
-                    <label class="switch">
-                        <input type="checkbox" id="toggle-dark">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                <div class="settings-item">
-                    <div class="settings-item-left"><span class="settings-icon">🔔</span> Notifikasi Promo</div>
-                    <label class="switch">
-                        <input type="checkbox" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
+                <a href="#" class="settings-item" onclick="gantiMenu('transaksi', document.querySelector('[data-menu=transaksi]'))"><div class="settings-item-left"><span class="settings-icon">🧾</span> Transaksi Saya</div><span>›</span></a>
+                <a href="#" class="settings-item" onclick="gantiMenu('favorit', document.querySelector('[data-menu=favorit]'))"><div class="settings-item-left"><span class="settings-icon">❤️</span> Lapak Favorit</div><span>›</span></a>
+                <div class="settings-item" onclick="toggleDarkMode()"><div class="settings-item-left"><span class="settings-icon">🌙</span> Mode Gelap</div><label class="switch"><input type="checkbox" id="toggle-dark"><span class="slider"></span></label></div>
+                <div class="settings-item"><div class="settings-item-left"><span class="settings-icon">🔔</span> Notifikasi Promo</div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
             </div>
 
             <div class="settings-list">
-                <a href="#" class="settings-item" onclick="bukaPanduanPenggunaan()">
-                    <div class="settings-item-left"><span class="settings-icon">❓</span> Panduan Penggunaan</div>
-                    <span>›</span>
-                </a>
-                <a href="#" class="settings-item" onclick="window.open('https://wa.me/6281234567890', '_blank')">
-                    <div class="settings-item-left"><span class="settings-icon">💬</span> Hubungi Admin</div>
-                    <span>›</span>
-                </a>
-                <a href="#" class="settings-item" onclick="bukaModalSNK()">
-                    <div class="settings-item-left"><span class="settings-icon">📄</span> Syarat & Ketentuan</div>
-                    <span>›</span>
-                </a>
+                <a href="#" class="settings-item" onclick="bukaPanduanPenggunaan()"><div class="settings-item-left"><span class="settings-icon">❓</span> Panduan Penggunaan</div><span>›</span></a>
+                <a href="#" class="settings-item" onclick="window.open('https://wa.me/6281234567890', '_blank')"><div class="settings-item-left"><span class="settings-icon">💬</span> Hubungi Admin</div><span>›</span></a>
+                <a href="#" class="settings-item" onclick="bukaModalSNK()"><div class="settings-item-left"><span class="settings-icon">📄</span> Syarat & Ketentuan</div><span>›</span></a>
             </div>
 
             <button class="btn-logout-owner" id="btn-logout-owner" onclick="logoutDariKonsumen()">Logout Akun Owner</button>
@@ -629,25 +470,11 @@
     </div>
 
     <div class="bottom-nav" id="main-nav">
-        <a href="#" class="nav-item active" data-menu="beranda" onclick="gantiMenu('beranda', this)">
-            <span class="nav-icon">🏠</span> Beranda
-        </a>
-        <a href="#" class="nav-item" data-menu="favorit" onclick="gantiMenu('favorit', this)">
-            <span class="nav-icon">❤️</span> Favorit
-        </a>
-        
-        <a href="#" class="nav-item nav-fab" data-menu="peta" onclick="gantiMenu('peta', this)">
-            <div class="nav-fab-inner">🗺️</div>
-        </a>
-
-        <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)">
-            <span class="nav-icon">🧾</span> Transaksi
-            <div class="badge-transaksi" id="badge-transaksi-konsumen"></div>
-        </a>
-        
-        <a href="#" class="nav-item" data-menu="akun" onclick="handleNavAkun(this)" id="nav-akun-owner">
-            <span class="nav-icon">👤</span> <span id="text-nav-akun">Akun</span>
-        </a>
+        <a href="#" class="nav-item active" data-menu="beranda" onclick="gantiMenu('beranda', this)"><span class="nav-icon">🏠</span> Beranda</a>
+        <a href="#" class="nav-item" data-menu="favorit" onclick="gantiMenu('favorit', this)"><span class="nav-icon">❤️</span> Favorit</a>
+        <a href="#" class="nav-item nav-fab" data-menu="peta" onclick="gantiMenu('peta', this)"><div class="nav-fab-inner">🗺️</div></a>
+        <a href="#" class="nav-item" data-menu="transaksi" onclick="gantiMenu('transaksi', this)"><span class="nav-icon">🧾</span> Transaksi<div class="badge-transaksi" id="badge-transaksi-konsumen"></div></a>
+        <a href="#" class="nav-item" data-menu="akun" onclick="handleNavAkun(this)" id="nav-akun-owner"><span class="nav-icon">👤</span> <span id="text-nav-akun">Akun</span></a>
     </div>
 
     <div class="overlay" id="overlay" onclick="tutupSheet()"></div>
@@ -701,9 +528,75 @@
         </div>
     </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Modal Buat User ID -->
+    <div class="universal-modal-overlay" id="modalBuatUserID">
+        <div class="universal-modal-box">
+            <span class="universal-modal-icon">🪪</span>
+            <h3>Buat User ID</h3>
+            <p>Buat User ID agar data pesanan & favoritmu tetap aman saat ganti HP.</p>
+            <div class="form-group">
+                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">Nama Panggilan *</label>
+                <input type="text" id="inputNamaBuatUserID" placeholder="Cth: Budi" maxlength="20" style="text-align:left; font-weight:600; letter-spacing:0;">
+            </div>
+            <div class="form-group pin-input-wrap">
+                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">PIN 6 Digit *</label>
+                <input type="password" id="inputPinBuatUserID" maxlength="6" inputmode="numeric" placeholder="••••••" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                <div style="font-size:11px; color:#6b7280; margin-top:6px; text-align:left;">PIN untuk login di HP baru. Simpan baik-baik.</div>
+            </div>
+            <div class="universal-modal-actions">
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalSpesifik('modalBuatUserID')">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="buatUserIDBaru()">Buat User ID</button>
+            </div>
+        </div>
+    </div>
 
-    <script type="module">
+    <!-- Modal Login User ID -->
+    <div class="universal-modal-overlay" id="modalLoginUserID">
+        <div class="universal-modal-box">
+            <span class="universal-modal-icon">🔓</span>
+            <h3>Login dengan User ID</h3>
+            <p>Masukkan User ID & PIN untuk memulihkan data kamu di HP baru.</p>
+            <div class="form-group userid-input-wrap">
+                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">User ID *</label>
+                <input type="text" id="inputUserIDLogin" placeholder="SDK-XXXX-XXXX" maxlength="13" oninput="formatUserIDInput(this)">
+            </div>
+            <div class="form-group pin-input-wrap">
+                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">PIN 6 Digit *</label>
+                <input type="password" id="inputPinLogin" maxlength="6" inputmode="numeric" placeholder="••••••" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+            </div>
+            <div class="universal-modal-actions">
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalSpesifik('modalLoginUserID')">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="loginDenganUserID()">Login</button>
+            </div>
+            <div style="text-align:center; margin-top:12px;">
+                <a href="#" onclick="event.preventDefault(); tampilkanToast('📞 Hubungi Admin untuk reset PIN')" style="font-size:11px; color:#0f766e; font-weight:700; text-decoration:underline;">Lupa PIN? Hubungi Admin</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ganti PIN -->
+    <div class="universal-modal-overlay" id="modalGantiPIN">
+        <div class="universal-modal-box">
+            <span class="universal-modal-icon">🔒</span>
+            <h3>Ganti PIN</h3>
+            <p>Masukkan PIN lama dan PIN baru 6 digit.</p>
+            <div class="form-group pin-input-wrap">
+                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">PIN Lama *</label>
+                <input type="password" id="inputPinLama" maxlength="6" inputmode="numeric" placeholder="••••••" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+            </div>
+            <div class="form-group pin-input-wrap">
+                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">PIN Baru *</label>
+                <input type="password" id="inputPinBaru" maxlength="6" inputmode="numeric" placeholder="••••••" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+            </div>
+            <div class="universal-modal-actions">
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalSpesifik('modalGantiPIN')">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="simpanGantiPIN()">Simpan PIN Baru</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -900,6 +793,7 @@
                 }
 
                 await loadNamaPengguna();
+                await cekUserIDTersimpan();
                 await muatFavorit();
                 if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
                 
@@ -1151,121 +1045,67 @@
             if (userLocation) {
                 let iconUser = L.divIcon({
                     className: '',
-                    html: `<div class="pin-user-wrapper">
-                             <div class="pin-user-body">
-                               <svg class="pin-user-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                               </svg>
-                             </div>
-                           </div>`,
+                    html: `<div class="pin-user-wrapper"><div class="pin-user-body"><svg class="pin-user-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div></div>`,
                     iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -18]
                 });
-                
-                L.marker([userLocation.lat, userLocation.lng], { icon: iconUser })
-                 .addTo(mapInstance)
-                 .bindPopup("Posisi Anda saat ini");
-                 
+                L.marker([userLocation.lat, userLocation.lng], { icon: iconUser }).addTo(mapInstance).bindPopup("Posisi Anda saat ini");
                 mapInstance.setView([userLocation.lat, userLocation.lng], 14);
             }
-
-            mapInstance.on('moveend', function() {
-                muatPinBoundingBox();
-            });
-
+            mapInstance.on('moveend', function() { muatPinBoundingBox(); });
             muatPinBoundingBox();
         }
 
         async function muatPinBoundingBox() {
             if (!mapInstance || isMemuatPin) return;
-            
             const bounds = mapInstance.getBounds();
             const sw = bounds.getSouthWest();
             const ne = bounds.getNorthEast();
-
             const cacheKey = `${sw.lat.toFixed(2)}_${sw.lng.toFixed(2)}_${ne.lat.toFixed(2)}_${ne.lng.toFixed(2)}`;
-
-            if (cacheKedaiPeta[cacheKey]) {
-                gambarPinDariData(cacheKedaiPeta[cacheKey]);
-                return;
-            }
-
+            if (cacheKedaiPeta[cacheKey]) { gambarPinDariData(cacheKedaiPeta[cacheKey]); return; }
             isMemuatPin = true;
             markersLayer.clearLayers();
-
             try {
-                const q = query(
-                    collection(db, "kedai"),
-                    where("latitude", ">=", sw.lat),
-                    where("latitude", "<=", ne.lat),
-                    where("longitude", ">=", sw.lng),
-                    where("longitude", "<=", ne.lng),
-                    limit(100)
-                );
-                
+                const q = query(collection(db, "kedai"), where("latitude", ">=", sw.lat), where("latitude", "<=", ne.lat), where("longitude", ">=", sw.lng), where("longitude", "<=", ne.lng), limit(100));
                 const snapshot = await getDocs(q);
                 let dataDitemukan = [];
-                snapshot.forEach(doc => {
-                    let data = doc.data(); data.id = doc.id;
-                    dataDitemukan.push(data);
-                });
-
+                snapshot.forEach(doc => { let data = doc.data(); data.id = doc.id; dataDitemukan.push(data); });
                 cacheKedaiPeta[cacheKey] = dataDitemukan;
                 gambarPinDariData(dataDitemukan);
-
             } catch (error) {
                 console.error("Gagal memuat pin:", error);
                 const fallbackData = daftarKedaiGlobal.filter(k => k.latitude && k.longitude);
                 gambarPinDariData(fallbackData);
-            } finally {
-                isMemuatPin = false;
-            }
+            } finally { isMemuatPin = false; }
         }
 
         function gambarPinDariData(dataArray) {
             markersLayer.clearLayers();
-            
             dataArray.forEach(k => {
                 if (!k.latitude || !k.longitude) return;
-
                 let iconPin = '🧊';
                 if (k.kategori === 'jus') iconPin = '🍹';
                 else if (k.kategori === 'sop_buah') iconPin = '🍧';
                 else if (k.kategori === 'es_kekinian') iconPin = '🧋';
                 else if (k.kategori === 'lainnya') iconPin = '🥤';
-
                 let premiumClass = k.isPremium ? 'premium' : '';
-
                 let customIcon = L.divIcon({
-                    className: '', 
-                    html: `
-                        <div class="pin-wrapper ${premiumClass}">
-                            <div class="pin-body"><span class="pin-icon">${iconPin}</span></div>
-                        </div>
-                    `,
+                    className: '',
+                    html: `<div class="pin-wrapper ${premiumClass}"><div class="pin-body"><span class="pin-icon">${iconPin}</span></div></div>`,
                     iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
                 });
-
                 const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
-                
                 let jarakTeks = "";
                 if (userLocation) {
                     const jarak = hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude);
                     jarakTeks = jarak < 1 ? `${Math.round(jarak*1000)} m` : `${jarak.toFixed(1)} km`;
                 }
-
                 const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">👑 MITRA</span>' : '';
-                
                 let fotoHtml = '';
                 if (k.isPremium) {
-                    if (k.fotoProfil) {
-                        fotoHtml = `<div class="popup-foto-premium"><img src="${k.fotoProfil}" alt="Foto ${k.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconPin}';"></div>`;
-                    } else {
-                        fotoHtml = `<div class="popup-foto-premium">${iconPin}</div>`;
-                    }
+                    if (k.fotoProfil) fotoHtml = `<div class="popup-foto-premium"><img src="${k.fotoProfil}" alt="Foto ${k.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconPin}';"></div>`;
+                    else fotoHtml = `<div class="popup-foto-premium">${iconPin}</div>`;
                 }
-
                 const popupContent = `<div class="map-popup-card">${fotoHtml}<div class="map-popup-content"><h4>${k.nama} ${badgeMitra}</h4><p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p><a href="detail.html?id=${k.id}">Lihat Detail</a></div></div>`;
-                
                 marker.bindPopup(popupContent);
                 markersLayer.addLayer(marker);
             });
@@ -1275,44 +1115,26 @@
             const input = document.getElementById('input-search');
             const keyword = input.value.trim();
             keywordSearch = keyword.toLowerCase();
-            
-            if (!isPetaMode) {
-                terapkanFilterDanRender();
-                return;
-            }
-            
-            if (keyword === '') {
-                markersLayer.clearLayers();
-                if (userLocation) mapInstance.setView([userLocation.lat, userLocation.lng], 14);
-                muatPinBoundingBox();
-                return;
-            }
-            
+            if (!isPetaMode) { terapkanFilterDanRender(); return; }
+            if (keyword === '') { markersLayer.clearLayers(); if (userLocation) mapInstance.setView([userLocation.lat, userLocation.lng], 14); muatPinBoundingBox(); return; }
             const cocokWilayah = daftarKedaiGlobal.filter(k => {
                 const teks = `${k.nama || ''} ${k.alamat || ''} ${k.kecamatan || ''} ${k.kabupaten || ''} ${k.kota || ''}`.toLowerCase();
                 return teks.includes(keywordSearch);
             });
-
             if (cocokWilayah.length > 0 && cocokWilayah.some(k => (k.alamat + ' ' + (k.kecamatan||'') + ' ' + (k.kabupaten||'') + ' ' + (k.kota||'')).toLowerCase().includes(keywordSearch))) {
                 gambarPinDariData(cocokWilayah);
                 const group = L.featureGroup(markersLayer.getLayers());
-                if (group.getLayers().length > 0) {
-                    mapInstance.fitBounds(group.getBounds().pad(0.2));
-                }
+                if (group.getLayers().length > 0) mapInstance.fitBounds(group.getBounds().pad(0.2));
             } else {
                 let kedaiDenganProduk = [];
                 for (const k of daftarKedaiGlobal) {
                     try {
                         const menuSnap = await getDocs(collection(db, "kedai", k.id, "produk"));
                         let cocokProduk = false;
-                        menuSnap.forEach(mDoc => {
-                            const m = mDoc.data();
-                            if ((m.nama || '').toLowerCase().includes(keywordSearch)) cocokProduk = true;
-                        });
+                        menuSnap.forEach(mDoc => { const m = mDoc.data(); if ((m.nama || '').toLowerCase().includes(keywordSearch)) cocokProduk = true; });
                         if (cocokProduk) kedaiDenganProduk.push(k);
                     } catch(e) {}
                 }
-
                 if (kedaiDenganProduk.length > 0) {
                     gambarPinDariData(kedaiDenganProduk);
                     if (userLocation) {
@@ -1386,20 +1208,17 @@
         window.toggleFavorit = async function(event, kedaiId) {
             event.preventDefault(); event.stopPropagation();
             if (!currentUserId) { bukaModal('error', 'Gagal', 'Sistem sedang menyiapkan koneksi.'); return; }
-            
             const favRef = doc(db, "users", currentUserId, "favorit", kedaiId);
             const kedaiRef = doc(db, "kedai", kedaiId);
-
             if (userFavoritIds.includes(kedaiId)) {
-                await deleteDoc(favRef); 
+                await deleteDoc(favRef);
                 userFavoritIds = userFavoritIds.filter(id => id !== kedaiId);
                 try { await updateDoc(kedaiRef, { "stats.favorit": increment(-1) }); } catch(e) { console.log("Gagal update counter", e); }
             } else {
-                await setDoc(favRef, { savedAt: new Date() }); 
+                await setDoc(favRef, { savedAt: new Date() });
                 userFavoritIds.push(kedaiId);
                 try { await updateDoc(kedaiRef, { "stats.favorit": increment(1) }); } catch(e) { console.log("Gagal update counter", e); }
             }
-            
             terapkanFilterDanRender();
             if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
         };
@@ -1430,17 +1249,17 @@
             const secMitra = document.getElementById('section-mitra');
             const contBiasa = document.getElementById('daftar-kedai');
             const judulBiasa = document.getElementById('judul-section');
-            if (mitra.length > 0) { 
-                secMitra.style.display = 'block'; 
-                contMitra.innerHTML = mitra.map(k => buatHtmlKartuKompak(k)).join(''); 
+            if (mitra.length > 0) {
+                secMitra.style.display = 'block';
+                contMitra.innerHTML = mitra.map(k => buatHtmlKartuKompak(k)).join('');
                 startMitraCarousel(mitra);
-            } else { 
-                secMitra.style.display = 'none'; 
+            } else {
+                secMitra.style.display = 'none';
                 stopMitraCarousel();
             }
             judulBiasa.textContent = mitra.length > 0 ? "📍 Lapak Lainnya" : "📍 Semua Lapak Terdekat";
             const semuaBiasa = biasa.concat(sisaMitra);
-            if (semuaBiasa.length === 0) { contBiasa.innerHTML = '<div class="loading">Tidak ada lapak yang cocok.</div>'; } 
+            if (semuaBiasa.length === 0) { contBiasa.innerHTML = '<div class="loading">Tidak ada lapak yang cocok.</div>'; }
             else { contBiasa.innerHTML = semuaBiasa.map(k => buatHtmlKartu(k, false)).join(''); }
         }
 
@@ -1451,37 +1270,42 @@
             container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
         }
 
+        // ===== REVISI: Kartu premium dengan chip promo aplikasi =====
         function buatHtmlKartuKompak(data) {
             const isFav = userFavoritIds.includes(data.id);
             const heartIcon = isFav ? '❤️' : '🤍';
             let jarakTeks = "";
             if (data.jarak !== undefined && data.jarak !== 99999) {
                 jarakTeks = data.jarak < 1 ? `${Math.round(data.jarak * 1000)} m` : `${data.jarak.toFixed(1)} km`;
-            } else {
-                jarakTeks = "?";
-            }
+            } else { jarakTeks = "?"; }
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
             
             let iconKategori = '🧊';
-            let thumbClass = 'thumb-teh'; 
-            if (data.kategori === 'jus') { iconKategori = '🍹'; thumbClass = 'thumb-jus'; } 
+            let thumbClass = 'thumb-teh';
+            if (data.kategori === 'jus') { iconKategori = '🍹'; thumbClass = 'thumb-jus'; }
             else if (data.kategori === 'sop_buah') { iconKategori = '🍧'; thumbClass = 'thumb-sop'; }
             else if (data.kategori === 'es_kekinian') { iconKategori = '🧋'; thumbClass = 'thumb-kekinian'; }
             else if (data.kategori === 'lainnya') { iconKategori = '🥤'; thumbClass = 'thumb-lainnya'; }
             else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
 
             let statusBadge = data.isOpen ? '<span class="cp-badge-buka">BUKA</span>' : '<span class="badge-tutup" style="font-size:8px; padding:2px 5px;">TUTUP</span>';
-            
             if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
                 statusBadge = `<span class="cp-badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
             }
 
             let etalaseHtml = data._etalaseHtml || '';
             const linkDetail = `detail.html?id=${data.id}`;
-
             const fotoProfilHtml = data.fotoProfil
                 ? `<img src="${data.fotoProfil}" class="foto-profil-kartu" alt="${data.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconKategori}';">`
                 : `${iconKategori}`;
+
+            // ===== REVISI: chip promo umum + promo aplikasi =====
+            const promoHtml = (data.promo || data.promoAplikasi) ? `
+                <div class="cp-promo-row">
+                    ${data.promo ? `<div class="cp-promo">🎉 ${data.promo}</div>` : ''}
+                    ${data.promoAplikasi ? `<div class="cp-promo-app-chip">🎁 ${data.promoAplikasi}</div>` : ''}
+                </div>
+            ` : '';
 
             return `
                 <a href="${linkDetail}" class="card-premium">
@@ -1499,7 +1323,7 @@
                                 </div>
                             </div>
                         </div>
-                        ${data.promo ? `<div class="cp-promo">🎉 ${data.promo}</div>` : ''}
+                        ${promoHtml}
                     </div>
                     <div class="cp-etalase">
                         ${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:10px; color:#9ca3af; padding:8px;">Belum ada menu unggulan</div>'}
@@ -1517,35 +1341,27 @@
             else { jarakTeks = "📍 ?"; }
             let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
             let infoJam = "";
-            
             if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
                 statusBadge = `<span class="badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
                 infoJam = `<div style="font-size:11px; color:${situasionalData.warnaTeks}; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
             } else if (data.jamOperasional) {
                 infoJam = `<div style="font-size:11px; color:#6b7280; margin-top:2px;">Buka: ${data.jamOperasional}</div>`;
             }
-            
             const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
-            
             let iconKategori = '🧊';
-            let thumbClass = 'thumb-teh'; 
-            if (data.kategori === 'jus') { iconKategori = '🍹'; thumbClass = 'thumb-jus'; } 
+            let thumbClass = 'thumb-teh';
+            if (data.kategori === 'jus') { iconKategori = '🍹'; thumbClass = 'thumb-jus'; }
             else if (data.kategori === 'sop_buah') { iconKategori = '🍧'; thumbClass = 'thumb-sop'; }
             else if (data.kategori === 'es_kekinian') { iconKategori = '🧋'; thumbClass = 'thumb-kekinian'; }
             else if (data.kategori === 'lainnya') { iconKategori = '🥤'; thumbClass = 'thumb-lainnya'; }
             else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
-
             let teksMenuLainnya = "";
             if (data._totalProduk > 3) { teksMenuLainnya = `<span class="teks-menu-lainnya">Menu Lainnya ></span>`; }
-            
             const linkDetail = `detail.html?id=${data.id}`;
-
             const isTutupReguler = !data.isOpen && !data.isPremium && !(situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan);
-
             const fotoProfilHtml = data.fotoProfil
                 ? `<img src="${data.fotoProfil}" class="foto-profil-kartu" alt="${data.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconKategori}';">`
                 : `${iconKategori}`;
-
             return `
                 <a href="${linkDetail}" class="card ${isTutupReguler ? 'card-closed' : ''}">
                     <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
@@ -1569,20 +1385,13 @@
         async function muatSituasionalData() {
             try {
                 const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
-                if (snap.exists()) {
-                    situasionalData = { ...SITUASIONAL_DEFAULT, ...snap.data() };
-                } else {
-                    situasionalData = { ...SITUASIONAL_DEFAULT };
-                }
-            } catch(e) {
-                console.warn("Gagal muat situasional:", e);
-                situasionalData = { ...SITUASIONAL_DEFAULT };
-            }
+                if (snap.exists()) situasionalData = { ...SITUASIONAL_DEFAULT, ...snap.data() };
+                else situasionalData = { ...SITUASIONAL_DEFAULT };
+            } catch(e) { console.warn("Gagal muat situasional:", e); situasionalData = { ...SITUASIONAL_DEFAULT }; }
         }
 
         async function muatDataDanLokasi() {
             await muatSituasionalData();
-
             const container = document.getElementById('daftar-kedai');
             container.innerHTML = '<div class="loading">Memuat data lapak...</div>';
             let daftarKedai = [];
@@ -1594,22 +1403,15 @@
                         try {
                             const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
                             let daftarMenu = [];
-                            menuSnapshot.forEach(menuDoc => {
-                                daftarMenu.push({ id: menuDoc.id, ...menuDoc.data() });
-                            });
+                            menuSnapshot.forEach(menuDoc => { daftarMenu.push({ id: menuDoc.id, ...menuDoc.data() }); });
                             data._totalProduk = menuSnapshot.size;
-
                             daftarMenu.sort((a, b) => {
                                 const aBest = a.isBestSeller ? 1 : 0;
                                 const bBest = b.isBestSeller ? 1 : 0;
                                 if (aBest !== bBest) return bBest - aBest;
-                                const getTime = (item) => {
-                                    const t = item.updatedAt || item.createdAt;
-                                    return t ? (t.toMillis ? t.toMillis() : new Date(t).getTime()) : 0;
-                                };
+                                const getTime = (item) => { const t = item.updatedAt || item.createdAt; return t ? (t.toMillis ? t.toMillis() : new Date(t).getTime()) : 0; };
                                 return getTime(b) - getTime(a);
                             });
-
                             let html = '';
                             daftarMenu.slice(0, 3).forEach(menu => {
                                 const badgeBS = menu.isBestSeller ? '<div class="cp-menu-best-badge">🔥 BEST</div>' : '';
@@ -1643,61 +1445,42 @@
         }
 
         let unsubscribeRiwayat = null;
-        let statusPesananTerakhir = {}; 
+        let statusPesananTerakhir = {};
 
         window.muatRiwayatPesanan = function() {
             const container = document.getElementById('transaksi-konten');
             const loadingEl = document.getElementById('transaksi-loading');
-            
             if (!currentUserId) return;
-
             if (unsubscribeRiwayat) unsubscribeRiwayat();
-            statusPesananTerakhir = {}; 
-
+            statusPesananTerakhir = {};
             loadingEl.style.display = 'block';
             container.innerHTML = '';
-
             getDocs(collection(db, "kedai")).then((kedaiSnapshot) => {
                 const mapNamaKedai = {};
                 const kedaiIds = [];
-                kedaiSnapshot.forEach(d => {
-                    mapNamaKedai[d.id] = d.data().nama;
-                    kedaiIds.push(d.id);
-                });
-
+                kedaiSnapshot.forEach(d => { mapNamaKedai[d.id] = d.data().nama; kedaiIds.push(d.id); });
                 let semuaPesananCache = {};
-                
                 if (kedaiIds.length === 0) {
                     loadingEl.style.display = 'none';
                     container.innerHTML = '<div class="account-page" style="text-align:center; padding-top:40px;"><div style="font-size:60px; margin-bottom:15px;">🧾</div><h2>Belum Ada Pesanan</h2><p>Pesanan Anda akan muncul di sini.</p></div>';
                     return;
                 }
-
                 kedaiIds.forEach(kedaiId => {
                     const q = query(collection(db, "kedai", kedaiId, "pesanan"), where("konsumenUid", "==", currentUserId));
-                    
                     onSnapshot(q, (snapshot) => {
                         semuaPesananCache[kedaiId] = [];
-                        
                         snapshot.forEach(p => {
                             const dataPesanan = p.data();
                             const idPesanan = p.id;
-                            
                             if (statusPesananTerakhir[idPesanan] !== undefined && statusPesananTerakhir[idPesanan] !== dataPesanan.status) {
                                 putarNotifikasiKonsumen();
                             }
                             statusPesananTerakhir[idPesanan] = dataPesanan.status;
-
                             semuaPesananCache[kedaiId].push({ id: idPesanan, kedaiId, ...dataPesanan });
                         });
-
                         renderGabunganPesanan(semuaPesananCache, mapNamaKedai, loadingEl, container);
-
-                    }, (error) => {
-                        console.error("Error listener pesanan:", error);
-                    });
+                    }, (error) => { console.error("Error listener pesanan:", error); });
                 });
-
             }).catch(err => {
                 console.error(err);
                 loadingEl.style.display = 'none';
@@ -1707,30 +1490,22 @@
 
         function renderGabunganPesanan(cache, mapNama, loadingEl, container) {
             let semuaPesanan = [];
-            for (const kedaiId in cache) {
-                semuaPesanan = semuaPesanan.concat(cache[kedaiId]);
-            }
-            
+            for (const kedaiId in cache) { semuaPesanan = semuaPesanan.concat(cache[kedaiId]); }
             semuaPesanan.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-
             let html = '';
             let adaPesanan = false;
             let adaPesananAktif = false;
-
             semuaPesanan.forEach(data => {
                 adaPesanan = true;
                 let statusTeks = ""; let warnaStatus = "";
                 const isAntar = data.metodePengambilan === 'antar';
-
-                if (data.statusUntukKonsumen) {
-                    statusTeks = data.statusUntukKonsumen;
-                } else {
+                if (data.statusUntukKonsumen) statusTeks = data.statusUntukKonsumen;
+                else {
                     if (data.status === 'pending') statusTeks = "Menunggu Konfirmasi";
                     else if (data.status === 'diproses') statusTeks = "Sedang Dibuat";
                     else if (data.status === 'siap_diambil') statusTeks = "Siap Diambil!";
                     else if (data.status === 'selesai') statusTeks = "Selesai";
                 }
-
                 if (data.status === 'pending') warnaStatus = "#f59e0b";
                 else if (data.status === 'diproses') warnaStatus = "#3b82f6";
                 else if (data.status === 'siap_diambil') warnaStatus = "#10b981";
@@ -1738,72 +1513,25 @@
                 else if (data.status === 'dalam_perjalanan') warnaStatus = "#0ea5e9";
                 else if (data.status === 'sudah_sampai') warnaStatus = "#f59e0b";
                 else if (data.status === 'selesai') warnaStatus = "#6b7280";
-
-                if (['pending', 'diproses', 'siap_diambil', 'siap_diantar', 'dalam_perjalanan', 'sudah_sampai'].includes(data.status)) {
-                    adaPesananAktif = true;
-                }
-
+                if (['pending', 'diproses', 'siap_diambil', 'siap_diantar', 'dalam_perjalanan', 'sudah_sampai'].includes(data.status)) adaPesananAktif = true;
                 let itemsHtml = data.items.map(i => {
                     const subtotal = (i.harga || 0) * (i.qty || 0);
-                    return `
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:3px 0;">
-                            <div style="flex:1; font-size:13px; color:#374151; line-height:1.4; word-break:break-word;">
-                                ${i.qty}x ${i.nama}
-                            </div>
-                            <div style="flex-shrink:0; min-width:80px; text-align:right; font-size:13px; font-weight:700; color:#0f766e; white-space:nowrap;">
-                                Rp ${subtotal.toLocaleString('id-ID')}
-                            </div>
-                        </div>
-                    `;
+                    return `<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:3px 0;"><div style="flex:1; font-size:13px; color:#374151; line-height:1.4; word-break:break-word;">${i.qty}x ${i.nama}</div><div style="flex-shrink:0; min-width:80px; text-align:right; font-size:13px; font-weight:700; color:#0f766e; white-space:nowrap;">Rp ${subtotal.toLocaleString('id-ID')}</div></div>`;
                 }).join('');
-
                 let tgl = "-";
                 try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
-
-                let kodeHtml = data.kodePengambilan ? 
-                    `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
-
-                const alamatHtml = isAntar ? `
-                    <div style="background:#eff6ff; border-left:4px solid #3b82f6; padding:8px; border-radius:6px; margin-top:8px; font-size:12px; color:#1e40af;">
-                        <b>📍 Diantar ke:</b> ${data.alamatAntar || '-'}
-                        ${data.ongkir ? `<br><b>🚚 Ongkir:</b> Rp ${(data.ongkir || 0).toLocaleString('id-ID')}` : ''}
-                    </div>
-                ` : '';
-
+                let kodeHtml = data.kodePengambilan ? `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
+                const alamatHtml = isAntar ? `<div style="background:#eff6ff; border-left:4px solid #3b82f6; padding:8px; border-radius:6px; margin-top:8px; font-size:12px; color:#1e40af;"><b>📍 Diantar ke:</b> ${data.alamatAntar || '-'}${data.ongkir ? `<br><b>🚚 Ongkir:</b> Rp ${(data.ongkir || 0).toLocaleString('id-ID')}` : ''}</div>` : '';
                 const labelJam = isAntar ? 'Jam Antar' : 'Jam Ambil';
-
-                const badgeMetode = isAntar 
-                    ? '<span style="background:#dbeafe; color:#1e40af; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; margin-left:6px;">🚚 DIANTAR</span>'
-                    : '';
-
-                html += `
-                    <div class="settings-list" style="padding: 15px; margin-bottom: 15px; border-left: 4px solid ${warnaStatus};">
-                        <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
-                            <b>${mapNama[data.kedaiId] || 'Lapak'} ${badgeMetode}</b>
-                            <span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span>
-                        </div>
-                        <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">${tgl}</div>
-                        <div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;">
-                            <b style="color:#1e293b;">Pesanan:</b>
-                            <div style="margin-top:4px;">
-                                ${itemsHtml}
-                            </div>
-                        </div>
-                        <div style="font-size: 13px; color: #6b7280; margin-top:6px;">${labelJam}: <b>${data.jamAmbil}</b></div>
-                        ${alamatHtml}
-                        <div style="font-weight: bold; margin-top: 5px; text-align: right;">Total: Rp ${data.total.toLocaleString('id-ID')}</div>
-                        ${kodeHtml}
-                    </div>
-                `;
+                const badgeMetode = isAntar ? '<span style="background:#dbeafe; color:#1e40af; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; margin-left:6px;">🚚 DIANTAR</span>' : '';
+                html += `<div class="settings-list" style="padding: 15px; margin-bottom: 15px; border-left: 4px solid ${warnaStatus};"><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><b>${mapNama[data.kedaiId] || 'Lapak'} ${badgeMetode}</b><span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span></div><div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">${tgl}</div><div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;"><b style="color:#1e293b;">Pesanan:</b><div style="margin-top:4px;">${itemsHtml}</div></div><div style="font-size: 13px; color: #6b7280; margin-top:6px;">${labelJam}: <b>${data.jamAmbil}</b></div>${alamatHtml}<div style="font-weight: bold; margin-top: 5px; text-align: right;">Total: Rp ${data.total.toLocaleString('id-ID')}</div>${kodeHtml}</div>`;
             });
-
             loadingEl.style.display = 'none';
             if (!adaPesanan) {
                 container.innerHTML = '<div class="account-page" style="text-align:center; padding-top:40px;"><div style="font-size:60px; margin-bottom:15px;">🧾</div><h2>Belum Ada Pesanan</h2><p>Pesanan Anda akan muncul di sini.</p></div>';
             } else {
                 container.innerHTML = '<div class="section-title">🧾 Riwayat Pesanan Anda</div>' + html;
             }
-            
             const badge = document.getElementById('badge-transaksi-konsumen');
             if (adaPesananAktif) badge.classList.add('show');
             else badge.classList.remove('show');
@@ -1827,6 +1555,213 @@
                 if (adaAktif) badge.classList.add('show');
                 else badge.classList.remove('show');
             } catch(e) {}
+        }
+
+        // ===== USER ID SYSTEM =====
+        let currentUserIDData = null;
+
+        async function hashPin(pin) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(pin + 'segardekat_salt_2026');
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function generateUserID() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+            return 'SDK-' + code.substring(0, 4) + '-' + code.substring(4);
+        }
+
+        async function cekUserIDTersimpan() {
+            if (!currentUserId) return;
+            try {
+                const savedUserId = localStorage.getItem('segardekat_userId');
+                if (savedUserId) {
+                    const userSnap = await getDoc(doc(db, "users", savedUserId));
+                    if (userSnap.exists() && userSnap.data().userId) {
+                        currentUserIDData = { id: savedUserId, ...userSnap.data() };
+                        renderKartuMember();
+                        return;
+                    }
+                }
+                const deviceSnap = await getDoc(doc(db, "users", currentUserId));
+                if (deviceSnap.exists() && deviceSnap.data().userId) {
+                    const linkedUserId = deviceSnap.data().userId;
+                    const linkedSnap = await getDoc(doc(db, "users", linkedUserId));
+                    if (linkedSnap.exists()) {
+                        currentUserIDData = { id: linkedUserId, ...linkedSnap.data() };
+                        localStorage.setItem('segardekat_userId', linkedUserId);
+                        renderKartuMember();
+                        return;
+                    }
+                }
+                currentUserIDData = null;
+                renderKartuMember();
+            } catch (e) { console.warn('Gagal cek User ID:', e); }
+        }
+
+        function renderKartuMember() {
+            const banner = document.getElementById('useridBanner');
+            const cardWrap = document.getElementById('useridCardWrap');
+            if (!banner || !cardWrap) return;
+            if (currentUserIDData && currentUserIDData.userId) {
+                banner.style.display = 'none';
+                cardWrap.style.display = 'block';
+                document.getElementById('memberIdText').textContent = currentUserIDData.userId;
+                document.getElementById('memberNameText').textContent = currentUserIDData.namaPanggilan || 'Member';
+                if (currentUserIDData.createdAt) {
+                    const tgl = currentUserIDData.createdAt.toDate ? currentUserIDData.createdAt.toDate() : new Date(currentUserIDData.createdAt);
+                    const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][tgl.getMonth()];
+                    document.getElementById('memberSinceText').textContent = `${bulan} ${tgl.getFullYear()}`;
+                } else {
+                    document.getElementById('memberSinceText').textContent = '-';
+                }
+            } else {
+                banner.style.display = 'block';
+                cardWrap.style.display = 'none';
+            }
+        }
+
+        window.bukaModalBuatUserID = function() {
+            document.getElementById('inputNamaBuatUserID').value = document.getElementById('nama-pengguna').textContent || '';
+            document.getElementById('inputPinBuatUserID').value = '';
+            document.getElementById('modalBuatUserID').classList.add('show');
+        };
+        window.bukaModalLoginUserID = function() {
+            document.getElementById('inputUserIDLogin').value = '';
+            document.getElementById('inputPinLogin').value = '';
+            document.getElementById('modalLoginUserID').classList.add('show');
+        };
+        window.bukaModalGantiPIN = function() {
+            document.getElementById('inputPinLama').value = '';
+            document.getElementById('inputPinBaru').value = '';
+            document.getElementById('modalGantiPIN').classList.add('show');
+        };
+        window.tutupModalSpesifik = function(id) { document.getElementById(id).classList.remove('show'); };
+
+        window.buatUserIDBaru = async function() {
+            const nama = document.getElementById('inputNamaBuatUserID').value.trim();
+            const pin = document.getElementById('inputPinBuatUserID').value.trim();
+            if (!nama) { tampilkanToast('⚠️ Nama panggilan wajib diisi'); return; }
+            if (pin.length !== 6) { tampilkanToast('⚠️ PIN harus 6 digit'); return; }
+            if (!currentUserId) { tampilkanToast('⚠️ Sistem belum siap, coba lagi'); return; }
+            try {
+                const newUserId = generateUserID();
+                const pinHash = await hashPin(pin);
+                await setDoc(doc(db, "users", newUserId), {
+                    userId: newUserId, pinHash: pinHash, namaPanggilan: nama,
+                    createdAt: serverTimestamp(), lastLoginAt: serverTimestamp(),
+                    deviceIds: [currentUserId]
+                });
+                await setDoc(doc(db, "users", currentUserId), {
+                    userId: newUserId, namaPanggilan: nama, updatedAt: serverTimestamp()
+                }, { merge: true });
+                localStorage.setItem('segardekat_userId', newUserId);
+                await cekUserIDTersimpan();
+                tutupModalSpesifik('modalBuatUserID');
+                tampilkanToast('✅ User ID berhasil dibuat: ' + newUserId);
+            } catch (e) {
+                console.error(e);
+                tampilkanToast('❌ Gagal membuat User ID: ' + e.message);
+            }
+        };
+
+        window.loginDenganUserID = async function() {
+            const userId = document.getElementById('inputUserIDLogin').value.trim().toUpperCase();
+            const pin = document.getElementById('inputPinLogin').value.trim();
+            if (!userId || pin.length !== 6) { tampilkanToast('⚠️ User ID dan PIN wajib diisi'); return; }
+            try {
+                const userSnap = await getDoc(doc(db, "users", userId));
+                if (!userSnap.exists() || !userSnap.data().userId) { tampilkanToast('❌ User ID tidak ditemukan'); return; }
+                const userData = userSnap.data();
+                const pinHash = await hashPin(pin);
+                if (pinHash !== userData.pinHash) { tampilkanToast('❌ PIN salah'); return; }
+                const devices = userData.deviceIds || [];
+                if (!devices.includes(currentUserId)) devices.push(currentUserId);
+                await updateDoc(doc(db, "users", userId), { lastLoginAt: serverTimestamp(), deviceIds: devices });
+                await setDoc(doc(db, "users", currentUserId), {
+                    userId: userId, namaPanggilan: userData.namaPanggilan || 'Member', updatedAt: serverTimestamp()
+                }, { merge: true });
+                localStorage.setItem('segardekat_userId', userId);
+                await cekUserIDTersimpan();
+                tutupModalSpesifik('modalLoginUserID');
+                tampilkanToast('✅ Login berhasil! Data kamu dipulihkan.');
+            } catch (e) {
+                console.error(e);
+                tampilkanToast('❌ Gagal login: ' + e.message);
+            }
+        };
+
+        window.simpanGantiPIN = async function() {
+            const pinLama = document.getElementById('inputPinLama').value.trim();
+            const pinBaru = document.getElementById('inputPinBaru').value.trim();
+            if (pinLama.length !== 6 || pinBaru.length !== 6) { tampilkanToast('⚠️ PIN harus 6 digit'); return; }
+            if (!currentUserIDData || !currentUserIDData.userId) { tampilkanToast('❌ Belum punya User ID'); return; }
+            try {
+                const hashLama = await hashPin(pinLama);
+                if (hashLama !== currentUserIDData.pinHash) { tampilkanToast('❌ PIN lama salah'); return; }
+                const hashBaru = await hashPin(pinBaru);
+                await updateDoc(doc(db, "users", currentUserIDData.userId), { pinHash: hashBaru });
+                currentUserIDData.pinHash = hashBaru;
+                tutupModalSpesifik('modalGantiPIN');
+                tampilkanToast('✅ PIN berhasil diubah');
+            } catch (e) {
+                console.error(e);
+                tampilkanToast('❌ Gagal ganti PIN: ' + e.message);
+            }
+        };
+
+        window.copyMemberId = function() {
+            const userId = document.getElementById('memberIdText').textContent.trim();
+            const btn = document.getElementById('copyBtn');
+            const btnText = document.getElementById('copyBtnText');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(userId).then(() => {
+                    tampilkanCopyFeedback(btn, btnText, userId);
+                }).catch(() => { fallbackCopy(userId, btn, btnText); });
+            } else { fallbackCopy(userId, btn, btnText); }
+        };
+
+        function fallbackCopy(text, btn, btnText) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            ta.remove();
+            tampilkanCopyFeedback(btn, btnText, text);
+        }
+
+        function tampilkanCopyFeedback(btn, btnText, text) {
+            btn.classList.add('copied');
+            btnText.textContent = 'Tersalin';
+            tampilkanToast('📋 User ID disalin: ' + text);
+            setTimeout(() => { btn.classList.remove('copied'); btnText.textContent = 'Copy'; }, 2000);
+        }
+
+        window.formatUserIDInput = function(input) {
+            let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (val.startsWith('SDK')) val = val.substring(3);
+            val = val.substring(0, 8);
+            if (val.length > 4) input.value = 'SDK-' + val.substring(0, 4) + '-' + val.substring(4);
+            else if (val.length > 0) input.value = 'SDK-' + val;
+            else input.value = '';
+        };
+
+        function tampilkanToast(pesan) {
+            const existing = document.querySelector('.toast-floating');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast-floating';
+            toast.textContent = pesan;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.2s';
+                setTimeout(() => toast.remove(), 250);
+            }, 2200);
         }
     </script>
 </body>
