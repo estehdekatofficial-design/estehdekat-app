@@ -1700,26 +1700,61 @@
             const userId = document.getElementById('inputUserIDLogin').value.trim().toUpperCase();
             const pin = document.getElementById('inputPinLogin').value.trim();
             if (!userId || pin.length !== 6) { tampilkanToast('⚠️ User ID dan PIN wajib diisi'); return; }
+
+            // 1. Pastikan sudah ada auth (anonim) sebelum akses Firestore
+            if (!auth.currentUser) {
+                try { await signInAnonymously(auth); } 
+                catch(e) { tampilkanToast('❌ Gagal autentikasi: ' + e.message); return; }
+            }
+            currentUserId = auth.currentUser.uid;
+
+            // 2. Baca dokumen User ID
+            let userData;
             try {
                 const userSnap = await getDoc(doc(db, "users", userId));
                 if (!userSnap.exists() || !userSnap.data().userId) { tampilkanToast('❌ User ID tidak ditemukan'); return; }
-                const userData = userSnap.data();
-                const pinHash = await hashPin(pin);
-                if (pinHash !== userData.pinHash) { tampilkanToast('❌ PIN salah'); return; }
+                userData = userSnap.data();
+            } catch(e) {
+                console.error("ERROR getDoc:", e.code, e.message);
+                tampilkanToast('❌ Gagal baca data (getDoc): ' + e.code);
+                return;
+            }
+
+            // 3. Verifikasi PIN
+            const pinHash = await hashPin(pin);
+            if (pinHash !== userData.pinHash) { tampilkanToast('❌ PIN salah'); return; }
+
+            // 4. Update deviceIds + lastLoginAt di dokumen User ID
+            try {
                 const devices = userData.deviceIds || [];
                 if (!devices.includes(currentUserId)) devices.push(currentUserId);
-                await updateDoc(doc(db, "users", userId), { lastLoginAt: serverTimestamp(), deviceIds: devices });
-                await setDoc(doc(db, "users", currentUserId), {
-                    userId: userId, namaPanggilan: userData.namaPanggilan || 'Member', updatedAt: serverTimestamp()
-                }, { merge: true });
-                localStorage.setItem('segardekat_userId', userId);
-                await cekUserIDTersimpan();
-                tutupModalSpesifik('modalLoginUserID');
-                tampilkanToast('✅ Login berhasil! Data kamu dipulihkan.');
-            } catch (e) {
-                console.error(e);
-                tampilkanToast('❌ Gagal login: ' + e.message);
+                await updateDoc(doc(db, "users", userId), { 
+                    lastLoginAt: serverTimestamp(), 
+                    deviceIds: devices 
+                });
+            } catch(e) {
+                console.error("ERROR updateDoc UserID:", e.code, e.message);
+                tampilkanToast('❌ Gagal update User ID: ' + e.code);
+                return;
             }
+
+            // 5. Simpan link userId ke dokumen device
+            try {
+                await setDoc(doc(db, "users", currentUserId), {
+                    userId: userId, 
+                    namaPanggilan: userData.namaPanggilan || 'Member', 
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+            } catch(e) {
+                console.error("ERROR setDoc device:", e.code, e.message);
+                tampilkanToast('❌ Gagal simpan device: ' + e.code);
+                return;
+            }
+
+            localStorage.setItem('segardekat_userId', userId);
+            await cekUserIDTersimpan();
+            tutupModalSpesifik('modalLoginUserID');
+            tampilkanToast('✅ Login berhasil! Data kamu dipulihkan.');
         };
 
         window.simpanGantiPIN = async function() {
