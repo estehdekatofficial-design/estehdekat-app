@@ -18,7 +18,6 @@
         .detail-hero.premium-hero { border: 2px solid #f59e0b; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25); position: relative; }
         .detail-hero.premium-hero::before { content: ''; position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px; border-radius: 16px; pointer-events: none; }
         
-/* === FOTO PROFIL BANNER (persegi panjang, mewah) === */
 .detail-hero .thumb {
     width: 100%;
     max-width: 100%;
@@ -70,6 +69,27 @@
         }
 
         .jarak-info { font-weight: bold; color: #0369a1; margin-top: 5px; font-size: 13px; }
+
+        /* ===== REVISI: Chip promo di hero ===== */
+        .hero-promo-row {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 6px; margin-top: 10px; margin-bottom: 5px;
+        }
+        .hero-chip-umum {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: #fef3c7; color: #92400e;
+            font-size: 11px; font-weight: 700;
+            padding: 5px 10px; border-radius: 8px;
+            max-width: 100%;
+        }
+        .hero-chip-app {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white; font-size: 11px; font-weight: 800;
+            padding: 5px 10px; border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(245,158,11,0.35);
+            max-width: 100%;
+        }
 
         /* ===== TOMBOL ORDER: SPLIT 2 KOLOM ===== */
         .cta-split {
@@ -175,7 +195,6 @@
         
         .menu-grid-premium { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
-        /* ===== REVISI: Border kartu menu premium hijau tua ===== */
         .menu-card-premium {
             background: white; border-radius: 14px; padding: 12px;
             box-shadow: 0 3px 10px rgba(15, 118, 110, 0.15);
@@ -323,7 +342,6 @@
         .modal-overlay.show { display: flex; }
         .modal-content { background: white; width: 100%; max-width: 800px; margin: 0 auto; border-radius: 20px 20px 0 0; padding: 0; max-height: 92vh; overflow-y: auto; animation: slideUp 0.3s ease-out; box-shadow: 0 -10px 40px rgba(0,0,0,0.25); }
 
-        /* ===== REVISI: FORM CHECKOUT EYECATCHING ===== */
         .modal-header {
             background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
             padding: 20px 20px 18px;
@@ -354,7 +372,6 @@
 
         .modal-body { padding: 18px 20px 20px; }
 
-        /* Item list */
         .checkout-items-list {
             background: #f9fafb;
             border: 1px solid #e5e7eb;
@@ -388,7 +405,6 @@
         .qty-control .btn-qty:active { background: #ccfbf1; border-color: #0f766e; transform: scale(0.95); }
         .qty-control span { font-weight: 800; font-size: 14px; min-width: 18px; text-align: center; color: #1e293b; }
 
-        /* Form group + ikon */
         .form-group { margin-bottom: 14px; }
         .form-group label {
             font-size: 12.5px; font-weight: 700; display: block;
@@ -423,7 +439,6 @@
         .input-wrapper input::placeholder,
         .input-wrapper textarea::placeholder { color: #9ca3af; }
 
-        /* Panel privasi */
         .privasi-box {
             background: #fefce8; border: 1px dashed #facc15;
             border-radius: 12px; padding: 12px 14px;
@@ -441,7 +456,6 @@
             margin: 0;
         }
 
-        /* Metode pengambilan */
         .metode-container {
             background: #f0fdfa; border: 1.5px solid #99f6e4;
             border-radius: 14px; padding: 14px;
@@ -475,7 +489,6 @@
         }
         .alamat-antars { margin-top: 12px; }
 
-        /* Total box */
         .total-box {
             background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
             border: 1.5px solid #99f6e4;
@@ -503,7 +516,111 @@
             position: relative; z-index: 1;
         }
 
-        /* Action buttons */
+        /* ===== REVISI: CHECKOUT CHANNEL SECTION ===== */
+        .channel-section {
+            background: #f9fafb;
+            border: 1.5px dashed #d1d5db;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+        .channel-title {
+            font-size: 12px; font-weight: 800; color: #374151;
+            text-transform: uppercase; letter-spacing: 0.4px;
+            margin: 0 0 12px;
+        }
+        .channel-btn {
+            display: flex; align-items: center; gap: 12px;
+            padding: 14px 14px; border-radius: 14px;
+            border: 2px solid transparent;
+            cursor: pointer; width: 100%;
+            text-align: left; transition: all 0.15s;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .channel-btn:last-child { margin-bottom: 0; }
+        .channel-btn-wa {
+            background: #e7fdf0; border-color: #25D366;
+        }
+        .channel-btn-app {
+            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+            color: white;
+            box-shadow: 0 5px 14px rgba(15,118,110,0.35);
+            flex-direction: column; align-items: stretch;
+        }
+        .channel-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+        .channel-btn-wa .channel-icon { background: #25D366; color: white; }
+        .channel-btn-app .channel-icon { background: rgba(255,255,255,0.18); }
+        .channel-text { flex: 1; min-width: 0; }
+        .channel-text b {
+            display: block; font-size: 14px; font-weight: 800; margin-bottom: 2px;
+        }
+        .channel-btn-wa .channel-text b { color: #128C7E; }
+        .channel-btn-app .channel-text b { color: white; }
+        .channel-text small { font-size: 11px; opacity: 0.85; display: block; line-height: 1.3; }
+        .channel-btn-wa .channel-text small { color: #128C7E; }
+        .channel-btn-app .channel-text small { color: rgba(255,255,255,0.9); }
+        .badge-rekom {
+            position: absolute; top: 6px; right: 8px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white; font-size: 8px; font-weight: 900;
+            padding: 2px 6px; border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        /* Kotak Benefit sistem aplikasi */
+        .benefit-box {
+            margin-top: 10px;
+            background: rgba(255,255,255,0.12);
+            border: 1.5px dashed rgba(255,255,255,0.4);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        .benefit-title {
+            font-size: 11px; font-weight: 800; color: #fef3c7;
+            margin-bottom: 6px;
+        }
+        .benefit-list {
+            list-style: none; padding: 0; margin: 0;
+            display: flex; flex-direction: column; gap: 4px;
+        }
+        .benefit-list li {
+            font-size: 11px; color: white; line-height: 1.4;
+            display: flex; align-items: flex-start; gap: 6px;
+        }
+        .benefit-list li::before {
+            content: '✅'; font-size: 10px; flex-shrink: 0;
+        }
+
+        /* Bonus owner (kalau promoAplikasi ada) */
+        .bonus-owner-box {
+            margin-top: 8px;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1.5px solid rgba(245, 158, 11, 0.7);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .bonus-owner-box .bonus-icon { font-size: 18px; }
+        .bonus-owner-box .bonus-text {
+            font-size: 12px; font-weight: 700; color: #fef3c7;
+            line-height: 1.3;
+        }
+        .bonus-owner-box .bonus-text small {
+            display: block; font-weight: 500; opacity: 0.85;
+            font-size: 10px; color: white; margin-top: 1px;
+        }
+
+        .wa-no-bonus {
+            font-size: 10.5px; color: #6b7280;
+            font-style: italic; margin-top: 6px;
+            text-align: center;
+        }
+
         .action-buttons { display: flex; gap: 10px; }
         .btn-batal-checkout {
             flex: 0 0 30%;
@@ -513,22 +630,6 @@
             transition: all 0.15s;
         }
         .btn-batal-checkout:active { background: #e5e7eb; transform: scale(0.97); }
-
-        .btn-submit-order {
-            flex: 1;
-            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-            color: white; border: none; padding: 15px;
-            border-radius: 12px; font-size: 16px; font-weight: 800;
-            cursor: pointer; transition: all 0.15s;
-            box-shadow: 0 6px 18px rgba(15,118,110,0.35);
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            margin-top: 0;
-        }
-        .btn-submit-order:active {
-            transform: scale(0.97);
-            box-shadow: 0 3px 10px rgba(15,118,110,0.35);
-        }
-        .btn-submit-order .btn-icon { font-size: 18px; }
 
         #order-alamat-antar { width: 100%; min-height: 80px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; resize: vertical; background: white; line-height: 1.5; }
         #order-alamat-antar:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15,118,110,0.1); }
@@ -549,7 +650,6 @@
         .btn-universal-merah { background: #dc2626; color: white; }
         .universal-modal-actions.single .btn-universal-batal { display: none; }
 
-        /* ===== LIGHTBOX ZOOM FOTO ===== */
         .lightbox-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.9);
             z-index: 10001; display: flex; align-items: center; justify-content: center;
@@ -585,13 +685,11 @@
         </div>
     </div>
 
-    <!-- ===== LIGHTBOX ZOOM FOTO ===== -->
     <div class="lightbox-overlay" id="lightboxOverlay" onclick="tutupLightbox()">
         <button class="lightbox-close" onclick="tutupLightbox()">✕</button>
         <img id="lightboxImg" src="" alt="Foto Menu">
     </div>
 
-    <!-- Modal Ubah Nama Panggilan -->
     <div class="universal-modal-overlay" id="modalUbahNamaUlasan">
         <div class="universal-modal-box">
             <span class="universal-modal-icon">✏️</span>
@@ -654,9 +752,9 @@
         <div id="konten-detail" style="display: none;">
             <div class="detail-hero" id="detail-hero-box">
                 <div class="thumb" id="detail-thumb">
-    <span id="detail-thumb-emoji">🥤</span>
-    <img id="detail-thumb-img" class="foto-profil-hero" style="display:none;" alt="Foto Kedai" onclick="zoomFoto(this.src)">
-</div>
+                    <span id="detail-thumb-emoji">🥤</span>
+                    <img id="detail-thumb-img" class="foto-profil-hero" style="display:none;" alt="Foto Kedai" onclick="zoomFoto(this.src)">
+                </div>
                 <h1 id="detail-nama">Memuat...</h1>
                 <div class="meta">
                     <div id="detail-alamat">-</div>
@@ -665,18 +763,23 @@
                     <div id="detail-info-kurir" style="margin-top: 5px; font-size: 12px; color: #0f766e; font-weight: bold; display: none;">🚚 Layanan Antar Tersedia</div>
                 </div>
 
-                <!-- ===== TOMBOL ORDER SPLIT 2 KOLOM ===== -->
+                <!-- ===== REVISI: Chip promo di hero ===== -->
+                <div class="hero-promo-row" id="heroPromoRow" style="display:none;">
+                    <div class="hero-chip-umum" id="heroChipUmum" style="display:none;">🎉 -</div>
+                    <div class="hero-chip-app" id="heroChipApp" style="display:none;">🎁 -</div>
+                </div>
+
                 <div class="cta-split">
                     <button id="detail-wa" class="btn-wa-split">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
                             <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
                         </svg>
-                        <span class="label">Pesan Cepat<br>via WhatsApp</span>
+                        <span class="label">Chat Owner<br>(Tanya-tanya)</span>
                     </button>
-                    <button id="detail-preorder" class="btn-preorder-split" onclick="event.stopPropagation(); bukaCheckout();">
+                    <button id="detail-preorder" class="btn-preorder-split" onclick="event.stopPropagation(); mulaiPesan();">
                         <span class="badge-mini-rekom">⭐ REKOMENDASI</span>
                         <span class="icon">🛒</span>
-                        <span class="label">Pre Order<br>via Aplikasi</span>
+                        <span class="label">Pesan via Aplikasi</span>
                     </button>
                 </div>
 
@@ -722,14 +825,13 @@
         <button class="btn-checkout">Pesan Sekarang</button>
     </div>
 
-    <!-- ===== MODAL CHECKOUT EYECATCHING ===== -->
     <div class="modal-overlay" id="modal-checkout">
         <div class="modal-content">
             <div class="modal-header">
                 <div class="header-icon">🛒</div>
                 <div class="header-text">
                     <h3>Konfirmasi Pesanan</h3>
-                    <div class="header-sub">Cek lagi pesananmu sebelum dikirim</div>
+                    <div class="header-sub">Isi data, lalu pilih cara pesan</div>
                 </div>
                 <button class="btn-close-modal" onclick="tutupCheckout()">✕</button>
             </div>
@@ -813,12 +915,57 @@
                     <div class="total-note">💵 Pembayaran dilakukan saat pengambilan (Tunai/QRIS)</div>
                 </div>
 
-                <div class="action-buttons">
-                    <button class="btn-batal-checkout" onclick="batalCheckout()">Batal</button>
-                    <button class="btn-submit-order" onclick="prosesPesanan()">
-                        <span class="btn-icon">📦</span> Buat Pesanan
+                <!-- ===== REVISI: CHANNEL ORDER DI CHECKOUT ===== -->
+                <div class="channel-section">
+                    <div class="channel-title">📤 Pilih Cara Pesan</div>
+
+                    <button class="channel-btn channel-btn-wa" onclick="pesanViaWhatsApp()">
+                        <div class="channel-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                        </div>
+                        <div class="channel-text">
+                            <b>Chat Owner (Tanya-tanya)</b>
+                            <small>Tanya menu, stok, atau order custom</small>
+                        </div>
+                        <span style="font-size:20px; color:#128C7E; opacity:0.7;">›</span>
                     </button>
+
+                    <button class="channel-btn channel-btn-app" onclick="prosesPesanan()">
+                        <span class="badge-rekom">⭐ Rekomendasi</span>
+                        <div style="display: flex; align-items: center; gap: 12px; width: 100%;">
+                            <div class="channel-icon">📦</div>
+                            <div class="channel-text">
+                                <b>Pesan via Aplikasi</b>
+                                <small>Masuk dashboard owner, dapat kode ambil</small>
+                            </div>
+                            <span style="font-size:20px; color:white; opacity:0.7;">›</span>
+                        </div>
+                        <div class="benefit-box">
+                            <div class="benefit-title">✨ Benefit order via aplikasi:</div>
+                            <ul class="benefit-list">
+                                <li>Dapat kode ambil unik</li>
+                                <li>Lacak status pesanan</li>
+                                <li>Riwayat pesanan tersimpan</li>
+                                <li>Bisa kasih ulasan</li>
+                            </ul>
+                        </div>
+                        <div class="bonus-owner-box" id="bonusOwnerBox" style="display:none;">
+                            <span class="bonus-icon">🎁</span>
+                            <div class="bonus-text">
+                                Bonus dari owner:
+                                <small id="bonusOwnerText">-</small>
+                            </div>
+                        </div>
+                    </button>
+
+                    <div class="wa-no-bonus">
+                        Order via WA tidak dapat kode ambil & tracking
+                    </div>
                 </div>
+
+                <button class="btn-batal-checkout" onclick="batalCheckout()" style="width:100%; margin-top:10px;">Batal</button>
                 <div id="status-pesanan"></div>
             </div>
         </div>
@@ -892,7 +1039,6 @@
             tutupModal();
         };
 
-        // ===== LIGHTBOX ZOOM =====
         window.zoomFoto = function(src) {
             if (!src) return;
             document.getElementById('lightboxImg').src = src;
@@ -986,6 +1132,15 @@
                             namaPenggunaSekarang = userSnap.data().namaPanggilan;
                             namaTerisi = true;
                         }
+                        // Kalau belum ada, coba ambil dari User ID yang ter-link
+                        if (!namaTerisi && userSnap.exists() && userSnap.data().userId) {
+                            const uidLinked = userSnap.data().userId;
+                            const linkedSnap = await getDoc(doc(db, "users", uidLinked));
+                            if (linkedSnap.exists() && linkedSnap.data().namaPanggilan) {
+                                namaPenggunaSekarang = linkedSnap.data().namaPanggilan;
+                                namaTerisi = true;
+                            }
+                        }
                     } catch(e) { console.log("Gagal load nama user"); }
                     
                     if (!namaTerisi) {
@@ -1056,23 +1211,44 @@
                 }
 
                 let iconHero = '🧊';
-if (dataKedaiLengkap.kategori === 'jus') iconHero = '🍹';
-else if (dataKedaiLengkap.kategori === 'sop_buah') iconHero = '🍧';
-else if (dataKedaiLengkap.kategori === 'es_kekinian') iconHero = '🧋';
-else if (dataKedaiLengkap.kategori === 'lainnya') iconHero = '🥤';
+                if (dataKedaiLengkap.kategori === 'jus') iconHero = '🍹';
+                else if (dataKedaiLengkap.kategori === 'sop_buah') iconHero = '🍧';
+                else if (dataKedaiLengkap.kategori === 'es_kekinian') iconHero = '🧋';
+                else if (dataKedaiLengkap.kategori === 'lainnya') iconHero = '🥤';
 
-const thumbEmoji = document.getElementById('detail-thumb-emoji');
-const thumbImg = document.getElementById('detail-thumb-img');
-if (dataKedaiLengkap.fotoProfil) {
-    thumbEmoji.style.display = 'none';
-    thumbImg.src = dataKedaiLengkap.fotoProfil;
-    thumbImg.style.display = 'block';
-} else {
-    thumbImg.style.display = 'none';
-    thumbImg.src = '';
-    thumbEmoji.style.display = 'inline';
-    thumbEmoji.textContent = iconHero;
-}
+                const thumbEmoji = document.getElementById('detail-thumb-emoji');
+                const thumbImg = document.getElementById('detail-thumb-img');
+                if (dataKedaiLengkap.fotoProfil) {
+                    thumbEmoji.style.display = 'none';
+                    thumbImg.src = dataKedaiLengkap.fotoProfil;
+                    thumbImg.style.display = 'block';
+                } else {
+                    thumbImg.style.display = 'none';
+                    thumbImg.src = '';
+                    thumbEmoji.style.display = 'inline';
+                    thumbEmoji.textContent = iconHero;
+                }
+
+                // ===== REVISI: Tampilkan chip promo di hero =====
+                const heroPromoRow = document.getElementById('heroPromoRow');
+                const heroChipUmum = document.getElementById('heroChipUmum');
+                const heroChipApp = document.getElementById('heroChipApp');
+                let adaPromo = false;
+                if (dataKedaiLengkap.promo) {
+                    heroChipUmum.textContent = '🎉 ' + dataKedaiLengkap.promo;
+                    heroChipUmum.style.display = 'inline-flex';
+                    adaPromo = true;
+                } else {
+                    heroChipUmum.style.display = 'none';
+                }
+                if (isPremium && dataKedaiLengkap.promoAplikasi) {
+                    heroChipApp.textContent = '🎁 Order via aplikasi: ' + dataKedaiLengkap.promoAplikasi;
+                    heroChipApp.style.display = 'inline-flex';
+                    adaPromo = true;
+                } else {
+                    heroChipApp.style.display = 'none';
+                }
+                heroPromoRow.style.display = adaPromo ? 'flex' : 'none';
 
                 const heroBox = document.getElementById('detail-hero-box');
                 const sectionMenuBox = document.getElementById('section-menu-box');
@@ -1354,6 +1530,16 @@ if (dataKedaiLengkap.fotoProfil) {
             } else {
                 document.getElementById('container-metode-antar').style.display = 'none';
             }
+
+            // ===== REVISI: Tampilkan bonus owner kalau ada promoAplikasi =====
+            const bonusBox = document.getElementById('bonusOwnerBox');
+            const bonusText = document.getElementById('bonusOwnerText');
+            if (isPremium && dataKedaiLengkap.promoAplikasi) {
+                bonusText.textContent = dataKedaiLengkap.promoAplikasi;
+                bonusBox.style.display = 'flex';
+            } else {
+                bonusBox.style.display = 'none';
+            }
         };
 
         window.tutupCheckout = function() {
@@ -1378,6 +1564,28 @@ if (dataKedaiLengkap.fotoProfil) {
                 containerAlamat.style.display = 'none';
                 containerJam.style.display = 'block';
             }
+        };
+
+        // ===== REVISI: mulaiPesan (scroll ke menu kalau keranjang kosong) =====
+        window.mulaiPesan = function() {
+            if (isOwnerSendiri) {
+                bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
+                return;
+            }
+            // Kalau keranjang sudah ada isinya → langsung buka checkout
+            if (Object.keys(keranjang).length > 0) {
+                bukaCheckout();
+                return;
+            }
+            // Kalau kosong → scroll ke daftar menu + toast
+            const menuSection = document.getElementById('section-menu-box');
+            if (menuSection) {
+                menuSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                menuSection.style.transition = 'box-shadow 0.3s';
+                menuSection.style.boxShadow = '0 0 0 3px rgba(245,158,11,0.5)';
+                setTimeout(() => { menuSection.style.boxShadow = ''; }, 1500);
+            }
+            tampilkanToast('👇 Pilih menu dulu ya, lalu klik + untuk menambah pesanan');
         };
 
         window.prosesPesanan = async function() {
@@ -1459,8 +1667,19 @@ if (dataKedaiLengkap.fotoProfil) {
 
             totalHarga += ongkir;
 
+            // ===== REVISI: Ambil userId dari device anonim kalau ada =====
+            let userIdUntukPesanan = null;
             try {
-                await addDoc(collection(db, "kedai", kedaiId, "pesanan"), {
+                const deviceSnap = await getDoc(doc(db, "users", currentUserId));
+                if (deviceSnap.exists() && deviceSnap.data().userId) {
+                    userIdUntukPesanan = deviceSnap.data().userId;
+                }
+            } catch(e) {}
+            const savedUserId = localStorage.getItem('segardekat_userId');
+            if (savedUserId && !userIdUntukPesanan) userIdUntukPesanan = savedUserId;
+
+            try {
+                const pesananData = {
                     konsumenUid: currentUserId,
                     namaKonsumen: nama,
                     nomorWAKonsumen: wa,
@@ -1478,7 +1697,10 @@ if (dataKedaiLengkap.fotoProfil) {
                     longitude: gpsPemesan ? gpsPemesan.lng : null,
                     statusUntukKonsumen: 'Menunggu Konfirmasi',
                     createdAt: serverTimestamp()
-                });
+                };
+                if (userIdUntukPesanan) pesananData.userId = userIdUntukPesanan;
+
+                await addDoc(collection(db, "kedai", kedaiId, "pesanan"), pesananData);
 
                 statusDiv.innerHTML = `
                     <div style="background:#dcfce7; border:2px dashed #16a34a; padding:15px; border-radius:10px; margin-top:10px;">
@@ -1508,6 +1730,66 @@ if (dataKedaiLengkap.fotoProfil) {
             }
         };
 
+        // ===== REVISI: Pesan via WhatsApp dengan rincian pesanan =====
+        window.pesanViaWhatsApp = async function() {
+            if (isOwnerSendiri) {
+                bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
+                return;
+            }
+            const nama = document.getElementById('order-nama').value.trim();
+            const jam = document.getElementById('order-jam').value;
+            const catatan = document.getElementById('order-catatan').value.trim();
+
+            if (!nama) {
+                bukaModal('error', 'Nama Kosong', 'Silakan isi Nama Pemesan terlebih dahulu.');
+                return;
+            }
+            if (dataKedaiLengkap.hasKurir) {
+                const metodeRad = document.querySelector('input[name="metode_antar"]:checked');
+                if (metodeRad && metodeRad.value === 'tempat' && !jam) {
+                    bukaModal('error', 'Data Belum Lengkap', 'Jam Ambil wajib diisi untuk ambil di tempat.');
+                    return;
+                }
+            } else if (!jam) {
+                bukaModal('error', 'Data Belum Lengkap', 'Jam Ambil wajib diisi.');
+                return;
+            }
+
+            let wa = '';
+            try {
+                const kontakSnap = await getDoc(doc(db, "kedai", kedaiId, "kontakPrivat", "dataKontak"));
+                if (kontakSnap.exists()) {
+                    wa = kontakSnap.data().nomorWA || "";
+                    if (wa.startsWith("0")) wa = "62" + wa.substring(1);
+                }
+            } catch(e) {}
+
+            if (!wa) {
+                bukaModal('error', 'Nomor Tidak Ditemukan', 'Pemilik belum mengisi nomor WA.');
+                return;
+            }
+
+            // Susun pesan WA
+            let total = 0;
+            let itemsText = '';
+            let no = 1;
+            for (const id in keranjang) {
+                const item = keranjang[id];
+                const subtotal = item.harga * item.qty;
+                total += subtotal;
+                itemsText += `${no}. ${item.nama} × ${item.qty} = Rp ${subtotal.toLocaleString('id-ID')}\n`;
+                no++;
+            }
+
+            let pesan = `Halo, saya mau pesan:\n\n${itemsText}\nTotal: Rp ${total.toLocaleString('id-ID')}\n\nNama: ${nama}\nJam Ambil: ${jam}`;
+            if (catatan) pesan += `\nCatatan: ${catatan}`;
+            pesan += `\n\n(via SegarDekat)`;
+
+            try { await updateDoc(doc(db, "kedai", kedaiId), { "stats.waClicks": increment(1) }); } catch(e) {}
+
+            window.open(`https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`, '_blank');
+        };
+
         async function klikWA(id) {
             if (!auth.currentUser) return bukaModal('error', 'Tunggu Sebentar', 'Sistem sedang menyiapkan koneksi. Tunggu sebentar lalu klik lagi.');
             try {
@@ -1516,7 +1798,7 @@ if (dataKedaiLengkap.fotoProfil) {
                     let wa = kontakSnap.data().nomorWA || "";
                     if (wa.startsWith("0")) wa = "62" + wa.substring(1);
                     try { await updateDoc(doc(db, "kedai", id), { "stats.waClicks": increment(1) }); } catch(e) {}
-                    window.open(`https://wa.me/${wa}?text=Halo%20saya%20mau%20pesan%20es%20teh`, '_blank');
+                    window.open(`https://wa.me/${wa}?text=Halo%20saya%20mau%20tanya-tanya%20soal%20menu%20di%20lapak%20Anda`, '_blank');
                 } else {
                     bukaModal('error', 'Nomor Tidak Ditemukan', 'Pemilik belum mengisi nomor WA.');
                 }
@@ -1687,6 +1969,31 @@ if (dataKedaiLengkap.fotoProfil) {
                 console.error("Error muat ulasan:", e);
                 listDiv.innerHTML = '<div style="color:red;">Gagal memuat ulasan.</div>';
             }
+        }
+
+        // ===== TOAST =====
+        function tampilkanToast(pesan) {
+            const existing = document.querySelector('.toast-floating');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast-floating';
+            toast.style.cssText = `
+                position: fixed; bottom: 30px; left: 50%;
+                transform: translateX(-50%);
+                background: #1e293b; color: white;
+                padding: 12px 18px; border-radius: 10px;
+                font-size: 13px; font-weight: 600;
+                box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+                z-index: 9999; text-align: center;
+                max-width: 90%;
+            `;
+            toast.textContent = pesan;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.2s';
+                setTimeout(() => toast.remove(), 250);
+            }, 2500);
         }
     </script>
 </body>
