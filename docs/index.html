@@ -781,7 +781,7 @@
         } catch (e) { console.warn("Audio diblokir", e); }
     }
 
-    onAuthStateChanged(auth, async (user) => {
+    (auth, async (user) => {
         if (user) {
             currentUserId = user.uid;
             const isOwner = !user.isAnonymous;
@@ -824,6 +824,7 @@
         }, 500);
     }
 }
+        
     });
 
     window.logoutDariKonsumen = async function() {
