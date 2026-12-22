@@ -801,31 +801,29 @@
             
             cekBadgeTransaksiSaja();
         } else {
-            // Cek apakah ini logout dari owner dan sebelumnya punya User ID
-            const needRelogin = localStorage.getItem('segardekat_needRelogin') === 'true';
-            const savedUserId = localStorage.getItem('segardekat_userId');
+    const needRelogin = localStorage.getItem('segardekat_needRelogin') === 'true';
+    const savedUserId = localStorage.getItem('segardekat_userId');
 
-            if (needRelogin && savedUserId) {
-                // Jangan auto-anonymous. Tampilkan modal login User ID.
-                localStorage.removeItem('segardekat_needRelogin');
-                if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
-                setTimeout(() => {
-                    bukaModalLoginUserID();
-                    const inp = document.getElementById('inputUserIDLogin');
-                    if (inp) inp.value = savedUserId;
-                    const pin = document.getElementById('inputPinLogin');
-                    if (pin) pin.focus();
-                }, 300);
-                return;
-            }
+    // WAJIB: autentikasi anonim dulu agar request.auth != null
+    try { 
+        await signInAnonymously(auth); 
+    } catch (error) {
+        console.warn("Login anonim gagal:", error);
+    }
 
-            try { 
-                await signInAnonymously(auth); 
-            } catch (error) {
-                console.warn("Login anonim gagal:", error);
-                if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
-            }
-        }
+    // Setelah signInAnonymously selesai, baru buka modal login
+    if (needRelogin && savedUserId) {
+        localStorage.removeItem('segardekat_needRelogin');
+        if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
+        setTimeout(() => {
+            bukaModalLoginUserID();
+            const inp = document.getElementById('inputUserIDLogin');
+            if (inp) inp.value = savedUserId;
+            const pin = document.getElementById('inputPinLogin');
+            if (pin) pin.focus();
+        }, 500);
+    }
+}
     });
 
     window.logoutDariKonsumen = async function() {
