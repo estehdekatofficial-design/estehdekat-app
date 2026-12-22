@@ -781,7 +781,7 @@
         } catch (e) { console.warn("Audio diblokir", e); }
     }
 
-    (auth, async (user) => {
+    onAuthStateChanged(auth, async (user) => {
         if (user) {
             currentUserId = user.uid;
             const isOwner = !user.isAnonymous;
@@ -801,30 +801,32 @@
             
             cekBadgeTransaksiSaja();
         } else {
-    const needRelogin = localStorage.getItem('segardekat_needRelogin') === 'true';
-    const savedUserId = localStorage.getItem('segardekat_userId');
+            // Cek apakah ini logout dari owner dan sebelumnya punya User ID
+            const needRelogin = localStorage.getItem('segardekat_needRelogin') === 'true';
+            const savedUserId = localStorage.getItem('segardekat_userId');
 
-    // WAJIB: autentikasi anonim dulu agar request.auth != null
-    try { 
-        await signInAnonymously(auth); 
-    } catch (error) {
-        console.warn("Login anonim gagal:", error);
-    }
+            // WAJIB: autentikasi anonim dulu agar request.auth != null
+            // sehingga Rules isSignedIn() terpenuhi saat login User ID
+            try { 
+                await signInAnonymously(auth); 
+            } catch (error) {
+                console.warn("Login anonim gagal:", error);
+                if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
+                return;
+            }
 
-    // Setelah signInAnonymously selesai, baru buka modal login
-    if (needRelogin && savedUserId) {
-        localStorage.removeItem('segardekat_needRelogin');
-        if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
-        setTimeout(() => {
-            bukaModalLoginUserID();
-            const inp = document.getElementById('inputUserIDLogin');
-            if (inp) inp.value = savedUserId;
-            const pin = document.getElementById('inputPinLogin');
-            if (pin) pin.focus();
-        }, 500);
-    }
-}
-        
+            // Setelah signInAnonymously berhasil, baru buka modal login
+            if (needRelogin && savedUserId) {
+                localStorage.removeItem('segardekat_needRelogin');
+                setTimeout(() => {
+                    bukaModalLoginUserID();
+                    const inp = document.getElementById('inputUserIDLogin');
+                    if (inp) inp.value = savedUserId;
+                    const pin = document.getElementById('inputPinLogin');
+                    if (pin) pin.focus();
+                }, 500);
+            }
+        }
     });
 
     window.logoutDariKonsumen = async function() {
