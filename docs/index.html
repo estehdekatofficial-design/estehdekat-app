@@ -383,8 +383,11 @@
             <div id="useridSection">
                 <div class="userid-banner" id="useridBanner">
                     <div class="banner-title">🔐 Amankan Akun Kamu</div>
-                    <p>Data pesanan & favoritmu akan hilang kalau ganti HP. Buat User ID agar tetap aman dan bisa login lagi di device lain.</p>
-                    <button onclick="bukaModalBuatUserID()">Buat User ID Sekarang →</button>
+                    <p>Data pesanan & favoritmu akan hilang kalau ganti HP. Buat User ID agar tetap aman, atau masuk dengan User ID yang sudah ada.</p>
+                    <div style="display:flex; gap:8px; position:relative; z-index:1;">
+                        <button onclick="bukaModalBuatUserID()" style="flex:1; background:white; color:#0f766e; border:none; padding:11px 12px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.15);">Buat User ID</button>
+                        <button onclick="bukaModalLoginUserID()" style="flex:1; background:rgba(255,255,255,0.15); color:white; border:1.5px solid rgba(255,255,255,0.6); padding:11px 12px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer;">Masuk dengan User ID</button>
+                    </div>
                 </div>
 
                 <div id="useridCardWrap" style="display:none;">
@@ -594,795 +597,811 @@
             </div>
         </div>
     </div>
-
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-        <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
-            authDomain: "estehdekat.firebaseapp.com",
-            projectId: "estehdekat",
-            storageBucket: "estehdekat.firebasestorage.app",
-            messagingSenderId: "584743819618",
-            appId: "1:584743819618:web:8274211076e840ed00743b"
-        };
+    const firebaseConfig = {
+        apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
+        authDomain: "estehdekat.firebaseapp.com",
+        projectId: "estehdekat",
+        storageBucket: "estehdekat.firebasestorage.app",
+        messagingSenderId: "584743819618",
+        appId: "1:584743819618:web:8274211076e840ed00743b"
+    };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    
+    let daftarKedaiGlobal = [];
+    let userFavoritIds = [];
+    let currentUserId = null;
+    let filterAktif = 'semua';
+    let kategoriAktif = 'semua';
+    let keywordSearch = '';
+    let dataSudahDimuat = false;
+    let isPetaMode = false;
+    let mapInstance = null;
+    let markersLayer = null;
+    let userLocation = null;
+
+    let cacheKedaiPeta = {};
+    let isMemuatPin = false;
+
+    const SITUASIONAL_DEFAULT = {
+        aktif: false,
+        nama: 'Mode Ramadan',
+        ikon: '🌙',
+        deskripsi: 'Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak.',
+        labelJam: 'Jam Operasional Ramadan',
+        placeholderJam: 'Cth: 15.00 - 22.00',
+        badgeTeks: '🌙 RAMADAN',
+        warnaBadge: '#fef3c7',
+        warnaTeks: '#92400e'
+    };
+    let situasionalData = { ...SITUASIONAL_DEFAULT };
+
+    const placeholderTexts = [
+        "Cari Es Teh...",
+        "Cari Jus Segar...",
+        "Cari Sop Buah...",
+        "Cari Es Campur...",
+        "Cari Milk Shake...",
+        "Cari Es Kelapa...",
+        "Cari Nama Lapak...",
+        "Cari Wilayah..."
+    ];
+    let placeholderIndex = 0;
+    let placeholderInterval = null;
+    let isInputFocused = false;
+
+    function startPlaceholderAnimation() {
+        const input = document.getElementById('input-search');
+        if (!input) return;
+        if (placeholderInterval) clearInterval(placeholderInterval);
         
-        let daftarKedaiGlobal = [];
-        let userFavoritIds = [];
-        let currentUserId = null;
-        let filterAktif = 'semua';
-        let kategoriAktif = 'semua';
-        let keywordSearch = '';
-        let dataSudahDimuat = false;
-        let isPetaMode = false;
-        let mapInstance = null;
-        let markersLayer = null;
-        let userLocation = null;
+        placeholderInterval = setInterval(() => {
+            if (isInputFocused || input.value.trim() !== '') return;
+            input.classList.add('fade-out');
+            setTimeout(() => {
+                placeholderIndex = (placeholderIndex + 1) % placeholderTexts.length;
+                input.placeholder = placeholderTexts[placeholderIndex];
+                input.classList.remove('fade-out');
+            }, 350);
+        }, 3000);
+    }
 
-        let cacheKedaiPeta = {};
-        let isMemuatPin = false;
-
-        const SITUASIONAL_DEFAULT = {
-            aktif: false,
-            nama: 'Mode Ramadan',
-            ikon: '🌙',
-            deskripsi: 'Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak.',
-            labelJam: 'Jam Operasional Ramadan',
-            placeholderJam: 'Cth: 15.00 - 22.00',
-            badgeTeks: '🌙 RAMADAN',
-            warnaBadge: '#fef3c7',
-            warnaTeks: '#92400e'
-        };
-        let situasionalData = { ...SITUASIONAL_DEFAULT };
-
-        const placeholderTexts = [
-            "Cari Es Teh...",
-            "Cari Jus Segar...",
-            "Cari Sop Buah...",
-            "Cari Es Campur...",
-            "Cari Milk Shake...",
-            "Cari Es Kelapa...",
-            "Cari Nama Lapak...",
-            "Cari Wilayah..."
-        ];
-        let placeholderIndex = 0;
-        let placeholderInterval = null;
-        let isInputFocused = false;
-
-        function startPlaceholderAnimation() {
-            const input = document.getElementById('input-search');
-            if (!input) return;
-            if (placeholderInterval) clearInterval(placeholderInterval);
-            
-            placeholderInterval = setInterval(() => {
-                if (isInputFocused || input.value.trim() !== '') return;
-                input.classList.add('fade-out');
-                setTimeout(() => {
-                    placeholderIndex = (placeholderIndex + 1) % placeholderTexts.length;
-                    input.placeholder = placeholderTexts[placeholderIndex];
-                    input.classList.remove('fade-out');
-                }, 350);
-            }, 3000);
-        }
-
-        function initPlaceholderBehavior() {
-            const input = document.getElementById('input-search');
-            if (!input) return;
-            input.addEventListener('focus', () => { isInputFocused = true; });
-            input.addEventListener('blur', () => { 
-                isInputFocused = false; 
-                if (input.value.trim() === '') startPlaceholderAnimation();
-            });
-            startPlaceholderAnimation();
-        }
-
-        let mitraSlideInterval = null;
-        let mitraDataSaatIni = [];
-        let mitraIndexAktif = 0;
-        let isUserTouchingMitra = false;
-
-        function startMitraCarousel(mitraArray) {
-            mitraDataSaatIni = mitraArray;
-            mitraIndexAktif = 0;
-            if (mitraSlideInterval) clearInterval(mitraSlideInterval);
-            
-            const cont = document.getElementById('daftar-mitra');
-            const dotsCont = document.getElementById('mitra-dots');
-            
-            if (mitraArray.length > 1) {
-                dotsCont.innerHTML = mitraArray.map((_, i) => `<div class="carousel-dot ${i === 0 ? 'active' : ''}"></div>`).join('');
-                
-                mitraSlideInterval = setInterval(() => {
-                    if (isUserTouchingMitra) return;
-                    const card = cont.querySelector('.card-premium');
-                    if (!card) return;
-                    const cardWidth = card.offsetWidth + 15;
-                    mitraIndexAktif = (mitraIndexAktif + 1) % mitraArray.length;
-                    if (mitraIndexAktif === 0) {
-                        cont.scrollTo({ left: 0, behavior: 'auto' });
-                    } else {
-                        cont.scrollTo({ left: mitraIndexAktif * cardWidth, behavior: 'smooth' });
-                    }
-                    updateDots(mitraIndexAktif);
-                }, 3000);
-
-                cont.onscroll = () => {
-                    const card = cont.querySelector('.card-premium');
-                    if (!card) return;
-                    const cardWidth = card.offsetWidth + 15;
-                    const newIndex = Math.round(cont.scrollLeft / cardWidth);
-                    if (newIndex !== mitraIndexAktif && newIndex >= 0 && newIndex < mitraArray.length) {
-                        mitraIndexAktif = newIndex;
-                        updateDots(newIndex);
-                    }
-                };
-            } else {
-                dotsCont.innerHTML = '';
-            }
-        }
-
-        function updateDots(index) {
-            const dots = document.querySelectorAll('#mitra-dots .carousel-dot');
-            dots.forEach((d, i) => d.classList.toggle('active', i === index));
-        }
-
-        function stopMitraCarousel() {
-            if (mitraSlideInterval) clearInterval(mitraSlideInterval);
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            initPlaceholderBehavior();
-            const cont = document.getElementById('daftar-mitra');
-            if (cont) {
-                cont.addEventListener('touchstart', () => { isUserTouchingMitra = true; });
-                cont.addEventListener('touchend', () => { setTimeout(() => { isUserTouchingMitra = false; }, 3000); });
-                cont.addEventListener('mousedown', () => { isUserTouchingMitra = true; });
-                cont.addEventListener('mouseup', () => { setTimeout(() => { isUserTouchingMitra = false; }, 3000); });
-            }
+    function initPlaceholderBehavior() {
+        const input = document.getElementById('input-search');
+        if (!input) return;
+        input.addEventListener('focus', () => { isInputFocused = true; });
+        input.addEventListener('blur', () => { 
+            isInputFocused = false; 
+            if (input.value.trim() === '') startPlaceholderAnimation();
         });
+        startPlaceholderAnimation();
+    }
 
-        let audioCtxKonsumen = null;
-        function putarNotifikasiKonsumen() {
-            try {
-                if (!audioCtxKonsumen) audioCtxKonsumen = new (window.AudioContext || window.webkitAudioContext)();
-                
-                const playTone = (freq, startDelay, duration) => {
-                    setTimeout(() => {
-                        const osc = audioCtxKonsumen.createOscillator();
-                        const gain = audioCtxKonsumen.createGain();
-                        osc.type = 'square'; 
-                        osc.frequency.setValueAtTime(freq, audioCtxKonsumen.currentTime);
-                        gain.gain.setValueAtTime(1, audioCtxKonsumen.currentTime);
-                        gain.gain.exponentialRampToValueAtTime(0.01, audioCtxKonsumen.currentTime + duration);
-                        osc.connect(gain);
-                        gain.connect(audioCtxKonsumen.destination);
-                        osc.start();
-                        osc.stop(audioCtxKonsumen.currentTime + duration);
-                    }, startDelay);
-                };
+    let mitraSlideInterval = null;
+    let mitraDataSaatIni = [];
+    let mitraIndexAktif = 0;
+    let isUserTouchingMitra = false;
 
-                playTone(1500, 0, 0.15);     
-                playTone(1000, 200, 0.15);    
-                playTone(1500, 400, 0.15);   
-                playTone(1000, 600, 0.15);   
-                playTone(1500, 800, 0.15);  
-                playTone(1000, 1000, 0.15);   
-                playTone(1500, 1200, 0.8);   
-
-            } catch (e) { console.warn("Audio diblokir", e); }
-        }
-
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                currentUserId = user.uid;
-                const isOwner = !user.isAnonymous;
-
-                if (isOwner) {
-                    document.getElementById('text-nav-akun').textContent = "Dasbor";
-                    document.getElementById('banner-owner-container').style.display = 'none';
+    function startMitraCarousel(mitraArray) {
+        mitraDataSaatIni = mitraArray;
+        mitraIndexAktif = 0;
+        if (mitraSlideInterval) clearInterval(mitraSlideInterval);
+        
+        const cont = document.getElementById('daftar-mitra');
+        const dotsCont = document.getElementById('mitra-dots');
+        
+        if (mitraArray.length > 1) {
+            dotsCont.innerHTML = mitraArray.map((_, i) => `<div class="carousel-dot ${i === 0 ? 'active' : ''}"></div>`).join('');
+            
+            mitraSlideInterval = setInterval(() => {
+                if (isUserTouchingMitra) return;
+                const card = cont.querySelector('.card-premium');
+                if (!card) return;
+                const cardWidth = card.offsetWidth + 15;
+                mitraIndexAktif = (mitraIndexAktif + 1) % mitraArray.length;
+                if (mitraIndexAktif === 0) {
+                    cont.scrollTo({ left: 0, behavior: 'auto' });
                 } else {
-                    document.getElementById('text-nav-akun').textContent = "Akun";
-                    document.getElementById('banner-owner-container').style.display = 'block';
+                    cont.scrollTo({ left: mitraIndexAktif * cardWidth, behavior: 'smooth' });
                 }
+                updateDots(mitraIndexAktif);
+            }, 3000);
 
-                await loadNamaPengguna();
-                await cekUserIDTersimpan();
-                await muatFavorit();
-                if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
-                
-                cekBadgeTransaksiSaja();
+            cont.onscroll = () => {
+                const card = cont.querySelector('.card-premium');
+                if (!card) return;
+                const cardWidth = card.offsetWidth + 15;
+                const newIndex = Math.round(cont.scrollLeft / cardWidth);
+                if (newIndex !== mitraIndexAktif && newIndex >= 0 && newIndex < mitraArray.length) {
+                    mitraIndexAktif = newIndex;
+                    updateDots(newIndex);
+                }
+            };
+        } else {
+            dotsCont.innerHTML = '';
+        }
+    }
+
+    function updateDots(index) {
+        const dots = document.querySelectorAll('#mitra-dots .carousel-dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    function stopMitraCarousel() {
+        if (mitraSlideInterval) clearInterval(mitraSlideInterval);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initPlaceholderBehavior();
+        const cont = document.getElementById('daftar-mitra');
+        if (cont) {
+            cont.addEventListener('touchstart', () => { isUserTouchingMitra = true; });
+            cont.addEventListener('touchend', () => { setTimeout(() => { isUserTouchingMitra = false; }, 3000); });
+            cont.addEventListener('mousedown', () => { isUserTouchingMitra = true; });
+            cont.addEventListener('mouseup', () => { setTimeout(() => { isUserTouchingMitra = false; }, 3000); });
+        }
+    });
+
+    let audioCtxKonsumen = null;
+    function putarNotifikasiKonsumen() {
+        try {
+            if (!audioCtxKonsumen) audioCtxKonsumen = new (window.AudioContext || window.webkitAudioContext)();
+            
+            const playTone = (freq, startDelay, duration) => {
+                setTimeout(() => {
+                    const osc = audioCtxKonsumen.createOscillator();
+                    const gain = audioCtxKonsumen.createGain();
+                    osc.type = 'square'; 
+                    osc.frequency.setValueAtTime(freq, audioCtxKonsumen.currentTime);
+                    gain.gain.setValueAtTime(1, audioCtxKonsumen.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtxKonsumen.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtxKonsumen.destination);
+                    osc.start();
+                    osc.stop(audioCtxKonsumen.currentTime + duration);
+                }, startDelay);
+            };
+
+            playTone(1500, 0, 0.15);     
+            playTone(1000, 200, 0.15);    
+            playTone(1500, 400, 0.15);   
+            playTone(1000, 600, 0.15);   
+            playTone(1500, 800, 0.15);  
+            playTone(1000, 1000, 0.15);   
+            playTone(1500, 1200, 0.8);   
+
+        } catch (e) { console.warn("Audio diblokir", e); }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            currentUserId = user.uid;
+            const isOwner = !user.isAnonymous;
+
+            if (isOwner) {
+                document.getElementById('text-nav-akun').textContent = "Dasbor";
+                document.getElementById('banner-owner-container').style.display = 'none';
             } else {
-                try { 
-                    await signInAnonymously(auth); 
-                } catch (error) {
-                    console.warn("Login anonim gagal:", error);
-                    if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
-                }
+                document.getElementById('text-nav-akun').textContent = "Akun";
+                document.getElementById('banner-owner-container').style.display = 'block';
             }
-        });
 
-        window.logoutDariKonsumen = async function() {
-            bukaModal('confirm', 'Keluar Akun', 'Keluar dari akun Owner dan kembali sebagai Konsumen?', 'Ya, Keluar', 'btn-universal-merah', '', async () => {
-                await signOut(auth);
-                window.location.reload();
-            });
-        };
-
-        let modalCallback = null;
-        window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '', callback = null) {
-            const iconEl = document.getElementById('universalModalIcon');
-            if (mode === 'info') { iconEl.textContent = '✅'; iconEl.style.color = '#16a34a'; }
-            else if (mode === 'error') { iconEl.textContent = '❌'; iconEl.style.color = '#dc2626'; }
-            else if (mode === 'confirm') { iconEl.textContent = '⚠️'; iconEl.style.color = '#dc2626'; }
+            await loadNamaPengguna();
+            await cekUserIDTersimpan();
+            await muatFavorit();
+            if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
             
-            document.getElementById('universalModalTitle').textContent = title;
-            document.getElementById('universalModalDesc').textContent = desc;
-            
-            const btnUtama = document.querySelector('.btn-universal-utama');
-            btnUtama.textContent = btnText;
-            btnUtama.className = 'btn-universal ' + btnClass;
+            cekBadgeTransaksiSaja();
+        } else {
+            // Cek apakah ini logout dari owner dan sebelumnya punya User ID
+            const needRelogin = localStorage.getItem('segardekat_needRelogin') === 'true';
+            const savedUserId = localStorage.getItem('segardekat_userId');
 
-            if (mode === 'info' || mode === 'error') { document.getElementById('universalModalActions').classList.add('single'); } 
-            else { document.getElementById('universalModalActions').classList.remove('single'); }
+            if (needRelogin && savedUserId) {
+                // Jangan auto-anonymous. Tampilkan modal login User ID.
+                localStorage.removeItem('segardekat_needRelogin');
+                if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
+                setTimeout(() => {
+                    bukaModalLoginUserID();
+                    const inp = document.getElementById('inputUserIDLogin');
+                    if (inp) inp.value = savedUserId;
+                    const pin = document.getElementById('inputPinLogin');
+                    if (pin) pin.focus();
+                }, 300);
+                return;
+            }
 
-            modalCallback = callback;
-            document.getElementById('universalModal').classList.add('show');
+            try { 
+                await signInAnonymously(auth); 
+            } catch (error) {
+                console.warn("Login anonim gagal:", error);
+                if (!dataSudahDimuat) { muatDataDanLokasi(); dataSudahDimuat = true; }
+            }
         }
+    });
 
-        window.tutupModal = function(modalId = 'universalModal') {
-            const overlay = document.getElementById(modalId);
-            const box = overlay.querySelector('.universal-modal-box');
-            box.style.transform = 'scale(0.85)';
-            box.style.opacity = '0';
-            overlay.classList.remove('show');
-            setTimeout(() => { box.style.transform = ''; box.style.opacity = ''; modalCallback = null; }, 400);
-        }
-
-        document.getElementById('universalModalBtnUtama')?.addEventListener('click', () => {
-            if (modalCallback) modalCallback();
-            tutupModal();
+    window.logoutDariKonsumen = async function() {
+        bukaModal('confirm', 'Keluar Akun', 'Keluar dari akun Owner dan kembali sebagai Konsumen?', 'Ya, Keluar', 'btn-universal-merah', '', async () => {
+            // Jangan hapus segardekat_userId — itu kunci restore setelah logout
+            localStorage.setItem('segardekat_needRelogin', 'true');
+            await signOut(auth);
+            window.location.reload();
         });
+    };
 
-        window.bukaModalSNK = async function() {
-            const iconEl = document.getElementById('universalModalIcon');
-            const titleEl = document.getElementById('universalModalTitle');
-            const descEl = document.getElementById('universalModalDesc');
-            const actionsEl = document.getElementById('universalModalActions');
-            const btnUtama = document.querySelector('#universalModal .btn-universal-utama');
+    let modalCallback = null;
+    window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', defaultValue = '', callback = null) {
+        const iconEl = document.getElementById('universalModalIcon');
+        if (mode === 'info') { iconEl.textContent = '✅'; iconEl.style.color = '#16a34a'; }
+        else if (mode === 'error') { iconEl.textContent = '❌'; iconEl.style.color = '#dc2626'; }
+        else if (mode === 'confirm') { iconEl.textContent = '⚠️'; iconEl.style.color = '#dc2626'; }
+        
+        document.getElementById('universalModalTitle').textContent = title;
+        document.getElementById('universalModalDesc').textContent = desc;
+        
+        const btnUtama = document.querySelector('.btn-universal-utama');
+        btnUtama.textContent = btnText;
+        btnUtama.className = 'btn-universal ' + btnClass;
 
-            iconEl.textContent = '📄';
-            iconEl.style.color = '#0f766e';
-            titleEl.textContent = 'Syarat & Ketentuan';
-            descEl.innerHTML = '<p style="text-align:center;">Memuat data...</p>';
-            actionsEl.classList.add('single');
-            btnUtama.textContent = 'Tutup';
-            btnUtama.className = 'btn-universal btn-universal-utama';
-            document.getElementById('universalModal').classList.add('show');
+        if (mode === 'info' || mode === 'error') { document.getElementById('universalModalActions').classList.add('single'); } 
+        else { document.getElementById('universalModalActions').classList.remove('single'); }
 
-            try {
-                const snap = await getDoc(doc(db, "konten", "snk"));
-                if (!snap.exists() || !snap.data().isi) {
-                    descEl.innerHTML = '<p style="text-align:center;">Teks Syarat & Ketentuan belum diatur oleh Admin.</p>';
-                    return;
-                }
-                const data = snap.data();
-                titleEl.textContent = data.judul || 'Syarat & Ketentuan';
-                descEl.innerHTML = `
-                    <div style="text-align:left; font-size:14px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
-                        ${data.isi}
-                    </div>
-                `;
-            } catch (e) {
-                console.error('Gagal memuat SNK:', e);
-                descEl.innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat teks SNK.</p>';
+        modalCallback = callback;
+        document.getElementById('universalModal').classList.add('show');
+    }
+
+    window.tutupModal = function(modalId = 'universalModal') {
+        const overlay = document.getElementById(modalId);
+        const box = overlay.querySelector('.universal-modal-box');
+        box.style.transform = 'scale(0.85)';
+        box.style.opacity = '0';
+        overlay.classList.remove('show');
+        setTimeout(() => { box.style.transform = ''; box.style.opacity = ''; modalCallback = null; }, 400);
+    }
+
+    document.getElementById('universalModalBtnUtama')?.addEventListener('click', () => {
+        if (modalCallback) modalCallback();
+        tutupModal();
+    });
+
+    window.bukaModalSNK = async function() {
+        const iconEl = document.getElementById('universalModalIcon');
+        const titleEl = document.getElementById('universalModalTitle');
+        const descEl = document.getElementById('universalModalDesc');
+        const actionsEl = document.getElementById('universalModalActions');
+        const btnUtama = document.querySelector('#universalModal .btn-universal-utama');
+
+        iconEl.textContent = '📄';
+        iconEl.style.color = '#0f766e';
+        titleEl.textContent = 'Syarat & Ketentuan';
+        descEl.innerHTML = '<p style="text-align:center;">Memuat data...</p>';
+        actionsEl.classList.add('single');
+        btnUtama.textContent = 'Tutup';
+        btnUtama.className = 'btn-universal btn-universal-utama';
+        document.getElementById('universalModal').classList.add('show');
+
+        try {
+            const snap = await getDoc(doc(db, "konten", "snk"));
+            if (!snap.exists() || !snap.data().isi) {
+                descEl.innerHTML = '<p style="text-align:center;">Teks Syarat & Ketentuan belum diatur oleh Admin.</p>';
+                return;
             }
-        };
+            const data = snap.data();
+            titleEl.textContent = data.judul || 'Syarat & Ketentuan';
+            descEl.innerHTML = `
+                <div style="text-align:left; font-size:14px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
+                    ${data.isi}
+                </div>
+            `;
+        } catch (e) {
+            console.error('Gagal memuat SNK:', e);
+            descEl.innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat teks SNK.</p>';
+        }
+    };
 
-        window.bukaPanduanPenggunaan = async function() {
-            const iconEl = document.getElementById('universalModalIcon');
-            const titleEl = document.getElementById('universalModalTitle');
-            const descEl = document.getElementById('universalModalDesc');
-            const actionsEl = document.getElementById('universalModalActions');
-            const btnUtama = document.querySelector('#universalModal .btn-universal-utama');
+    window.bukaPanduanPenggunaan = async function() {
+        const iconEl = document.getElementById('universalModalIcon');
+        const titleEl = document.getElementById('universalModalTitle');
+        const descEl = document.getElementById('universalModalDesc');
+        const actionsEl = document.getElementById('universalModalActions');
+        const btnUtama = document.querySelector('#universalModal .btn-universal-utama');
 
-            iconEl.textContent = '❓';
-            iconEl.style.color = '#0f766e';
-            titleEl.textContent = 'Panduan Penggunaan';
-            descEl.innerHTML = '<p style="text-align:center;">Memuat data...</p>';
-            actionsEl.classList.add('single');
-            btnUtama.textContent = 'Tutup';
-            btnUtama.className = 'btn-universal btn-universal-utama';
-            document.getElementById('universalModal').classList.add('show');
+        iconEl.textContent = '❓';
+        iconEl.style.color = '#0f766e';
+        titleEl.textContent = 'Panduan Penggunaan';
+        descEl.innerHTML = '<p style="text-align:center;">Memuat data...</p>';
+        actionsEl.classList.add('single');
+        btnUtama.textContent = 'Tutup';
+        btnUtama.className = 'btn-universal btn-universal-utama';
+        document.getElementById('universalModal').classList.add('show');
 
-            try {
-                const snap = await getDoc(doc(db, "konten", "panduanKonsumen"));
-                if (!snap.exists() || !snap.data().isi) {
-                    descEl.innerHTML = '<p style="text-align:center;">Panduan belum diatur oleh Admin.</p>';
-                    return;
-                }
-                const data = snap.data();
-                titleEl.textContent = data.judul || 'Panduan Penggunaan';
-                descEl.innerHTML = `
-                    <div style="text-align:left; font-size:14px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
-                        ${data.isi}
-                    </div>
-                `;
-            } catch (e) {
-                console.error('Gagal memuat panduan:', e);
-                descEl.innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat panduan.</p>';
+        try {
+            const snap = await getDoc(doc(db, "konten", "panduanKonsumen"));
+            if (!snap.exists() || !snap.data().isi) {
+                descEl.innerHTML = '<p style="text-align:center;">Panduan belum diatur oleh Admin.</p>';
+                return;
             }
-        };
+            const data = snap.data();
+            titleEl.textContent = data.judul || 'Panduan Penggunaan';
+            descEl.innerHTML = `
+                <div style="text-align:left; font-size:14px; line-height:1.6; color:#4b5563; max-height:55vh; overflow-y:auto; padding-right:5px;">
+                    ${data.isi}
+                </div>
+            `;
+        } catch (e) {
+            console.error('Gagal memuat panduan:', e);
+            descEl.innerHTML = '<p style="text-align:center; color:#dc2626;">Gagal memuat panduan.</p>';
+        }
+    };
 
-        window.handleNavAkun = function(element) {
+    window.handleNavAkun = function(element) {
+        const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
+        if (isOwner) {
+            window.location.href = "owner.html";
+        } else {
+            gantiMenu('akun', element);
+        }
+    };
+
+    function initDarkMode() {
+        const isDark = localStorage.getItem('darkMode') === 'true';
+        if (isDark) { document.body.classList.add('dark-mode'); document.getElementById('toggle-dark').checked = true; }
+    }
+    window.toggleDarkMode = function() {
+        const isDark = document.getElementById('toggle-dark').checked;
+        if (isDark) { document.body.classList.add('dark-mode'); localStorage.setItem('darkMode', 'true'); } 
+        else { document.body.classList.remove('dark-mode'); localStorage.setItem('darkMode', 'false'); }
+    };
+    initDarkMode();
+
+    async function loadNamaPengguna() {
+        let nama = 'Pengguna SegarDekat';
+        if (currentUserId) {
+            try {
+                const userSnap = await getDoc(doc(db, "users", currentUserId));
+                if (userSnap.exists() && userSnap.data().namaPanggilan) { nama = userSnap.data().namaPanggilan; }
+            } catch (error) {}
+        }
+        document.getElementById('nama-pengguna').textContent = nama;
+        document.getElementById('avatar-inisial').textContent = nama.charAt(0).toUpperCase();
+    }
+    
+    window.ubahNama = function() {
+        const namaSekarang = document.getElementById('nama-pengguna').textContent;
+        document.getElementById('input-nama-baru').value = (namaSekarang === 'Pengguna SegarDekat') ? '' : namaSekarang;
+        document.getElementById('modal-ubah-nama').classList.add('show');
+        setTimeout(() => document.getElementById('input-nama-baru').focus(), 100);
+    };
+    window.tutupModalNama = function() { document.getElementById('modal-ubah-nama').classList.remove('show'); };
+
+    window.simpanNamaBaru = async function() {
+        const namaBaru = document.getElementById('input-nama-baru').value.trim();
+        if (namaBaru === '') { bukaModal('error', 'Peringatan', 'Nama tidak boleh kosong!'); return; }
+        const btnSimpan = document.querySelector('.btn-modal-simpan');
+        btnSimpan.textContent = "Menyimpan..."; btnSimpan.disabled = true;
+
+        if (!currentUserId) {
+            try { const userCred = await signInAnonymously(auth); currentUserId = userCred.user.uid; } 
+            catch (error) { bukaModal('error', 'Gagal', 'Koneksi gagal.'); btnSimpan.textContent = "Simpan"; btnSimpan.disabled = false; return; }
+        }
+        try {
+            await setDoc(doc(db, "users", currentUserId), { namaPanggilan: namaBaru, updatedAt: serverTimestamp() }, { merge: true });
+            document.getElementById('nama-pengguna').textContent = namaBaru;
+            document.getElementById('avatar-inisial').textContent = namaBaru.charAt(0).toUpperCase();
+            tutupModalNama(); bukaModal('info', 'Berhasil', 'Nama berhasil disimpan!');
+        } catch (error) { bukaModal('error', 'Gagal', 'Gagal menyimpan nama: ' + error.message); } 
+        finally { btnSimpan.textContent = "Simpan"; btnSimpan.disabled = false; }
+    };
+
+    window.gantiMenu = function(menu, element) {
+        document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
+        document.getElementById('peta-wrapper').style.display = 'none';
+        isPetaMode = false;
+        const filterWrap = document.querySelector('.filter-wrap');
+        const searchContainer = document.getElementById('search-container');
+        
+        if (filterWrap && searchContainer) {
+            if (menu === 'akun' || menu === 'transaksi') { filterWrap.style.display = 'none'; searchContainer.style.display = 'none'; }
+            else { filterWrap.style.display = 'block'; searchContainer.style.display = 'flex'; }
+        }
+        if (menu === 'peta') {
+            document.getElementById('peta-wrapper').style.display = 'block';
+            isPetaMode = true;
+            if (!mapInstance) { initPeta(); } else { setTimeout(() => { mapInstance.invalidateSize(); }, 100); muatPinBoundingBox(); }
+        } else {
+            const pageTarget = document.getElementById('page-' + menu);
+            if (pageTarget) pageTarget.style.display = 'block';
+            if (menu !== 'peta') {
+                const input = document.getElementById('input-search');
+                if (input && input.value.trim() === '') startPlaceholderAnimation();
+            }
+        }
+        
+        if (menu === 'transaksi') { 
             const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
             if (isOwner) {
-                window.location.href = "owner.html";
+                document.getElementById('transaksi-konten').style.display = 'none';
+                document.getElementById('transaksi-pesan-owner').style.display = 'block';
+                document.getElementById('transaksi-loading').style.display = 'none';
             } else {
-                gantiMenu('akun', element);
+                document.getElementById('transaksi-konten').style.display = 'block';
+                document.getElementById('transaksi-pesan-owner').style.display = 'none';
+                muatRiwayatPesanan();
             }
-        };
-
-        function initDarkMode() {
-            const isDark = localStorage.getItem('darkMode') === 'true';
-            if (isDark) { document.body.classList.add('dark-mode'); document.getElementById('toggle-dark').checked = true; }
         }
-        window.toggleDarkMode = function() {
-            const isDark = document.getElementById('toggle-dark').checked;
-            if (isDark) { document.body.classList.add('dark-mode'); localStorage.setItem('darkMode', 'true'); } 
-            else { document.body.classList.remove('dark-mode'); localStorage.setItem('darkMode', 'false'); }
-        };
-        initDarkMode();
 
-        async function loadNamaPengguna() {
-            let nama = 'Pengguna SegarDekat';
-            if (currentUserId) {
-                try {
-                    const userSnap = await getDoc(doc(db, "users", currentUserId));
-                    if (userSnap.exists() && userSnap.data().namaPanggilan) { nama = userSnap.data().namaPanggilan; }
-                } catch (error) {}
+        const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
+        const btnOwner = document.getElementById('btn-owner-link');
+        const btnLogoutOwner = document.getElementById('btn-logout-owner');
+
+        if (menu === 'akun' && btnOwner) {
+            if (isOwner) {
+                btnOwner.textContent = "Buka Dasbor Owner";
+                btnOwner.href = "owner.html";
+                if(btnLogoutOwner) btnLogoutOwner.style.display = 'block';
+            } else {
+                btnOwner.textContent = "Daftar Sekarang";
+                btnOwner.href = "owner.html";
+                if(btnLogoutOwner) btnLogoutOwner.style.display = 'none';
             }
-            document.getElementById('nama-pengguna').textContent = nama;
-            document.getElementById('avatar-inisial').textContent = nama.charAt(0).toUpperCase();
         }
+
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        if (element) element.classList.add('active');
+        window.scrollTo(0, 0);
+    };
+
+    function initPeta() {
+        mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapInstance);
+        markersLayer = L.layerGroup().addTo(mapInstance);
         
-        window.ubahNama = function() {
-            const namaSekarang = document.getElementById('nama-pengguna').textContent;
-            document.getElementById('input-nama-baru').value = (namaSekarang === 'Pengguna SegarDekat') ? '' : namaSekarang;
-            document.getElementById('modal-ubah-nama').classList.add('show');
-            setTimeout(() => document.getElementById('input-nama-baru').focus(), 100);
-        };
-        window.tutupModalNama = function() { document.getElementById('modal-ubah-nama').classList.remove('show'); };
-
-        window.simpanNamaBaru = async function() {
-            const namaBaru = document.getElementById('input-nama-baru').value.trim();
-            if (namaBaru === '') { bukaModal('error', 'Peringatan', 'Nama tidak boleh kosong!'); return; }
-            const btnSimpan = document.querySelector('.btn-modal-simpan');
-            btnSimpan.textContent = "Menyimpan..."; btnSimpan.disabled = true;
-
-            if (!currentUserId) {
-                try { const userCred = await signInAnonymously(auth); currentUserId = userCred.user.uid; } 
-                catch (error) { bukaModal('error', 'Gagal', 'Koneksi gagal.'); btnSimpan.textContent = "Simpan"; btnSimpan.disabled = false; return; }
-            }
-            try {
-                await setDoc(doc(db, "users", currentUserId), { namaPanggilan: namaBaru, updatedAt: serverTimestamp() }, { merge: true });
-                document.getElementById('nama-pengguna').textContent = namaBaru;
-                document.getElementById('avatar-inisial').textContent = namaBaru.charAt(0).toUpperCase();
-                tutupModalNama(); bukaModal('info', 'Berhasil', 'Nama berhasil disimpan!');
-            } catch (error) { bukaModal('error', 'Gagal', 'Gagal menyimpan nama: ' + error.message); } 
-            finally { btnSimpan.textContent = "Simpan"; btnSimpan.disabled = false; }
-        };
-
-        window.gantiMenu = function(menu, element) {
-            document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
-            document.getElementById('peta-wrapper').style.display = 'none';
-            isPetaMode = false;
-            const filterWrap = document.querySelector('.filter-wrap');
-            const searchContainer = document.getElementById('search-container');
-            
-            if (filterWrap && searchContainer) {
-                if (menu === 'akun' || menu === 'transaksi') { filterWrap.style.display = 'none'; searchContainer.style.display = 'none'; }
-                else { filterWrap.style.display = 'block'; searchContainer.style.display = 'flex'; }
-            }
-            if (menu === 'peta') {
-                document.getElementById('peta-wrapper').style.display = 'block';
-                isPetaMode = true;
-                if (!mapInstance) { initPeta(); } else { setTimeout(() => { mapInstance.invalidateSize(); }, 100); muatPinBoundingBox(); }
-            } else {
-                const pageTarget = document.getElementById('page-' + menu);
-                if (pageTarget) pageTarget.style.display = 'block';
-                if (menu !== 'peta') {
-                    const input = document.getElementById('input-search');
-                    if (input && input.value.trim() === '') startPlaceholderAnimation();
-                }
-            }
-            
-            if (menu === 'transaksi') { 
-                const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
-                if (isOwner) {
-                    document.getElementById('transaksi-konten').style.display = 'none';
-                    document.getElementById('transaksi-pesan-owner').style.display = 'block';
-                    document.getElementById('transaksi-loading').style.display = 'none';
-                } else {
-                    document.getElementById('transaksi-konten').style.display = 'block';
-                    document.getElementById('transaksi-pesan-owner').style.display = 'none';
-                    muatRiwayatPesanan();
-                }
-            }
-
-            const isOwner = auth.currentUser && !auth.currentUser.isAnonymous;
-            const btnOwner = document.getElementById('btn-owner-link');
-            const btnLogoutOwner = document.getElementById('btn-logout-owner');
-
-            if (menu === 'akun' && btnOwner) {
-                if (isOwner) {
-                    btnOwner.textContent = "Buka Dasbor Owner";
-                    btnOwner.href = "owner.html";
-                    if(btnLogoutOwner) btnLogoutOwner.style.display = 'block';
-                } else {
-                    btnOwner.textContent = "Daftar Sekarang";
-                    btnOwner.href = "owner.html";
-                    if(btnLogoutOwner) btnLogoutOwner.style.display = 'none';
-                }
-            }
-
-            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-            if (element) element.classList.add('active');
-            window.scrollTo(0, 0);
-        };
-
-        function initPeta() {
-            mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapInstance);
-            markersLayer = L.layerGroup().addTo(mapInstance);
-            
-            if (userLocation) {
-                let iconUser = L.divIcon({
-                    className: '',
-                    html: `<div class="pin-user-wrapper"><div class="pin-user-body"><svg class="pin-user-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div></div>`,
-                    iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -18]
-                });
-                L.marker([userLocation.lat, userLocation.lng], { icon: iconUser }).addTo(mapInstance).bindPopup("Posisi Anda saat ini");
-                mapInstance.setView([userLocation.lat, userLocation.lng], 14);
-            }
-            mapInstance.on('moveend', function() { muatPinBoundingBox(); });
-            muatPinBoundingBox();
-        }
-
-        async function muatPinBoundingBox() {
-            if (!mapInstance || isMemuatPin) return;
-            const bounds = mapInstance.getBounds();
-            const sw = bounds.getSouthWest();
-            const ne = bounds.getNorthEast();
-            const cacheKey = `${sw.lat.toFixed(2)}_${sw.lng.toFixed(2)}_${ne.lat.toFixed(2)}_${ne.lng.toFixed(2)}`;
-            if (cacheKedaiPeta[cacheKey]) { gambarPinDariData(cacheKedaiPeta[cacheKey]); return; }
-            isMemuatPin = true;
-            markersLayer.clearLayers();
-            try {
-                const q = query(collection(db, "kedai"), where("latitude", ">=", sw.lat), where("latitude", "<=", ne.lat), where("longitude", ">=", sw.lng), where("longitude", "<=", ne.lng), limit(100));
-                const snapshot = await getDocs(q);
-                let dataDitemukan = [];
-                snapshot.forEach(doc => { let data = doc.data(); data.id = doc.id; dataDitemukan.push(data); });
-                cacheKedaiPeta[cacheKey] = dataDitemukan;
-                gambarPinDariData(dataDitemukan);
-            } catch (error) {
-                console.error("Gagal memuat pin:", error);
-                const fallbackData = daftarKedaiGlobal.filter(k => k.latitude && k.longitude);
-                gambarPinDariData(fallbackData);
-            } finally { isMemuatPin = false; }
-        }
-
-        function gambarPinDariData(dataArray) {
-            markersLayer.clearLayers();
-            dataArray.forEach(k => {
-                if (!k.latitude || !k.longitude) return;
-                let iconPin = '🧊';
-                if (k.kategori === 'jus') iconPin = '🍹';
-                else if (k.kategori === 'sop_buah') iconPin = '🍧';
-                else if (k.kategori === 'es_kekinian') iconPin = '🧋';
-                else if (k.kategori === 'lainnya') iconPin = '🥤';
-                let premiumClass = k.isPremium ? 'premium' : '';
-                let customIcon = L.divIcon({
-                    className: '',
-                    html: `<div class="pin-wrapper ${premiumClass}"><div class="pin-body"><span class="pin-icon">${iconPin}</span></div></div>`,
-                    iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
-                });
-                const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
-                let jarakTeks = "";
-                if (userLocation) {
-                    const jarak = hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude);
-                    jarakTeks = jarak < 1 ? `${Math.round(jarak*1000)} m` : `${jarak.toFixed(1)} km`;
-                }
-                const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">👑 MITRA</span>' : '';
-                let fotoHtml = '';
-                if (k.isPremium) {
-                    if (k.fotoProfil) fotoHtml = `<div class="popup-foto-premium"><img src="${k.fotoProfil}" alt="Foto ${k.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconPin}';"></div>`;
-                    else fotoHtml = `<div class="popup-foto-premium">${iconPin}</div>`;
-                }
-                const popupContent = `<div class="map-popup-card">${fotoHtml}<div class="map-popup-content"><h4>${k.nama} ${badgeMitra}</h4><p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p><a href="detail.html?id=${k.id}">Lihat Detail</a></div></div>`;
-                marker.bindPopup(popupContent);
-                markersLayer.addLayer(marker);
+        if (userLocation) {
+            let iconUser = L.divIcon({
+                className: '',
+                html: `<div class="pin-user-wrapper"><div class="pin-user-body"><svg class="pin-user-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div></div>`,
+                iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -18]
             });
+            L.marker([userLocation.lat, userLocation.lng], { icon: iconUser }).addTo(mapInstance).bindPopup("Posisi Anda saat ini");
+            mapInstance.setView([userLocation.lat, userLocation.lng], 14);
         }
+        mapInstance.on('moveend', function() { muatPinBoundingBox(); });
+        muatPinBoundingBox();
+    }
 
-        window.eksekusiPencarian = async function() {
-            const input = document.getElementById('input-search');
-            const keyword = input.value.trim();
-            keywordSearch = keyword.toLowerCase();
-            if (!isPetaMode) { terapkanFilterDanRender(); return; }
-            if (keyword === '') { markersLayer.clearLayers(); if (userLocation) mapInstance.setView([userLocation.lat, userLocation.lng], 14); muatPinBoundingBox(); return; }
-            const cocokWilayah = daftarKedaiGlobal.filter(k => {
-                const teks = `${k.nama || ''} ${k.alamat || ''} ${k.kecamatan || ''} ${k.kabupaten || ''} ${k.kota || ''}`.toLowerCase();
-                return teks.includes(keywordSearch);
+    async function muatPinBoundingBox() {
+        if (!mapInstance || isMemuatPin) return;
+        const bounds = mapInstance.getBounds();
+        const sw = bounds.getSouthWest();
+        const ne = bounds.getNorthEast();
+        const cacheKey = `${sw.lat.toFixed(2)}_${sw.lng.toFixed(2)}_${ne.lat.toFixed(2)}_${ne.lng.toFixed(2)}`;
+        if (cacheKedaiPeta[cacheKey]) { gambarPinDariData(cacheKedaiPeta[cacheKey]); return; }
+        isMemuatPin = true;
+        markersLayer.clearLayers();
+        try {
+            const q = query(collection(db, "kedai"), where("latitude", ">=", sw.lat), where("latitude", "<=", ne.lat), where("longitude", ">=", sw.lng), where("longitude", "<=", ne.lng), limit(100));
+            const snapshot = await getDocs(q);
+            let dataDitemukan = [];
+            snapshot.forEach(doc => { let data = doc.data(); data.id = doc.id; dataDitemukan.push(data); });
+            cacheKedaiPeta[cacheKey] = dataDitemukan;
+            gambarPinDariData(dataDitemukan);
+        } catch (error) {
+            console.error("Gagal memuat pin:", error);
+            const fallbackData = daftarKedaiGlobal.filter(k => k.latitude && k.longitude);
+            gambarPinDariData(fallbackData);
+        } finally { isMemuatPin = false; }
+    }
+
+    function gambarPinDariData(dataArray) {
+        markersLayer.clearLayers();
+        dataArray.forEach(k => {
+            if (!k.latitude || !k.longitude) return;
+            let iconPin = '🧊';
+            if (k.kategori === 'jus') iconPin = '🍹';
+            else if (k.kategori === 'sop_buah') iconPin = '🍧';
+            else if (k.kategori === 'es_kekinian') iconPin = '🧋';
+            else if (k.kategori === 'lainnya') iconPin = '🥤';
+            let premiumClass = k.isPremium ? 'premium' : '';
+            let customIcon = L.divIcon({
+                className: '',
+                html: `<div class="pin-wrapper ${premiumClass}"><div class="pin-body"><span class="pin-icon">${iconPin}</span></div></div>`,
+                iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -40]
             });
-            if (cocokWilayah.length > 0 && cocokWilayah.some(k => (k.alamat + ' ' + (k.kecamatan||'') + ' ' + (k.kabupaten||'') + ' ' + (k.kota||'')).toLowerCase().includes(keywordSearch))) {
-                gambarPinDariData(cocokWilayah);
-                const group = L.featureGroup(markersLayer.getLayers());
-                if (group.getLayers().length > 0) mapInstance.fitBounds(group.getBounds().pad(0.2));
-            } else {
-                let kedaiDenganProduk = [];
-                for (const k of daftarKedaiGlobal) {
-                    try {
-                        const menuSnap = await getDocs(collection(db, "kedai", k.id, "produk"));
-                        let cocokProduk = false;
-                        menuSnap.forEach(mDoc => { const m = mDoc.data(); if ((m.nama || '').toLowerCase().includes(keywordSearch)) cocokProduk = true; });
-                        if (cocokProduk) kedaiDenganProduk.push(k);
-                    } catch(e) {}
-                }
-                if (kedaiDenganProduk.length > 0) {
-                    gambarPinDariData(kedaiDenganProduk);
-                    if (userLocation) {
-                        let terdekat = kedaiDenganProduk.reduce((a, b) => {
-                            const da = hitungJarak(userLocation.lat, userLocation.lng, a.latitude, a.longitude);
-                            const db_ = hitungJarak(userLocation.lat, userLocation.lng, b.latitude, b.longitude);
-                            return da < db_ ? a : b;
-                        });
-                        mapInstance.setView([terdekat.latitude, terdekat.longitude], 15);
-                    } else {
-                        const group = L.featureGroup(markersLayer.getLayers());
-                        if (group.getLayers().length > 0) mapInstance.fitBounds(group.getBounds().pad(0.2));
-                    }
-                } else {
-                    markersLayer.clearLayers();
-                    bukaModal('info', 'Tidak Ditemukan', `${keyword.toUpperCase()} saat ini belum ada data. Anda bisa cek secara berkala.`);
-                }
-            }
-        };
-
-        window.setFilter = function(filter, element) {
-            filterAktif = filter;
-            document.querySelectorAll('.filter-main-container .filter-chip').forEach(btn => btn.classList.remove('active'));
-            element.classList.add('active'); terapkanFilterDanRender();
-        };
-
-        let tempKategori = 'semua';
-        window.bukaSheet = function() {
-            document.getElementById('overlay').classList.add('show');
-            document.getElementById('bottom-sheet').classList.add('show');
-            tempKategori = kategoriAktif;
-            document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
-            const btnAktif = document.getElementById(`btn-kat-${kategoriAktif === 'es_teh' ? 'esteh' : kategoriAktif === 'sop_buah' ? 'sop' : kategoriAktif === 'es_kekinian' ? 'kekinian' : kategoriAktif}`);
-            if(btnAktif) btnAktif.classList.add('active');
-        };
-
-        window.tutupSheet = function() {
-            kategoriAktif = tempKategori;
-            let teksIndikator = "Semua";
-            if (kategoriAktif === 'es_teh') teksIndikator = "Es Teh";
-            if (kategoriAktif === 'jus') teksIndikator = "Jus";
-            if (kategoriAktif === 'sop_buah') teksIndikator = "Sop Buah & Es Campur";
-            if (kategoriAktif === 'es_kekinian') teksIndikator = "Aneka Es Kekinian";
-            if (kategoriAktif === 'lainnya') teksIndikator = "Lainnya";
-            document.getElementById('indikator-kategori').textContent = teksIndikator;
-            document.getElementById('overlay').classList.remove('show');
-            document.getElementById('bottom-sheet').classList.remove('show');
-            terapkanFilterDanRender();
-        };
-
-        window.pilihKategoriSheet = function(kat, element) {
-            tempKategori = kat;
-            document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
-            element.classList.add('active');
-        };
-
-        function hitungJarak(lat1, lon1, lat2, lon2) {
-            const R = 6371; const dLat = (lat2 - lat1) * Math.PI / 180; const dLon = (lon2 - lon1) * Math.PI / 180;
-            const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
-            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); return R * c;
-        }
-
-        async function muatFavorit() {
-            if (!currentUserId) return;
-            try {
-                const favSnapshot = await getDocs(collection(db, "users", currentUserId, "favorit"));
-                userFavoritIds = []; favSnapshot.forEach(doc => userFavoritIds.push(doc.id));
-            } catch(e) {}
-        }
-
-        window.toggleFavorit = async function(event, kedaiId) {
-            event.preventDefault(); event.stopPropagation();
-            if (!currentUserId) { bukaModal('error', 'Gagal', 'Sistem sedang menyiapkan koneksi.'); return; }
-            const favRef = doc(db, "users", currentUserId, "favorit", kedaiId);
-            const kedaiRef = doc(db, "kedai", kedaiId);
-            if (userFavoritIds.includes(kedaiId)) {
-                await deleteDoc(favRef);
-                userFavoritIds = userFavoritIds.filter(id => id !== kedaiId);
-                try { await updateDoc(kedaiRef, { "stats.favorit": increment(-1) }); } catch(e) { console.log("Gagal update counter", e); }
-            } else {
-                await setDoc(favRef, { savedAt: new Date() });
-                userFavoritIds.push(kedaiId);
-                try { await updateDoc(kedaiRef, { "stats.favorit": increment(1) }); } catch(e) { console.log("Gagal update counter", e); }
-            }
-            terapkanFilterDanRender();
-            if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
-        };
-
-        function terapkanFilterDanRender() {
-            let hasil = daftarKedaiGlobal.filter(k => {
-                if (keywordSearch) {
-                    const cariNama = (k.nama || '').toLowerCase().includes(keywordSearch);
-                    const cariAlamat = (k.alamat || '').toLowerCase().includes(keywordSearch);
-                    const cariKota = (k.kota || '').toLowerCase().includes(keywordSearch);
-                    if (!cariNama && !cariAlamat && !cariKota) return false;
-                }
-                if (filterAktif === 'buka' && !k.isOpen) return false;
-                if (filterAktif === 'promo' && !k.promo) return false;
-                if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
-                if (kategoriAktif !== 'semua') { if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false; }
-                return true;
-            });
-            let mitra = hasil.filter(k => k.isPremium && (k.jarak === 99999 || k.jarak <= 5) && k.isOpen);
-            const mitraUntukCarousel = mitra.slice(0, 10);
-            const sisaMitra = mitra.slice(10);
-            const biasa = hasil.filter(k => !k.isPremium || (!mitraUntukCarousel.includes(k)));
-            renderBlok(mitraUntukCarousel, biasa, sisaMitra); renderFavoritPage();
-        }
-
-        function renderBlok(mitra, biasa, sisaMitra) {
-            const contMitra = document.getElementById('daftar-mitra');
-            const secMitra = document.getElementById('section-mitra');
-            const contBiasa = document.getElementById('daftar-kedai');
-            const judulBiasa = document.getElementById('judul-section');
-            if (mitra.length > 0) {
-                secMitra.style.display = 'block';
-                contMitra.innerHTML = mitra.map(k => buatHtmlKartuKompak(k)).join('');
-                startMitraCarousel(mitra);
-            } else {
-                secMitra.style.display = 'none';
-                stopMitraCarousel();
-            }
-            judulBiasa.textContent = mitra.length > 0 ? "📍 Lapak Lainnya" : "📍 Semua Lapak Terdekat";
-            const semuaBiasa = biasa.concat(sisaMitra);
-            if (semuaBiasa.length === 0) { contBiasa.innerHTML = '<div class="loading">Tidak ada lapak yang cocok.</div>'; }
-            else { contBiasa.innerHTML = semuaBiasa.map(k => buatHtmlKartu(k, false)).join(''); }
-        }
-
-        function renderFavoritPage() {
-            const container = document.getElementById('daftar-favorit');
-            const favoritKedai = daftarKedaiGlobal.filter(k => userFavoritIds.includes(k.id));
-            if (favoritKedai.length === 0) { container.innerHTML = '<div class="loading">Belum ada lapak favorit.<br>Klik ikon hati 🤍 di beranda.</div>'; return; }
-            container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
-        }
-
-        // ===== REVISI: Kartu premium dengan chip promo aplikasi =====
-        function buatHtmlKartuKompak(data) {
-            const isFav = userFavoritIds.includes(data.id);
-            const heartIcon = isFav ? '❤️' : '🤍';
+            const marker = L.marker([k.latitude, k.longitude], {icon: customIcon});
             let jarakTeks = "";
-            if (data.jarak !== undefined && data.jarak !== 99999) {
-                jarakTeks = data.jarak < 1 ? `${Math.round(data.jarak * 1000)} m` : `${data.jarak.toFixed(1)} km`;
-            } else { jarakTeks = "?"; }
-            const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
-            
-            let iconKategori = '🧊';
-            let thumbClass = 'thumb-teh';
-            if (data.kategori === 'jus') { iconKategori = '🍹'; thumbClass = 'thumb-jus'; }
-            else if (data.kategori === 'sop_buah') { iconKategori = '🍧'; thumbClass = 'thumb-sop'; }
-            else if (data.kategori === 'es_kekinian') { iconKategori = '🧋'; thumbClass = 'thumb-kekinian'; }
-            else if (data.kategori === 'lainnya') { iconKategori = '🥤'; thumbClass = 'thumb-lainnya'; }
-            else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
-
-            let statusBadge = data.isOpen ? '<span class="cp-badge-buka">BUKA</span>' : '<span class="badge-tutup" style="font-size:8px; padding:2px 5px;">TUTUP</span>';
-            if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
-                statusBadge = `<span class="cp-badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
+            if (userLocation) {
+                const jarak = hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude);
+                jarakTeks = jarak < 1 ? `${Math.round(jarak*1000)} m` : `${jarak.toFixed(1)} km`;
             }
+            const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">👑 MITRA</span>' : '';
+            let fotoHtml = '';
+            if (k.isPremium) {
+                if (k.fotoProfil) fotoHtml = `<div class="popup-foto-premium"><img src="${k.fotoProfil}" alt="Foto ${k.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconPin}';"></div>`;
+                else fotoHtml = `<div class="popup-foto-premium">${iconPin}</div>`;
+            }
+            const popupContent = `<div class="map-popup-card">${fotoHtml}<div class="map-popup-content"><h4>${k.nama} ${badgeMitra}</h4><p>${k.alamat} ${jarakTeks ? `• 📍 ${jarakTeks}` : ''}</p><a href="detail.html?id=${k.id}">Lihat Detail</a></div></div>`;
+            marker.bindPopup(popupContent);
+            markersLayer.addLayer(marker);
+        });
+    }
 
-            let etalaseHtml = data._etalaseHtml || '';
-            const linkDetail = `detail.html?id=${data.id}`;
-            const fotoProfilHtml = data.fotoProfil
-                ? `<img src="${data.fotoProfil}" class="foto-profil-kartu" alt="${data.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconKategori}';">`
-                : `${iconKategori}`;
+    window.eksekusiPencarian = async function() {
+        const input = document.getElementById('input-search');
+        const keyword = input.value.trim();
+        keywordSearch = keyword.toLowerCase();
+        if (!isPetaMode) { terapkanFilterDanRender(); return; }
+        if (keyword === '') { markersLayer.clearLayers(); if (userLocation) mapInstance.setView([userLocation.lat, userLocation.lng], 14); muatPinBoundingBox(); return; }
+        const cocokWilayah = daftarKedaiGlobal.filter(k => {
+            const teks = `${k.nama || ''} ${k.alamat || ''} ${k.kecamatan || ''} ${k.kabupaten || ''} ${k.kota || ''}`.toLowerCase();
+            return teks.includes(keywordSearch);
+        });
+        if (cocokWilayah.length > 0 && cocokWilayah.some(k => (k.alamat + ' ' + (k.kecamatan||'') + ' ' + (k.kabupaten||'') + ' ' + (k.kota||'')).toLowerCase().includes(keywordSearch))) {
+            gambarPinDariData(cocokWilayah);
+            const group = L.featureGroup(markersLayer.getLayers());
+            if (group.getLayers().length > 0) mapInstance.fitBounds(group.getBounds().pad(0.2));
+        } else {
+            let kedaiDenganProduk = [];
+            for (const k of daftarKedaiGlobal) {
+                try {
+                    const menuSnap = await getDocs(collection(db, "kedai", k.id, "produk"));
+                    let cocokProduk = false;
+                    menuSnap.forEach(mDoc => { const m = mDoc.data(); if ((m.nama || '').toLowerCase().includes(keywordSearch)) cocokProduk = true; });
+                    if (cocokProduk) kedaiDenganProduk.push(k);
+                } catch(e) {}
+            }
+            if (kedaiDenganProduk.length > 0) {
+                gambarPinDariData(kedaiDenganProduk);
+                if (userLocation) {
+                    let terdekat = kedaiDenganProduk.reduce((a, b) => {
+                        const da = hitungJarak(userLocation.lat, userLocation.lng, a.latitude, a.longitude);
+                        const db_ = hitungJarak(userLocation.lat, userLocation.lng, b.latitude, b.longitude);
+                        return da < db_ ? a : b;
+                    });
+                    mapInstance.setView([terdekat.latitude, terdekat.longitude], 15);
+                } else {
+                    const group = L.featureGroup(markersLayer.getLayers());
+                    if (group.getLayers().length > 0) mapInstance.fitBounds(group.getBounds().pad(0.2));
+                }
+            } else {
+                markersLayer.clearLayers();
+                bukaModal('info', 'Tidak Ditemukan', `${keyword.toUpperCase()} saat ini belum ada data. Anda bisa cek secara berkala.`);
+            }
+        }
+    };
 
-            // ===== REVISI: chip promo umum + promo aplikasi =====
-            const promoHtml = (data.promo || data.promoAplikasi) ? `
-                <div class="cp-promo-row">
-                    ${data.promo ? `<div class="cp-promo">🎉 ${data.promo}</div>` : ''}
-                    ${data.promoAplikasi ? `<div class="cp-promo-app-chip">🎁 ${data.promoAplikasi}</div>` : ''}
-                </div>
-            ` : '';
+    window.setFilter = function(filter, element) {
+        filterAktif = filter;
+        document.querySelectorAll('.filter-main-container .filter-chip').forEach(btn => btn.classList.remove('active'));
+        element.classList.add('active'); terapkanFilterDanRender();
+    };
 
-            return `
-                <a href="${linkDetail}" class="card-premium">
-                    <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')" style="top:10px; right:10px; font-size:20px;">${heartIcon}</button>
-                    <div>
-                        <div class="cp-header">
-                            <div class="cp-thumb ${thumbClass}">${fotoProfilHtml}</div>
-                            <div class="cp-info">
-                                <div class="cp-name">
-                                    ${data.nama}
-                                    <span class="cp-badge-mitra">👑 MITRA</span>
-                                </div>
-                                <div class="cp-meta">
-                                    <b>📍 ${jarakTeks}</b> • ${rating} ${statusBadge}
-                                </div>
+    let tempKategori = 'semua';
+    window.bukaSheet = function() {
+        document.getElementById('overlay').classList.add('show');
+        document.getElementById('bottom-sheet').classList.add('show');
+        tempKategori = kategoriAktif;
+        document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+        const btnAktif = document.getElementById(`btn-kat-${kategoriAktif === 'es_teh' ? 'esteh' : kategoriAktif === 'sop_buah' ? 'sop' : kategoriAktif === 'es_kekinian' ? 'kekinian' : kategoriAktif}`);
+        if(btnAktif) btnAktif.classList.add('active');
+    };
+
+    window.tutupSheet = function() {
+        kategoriAktif = tempKategori;
+        let teksIndikator = "Semua";
+        if (kategoriAktif === 'es_teh') teksIndikator = "Es Teh";
+        if (kategoriAktif === 'jus') teksIndikator = "Jus";
+        if (kategoriAktif === 'sop_buah') teksIndikator = "Sop Buah & Es Campur";
+        if (kategoriAktif === 'es_kekinian') teksIndikator = "Aneka Es Kekinian";
+        if (kategoriAktif === 'lainnya') teksIndikator = "Lainnya";
+        document.getElementById('indikator-kategori').textContent = teksIndikator;
+        document.getElementById('overlay').classList.remove('show');
+        document.getElementById('bottom-sheet').classList.remove('show');
+        terapkanFilterDanRender();
+    };
+
+    window.pilihKategoriSheet = function(kat, element) {
+        tempKategori = kat;
+        document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+    };
+
+    function hitungJarak(lat1, lon1, lat2, lon2) {
+        const R = 6371; const dLat = (lat2 - lat1) * Math.PI / 180; const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); return R * c;
+    }
+
+    async function muatFavorit() {
+        if (!currentUserId) return;
+        try {
+            const favSnapshot = await getDocs(collection(db, "users", currentUserId, "favorit"));
+            userFavoritIds = []; favSnapshot.forEach(doc => userFavoritIds.push(doc.id));
+        } catch(e) {}
+    }
+
+    window.toggleFavorit = async function(event, kedaiId) {
+        event.preventDefault(); event.stopPropagation();
+        if (!currentUserId) { bukaModal('error', 'Gagal', 'Sistem sedang menyiapkan koneksi.'); return; }
+        const favRef = doc(db, "users", currentUserId, "favorit", kedaiId);
+        const kedaiRef = doc(db, "kedai", kedaiId);
+        if (userFavoritIds.includes(kedaiId)) {
+            await deleteDoc(favRef);
+            userFavoritIds = userFavoritIds.filter(id => id !== kedaiId);
+            try { await updateDoc(kedaiRef, { "stats.favorit": increment(-1) }); } catch(e) { console.log("Gagal update counter", e); }
+        } else {
+            await setDoc(favRef, { savedAt: new Date() });
+            userFavoritIds.push(kedaiId);
+            try { await updateDoc(kedaiRef, { "stats.favorit": increment(1) }); } catch(e) { console.log("Gagal update counter", e); }
+        }
+        terapkanFilterDanRender();
+        if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
+    };
+
+    function terapkanFilterDanRender() {
+        let hasil = daftarKedaiGlobal.filter(k => {
+            if (keywordSearch) {
+                const cariNama = (k.nama || '').toLowerCase().includes(keywordSearch);
+                const cariAlamat = (k.alamat || '').toLowerCase().includes(keywordSearch);
+                const cariKota = (k.kota || '').toLowerCase().includes(keywordSearch);
+                if (!cariNama && !cariAlamat && !cariKota) return false;
+            }
+            if (filterAktif === 'buka' && !k.isOpen) return false;
+            if (filterAktif === 'promo' && !k.promo) return false;
+            if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
+            if (kategoriAktif !== 'semua') { if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false; }
+            return true;
+        });
+        let mitra = hasil.filter(k => k.isPremium && (k.jarak === 99999 || k.jarak <= 5) && k.isOpen);
+        const mitraUntukCarousel = mitra.slice(0, 10);
+        const sisaMitra = mitra.slice(10);
+        const biasa = hasil.filter(k => !k.isPremium || (!mitraUntukCarousel.includes(k)));
+        renderBlok(mitraUntukCarousel, biasa, sisaMitra); renderFavoritPage();
+    }
+
+    function renderBlok(mitra, biasa, sisaMitra) {
+        const contMitra = document.getElementById('daftar-mitra');
+        const secMitra = document.getElementById('section-mitra');
+        const contBiasa = document.getElementById('daftar-kedai');
+        const judulBiasa = document.getElementById('judul-section');
+        if (mitra.length > 0) {
+            secMitra.style.display = 'block';
+            contMitra.innerHTML = mitra.map(k => buatHtmlKartuKompak(k)).join('');
+            startMitraCarousel(mitra);
+        } else {
+            secMitra.style.display = 'none';
+            stopMitraCarousel();
+        }
+        judulBiasa.textContent = mitra.length > 0 ? "📍 Lapak Lainnya" : "📍 Semua Lapak Terdekat";
+        const semuaBiasa = biasa.concat(sisaMitra);
+        if (semuaBiasa.length === 0) { contBiasa.innerHTML = '<div class="loading">Tidak ada lapak yang cocok.</div>'; }
+        else { contBiasa.innerHTML = semuaBiasa.map(k => buatHtmlKartu(k, false)).join(''); }
+    }
+
+    function renderFavoritPage() {
+        const container = document.getElementById('daftar-favorit');
+        const favoritKedai = daftarKedaiGlobal.filter(k => userFavoritIds.includes(k.id));
+        if (favoritKedai.length === 0) { container.innerHTML = '<div class="loading">Belum ada lapak favorit.<br>Klik ikon hati 🤍 di beranda.</div>'; return; }
+        container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
+    }
+
+    function buatHtmlKartuKompak(data) {
+        const isFav = userFavoritIds.includes(data.id);
+        const heartIcon = isFav ? '❤️' : '🤍';
+        let jarakTeks = "";
+        if (data.jarak !== undefined && data.jarak !== 99999) {
+            jarakTeks = data.jarak < 1 ? `${Math.round(data.jarak * 1000)} m` : `${data.jarak.toFixed(1)} km`;
+        } else { jarakTeks = "?"; }
+        const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
+        
+        let iconKategori = '🧊';
+        let thumbClass = 'thumb-teh';
+        if (data.kategori === 'jus') { iconKategori = '🍹'; thumbClass = 'thumb-jus'; }
+        else if (data.kategori === 'sop_buah') { iconKategori = '🍧'; thumbClass = 'thumb-sop'; }
+        else if (data.kategori === 'es_kekinian') { iconKategori = '🧋'; thumbClass = 'thumb-kekinian'; }
+        else if (data.kategori === 'lainnya') { iconKategori = '🥤'; thumbClass = 'thumb-lainnya'; }
+        else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
+
+        let statusBadge = data.isOpen ? '<span class="cp-badge-buka">BUKA</span>' : '<span class="badge-tutup" style="font-size:8px; padding:2px 5px;">TUTUP</span>';
+        if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
+            statusBadge = `<span class="cp-badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
+        }
+
+        let etalaseHtml = data._etalaseHtml || '';
+        const linkDetail = `detail.html?id=${data.id}`;
+        const fotoProfilHtml = data.fotoProfil
+            ? `<img src="${data.fotoProfil}" class="foto-profil-kartu" alt="${data.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconKategori}';">`
+            : `${iconKategori}`;
+
+        const promoHtml = (data.promo || data.promoAplikasi) ? `
+            <div class="cp-promo-row">
+                ${data.promo ? `<div class="cp-promo">🎉 ${data.promo}</div>` : ''}
+                ${data.promoAplikasi ? `<div class="cp-promo-app-chip">🎁 ${data.promoAplikasi}</div>` : ''}
+            </div>
+        ` : '';
+
+        return `
+            <a href="${linkDetail}" class="card-premium">
+                <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')" style="top:10px; right:10px; font-size:20px;">${heartIcon}</button>
+                <div>
+                    <div class="cp-header">
+                        <div class="cp-thumb ${thumbClass}">${fotoProfilHtml}</div>
+                        <div class="cp-info">
+                            <div class="cp-name">
+                                ${data.nama}
+                                <span class="cp-badge-mitra">👑 MITRA</span>
+                            </div>
+                            <div class="cp-meta">
+                                <b>📍 ${jarakTeks}</b> • ${rating} ${statusBadge}
                             </div>
                         </div>
-                        ${promoHtml}
                     </div>
-                    <div class="cp-etalase">
-                        ${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:10px; color:#9ca3af; padding:8px;">Belum ada menu unggulan</div>'}
-                    </div>
-                    <div class="cp-footer">Menu Lainnya ></div>
-                </a>`;
-        }
+                    ${promoHtml}
+                </div>
+                <div class="cp-etalase">
+                    ${etalaseHtml !== '' ? etalaseHtml : '<div style="font-size:10px; color:#9ca3af; padding:8px;">Belum ada menu unggulan</div>'}
+                </div>
+                <div class="cp-footer">Menu Lainnya ></div>
+            </a>`;
+    }
 
-        function buatHtmlKartu(data, isMitraBlok) {
-            const isFav = userFavoritIds.includes(data.id);
-            const heartIcon = isFav ? '❤️' : '🤍';
-            let jarakTeks = ""; let jarakClass = "";
-            if (data.jarak === undefined) { jarakTeks = `⏳ ...`; jarakClass = "jarak-loading"; }
-            else if (data.jarak !== 99999) { jarakTeks = data.jarak < 1 ? `📍 ${Math.round(data.jarak * 1000)} m` : `📍 ${data.jarak.toFixed(1)} km`; }
-            else { jarakTeks = "📍 ?"; }
-            let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
-            let infoJam = "";
-            if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
-                statusBadge = `<span class="badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
-                infoJam = `<div style="font-size:11px; color:${situasionalData.warnaTeks}; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
-            } else if (data.jamOperasional) {
-                infoJam = `<div style="font-size:11px; color:#6b7280; margin-top:2px;">Buka: ${data.jamOperasional}</div>`;
-            }
-            const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
-            let iconKategori = '🧊';
-            let thumbClass = 'thumb-teh';
-            if (data.kategori === 'jus') { iconKategori = '🍹'; thumbClass = 'thumb-jus'; }
-            else if (data.kategori === 'sop_buah') { iconKategori = '🍧'; thumbClass = 'thumb-sop'; }
-            else if (data.kategori === 'es_kekinian') { iconKategori = '🧋'; thumbClass = 'thumb-kekinian'; }
-            else if (data.kategori === 'lainnya') { iconKategori = '🥤'; thumbClass = 'thumb-lainnya'; }
-            else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
-            let teksMenuLainnya = "";
-            if (data._totalProduk > 3) { teksMenuLainnya = `<span class="teks-menu-lainnya">Menu Lainnya ></span>`; }
-            const linkDetail = `detail.html?id=${data.id}`;
-            const isTutupReguler = !data.isOpen && !data.isPremium && !(situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan);
-            const fotoProfilHtml = data.fotoProfil
-                ? `<img src="${data.fotoProfil}" class="foto-profil-kartu" alt="${data.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconKategori}';">`
-                : `${iconKategori}`;
-            return `
-                <a href="${linkDetail}" class="card ${isTutupReguler ? 'card-closed' : ''}">
-                    <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
-                    <div class="card-thumb ${thumbClass}">${fotoProfilHtml}</div>
-                    <div class="card-body">
-                        <div class="card-name">
-                            ${data.nama}
-                            ${data.isPremium ? '<span class="badge-mitra" style="font-size:8px;">👑 MITRA</span>' : ''}
-                            ${statusBadge}
-                        </div>
-                        <div class="card-meta">
-                            <span class="distance-badge ${jarakClass}">${jarakTeks}</span>
-                            <span>${rating} • 🗺️ ${data.alamat}</span>
-                            ${infoJam}
-                            <span class="teks-lihat-menu">Lihat Daftar Menu ></span>
-                        </div>
-                    </div>
-                </a>`;
+    function buatHtmlKartu(data, isMitraBlok) {
+        const isFav = userFavoritIds.includes(data.id);
+        const heartIcon = isFav ? '❤️' : '🤍';
+        let jarakTeks = ""; let jarakClass = "";
+        if (data.jarak === undefined) { jarakTeks = `⏳ ...`; jarakClass = "jarak-loading"; }
+        else if (data.jarak !== 99999) { jarakTeks = data.jarak < 1 ? `📍 ${Math.round(data.jarak * 1000)} m` : `📍 ${data.jarak.toFixed(1)} km`; }
+        else { jarakTeks = "📍 ?"; }
+        let statusBadge = data.isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
+        let infoJam = "";
+        if (situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan) {
+            statusBadge = `<span class="badge-buka" style="background:${situasionalData.warnaBadge}; color:${situasionalData.warnaTeks};">${situasionalData.badgeTeks}</span>`;
+            infoJam = `<div style="font-size:11px; color:${situasionalData.warnaTeks}; margin-top:2px;">Buka: ${data.jamOperasionalRamadan}</div>`;
+        } else if (data.jamOperasional) {
+            infoJam = `<div style="font-size:11px; color:#6b7280; margin-top:2px;">Buka: ${data.jamOperasional}</div>`;
         }
-
-        async function muatSituasionalData() {
+        const rating = data.ratingRataRata ? `⭐ ${data.ratingRataRata.toFixed(1)} (${data.totalUlasan})` : '⭐ Belum ada';
+        let iconKategori = '🧊';
+        let thumbClass = 'thumb-teh';
+        if (data.kategori === 'jus') { iconKategori = '🍹'; thumbClass = 'thumb-jus'; }
+        else if (data.kategori === 'sop_buah') { iconKategori = '🍧'; thumbClass = 'thumb-sop'; }
+        else if (data.kategori === 'es_kekinian') { iconKategori = '🧋'; thumbClass = 'thumb-kekinian'; }
+        else if (data.kategori === 'lainnya') { iconKategori = '🥤'; thumbClass = 'thumb-lainnya'; }
+        else if (data.kategori === 'keduanya') { iconKategori = '🥤'; thumbClass = 'thumb-keduanya'; }
+        let teksMenuLainnya = "";
+        if (data._totalProduk > 3) { teksMenuLainnya = `<span class="teks-menu-lainnya">Menu Lainnya ></span>`; }
+        const linkDetail = `detail.html?id=${data.id}`;
+        const isTutupReguler = !data.isOpen && !data.isPremium && !(situasionalData.aktif === true && data.modeRamadan && data.jamOperasionalRamadan);
+        const fotoProfilHtml = data.fotoProfil
+            ? `<img src="${data.fotoProfil}" class="foto-profil-kartu" alt="${data.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconKategori}';">`
+            : `${iconKategori}`;
+        return `
+            <a href="${linkDetail}" class="card ${isTutupReguler ? 'card-closed' : ''}">
+                <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
+                <div class="card-thumb ${thumbClass}">${fotoProfilHtml}</div>
+                <div class="card-body">
+                    <div class="card-name">
+                        ${data.nama}
+                        ${data.isPremium ? '<span class="badge-mitra" style="font-size:8px;">👑 MITRA</span>' : ''}
+                        ${statusBadge}
+                    </div>
+                    <div class="card-meta">
+                        <span class="distance-badge ${jarakClass}">${jarakTeks}</span>
+                        <span>${rating} • 🗺️ ${data.alamat}</span>
+                        ${infoJam}
+                        <span class="teks-lihat-menu">Lihat Daftar Menu ></span>
+                    </div>
+                </div>
+            </a>`;
+    }
+            async function muatSituasionalData() {
             try {
                 const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
                 if (snap.exists()) situasionalData = { ...SITUASIONAL_DEFAULT, ...snap.data() };
@@ -1630,11 +1649,18 @@
             document.getElementById('inputPinBuatUserID').value = '';
             document.getElementById('modalBuatUserID').classList.add('show');
         };
+
         window.bukaModalLoginUserID = function() {
-            document.getElementById('inputUserIDLogin').value = '';
+            const saved = localStorage.getItem('segardekat_userId') || '';
+            document.getElementById('inputUserIDLogin').value = saved;
             document.getElementById('inputPinLogin').value = '';
             document.getElementById('modalLoginUserID').classList.add('show');
+            setTimeout(() => {
+                const target = saved ? document.getElementById('inputPinLogin') : document.getElementById('inputUserIDLogin');
+                if (target) target.focus();
+            }, 150);
         };
+
         window.bukaModalGantiPIN = function() {
             document.getElementById('inputPinLama').value = '';
             document.getElementById('inputPinBaru').value = '';
