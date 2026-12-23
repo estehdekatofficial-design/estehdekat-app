@@ -11,7 +11,7 @@
         
         body.dark-mode { background: #111827; color: #f3f4f6; }
         body.dark-mode header { background: #1f2937; }
-        body.dark-mode .search-box, body.dark-mode .filter-main-container, body.dark-mode .bottom-nav, body.dark-mode .card, body.dark-mode .menu-section, body.dark-mode .status-card, body.dark-mode .stat-box, body.dark-mode .modal-content, body.dark-mode .bottom-sheet, body.dark-mode .profile-header, body.dark-mode .settings-list, body.dark-mode .modal-box { background: #1f2937; border-color: #374151; color: #f3f4f6; }
+        body.dark-mode .search-box, body.dark-mode .bottom-nav, body.dark-mode .card, body.dark-mode .menu-section, body.dark-mode .status-card, body.dark-mode .stat-box, body.dark-mode .modal-content, body.dark-mode .bottom-sheet, body.dark-mode .profile-header, body.dark-mode .settings-list, body.dark-mode .modal-box { background: #1f2937; border-color: #374151; color: #f3f4f6; }
         body.dark-mode .card-name, body.dark-mode .account-page h2, body.dark-mode .section-title, body.dark-mode .modal-content h2, body.dark-mode .profile-info h2, body.dark-mode .modal-box h3 { color: #f3f4f6; }
         body.dark-mode .card-meta, body.dark-mode .account-page p, body.dark-mode .settings-item, body.dark-mode .modal-box p { color: #9ca3af; }
         body.dark-mode .settings-item { border-bottom: 1px solid #374151; }
@@ -23,23 +23,46 @@
         body.dark-mode .modal-box input { background: #374151; border-color: #4b5563; color: white; }
         body.dark-mode .btn-modal-batal { background: #374151; color: #d1d5db; }
         
-        header { background: white; padding: 8px 16px 10px 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        header { background: white; padding: 8px 16px 10px 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: padding 0.25s ease; }
         
-        .brand-row { display: flex; justify-content: center; align-items: center; margin-bottom: 8px; }
-        .brand-logo-img { width: 100%; max-width: 350px; height: auto; display: block; }
+        .brand-row { display: flex; justify-content: center; align-items: center; margin-bottom: 8px; transition: all 0.25s ease; }
+        .brand-logo-img { width: 100%; max-width: 350px; height: auto; display: block; transition: max-width 0.25s ease; }
 
-        .search-box { display: flex; gap: 6px; background: #f3f4f6; border-radius: 10px; padding: 4px; width: 100%; border: 1px solid #e5e7eb; }
+        /* === DRAFT 1: Header Opsi C === */
+        #main-header.header-shrink { padding: 6px 16px 8px 16px; }
+        #main-header.header-shrink .brand-row { margin-bottom: 4px; }
+        #main-header.header-shrink .brand-logo-img { max-width: 130px; }
+
+        /* Header ringkas untuk halaman non-Beranda */
+        .header-compact { display: none; align-items: center; gap: 10px; padding: 10px 16px; min-height: 48px; }
+        .header-compact .logo-small { height: 28px; width: auto; display: block; }
+        .header-compact .header-title { font-size: 16px; font-weight: 800; color: #1e293b; }
+        body.dark-mode .header-compact .header-title { color: #f3f4f6; }
+
+        .search-box { display: flex; gap: 6px; background: #f3f4f6; border-radius: 10px; padding: 4px; width: 100%; border: 1px solid #e5e7eb; align-items: center; }
         .search-box input { flex: 1; border: none; outline: none; padding: 9px 10px; font-size: 15px; border-radius: 7px; min-width: 0; background: transparent; color: #1a1a1a; }
         
         .search-box input::placeholder { transition: opacity 0.35s ease; }
         .search-box input.fade-out::placeholder { opacity: 0; }
 
         .search-box button { 
-            background: #0f766e; color: white; border: none; padding: 0 16px; border-radius: 7px; font-size: 16px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+            background: #0f766e; color: white; border: none; padding: 0 12px; border-radius: 7px; font-size: 16px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; height: 36px;
         }
         .search-box button svg { width: 18px; height: 18px; fill: white; }
 
-        .filter-wrap { position: relative; background: #f5f5f5; }
+        /* === DRAFT 2: Tombol filter di area search === */
+        .btn-filter-search {
+            background: #e5e7eb; color: #4b5563; border: none; padding: 0 10px; border-radius: 7px; height: 36px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 16px; position: relative; transition: background 0.2s, color 0.2s;
+        }
+        .btn-filter-search.active { background: #0f766e; color: white; }
+        .btn-filter-search .filter-count {
+            position: absolute; top: -5px; right: -5px; background: #f59e0b; color: white; font-size: 9px; font-weight: 800; min-width: 15px; height: 15px; border-radius: 50%; display: none; align-items: center; justify-content: center; padding: 0 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .btn-filter-search.active .filter-count { display: flex; }
+        body.dark-mode .btn-filter-search { background: #374151; color: #d1d5db; }
+        body.dark-mode .btn-filter-search.active { background: #0f766e; color: white; }
+
+        .filter-wrap { position: relative; background: #f5f5f5; display: none; }
         .filter-main-container { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 8px 16px 10px; background: transparent; box-shadow: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .filter-main-container::-webkit-scrollbar { display: none; }
         .filter-wrap::after { content: ""; position: absolute; top: 0; right: 0; width: 30px; height: 100%; background: linear-gradient(to left, #f5f5f5 25%, transparent); pointer-events: none; }
@@ -53,14 +76,23 @@
 
         .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s; }
         .overlay.show { opacity: 1; visibility: visible; }
-        .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-radius: 20px 20px 0 0; padding: 20px; z-index: 101; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 -5px 20px rgba(0,0,0,0.1); }
+        .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-radius: 20px 20px 0 0; padding: 20px; z-index: 101; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 -5px 20px rgba(0,0,0,0.1); max-height: 85vh; overflow-y: auto; }
+        body.dark-mode .bottom-sheet { background: #1f2937; color: #f3f4f6; }
         .bottom-sheet.show { transform: translateY(0); }
         .sheet-handle { width: 40px; height: 5px; background: #d1d5db; border-radius: 5px; margin: 0 auto 20px auto; }
         .sheet-title { font-size: 16px; font-weight: 800; color: #1e293b; margin-bottom: 15px; text-align: center; }
-        .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-        .category-btn { background: #f9fafb; border: 2px solid #e5e7eb; padding: 15px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #4b5563; cursor: pointer; text-align: center; transition: all 0.2s; }
+        body.dark-mode .sheet-title { color: #f3f4f6; }
+        .sheet-subtitle { font-size: 12px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 8px 0; }
+        .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .category-btn { background: #f9fafb; border: 2px solid #e5e7eb; padding: 12px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #4b5563; cursor: pointer; text-align: center; transition: all 0.2s; }
         .category-btn.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+        body.dark-mode .category-btn { background: #374151; border-color: #4b5563; color: #d1d5db; }
+        body.dark-mode .category-btn.active { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
         .btn-apply { width: 100%; background: #0f766e; color: white; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .sheet-actions { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-sheet-reset { flex: 1; background: #f3f4f6; color: #4b5563; border: none; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .btn-sheet-apply { flex: 2; background: #0f766e; color: white; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        body.dark-mode .btn-sheet-reset { background: #374151; color: #d1d5db; }
 
         .container { padding: 16px 20px 20px; max-width: 800px; margin: 0 auto; }
         .section-title { font-size: 13px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
@@ -161,7 +193,7 @@
         .page-content { display: none; } 
         #page-beranda { display: block; }
         
-        #peta-wrapper { display: none; position: fixed; top: 170px; bottom: 65px; left: 0; right: 0; z-index: 5; }
+        #peta-wrapper { display: none; position: fixed; top: 68px; bottom: 65px; left: 0; right: 0; z-index: 5; }
         #peta-container { width: 100%; height: 100%; }
         
         .leaflet-control-attribution { display: none !important; }
@@ -235,16 +267,30 @@
 
         .universal-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; }
         .universal-modal-overlay.show { opacity: 1; visibility: visible; }
-        .universal-modal-box { background: white; width: 90%; max-width: 350px; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.85); opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease; }
+        .universal-modal-box { background: white; width: 90%; max-width: 350px; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.85); opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease; overflow: hidden; }
         .universal-modal-overlay.show .universal-modal-box { transform: scale(1); opacity: 1; }
         .universal-modal-icon { font-size: 45px; margin-bottom: 15px; display: block; }
         .universal-modal-box h3 { margin: 0 0 10px 0; font-size: 18px; color: #1e293b; font-weight: 800; }
         .universal-modal-box p { font-size: 14px; color: #64748b; margin: 0 0 20px 0; line-height: 1.5; }
-        .universal-modal-actions { display: flex; gap: 10px; }
-        .btn-universal { flex: 1; padding: 14px; border: none; border-radius: 12px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+        .universal-modal-actions { display: flex; gap: 10px; margin-top: 4px; }
+        .btn-universal { flex: 1; padding: 14px; border: none; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; transition: background 0.2s, transform 0.1s; }
         .btn-universal:active { transform: scale(0.96); }
         .btn-universal-utama { background: #0f766e; color: white; }
         .universal-modal-actions.single .btn-universal-batal { display: none; }
+
+        /* === DRAFT 6: Form modal eye-catching === */
+        .universal-modal-box.has-header { padding-top: 0; }
+        .modal-header-bg { position: relative; margin: 0 -25px 16px -25px; padding: 24px 25px 16px 25px; text-align: center; background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%); }
+        .modal-header-bg.orange { background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); }
+        .modal-header-bg.yellow { background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%); }
+        .modal-icon-circle { width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 10px auto; display: flex; align-items: center; justify-content: center; background: white; box-shadow: 0 6px 16px rgba(0,0,0,0.12); font-size: 36px; }
+        .modal-header-bg h3 { margin: 0 0 6px 0; font-size: 19px; }
+        .modal-header-bg p { margin: 0; font-size: 13px; color: #64748b; line-height: 1.45; }
+
+        .universal-modal-box .form-group { margin-bottom: 14px; text-align: left; }
+        .universal-modal-box .form-group label { font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 6px; display: block; }
+        .universal-modal-box .form-group input { width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 16px; background: #f9fafb; color: #1e293b; outline: none; transition: border 0.2s, background 0.2s, box-shadow 0.2s; text-align: center; }
+        .universal-modal-box .form-group input:focus { border-color: #0f766e; background: white; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15); }
 
         /* === KARTU LAPAK TUTUP (REGULER) === */
         .card.card-closed { background: #f3f4f6; border-color: #d1d5db; filter: grayscale(0.6); opacity: 0.78; }
@@ -278,11 +324,12 @@
         .card-info-text .lbl { font-size: clamp(7px, 1.6vw, 9px); color: #16a34a; font-weight: 600; }
         .card-info-text .val { font-size: clamp(10px, 2.4vw, 13px); color: #16a34a; font-weight: 900; }
 
-        .userid-banner { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); border-radius: 16px; padding: 18px 16px; color: white; box-shadow: 0 8px 22px rgba(15, 118, 110, 0.3); position: relative; overflow: hidden; margin-bottom: 14px; }
-        .userid-banner::before { content: '🪪'; position: absolute; font-size: 110px; right: -20px; bottom: -30px; opacity: 0.12; transform: rotate(-12deg); }
+        /* === DRAFT 5: Banner Amankan Akun oranye SegarDekat === */
+        .userid-banner { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 16px; padding: 18px 16px; color: white; box-shadow: 0 8px 22px rgba(245, 158, 11, 0.3); position: relative; overflow: hidden; margin-bottom: 14px; }
+        .userid-banner::before { content: '🪪'; position: absolute; font-size: 110px; right: -20px; bottom: -30px; opacity: 0.14; transform: rotate(-12deg); }
         .userid-banner .banner-title { font-size: 16px; font-weight: 800; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; position: relative; z-index: 1; }
-        .userid-banner p { margin: 0 0 12px; font-size: 12.5px; opacity: 0.92; line-height: 1.5; position: relative; z-index: 1; }
-        .userid-banner button { background: white; color: #0f766e; border: none; padding: 11px 20px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; position: relative; z-index: 1; box-shadow: 0 4px 10px rgba(0,0,0,0.15); width: 100%; }
+        .userid-banner p { margin: 0 0 12px; font-size: 12.5px; opacity: 0.94; line-height: 1.5; position: relative; z-index: 1; }
+        .userid-banner button { background: white; color: #b45309; border: none; padding: 11px 20px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; position: relative; z-index: 1; box-shadow: 0 4px 10px rgba(0,0,0,0.15); width: 100%; }
 
         .userid-warning { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 12px; font-size: 11.5px; color: #92400e; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; margin-top: 12px; margin-bottom: 12px; }
         .userid-actions { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -291,13 +338,11 @@
 
         .userid-input-wrap input { font-size: 16px; font-weight: 800; letter-spacing: 2px; text-align: center; font-family: 'Courier New', monospace; text-transform: uppercase; }
         .pin-input-wrap input { font-size: 18px; font-weight: 800; letter-spacing: 6px; text-align: center; font-family: 'Courier New', monospace; }
-        .universal-modal-box .form-group { margin-bottom: 14px; text-align: left; }
-        .universal-modal-box .form-group input { text-align: center; }
 
         .toast-floating { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.3); z-index: 9999; text-align: center; animation: slideUp 0.25s ease; }
         @keyframes slideUp { from { opacity: 0; transform: translateX(-50%) translateY(10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
 
-        /* ===== GRID LAPAK REGULER 2 KOLOM (ala Tokopedia) ===== */
+        /* === DRAFT 3: Grid lapak reguler 2 kolom final === */
         #daftar-kedai {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -315,11 +360,13 @@
             position: relative;
             min-height: 100%;
             align-self: start;
+            border: 1px solid rgba(15, 118, 110, 0.6);
         }
 
         #daftar-kedai .card-thumb {
             width: 100%;
-            height: 150px;
+            height: auto;
+            aspect-ratio: 1 / 1;
             border-radius: 0;
             font-size: 56px;
             position: relative;
@@ -365,7 +412,7 @@
         #daftar-kedai .distance-badge {
             font-size: 10px;
             padding: 2px 6px;
-            margin-bottom: 2px;
+            margin-bottom: 0;
         }
 
         #daftar-kedai .teks-lihat-menu {
@@ -402,20 +449,34 @@
     </div>
 
     <header id="main-header">
-        <div class="brand-row">
-            <img src="logosegardekat.jpg" alt="SegarDekat" class="brand-logo-img">
+        <!-- Mode 1: Beranda (logo besar + search + filter) -->
+        <div id="header-beranda">
+            <div class="brand-row" id="brand-row">
+                <img src="logosegardekat.jpg" alt="SegarDekat" class="brand-logo-img" id="brand-logo">
+            </div>
+            <div class="search-box" id="search-container">
+                <input type="text" id="input-search" class="input-search" placeholder="Cari lapak, es teh, jus, wilayah..." onkeydown="if(event.key === 'Enter'){ event.preventDefault(); eksekusiPencarian(); }">
+                <button onclick="eksekusiPencarian()" aria-label="Cari">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </button>
+                <button class="btn-filter-search" id="btn-filter-search" onclick="bukaSheet()" aria-label="Filter">
+                    🎛️
+                    <span class="filter-count" id="filter-count">0</span>
+                </button>
+            </div>
         </div>
-        <div class="search-box" id="search-container">
-            <input type="text" id="input-search" class="input-search" placeholder="Cari lapak, es teh, jus, wilayah..." onkeydown="if(event.key === 'Enter'){ event.preventDefault(); eksekusiPencarian(); }">
-            <button onclick="eksekusiPencarian()">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-                </svg>
-            </button>
+
+        <!-- Mode 2: Halaman lain (header ringkas) -->
+        <div class="header-compact" id="header-compact">
+            <img src="logosegardekat.jpg" alt="SegarDekat" class="logo-small">
+            <span class="header-title" id="header-title">Favorit</span>
         </div>
     </header>
 
-    <div class="filter-wrap">
+    <!-- Filter baris lama — disembunyikan (sudah pindah ke bottom sheet) -->
+    <div class="filter-wrap" id="filter-main-bar-wrap" style="display:none;">
         <div class="filter-main-container" id="filter-main-bar">
             <button class="btn-open-sheet" onclick="bukaSheet()">
                 ☕ Kategori: <span id="indikator-kategori" style="margin-left:3px;">Semua</span>
@@ -439,7 +500,7 @@
         </div>
         <div id="section-semua">
             <div class="section-title" id="judul-section">📍 Semua Lapak</div>
-            <div id="daftar-kedai"><div class="loading">Memuat data lapak...</div></div>
+            <div id="daftar-kedai"><div class="loading" style="grid-column: 1 / -1;">Memuat data lapak...</div></div>
         </div>
     </div>
 
@@ -475,8 +536,8 @@
                     <div class="banner-title">🔐 Amankan Akun Kamu</div>
                     <p>Data pesanan & favoritmu akan hilang kalau ganti HP. Buat User ID agar tetap aman, atau masuk dengan User ID yang sudah ada.</p>
                     <div style="display:flex; gap:8px; position:relative; z-index:1;">
-                        <button onclick="bukaModalBuatUserID()" style="flex:1; background:white; color:#0f766e; border:none; padding:11px 12px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.15);">Buat User ID</button>
-                        <button onclick="bukaModalLoginUserID()" style="flex:1; background:rgba(255,255,255,0.15); color:white; border:1.5px solid rgba(255,255,255,0.6); padding:11px 12px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer;">Masuk dengan User ID</button>
+                        <button onclick="bukaModalBuatUserID()" style="flex:1; background:white; color:#b45309; border:none; padding:11px 12px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.15);">🪪 Buat User ID</button>
+                        <button onclick="bukaModalLoginUserID()" style="flex:1; background:rgba(255,255,255,0.18); color:white; border:1.5px solid rgba(255,255,255,0.7); padding:11px 12px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer;">🔓 Masuk dengan UID</button>
                     </div>
                 </div>
 
@@ -526,8 +587,8 @@
                     </div>
 
                     <div class="userid-actions">
-                        <button class="btn-userid-action" onclick="bukaModalGantiPIN()">🔒 Ganti PIN</button>
-                        <button class="btn-userid-action" onclick="bukaModalLoginUserID()">🔓 Login di HP Lain</button>
+                        <button class="btn-userid-action" onclick="bukaModalGantiPIN()" style="background:linear-gradient(135deg,#0f766e,#115e59); color:white; border:none; box-shadow:0 4px 10px rgba(15,118,110,0.3);">🔒 Ganti PIN</button>
+                        <button class="btn-userid-action" onclick="bukaModalLoginUserID()" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:white; border:none; box-shadow:0 4px 10px rgba(245,158,11,0.3);">🔓 Login di HP Lain</button>
                     </div>
                 </div>
             </div>
@@ -573,16 +634,30 @@
     <div class="overlay" id="overlay" onclick="tutupSheet()"></div>
     <div class="bottom-sheet" id="bottom-sheet">
         <div class="sheet-handle"></div>
-        <div class="sheet-title">Pilih Kategori Menu</div>
+        <div class="sheet-title">Pilih Filter</div>
+
+        <div class="sheet-subtitle">Kategori</div>
         <div class="category-grid">
             <button class="category-btn active" id="btn-kat-semua" onclick="pilihKategoriSheet('semua', this)">Semua</button>
             <button class="category-btn" id="btn-kat-esteh" onclick="pilihKategoriSheet('es_teh', this)">🧊 Es Teh</button>
             <button class="category-btn" id="btn-kat-jus" onclick="pilihKategoriSheet('jus', this)">🍹 Jus</button>
-            <button class="category-btn" id="btn-kat-sop" onclick="pilihKategoriSheet('sop_buah', this)">🍧 Sop Buah & Es Campur</button>
-            <button class="category-btn" id="btn-kat-kekinian" onclick="pilihKategoriSheet('es_kekinian', this)">🧋 Aneka Es Kekinian</button>
+            <button class="category-btn" id="btn-kat-sop" onclick="pilihKategoriSheet('sop_buah', this)">🍧 Sop Buah</button>
+            <button class="category-btn" id="btn-kat-kekinian" onclick="pilihKategoriSheet('es_kekinian', this)">🧋 Es Kekinian</button>
             <button class="category-btn" id="btn-kat-lainnya" onclick="pilihKategoriSheet('lainnya', this)">🥤 Lainnya</button>
         </div>
-        <button class="btn-apply" onclick="tutupSheet()">Terapkan Filter</button>
+
+        <div class="sheet-subtitle">Status</div>
+        <div class="category-grid">
+            <button class="category-btn active" id="btn-filter-semua" onclick="pilihStatusSheet('semua', this)">Semua</button>
+            <button class="category-btn" id="btn-filter-buka" onclick="pilihStatusSheet('buka', this)">Buka Sekarang</button>
+            <button class="category-btn" id="btn-filter-promo" onclick="pilihStatusSheet('promo', this)">Promo</button>
+            <button class="category-btn" id="btn-filter-rating" onclick="pilihStatusSheet('rating', this)">Rating 4.5+</button>
+        </div>
+
+        <div class="sheet-actions">
+            <button class="btn-sheet-reset" onclick="resetFilterSheet()">Reset</button>
+            <button class="btn-sheet-apply" onclick="tutupSheet()">Terapkan Filter</button>
+        </div>
     </div>
 
     <div class="modal-overlay" id="modal-ubah-nama">
@@ -623,43 +698,47 @@
 
     <!-- Modal Buat User ID -->
     <div class="universal-modal-overlay" id="modalBuatUserID">
-        <div class="universal-modal-box">
-            <span class="universal-modal-icon">🪪</span>
-            <h3>Buat User ID</h3>
-            <p>Buat User ID agar data pesanan & favoritmu tetap aman saat ganti HP.</p>
+        <div class="universal-modal-box has-header">
+            <div class="modal-header-bg">
+                <div class="modal-icon-circle">🪪</div>
+                <h3>Buat User ID</h3>
+                <p>Buat User ID agar data pesanan & favoritmu tetap aman saat ganti HP.</p>
+            </div>
             <div class="form-group">
-                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">Nama Panggilan *</label>
+                <label>Nama Panggilan *</label>
                 <input type="text" id="inputNamaBuatUserID" placeholder="Cth: Budi" maxlength="20" style="text-align:left; font-weight:600; letter-spacing:0;">
             </div>
             <div class="form-group pin-input-wrap">
-                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">PIN 6 Digit *</label>
+                <label>PIN 6 Digit *</label>
                 <input type="password" id="inputPinBuatUserID" maxlength="6" inputmode="numeric" placeholder="••••••" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
                 <div style="font-size:11px; color:#6b7280; margin-top:6px; text-align:left;">PIN untuk login di HP baru. Simpan baik-baik.</div>
             </div>
             <div class="universal-modal-actions">
-                <button class="btn-universal btn-universal-batal" onclick="tutupModalSpesifik('modalBuatUserID')">Batal</button>
-                <button class="btn-universal btn-universal-utama" onclick="buatUserIDBaru()">Buat User ID</button>
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalSpesifik('modalBuatUserID')" style="background:#f3f4f6; color:#4b5563;">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="buatUserIDBaru()" style="background:linear-gradient(135deg,#0f766e,#115e59); box-shadow:0 4px 12px rgba(15,118,110,0.35);">Buat User ID</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Login User ID -->
     <div class="universal-modal-overlay" id="modalLoginUserID">
-        <div class="universal-modal-box">
-            <span class="universal-modal-icon">🔓</span>
-            <h3>Login dengan User ID</h3>
-            <p>Masukkan User ID & PIN untuk memulihkan data kamu di HP baru.</p>
+        <div class="universal-modal-box has-header">
+            <div class="modal-header-bg orange">
+                <div class="modal-icon-circle">🔓</div>
+                <h3>Login dengan User ID</h3>
+                <p>Masukkan User ID & PIN untuk memulihkan data kamu di HP baru.</p>
+            </div>
             <div class="form-group userid-input-wrap">
-                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">User ID *</label>
+                <label>User ID *</label>
                 <input type="text" id="inputUserIDLogin" placeholder="SDK-XXXX-XXXX" maxlength="13" oninput="formatUserIDInput(this)">
             </div>
             <div class="form-group pin-input-wrap">
-                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">PIN 6 Digit *</label>
+                <label>PIN 6 Digit *</label>
                 <input type="password" id="inputPinLogin" maxlength="6" inputmode="numeric" placeholder="••••••" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
             </div>
             <div class="universal-modal-actions">
-                <button class="btn-universal btn-universal-batal" onclick="tutupModalSpesifik('modalLoginUserID')">Batal</button>
-                <button class="btn-universal btn-universal-utama" onclick="loginDenganUserID()">Login</button>
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalSpesifik('modalLoginUserID')" style="background:#f3f4f6; color:#4b5563;">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="loginDenganUserID()" style="background:linear-gradient(135deg,#0f766e,#115e59); box-shadow:0 4px 12px rgba(15,118,110,0.35);">Login</button>
             </div>
             <div style="text-align:center; margin-top:12px;">
                 <a href="#" onclick="event.preventDefault(); tampilkanToast('📞 Hubungi Admin untuk reset PIN')" style="font-size:11px; color:#0f766e; font-weight:700; text-decoration:underline;">Lupa PIN? Hubungi Admin</a>
@@ -669,21 +748,23 @@
 
     <!-- Modal Ganti PIN -->
     <div class="universal-modal-overlay" id="modalGantiPIN">
-        <div class="universal-modal-box">
-            <span class="universal-modal-icon">🔒</span>
-            <h3>Ganti PIN</h3>
-            <p>Masukkan PIN lama dan PIN baru 6 digit.</p>
+        <div class="universal-modal-box has-header">
+            <div class="modal-header-bg yellow">
+                <div class="modal-icon-circle">🔒</div>
+                <h3>Ganti PIN</h3>
+                <p>Masukkan PIN lama dan PIN baru 6 digit.</p>
+            </div>
             <div class="form-group pin-input-wrap">
-                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">PIN Lama *</label>
+                <label>PIN Lama *</label>
                 <input type="password" id="inputPinLama" maxlength="6" inputmode="numeric" placeholder="••••••" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
             </div>
             <div class="form-group pin-input-wrap">
-                <label style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px; display:block; text-align:left;">PIN Baru *</label>
+                <label>PIN Baru *</label>
                 <input type="password" id="inputPinBaru" maxlength="6" inputmode="numeric" placeholder="••••••" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
             </div>
             <div class="universal-modal-actions">
-                <button class="btn-universal btn-universal-batal" onclick="tutupModalSpesifik('modalGantiPIN')">Batal</button>
-                <button class="btn-universal btn-universal-utama" onclick="simpanGantiPIN()">Simpan PIN Baru</button>
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalSpesifik('modalGantiPIN')" style="background:#f3f4f6; color:#4b5563;">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="simpanGantiPIN()" style="background:linear-gradient(135deg,#0f766e,#115e59); box-shadow:0 4px 12px rgba(15,118,110,0.35);">Simpan PIN Baru</button>
             </div>
         </div>
     </div>
@@ -774,6 +855,16 @@
         });
         startPlaceholderAnimation();
     }
+
+    // === DRAFT 1: Scroll listener untuk header shrink (hanya Beranda) ===
+    let currentMenu = 'beranda';
+    window.addEventListener('scroll', () => {
+        if (currentMenu !== 'beranda') return;
+        const header = document.getElementById('main-header');
+        if (!header) return;
+        if (window.scrollY > 50) header.classList.add('header-shrink');
+        else header.classList.remove('header-shrink');
+    });
 
     let mitraSlideInterval = null;
     let mitraDataSaatIni = [];
@@ -891,12 +982,9 @@
             
             cekBadgeTransaksiSaja();
         } else {
-            // Cek apakah ini logout dari owner dan sebelumnya punya User ID
             const needRelogin = localStorage.getItem('segardekat_needRelogin') === 'true';
             const savedUserId = localStorage.getItem('segardekat_userId');
 
-            // WAJIB: autentikasi anonim dulu agar request.auth != null
-            // sehingga Rules isSignedIn() terpenuhi saat login User ID
             try { 
                 await signInAnonymously(auth); 
             } catch (error) {
@@ -905,7 +993,6 @@
                 return;
             }
 
-            // Setelah signInAnonymously berhasil, baru buka modal login
             if (needRelogin && savedUserId) {
                 localStorage.removeItem('segardekat_needRelogin');
                 setTimeout(() => {
@@ -921,7 +1008,6 @@
 
     window.logoutDariKonsumen = async function() {
         bukaModal('confirm', 'Keluar Akun', 'Keluar dari akun Owner dan kembali sebagai Konsumen?', 'Ya, Keluar', 'btn-universal-merah', '', async () => {
-            // Jangan hapus segardekat_userId — itu kunci restore setelah logout
             localStorage.setItem('segardekat_needRelogin', 'true');
             await signOut(auth);
             window.location.reload();
@@ -1093,16 +1179,34 @@
     };
 
     window.gantiMenu = function(menu, element) {
+        currentMenu = menu;
         document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
         document.getElementById('peta-wrapper').style.display = 'none';
         isPetaMode = false;
-        const filterWrap = document.querySelector('.filter-wrap');
-        const searchContainer = document.getElementById('search-container');
         
-        if (filterWrap && searchContainer) {
-            if (menu === 'akun' || menu === 'transaksi') { filterWrap.style.display = 'none'; searchContainer.style.display = 'none'; }
-            else { filterWrap.style.display = 'block'; searchContainer.style.display = 'flex'; }
+        const headerBeranda = document.getElementById('header-beranda');
+        const headerCompact = document.getElementById('header-compact');
+        const headerTitle = document.getElementById('header-title');
+        const header = document.getElementById('main-header');
+        const filterWrap = document.getElementById('filter-main-bar-wrap');
+
+        // === DRAFT 1: mode header per halaman ===
+        if (menu === 'beranda') {
+            headerBeranda.style.display = 'block';
+            headerCompact.style.display = 'none';
+            header.classList.remove('header-shrink');
+        } else if (menu === 'peta') {
+            headerBeranda.style.display = 'block';
+            headerCompact.style.display = 'none';
+            header.classList.remove('header-shrink');
+        } else {
+            headerBeranda.style.display = 'none';
+            headerCompact.style.display = 'flex';
+            headerTitle.textContent = menu === 'favorit' ? 'Favorit' : (menu === 'transaksi' ? 'Transaksi' : 'Akun');
         }
+
+        if (filterWrap) filterWrap.style.display = 'none';
+
         if (menu === 'peta') {
             document.getElementById('peta-wrapper').style.display = 'block';
             isPetaMode = true;
@@ -1274,34 +1378,67 @@
         element.classList.add('active'); terapkanFilterDanRender();
     };
 
+    // === DRAFT 2: Bottom sheet gabungan Kategori + Status ===
     let tempKategori = 'semua';
+    let tempStatus = 'semua';
+
+    function updateBadgeFilter() {
+        const btn = document.getElementById('btn-filter-search');
+        const countEl = document.getElementById('filter-count');
+        if (!btn || !countEl) return;
+        let n = 0;
+        if (kategoriAktif !== 'semua') n++;
+        if (filterAktif !== 'semua') n++;
+        if (n > 0) {
+            btn.classList.add('active');
+            countEl.textContent = n;
+        } else {
+            btn.classList.remove('active');
+            countEl.textContent = '0';
+        }
+    }
+
     window.bukaSheet = function() {
         document.getElementById('overlay').classList.add('show');
         document.getElementById('bottom-sheet').classList.add('show');
         tempKategori = kategoriAktif;
-        document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
-        const btnAktif = document.getElementById(`btn-kat-${kategoriAktif === 'es_teh' ? 'esteh' : kategoriAktif === 'sop_buah' ? 'sop' : kategoriAktif === 'es_kekinian' ? 'kekinian' : kategoriAktif}`);
-        if(btnAktif) btnAktif.classList.add('active');
-    };
+        tempStatus = filterAktif;
 
-    window.tutupSheet = function() {
-        kategoriAktif = tempKategori;
-        let teksIndikator = "Semua";
-        if (kategoriAktif === 'es_teh') teksIndikator = "Es Teh";
-        if (kategoriAktif === 'jus') teksIndikator = "Jus";
-        if (kategoriAktif === 'sop_buah') teksIndikator = "Sop Buah & Es Campur";
-        if (kategoriAktif === 'es_kekinian') teksIndikator = "Aneka Es Kekinian";
-        if (kategoriAktif === 'lainnya') teksIndikator = "Lainnya";
-        document.getElementById('indikator-kategori').textContent = teksIndikator;
-        document.getElementById('overlay').classList.remove('show');
-        document.getElementById('bottom-sheet').classList.remove('show');
-        terapkanFilterDanRender();
+        document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+        const btnKatAktif = document.getElementById('btn-kat-' + (tempKategori === 'es_teh' ? 'esteh' : tempKategori === 'sop_buah' ? 'sop' : tempKategori === 'es_kekinian' ? 'kekinian' : tempKategori));
+        if (btnKatAktif) btnKatAktif.classList.add('active');
+        const btnStatusAktif = document.getElementById('btn-filter-' + tempStatus);
+        if (btnStatusAktif) btnStatusAktif.classList.add('active');
     };
 
     window.pilihKategoriSheet = function(kat, element) {
         tempKategori = kat;
-        document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('#bottom-sheet .category-grid:first-of-type .category-btn').forEach(el => el.classList.remove('active'));
         element.classList.add('active');
+    };
+
+    window.pilihStatusSheet = function(status, element) {
+        tempStatus = status;
+        const allBtns = document.querySelectorAll('#bottom-sheet .category-grid:last-of-type .category-btn');
+        allBtns.forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+    };
+
+    window.resetFilterSheet = function() {
+        tempKategori = 'semua';
+        tempStatus = 'semua';
+        document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById('btn-kat-semua')?.classList.add('active');
+        document.getElementById('btn-filter-semua')?.classList.add('active');
+    };
+
+    window.tutupSheet = function() {
+        kategoriAktif = tempKategori;
+        filterAktif = tempStatus;
+        document.getElementById('overlay').classList.remove('show');
+        document.getElementById('bottom-sheet').classList.remove('show');
+        updateBadgeFilter();
+        terapkanFilterDanRender();
     };
 
     function hitungJarak(lat1, lon1, lat2, lon2) {
@@ -1443,7 +1580,7 @@
             </a>`;
     }
 
-    // ===== REVISI: kartu reguler versi grid 2 kolom =====
+    // === DRAFT 3: kartu reguler grid 2 kolom final ===
     function buatHtmlKartu(data, isMitraBlok) {
         const isFav = userFavoritIds.includes(data.id);
         const heartIcon = isFav ? '❤️' : '🤍';
@@ -1485,8 +1622,10 @@
                             ${statusBadge}
                             ${data.isPremium ? '<span class="badge-mitra" style="font-size:8px;">👑</span>' : ''}
                         </div>
-                        <span class="distance-badge ${jarakClass}">${jarakTeks}</span>
-                        <span>${rating}</span>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <span class="distance-badge ${jarakClass}">${jarakTeks}</span>
+                            <span style="white-space:nowrap;">${rating}</span>
+                        </div>
                         <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🗺️ ${data.alamat}</span>
                         ${infoJam}
                     </div>
@@ -1686,6 +1825,15 @@
             return 'SDK-' + code.substring(0, 4) + '-' + code.substring(4);
         }
 
+        // === DRAFT 4: fungsi sinkron profil dari User ID ===
+        function sinkronProfilDariMember(namaMember) {
+            if (!namaMember) return;
+            const namaEl = document.getElementById('nama-pengguna');
+            const avatarEl = document.getElementById('avatar-inisial');
+            if (namaEl) namaEl.textContent = namaMember;
+            if (avatarEl) avatarEl.textContent = namaMember.charAt(0).toUpperCase();
+        }
+
         async function cekUserIDTersimpan() {
             if (!currentUserId) return;
             try {
@@ -1695,6 +1843,7 @@
                     if (userSnap.exists() && userSnap.data().userId) {
                         currentUserIDData = { id: savedUserId, ...userSnap.data() };
                         renderKartuMember();
+                        sinkronProfilDariMember(currentUserIDData.namaPanggilan);
                         return;
                     }
                 }
@@ -1706,6 +1855,7 @@
                         currentUserIDData = { id: linkedUserId, ...linkedSnap.data() };
                         localStorage.setItem('segardekat_userId', linkedUserId);
                         renderKartuMember();
+                        sinkronProfilDariMember(currentUserIDData.namaPanggilan);
                         return;
                     }
                 }
@@ -1760,6 +1910,15 @@
         };
         window.tutupModalSpesifik = function(id) { document.getElementById(id).classList.remove('show'); };
 
+        // === DRAFT 6: helper reset input PIN ===
+        function resetInputLoginPin() {
+            const pinInput = document.getElementById('inputPinLogin');
+            if (pinInput) {
+                pinInput.value = '';
+                setTimeout(() => pinInput.focus(), 100);
+            }
+        }
+
         window.buatUserIDBaru = async function() {
             const nama = document.getElementById('inputNamaBuatUserID').value.trim();
             const pin = document.getElementById('inputPinBuatUserID').value.trim();
@@ -1792,18 +1951,20 @@
             const pin = document.getElementById('inputPinLogin').value.trim();
             if (!userId || pin.length !== 6) { tampilkanToast('⚠️ User ID dan PIN wajib diisi'); return; }
 
-            // 1. Pastikan sudah ada auth (anonim) sebelum akses Firestore
             if (!auth.currentUser) {
                 try { await signInAnonymously(auth); } 
                 catch(e) { tampilkanToast('❌ Gagal autentikasi: ' + e.message); return; }
             }
             currentUserId = auth.currentUser.uid;
 
-            // 2. Baca dokumen User ID
             let userData;
             try {
                 const userSnap = await getDoc(doc(db, "users", userId));
-                if (!userSnap.exists() || !userSnap.data().userId) { tampilkanToast('❌ User ID tidak ditemukan'); return; }
+                if (!userSnap.exists() || !userSnap.data().userId) { 
+                    tampilkanToast('❌ User ID tidak ditemukan'); 
+                    resetInputLoginPin();
+                    return; 
+                }
                 userData = userSnap.data();
             } catch(e) {
                 console.error("ERROR getDoc:", e.code, e.message);
@@ -1811,11 +1972,13 @@
                 return;
             }
 
-            // 3. Verifikasi PIN
             const pinHash = await hashPin(pin);
-            if (pinHash !== userData.pinHash) { tampilkanToast('❌ PIN salah'); return; }
+            if (pinHash !== userData.pinHash) { 
+                tampilkanToast('❌ PIN salah'); 
+                resetInputLoginPin();
+                return; 
+            }
 
-            // 4. Update deviceIds + lastLoginAt di dokumen User ID
             try {
                 const devices = userData.deviceIds || [];
                 if (!devices.includes(currentUserId)) devices.push(currentUserId);
@@ -1829,7 +1992,6 @@
                 return;
             }
 
-            // 5. Simpan link userId ke dokumen device
             try {
                 await setDoc(doc(db, "users", currentUserId), {
                     userId: userId, 
@@ -1855,7 +2017,12 @@
             if (!currentUserIDData || !currentUserIDData.userId) { tampilkanToast('❌ Belum punya User ID'); return; }
             try {
                 const hashLama = await hashPin(pinLama);
-                if (hashLama !== currentUserIDData.pinHash) { tampilkanToast('❌ PIN lama salah'); return; }
+                if (hashLama !== currentUserIDData.pinHash) { 
+                    tampilkanToast('❌ PIN lama salah'); 
+                    const inputLama = document.getElementById('inputPinLama');
+                    if (inputLama) { inputLama.value = ''; setTimeout(() => inputLama.focus(), 100); }
+                    return; 
+                }
                 const hashBaru = await hashPin(pinBaru);
                 await updateDoc(doc(db, "users", currentUserIDData.userId), { pinHash: hashBaru });
                 currentUserIDData.pinHash = hashBaru;
