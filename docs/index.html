@@ -335,6 +335,7 @@
 }
 
 /* User ID di dalam pill putih */
+/* User ID di dalam pill putih */
 .ko-userid {
     position: absolute;
     top: 44%;
@@ -351,16 +352,32 @@
     z-index: 2;
 }
 
-/* Nama User di area putih (di bawah label hijau) */
+/* Label "Nama User" di dalam area hijau */
+.ko-label-nama {
+    position: absolute;
+    top: 62%;
+    left: 36%;
+    transform: translate(-50%, -50%);
+    width: 26%;
+    text-align: center;
+    font-size: clamp(9px, 2.2vw, 12px);
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    z-index: 2;
+}
+
+/* Nilai nama di area putih, sejajar kiri dengan tanggal */
 .ko-nama {
     position: absolute;
     top: 68%;
-    left: 37%;
+    left: 36%;
     transform: translate(-50%, -50%);
     width: 26%;
-    text-align: left;
-    font-size: clamp(11px, 2.8vw, 15px);
-    font-weight: 800;
+    text-align: center;
+    font-size: clamp(12px, 3.0vw, 16px);
+    font-weight: 900;
     color: #15803d;
     white-space: nowrap;
     overflow: hidden;
@@ -368,15 +385,29 @@
     z-index: 2;
 }
 
-/* Bergabung Sejak (kanan ikon kalender) */
-.ko-tanggal {
+/* Label "Bergabung Sejak" di kanan ikon kalender */
+.ko-label-tanggal {
     position: absolute;
-    top: 80%;
+    top: 76%;
     left: 29%;
     transform: translateY(-50%);
     width: 32%;
-    font-size: clamp(10px, 2.5vw, 14px);
-    font-weight: 800;
+    font-size: clamp(9px, 2.2vw, 12px);
+    font-weight: 700;
+    color: #15803d;
+    text-align: left;
+    z-index: 2;
+}
+
+/* Nilai tanggal, sejajar kiri dengan nama */
+.ko-tanggal {
+    position: absolute;
+    top: 82%;
+    left: 29%;
+    transform: translateY(-50%);
+    width: 32%;
+    font-size: clamp(12px, 3.0vw, 16px);
+    font-weight: 900;
     color: #15803d;
     text-align: left;
     z-index: 2;
@@ -402,7 +433,6 @@
 }
 .ko-copy-btn:active { transform: translateY(-50%) scale(0.94); }
 .ko-copy-btn.copied { background: #16a34a; color: white; border-color: #16a34a; }
-
         .userid-banner { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 16px; padding: 18px 16px; color: white; box-shadow: 0 8px 22px rgba(245, 158, 11, 0.3); position: relative; overflow: hidden; margin-bottom: 14px; }
         .userid-banner::before { content: '🪪'; position: absolute; font-size: 110px; right: -20px; bottom: -30px; opacity: 0.14; transform: rotate(-12deg); }
         .userid-banner .banner-title { font-size: 16px; font-weight: 800; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; position: relative; z-index: 1; }
@@ -623,13 +653,22 @@
                         <div class="member-card">
                             <img src="user-card.webp" alt="Kartu Member SegarDekat" class="kartu-template-bg">
                             <div class="kartu-overlay">
-                                <div class="ko-userid" id="memberIdText">SDK-XXXX-XXXX</div>
-                                <div class="ko-nama" id="memberNameText">Nama User</div>
-                                <div class="ko-tanggal" id="memberSinceText">-</div>
-                                <button class="ko-copy-btn" onclick="copyMemberId()" id="copyBtn">
-                                    <span id="copyBtnText">Copy</span>
-                                </button>
-                            </div>
+    <div class="ko-userid" id="memberIdText">SDK-XXXX-XXXX</div>
+
+    <!-- Label Nama User di area hijau -->
+    <div class="ko-label-nama">Nama User</div>
+    <!-- Nilai nama di area putih -->
+    <div class="ko-nama" id="memberNameText">-</div>
+
+    <!-- Label Bergabung Sejak -->
+    <div class="ko-label-tanggal">Bergabung Sejak</div>
+    <!-- Nilai tanggal -->
+    <div class="ko-tanggal" id="memberSinceText">-</div>
+
+    <button class="ko-copy-btn" onclick="copyMemberId()" id="copyBtn">
+        <span id="copyBtnText">Copy</span>
+    </button>
+</div>
                         </div>
                     </div>
 
