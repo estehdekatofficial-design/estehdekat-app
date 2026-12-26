@@ -3041,183 +3041,181 @@
         };
 
         // === AUTH STATE ===
-        onAuthStateChanged(auth, async user => {
-            if (user){
-                const isAnonim = user.isAnonymous;
-                if (isAnonim){
-                    document.getElementById('login-view').classList.remove('hidden');
-                    document.getElementById('dashboard-view').classList.add('hidden');
-                    document.getElementById('nav-owner').classList.add('hidden');
-                } else {
-                    // Cek session penjaga di localStorage
-                    const sessionStr = localStorage.getItem('segardekat_owner_session');
-                    let session = null;
-                    try { session = JSON.parse(sessionStr); } catch(e) {}
+onAuthStateChanged(auth, async user => {
+    // ===== Cek session penjaga di localStorage DULU =====
+    const sessionStr = localStorage.getItem('segardekat_owner_session');
+    let session = null;
+    try { session = JSON.parse(sessionStr); } catch(e) {}
 
-                    if (session && session.type === 'penjaga_cabang') {
-                        // ===== MODE PENJAGA CABANG =====
-                        currentOwnerUid = session.ownerUid;
-                        currentUserUid = session.cabangId;
-                        cabangAktifId = session.cabangId;
+    // Jika ada session penjaga → langsung masuk mode penjaga
+    if (session && session.type === 'penjaga_cabang') {
+        currentOwnerUid = session.ownerUid;
+        currentUserUid = session.cabangId;
+        cabangAktifId = session.cabangId;
 
-                        document.getElementById('login-view').classList.add('hidden');
-                        document.getElementById('dashboard-view').classList.remove('hidden');
-                        document.getElementById('nav-owner').classList.remove('hidden');
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('dashboard-view').classList.remove('hidden');
+        document.getElementById('nav-owner').classList.remove('hidden');
 
-                        try {
-                            const cabangSnap = await getDoc(doc(db, 'kedai', session.cabangId));
-                            if (cabangSnap.exists()) {
-                                dataKedaiSekarang = { id: cabangSnap.id, ...cabangSnap.data() };
-                                cekResetMingguan();
-                                await muatSituasionalData(); sesuaikanMenuSituasional();
-                                
-                                const toggle = document.getElementById('toggle-buka');
-                                const desc = document.getElementById('desc-status');
-                                toggle.checked = dataKedaiSekarang.isOpen || false;
-                                desc.textContent = toggle.checked ? "Sedang Buka" : "Sedang Tutup";
-                                desc.style.color = toggle.checked ? "#16a34a" : "#6b7280";
+        try {
+            const cabangSnap = await getDoc(doc(db, 'kedai', session.cabangId));
+            if (cabangSnap.exists()) {
+                dataKedaiSekarang = { id: cabangSnap.id, ...cabangSnap.data() };
+                cekResetMingguan();
+                await muatSituasionalData(); sesuaikanMenuSituasional();
 
-                                const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0, favorit: 0 };
-                                document.getElementById('stat-views').textContent = st.views || 0;
-                                document.getElementById('stat-wa').textContent = st.waClicks || 0;
-                                document.getElementById('stat-favorit').textContent = st.favorit || 0;
+                const toggle = document.getElementById('toggle-buka');
+                const desc = document.getElementById('desc-status');
+                toggle.checked = dataKedaiSekarang.isOpen || false;
+                desc.textContent = toggle.checked ? "Sedang Buka" : "Sedang Tutup";
+                desc.style.color = toggle.checked ? "#16a34a" : "#6b7280";
 
-                                isPremiumActive = false;
-                                const bannerPremium = document.getElementById('banner-premium-dasbor');
-                                if (bannerPremium) bannerPremium.style.display = 'none';
+                const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0, favorit: 0 };
+                document.getElementById('stat-views').textContent = st.views || 0;
+                document.getElementById('stat-wa').textContent = st.waClicks || 0;
+                document.getElementById('stat-favorit').textContent = st.favorit || 0;
 
-                                const ownerOnlyMenus = ['menu-promo', 'menu-situasional', 'menu-google', 'menu-akademi', 'menu-upgrade-premium'];
-                                ownerOnlyMenus.forEach(id => {
-                                    const el = document.getElementById(id);
-                                    if (el) el.style.display = 'none';
-                                });
-                                const blokBenefit = document.getElementById('blok-benefit-premium');
-                                if (blokBenefit) blokBenefit.style.display = 'none';
-                                const editProfilItem = document.querySelector('a.menu-item[onclick="bukaModalProfil()"]');
-                                if (editProfilItem) editProfilItem.style.display = 'none';
+                isPremiumActive = false;
+                const bannerPremium = document.getElementById('banner-premium-dasbor');
+                if (bannerPremium) bannerPremium.style.display = 'none';
 
-                                renderNotifikasi();
-                                mulaiListenerPesanan();
-                            }
-                        } catch(e) {
-                            console.error("Error penjaga:", e);
-                        }
-                        return;
-                    }
+                const ownerOnlyMenus = ['menu-promo', 'menu-situasional', 'menu-google', 'menu-akademi', 'menu-upgrade-premium'];
+                ownerOnlyMenus.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = 'none';
+                });
+                const blokBenefit = document.getElementById('blok-benefit-premium');
+                if (blokBenefit) blokBenefit.style.display = 'none';
+                const editProfilItem = document.querySelector('a.menu-item[onclick="bukaModalProfil()"]');
+                if (editProfilItem) editProfilItem.style.display = 'none';
 
-                    // ===== MODE OWNER UTAMA =====
-                    currentOwnerUid = user.uid;
-                    document.getElementById('login-view').classList.add('hidden');
-                    document.getElementById('dashboard-view').classList.remove('hidden');
-                    document.getElementById('nav-owner').classList.remove('hidden');
-
-                    try {
-                        const ownerSnap = await getDoc(doc(db, 'users', currentOwnerUid));
-                        if (ownerSnap.exists() && ownerSnap.data().ownerUserId) {
-                            currentOwnerUserID = ownerSnap.data().ownerUserId;
-                            document.getElementById('ownerIDDisplay').textContent = currentOwnerUserID;
-                            document.getElementById('ownerIDCard').style.display = 'block';
-                            document.getElementById('ownerIDCreateBtn').style.display = 'none';
-                        } else {
-                            currentOwnerUserID = null;
-                            document.getElementById('ownerIDCard').style.display = 'none';
-                            document.getElementById('ownerIDCreateBtn').style.display = 'block';
-                        }
-                    } catch(e) { console.warn("Gagal cek User ID owner:", e); }
-
-                    try {
-                        const cabangList = await muatDaftarCabang();
-
-                        if (cabangList.length === 0) {
-                            currentUserUid = null;
-                            cabangAktifId = null;
-                            dataKedaiSekarang = {};
-                            bukaModalProfil();
-                            return;
-                        }
-
-                        const cabangTersimpan = localStorage.getItem('cabangAktif_' + currentOwnerUid);
-                        let cabangDipilih = cabangList.find(c => c.id === cabangTersimpan) || cabangList[0];
-
-                        currentUserUid = cabangDipilih.id;
-                        cabangAktifId = cabangDipilih.id;
-                        dataKedaiSekarang = cabangDipilih;
-                        localStorage.setItem('cabangAktif_' + currentOwnerUid, cabangDipilih.id);
-
-                        renderCabangAktif();
-
-                        cekResetMingguan();
-                        await muatSituasionalData(); sesuaikanMenuSituasional();
-                        await muatAkademiDariFirestore();
-                        await muatAkademiOwner();
-                        await updateProgresAkademiHarian();
-
-                        const toggle=document.getElementById('toggle-buka'); const desc=document.getElementById('desc-status');
-                        toggle.checked = dataKedaiSekarang.isOpen||false;
-                        desc.textContent = toggle.checked?"Sedang Buka":"Sedang Tutup";
-                        desc.style.color = toggle.checked?"#16a34a":"#6b7280";
-                        const st = dataKedaiSekarang.stats||{views:0,waClicks:0,favorit:0};
-                        document.getElementById('stat-views').textContent = st.views||0;
-                        document.getElementById('stat-wa').textContent = st.waClicks||0;
-                        document.getElementById('stat-favorit').textContent = st.favorit||0;
-
-                        let ownerSnap = null;
-                        try {
-                            ownerSnap = await getDoc(doc(db, "users", currentOwnerUid));
-                            if (ownerSnap.exists()) {
-                                const ownerData = ownerSnap.data();
-                                if (ownerData.isPremium) {
-                                    const untilDate = ownerData.premiumUntil?.toDate ? ownerData.premiumUntil.toDate() : (ownerData.premiumUntil ? new Date(ownerData.premiumUntil) : null);
-                                    if (!untilDate || untilDate > new Date()) {
-                                        isPremiumActive = true;
-                                    }
-                                }
-                            }
-                        } catch(e) { console.warn("Gagal cek premium owner:", e); }
-
-                        const bannerPremium = document.getElementById('banner-premium-dasbor'); if(bannerPremium) bannerPremium.style.display = isPremiumActive?'none':'flex';
-                        if (isPremiumActive){
-                            document.getElementById('lock-promo').textContent="Aktif"; document.getElementById('lock-promo').style.color="#16a34a";
-                            document.getElementById('lock-situasional').textContent="Aktif"; document.getElementById('lock-situasional').style.color="#16a34a";
-                            document.getElementById('badge-promo').classList.remove('hidden');
-                            document.getElementById('badge-situasional').classList.remove('hidden');
-                            document.getElementById('btn-upgrade-action').classList.add('hidden');
-                            document.getElementById('lock-google').textContent="Aktif"; document.getElementById('lock-google').style.color="#16a34a";
-                            document.getElementById('badge-google').classList.remove('hidden');
-                            document.getElementById('lock-akademi').textContent="Buka"; document.getElementById('lock-akademi').style.color="#16a34a";
-                            document.getElementById('badge-akademi').classList.remove('hidden');
-                            document.getElementById('menu-akademi').classList.remove('locked');
-                            try {
-                                const ownerData = ownerSnap && ownerSnap.exists() ? ownerSnap.data() : {};
-                                const untilDate = ownerData.premiumUntil?.toDate ? ownerData.premiumUntil.toDate() : (ownerData.premiumUntil ? new Date(ownerData.premiumUntil) : null);
-                                const untilText = untilDate ? untilDate.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : '-';
-                                document.getElementById('menu-upgrade-premium').innerHTML=`<div class="menu-item-left"><span class="menu-icon">⭐</span> Premium Aktif</div><div class="menu-item-right" style="color:#16a34a;font-weight:bold;font-size:13px;">s/d ${untilText}</div>`;
-                            } catch(e) {}
-                            document.getElementById('menu-upgrade-premium').onclick=null;
-                            document.getElementById('menu-upgrade-premium').style.cursor='default';
-                        } else {
-                            document.getElementById('menu-promo').classList.add('locked');
-                            document.getElementById('menu-situasional').classList.add('locked');
-                            document.getElementById('menu-google').classList.add('locked');
-                            document.getElementById('menu-akademi').classList.add('locked');
-                        }
-                        renderNotifikasi(); mulaiListenerPesanan();
-                    } catch(error){ console.error("Error:",error); }
-                }
-            } else {
-                currentUserUid = null;
-                currentOwnerUid = null;
-                daftarCabang = [];
-                cabangAktifId = null;
-                if (unsubscribePesanan) unsubscribePesanan();
-                document.getElementById('login-view').classList.remove('hidden');
-                document.getElementById('dashboard-view').classList.add('hidden');
-                document.getElementById('nav-owner').classList.add('hidden');
-                document.getElementById('login-email').value='';
-                document.getElementById('login-password').value='';
-                gantiOwnerMenu('utama',document.querySelector('[data-owner-menu=utama]'));
+                renderNotifikasi();
+                mulaiListenerPesanan();
             }
-        });
+        } catch(e) {
+            console.error("Error penjaga:", e);
+        }
+        return;
+    }
+
+    // ===== Jika tidak ada session penjaga → cek user seperti biasa =====
+    if (user){
+        const isAnonim = user.isAnonymous;
+        if (isAnonim){
+            document.getElementById('login-view').classList.remove('hidden');
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('nav-owner').classList.add('hidden');
+        } else {
+            // ===== MODE OWNER UTAMA =====
+            currentOwnerUid = user.uid;
+            document.getElementById('login-view').classList.add('hidden');
+            document.getElementById('dashboard-view').classList.remove('hidden');
+            document.getElementById('nav-owner').classList.remove('hidden');
+
+            try {
+                const ownerSnap = await getDoc(doc(db, 'users', currentOwnerUid));
+                if (ownerSnap.exists() && ownerSnap.data().ownerUserId) {
+                    currentOwnerUserID = ownerSnap.data().ownerUserId;
+                    document.getElementById('ownerIDDisplay').textContent = currentOwnerUserID;
+                    document.getElementById('ownerIDCard').style.display = 'block';
+                    document.getElementById('ownerIDCreateBtn').style.display = 'none';
+                } else {
+                    currentOwnerUserID = null;
+                    document.getElementById('ownerIDCard').style.display = 'none';
+                    document.getElementById('ownerIDCreateBtn').style.display = 'block';
+                }
+            } catch(e) { console.warn("Gagal cek User ID owner:", e); }
+
+            try {
+                const cabangList = await muatDaftarCabang();
+                if (cabangList.length === 0) {
+                    currentUserUid = null;
+                    cabangAktifId = null;
+                    dataKedaiSekarang = {};
+                    bukaModalProfil();
+                    return;
+                }
+
+                const cabangTersimpan = localStorage.getItem('cabangAktif_' + currentOwnerUid);
+                let cabangDipilih = cabangList.find(c => c.id === cabangTersimpan) || cabangList[0];
+                currentUserUid = cabangDipilih.id;
+                cabangAktifId = cabangDipilih.id;
+                dataKedaiSekarang = cabangDipilih;
+                localStorage.setItem('cabangAktif_' + currentOwnerUid, cabangDipilih.id);
+                renderCabangAktif();
+
+                cekResetMingguan();
+                await muatSituasionalData(); sesuaikanMenuSituasional();
+                await muatAkademiDariFirestore();
+                await muatAkademiOwner();
+                await updateProgresAkademiHarian();
+
+                const toggle=document.getElementById('toggle-buka'); const desc=document.getElementById('desc-status');
+                toggle.checked = dataKedaiSekarang.isOpen||false;
+                desc.textContent = toggle.checked?"Sedang Buka":"Sedang Tutup";
+                desc.style.color = toggle.checked?"#16a34a":"#6b7280";
+                const st = dataKedaiSekarang.stats||{views:0,waClicks:0,favorit:0};
+                document.getElementById('stat-views').textContent = st.views||0;
+                document.getElementById('stat-wa').textContent = st.waClicks||0;
+                document.getElementById('stat-favorit').textContent = st.favorit||0;
+
+                let ownerSnap = null;
+                try {
+                    ownerSnap = await getDoc(doc(db, "users", currentOwnerUid));
+                    if (ownerSnap.exists()) {
+                        const ownerData = ownerSnap.data();
+                        if (ownerData.isPremium) {
+                            const untilDate = ownerData.premiumUntil?.toDate ? ownerData.premiumUntil.toDate() : (ownerData.premiumUntil ? new Date(ownerData.premiumUntil) : null);
+                            if (!untilDate || untilDate > new Date()) {
+                                isPremiumActive = true;
+                            }
+                        }
+                    }
+                } catch(e) { console.warn("Gagal cek premium owner:", e); }
+
+                const bannerPremium = document.getElementById('banner-premium-dasbor'); if(bannerPremium) bannerPremium.style.display = isPremiumActive?'none':'flex';
+                if (isPremiumActive){
+                    document.getElementById('lock-promo').textContent="Aktif"; document.getElementById('lock-promo').style.color="#16a34a";
+                    document.getElementById('lock-situasional').textContent="Aktif"; document.getElementById('lock-situasional').style.color="#16a34a";
+                    document.getElementById('badge-promo').classList.remove('hidden');
+                    document.getElementById('badge-situasional').classList.remove('hidden');
+                    document.getElementById('btn-upgrade-action').classList.add('hidden');
+                    document.getElementById('lock-google').textContent="Aktif"; document.getElementById('lock-google').style.color="#16a34a";
+                    document.getElementById('badge-google').classList.remove('hidden');
+                    document.getElementById('lock-akademi').textContent="Buka"; document.getElementById('lock-akademi').style.color="#16a34a";
+                    document.getElementById('badge-akademi').classList.remove('hidden');
+                    document.getElementById('menu-akademi').classList.remove('locked');
+                    try {
+                        const ownerData = ownerSnap && ownerSnap.exists() ? ownerSnap.data() : {};
+                        const untilDate = ownerData.premiumUntil?.toDate ? ownerData.premiumUntil.toDate() : (ownerData.premiumUntil ? new Date(ownerData.premiumUntil) : null);
+                        const untilText = untilDate ? untilDate.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : '-';
+                        document.getElementById('menu-upgrade-premium').innerHTML=`<div class="menu-item-left"><span class="menu-icon">⭐</span> Premium Aktif</div><div class="menu-item-right" style="color:#16a34a;font-weight:bold;font-size:13px;">s/d ${untilText}</div>`;
+                    } catch(e) {}
+                    document.getElementById('menu-upgrade-premium').onclick=null;
+                    document.getElementById('menu-upgrade-premium').style.cursor='default';
+                } else {
+                    document.getElementById('menu-promo').classList.add('locked');
+                    document.getElementById('menu-situasional').classList.add('locked');
+                    document.getElementById('menu-google').classList.add('locked');
+                    document.getElementById('menu-akademi').classList.add('locked');
+                }
+                renderNotifikasi(); mulaiListenerPesanan();
+            } catch(error){ console.error("Error:",error); }
+        }
+    } else {
+        currentUserUid = null;
+        currentOwnerUid = null;
+        daftarCabang = [];
+        cabangAktifId = null;
+        if (unsubscribePesanan) unsubscribePesanan();
+        document.getElementById('login-view').classList.remove('hidden');
+        document.getElementById('dashboard-view').classList.add('hidden');
+        document.getElementById('nav-owner').classList.add('hidden');
+        document.getElementById('login-email').value='';
+        document.getElementById('login-password').value='';
+        gantiOwnerMenu('utama',document.querySelector('[data-owner-menu=utama]'));
+    }
+});
     </script>
 </body>
 </html>
