@@ -318,46 +318,70 @@
 
         .kartu-overlay { position: absolute; inset: 0; z-index: 1; }
 
-        .ko-userid {
-            position: absolute; top: 47%; left: 53%;
-            transform: translate(-50%, -50%);
-            width: 56%; text-align: center;
-            font-family: 'Courier New', monospace;
-            font-size: clamp(12px, 3.2vw, 20px);
-            font-weight: 900; color: #16a34a;
-            letter-spacing: 2px; white-space: nowrap;
-        }
+        /* User ID di dalam pill putih */
+.ko-userid {
+    position: absolute;
+    top: 47%;
+    left: 53%;
+    transform: translate(-50%, -50%);
+    width: 56%;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: clamp(12px, 3.2vw, 20px);
+    font-weight: 900;
+    color: #16a34a;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
 
-        .ko-nama {
-            position: absolute; top: 64%; left: 34%;
-            transform: translate(-50%, -50%);
-            width: 26%; text-align: center;
-            font-size: clamp(10px, 2.6vw, 15px);
-            font-weight: 800; color: #ffffff;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
+/* Nama User di bawah pill */
+.ko-nama {
+    position: absolute;
+    top: 66%;
+    left: 34%;
+    transform: translate(-50%, -50%);
+    width: 28%;
+    text-align: center;
+    font-size: clamp(10px, 2.6vw, 15px);
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
-        .ko-tanggal {
-            position: absolute; top: 80%; left: 26%;
-            transform: translateY(-50%);
-            width: 32%;
-            font-size: clamp(10px, 2.5vw, 14px);
-            font-weight: 800; color: #15803d; text-align: left;
-        }
+/* Bergabung Sejak */
+.ko-tanggal {
+    position: absolute;
+    top: 81%;
+    left: 28%;
+    transform: translateY(-50%);
+    width: 32%;
+    font-size: clamp(10px, 2.5vw, 14px);
+    font-weight: 800;
+    color: #15803d;
+    text-align: left;
+}
 
-        .ko-copy-btn {
-            position: absolute; top: 47%; right: 5.5%;
-            transform: translateY(-50%);
-            background: #f0fdf4; color: #16a34a;
-            border: 1.5px solid #86efac;
-            padding: 6px 10px; border-radius: 8px;
-            font-size: clamp(8px, 1.8vw, 11px); font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(22, 163, 74, 0.15);
-            transition: transform 0.15s, background 0.15s;
-        }
-        .ko-copy-btn:active { transform: translateY(-50%) scale(0.94); }
-        .ko-copy-btn.copied { background: #16a34a; color: white; border-color: #16a34a; }
+/* Tombol Copy */
+.ko-copy-btn {
+    position: absolute;
+    top: 47%;
+    right: 6%;
+    transform: translateY(-50%);
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1.5px solid #86efac;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: clamp(8px, 1.7vw, 11px);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(22, 163, 74, 0.15);
+    transition: transform 0.15s, background 0.15s;
+}
+.ko-copy-btn:active { transform: translateY(-50%) scale(0.94); }
+.ko-copy-btn.copied { background: #16a34a; color: white; border-color: #16a34a; }
 
         .userid-banner { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 16px; padding: 18px 16px; color: white; box-shadow: 0 8px 22px rgba(245, 158, 11, 0.3); position: relative; overflow: hidden; margin-bottom: 14px; }
         .userid-banner::before { content: '🪪'; position: absolute; font-size: 110px; right: -20px; bottom: -30px; opacity: 0.14; transform: rotate(-12deg); }
