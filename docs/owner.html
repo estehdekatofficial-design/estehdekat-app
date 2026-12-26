@@ -52,73 +52,71 @@
         .menu-item.locked .menu-item-right { color: #ef4444; font-weight: bold; font-size: 14px; }
         .badge-premium-active { background: #f59e0b; color: white; font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: bold; margin-left: 10px; }
 
-        /* ===== REVISI MULTI-CABANG: Card Cabang Aktif ===== */
-        .cabang-aktif-card {
-            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-            color: white;
-            border-radius: 14px;
-            padding: 16px 18px;
-            margin-bottom: 20px;
-            box-shadow: 0 6px 18px rgba(15, 118, 110, 0.3);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
+        /* ===== TAHAP 1: Card Cabang Aktif ===== */
+        .cabang-aktif-card { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; border-radius: 14px; padding: 16px 18px; margin-bottom: 20px; box-shadow: 0 6px 18px rgba(15, 118, 110, 0.3); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
         .cabang-aktif-info { flex: 1; min-width: 0; }
-        .cabang-aktif-label {
-            font-size: 11px;
-            font-weight: 700;
-            opacity: 0.85;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-        }
-        .cabang-aktif-nama {
-            font-size: 16px;
-            font-weight: 800;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .cabang-aktif-btn {
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.4);
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
+        .cabang-aktif-label { font-size: 11px; font-weight: 700; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .cabang-aktif-nama { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cabang-aktif-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4); padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
         .cabang-aktif-btn:active { background: rgba(255,255,255,0.35); }
 
-        /* ===== REVISI: KARTU PRODUK — tombol turun ke bawah, nama tidak terpotong ===== */
-        .product-card {
-            background: white;
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-            border-left: 4px solid #0f766e;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .product-card-top {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-        .product-card-bottom {
-            display: flex;
-            gap: 8px;
-            justify-content: flex-end;
-            padding-top: 8px;
-            border-top: 1px dashed #f3f4f6;
-        }
+        /* ===== TAHAP 2: Halaman Kelola Cabang ===== */
+        .cabang-list-item { background: white; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #0f766e; display: flex; flex-direction: column; gap: 10px; }
+        .cabang-list-item.aktif { border-left-color: #f59e0b; background: #fffbeb; }
+        .cabang-list-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .cabang-list-nama { font-size: 16px; font-weight: 800; color: #1e293b; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .cabang-list-badge-aktif { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+        .cabang-list-meta { font-size: 12px; color: #6b7280; line-height: 1.5; }
+        .cabang-list-meta b { color: #0f766e; }
+        .cabang-list-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cabang-list-btn { flex: 1; min-width: 80px; padding: 9px 12px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform 0.1s, opacity 0.1s; }
+        .cabang-list-btn:active { transform: scale(0.96); }
+        .cabang-list-btn-pilih { background: #0f766e; color: white; }
+        .cabang-list-btn-pilih:disabled { background: #f59e0b; cursor: default; opacity: 0.8; }
+        .cabang-list-btn-edit { background: #e0f2fe; color: #0369a1; }
+        .cabang-list-btn-hapus { background: #fee2e2; color: #dc2626; }
+        .btn-add-cabang { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; border: none; cursor: pointer; }
+
+        /* ===== TAHAP 3: Login User ID + Buat User ID Owner ===== */
+        .btn-userid-login { width: 100%; padding: 14px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 4px 12px rgba(245,158,11,0.35); margin-bottom: 15px; transition: transform 0.1s; }
+        .btn-userid-login:active { transform: scale(0.97); }
+        .userid-input-wrap input { font-size: 16px; font-weight: 800; letter-spacing: 2px; text-align: center; font-family: 'Courier New', monospace; text-transform: uppercase; }
+        .pin-input-wrap input { font-size: 18px; font-weight: 800; letter-spacing: 6px; text-align: center; font-family: 'Courier New', monospace; }
+        .owner-id-card { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 14px; padding: 18px; color: white; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3); position: relative; overflow: hidden; margin-bottom: 20px; }
+        .owner-id-card::before { content: '🪪'; position: absolute; font-size: 100px; right: -20px; bottom: -30px; opacity: 0.15; transform: rotate(-12deg); }
+        .owner-id-card-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; position: relative; z-index: 1; }
+        .owner-id-card-id { font-size: 20px; font-weight: 900; letter-spacing: 2px; font-family: 'Courier New', monospace; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 10px; position: relative; z-index: 1; }
+        .owner-id-card-desc { font-size: 11px; opacity: 0.9; line-height: 1.5; position: relative; z-index: 1; margin-bottom: 10px; }
+        .owner-id-card-actions { display: flex; gap: 8px; position: relative; z-index: 1; }
+        .owner-id-card-btn { flex: 1; background: white; color: #b45309; border: none; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; transition: transform 0.1s; }
+        .owner-id-card-btn:active { transform: scale(0.96); }
+
+        /* ===== TAHAP 4: Kelola Penjaga Cabang ===== */
+        .penjaga-card { background: white; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #3b82f6; display: flex; flex-direction: column; gap: 10px; }
+        .penjaga-card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .penjaga-nama { font-size: 16px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .penjaga-badge-cabang { background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+        .penjaga-info-box { background: #f9fafb; border: 1px dashed #d1d5db; border-radius: 8px; padding: 10px 12px; font-family: 'Courier New', monospace; }
+        .penjaga-info-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 13px; border-bottom: 1px dashed #e5e7eb; }
+        .penjaga-info-row:last-child { border-bottom: none; }
+        .penjaga-info-label { color: #6b7280; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .penjaga-info-value { font-weight: 800; color: #0f766e; font-size: 14px; letter-spacing: 1px; }
+        .penjaga-info-copy { background: #e0f2fe; color: #0369a1; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: 8px; }
+        .penjaga-info-copy:active { transform: scale(0.94); }
+        .penjaga-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .penjaga-btn { flex: 1; min-width: 90px; padding: 9px 12px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform 0.1s; }
+        .penjaga-btn:active { transform: scale(0.96); }
+        .penjaga-btn-copy { background: #dcfce7; color: #166534; }
+        .penjaga-btn-reset { background: #fef3c7; color: #92400e; }
+        .penjaga-btn-hapus { background: #fee2e2; color: #dc2626; }
+        .btn-add-penjaga { display: block; width: 100%; background: #3b82f6; color: white; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; border: none; cursor: pointer; }
+        .penjaga-modal-info { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 8px; font-size: 13px; color: #92400e; line-height: 1.6; margin-bottom: 15px; }
+        .penjaga-modal-info b { color: #78350f; }
+
+        /* ===== KARTU PRODUK ===== */
+        .product-card { background: white; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border-left: 4px solid #0f766e; display: flex; flex-direction: column; gap: 10px; }
+        .product-card-top { display: flex; gap: 12px; align-items: center; }
+        .product-card-bottom { display: flex; gap: 8px; justify-content: flex-end; padding-top: 8px; border-top: 1px dashed #f3f4f6; }
         .product-card .product-thumb { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #f3f4f6; }
         .product-card .product-thumb-empty { width: 64px; height: 64px; border-radius: 10px; background: #f3f4f6; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #cbd5e1; flex-shrink: 0; }
         .product-info { flex: 1; min-width: 0; }
@@ -323,265 +321,63 @@
             white-space: nowrap;
         }
 
-        .nav-popup-overlay {
-            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(4px); z-index: 10000;
-            display: flex; align-items: center; justify-content: center;
-            opacity: 0; visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-            padding: 16px;
-        }
+        .nav-popup-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 10000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; padding: 16px; }
         .nav-popup-overlay.show { opacity: 1; visibility: visible; }
-        .nav-popup-box {
-            background: #ffffff; width: 100%; max-width: 360px;
-            border-radius: 20px; overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-            transform: scale(0.85); opacity: 0;
-            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
-        }
+        .nav-popup-box { background: #ffffff; width: 100%; max-width: 360px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35); transform: scale(0.85); opacity: 0; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease; }
         .nav-popup-overlay.show .nav-popup-box { transform: scale(1); opacity: 1; }
-
-        .nav-popup-header {
-            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-            padding: 18px 20px 16px; text-align: center; color: white;
-            position: relative;
-        }
-        .nav-popup-header .nav-popup-icon {
-            font-size: 42px; display: block; margin-bottom: 8px;
-            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
-        }
-        .nav-popup-header h3 {
-            margin: 0; font-size: 18px; font-weight: 800; letter-spacing: 0.3px;
-        }
-        .nav-popup-header .nav-popup-sub {
-            margin: 4px 0 0; font-size: 11px; opacity: 0.85;
-            text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
-            color: #fcd34d;
-        }
-
+        .nav-popup-header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); padding: 18px 20px 16px; text-align: center; color: white; position: relative; }
+        .nav-popup-header .nav-popup-icon { font-size: 42px; display: block; margin-bottom: 8px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25)); }
+        .nav-popup-header h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
+        .nav-popup-header .nav-popup-sub { margin: 4px 0 0; font-size: 11px; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: #fcd34d; }
         .nav-popup-body { padding: 18px 20px 16px; text-align: center; }
-        .nav-popup-body p {
-            margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: #475569;
-        }
-        .nav-popup-alamat {
-            background: #f0fdfa; border-left: 4px solid #0f766e;
-            padding: 10px 12px; border-radius: 8px; text-align: left;
-            font-size: 12px; color: #134e4a; margin-bottom: 16px;
-            display: flex; align-items: flex-start; gap: 8px;
-        }
+        .nav-popup-body p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: #475569; }
+        .nav-popup-alamat { background: #f0fdfa; border-left: 4px solid #0f766e; padding: 10px 12px; border-radius: 8px; text-align: left; font-size: 12px; color: #134e4a; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 8px; }
         .nav-popup-alamat b { color: #0f766e; }
-
-        .nav-popup-actions {
-            display: flex; flex-direction: column; gap: 8px;
-        }
-        .nav-popup-btn {
-            width: 100%; padding: 14px; border: none; border-radius: 12px;
-            font-weight: 800; font-size: 15px; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            transition: transform 0.1s, opacity 0.1s;
-        }
+        .nav-popup-actions { display: flex; flex-direction: column; gap: 8px; }
+        .nav-popup-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.1s, opacity 0.1s; }
         .nav-popup-btn:active { transform: scale(0.97); }
-        .nav-popup-btn-primary {
-            background: #0f766e; color: white;
-            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
-        }
-        .nav-popup-btn-secondary {
-            background: #fef3c7; color: #92400e;
-            border: 1px solid #fcd34d;
-        }
+        .nav-popup-btn-primary { background: #0f766e; color: white; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35); }
+        .nav-popup-btn-secondary { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 
-        /* === TAMBAHAN: Upload Foto === */
-        .upload-area {
-            position: relative;
-            width: 100%;
-            min-height: 140px;
-            border: 2px dashed #cbd5e1;
-            border-radius: 12px;
-            background: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            overflow: hidden;
-            transition: border-color 0.2s, background 0.2s;
-        }
-        .upload-area:hover {
-            border-color: #0f766e;
-            background: #f0fdfa;
-        }
-        .upload-area.has-image {
-            border-style: solid;
-            border-color: #0f766e;
-            background: #ffffff;
-        }
-        .upload-area img {
-            width: 100%;
-            max-height: 200px;
-            object-fit: cover;
-            display: block;
-        }
-        .upload-area .upload-placeholder {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            color: #6b7280;
-            font-size: 13px;
-            padding: 20px;
-            text-align: center;
-        }
-        .upload-area .upload-placeholder .upload-icon {
-            font-size: 32px;
-        }
-        .upload-area .upload-placeholder .upload-hint {
-            font-size: 11px;
-            color: #9ca3af;
-        }
-        .upload-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 8px;
-        }
-        .btn-upload-remove {
-            flex: 1;
-            background: #fee2e2;
-            color: #dc2626;
-            border: none;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .btn-upload-change {
-            flex: 1;
-            background: #e0f2fe;
-            color: #0369a1;
-            border: none;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .upload-progress {
-            display: none;
-            margin-top: 8px;
-            background: #f3f4f6;
-            border-radius: 6px;
-            overflow: hidden;
-            height: 8px;
-        }
+        .upload-area { position: relative; width: 100%; min-height: 140px; border: 2px dashed #cbd5e1; border-radius: 12px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; transition: border-color 0.2s, background 0.2s; }
+        .upload-area:hover { border-color: #0f766e; background: #f0fdfa; }
+        .upload-area.has-image { border-style: solid; border-color: #0f766e; background: #ffffff; }
+        .upload-area img { width: 100%; max-height: 200px; object-fit: cover; display: block; }
+        .upload-area .upload-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #6b7280; font-size: 13px; padding: 20px; text-align: center; }
+        .upload-area .upload-placeholder .upload-icon { font-size: 32px; }
+        .upload-area .upload-placeholder .upload-hint { font-size: 11px; color: #9ca3af; }
+        .upload-actions { display: flex; gap: 8px; margin-top: 8px; }
+        .btn-upload-remove { flex: 1; background: #fee2e2; color: #dc2626; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+        .btn-upload-change { flex: 1; background: #e0f2fe; color: #0369a1; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+        .upload-progress { display: none; margin-top: 8px; background: #f3f4f6; border-radius: 6px; overflow: hidden; height: 8px; }
         .upload-progress.show { display: block; }
-        .upload-progress-bar {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #0f766e, #16a34a);
-            transition: width 0.3s ease;
-        }
-        .upload-progress-text {
-            display: none;
-            font-size: 11px;
-            color: #0f766e;
-            font-weight: 700;
-            margin-top: 4px;
-            text-align: center;
-        }
+        .upload-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #0f766e, #16a34a); transition: width 0.3s ease; }
+        .upload-progress-text { display: none; font-size: 11px; color: #0f766e; font-weight: 700; margin-top: 4px; text-align: center; }
         .upload-progress-text.show { display: block; }
 
-        /* ===== TAMBAHAN: PREVIEW PROMO ===== */
-        .promo-preview-box {
-            margin-top: 10px;
-            background: #f5f5f5;
-            border: 1px dashed #d1d5db;
-            border-radius: 10px;
-            padding: 10px;
-        }
-        .promo-preview-label {
-            font-size: 10px; font-weight: 800; color: #6b7280;
-            text-transform: uppercase; letter-spacing: 0.4px;
-            margin-bottom: 8px;
-        }
-        .promo-preview-card {
-            background: white; border-radius: 12px;
-            border: 1.5px solid #f59e0b;
-            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
-            padding: 10px 12px;
-        }
-        .promo-preview-row {
-            display: flex; gap: 10px; align-items: center;
-        }
-        .promo-preview-thumb {
-            width: 36px; height: 36px; border-radius: 8px;
-            background: #ccfbf1; border: 1.5px solid #0f766e;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 18px; flex-shrink: 0;
-        }
+        .promo-preview-box { margin-top: 10px; background: #f5f5f5; border: 1px dashed #d1d5db; border-radius: 10px; padding: 10px; }
+        .promo-preview-label { font-size: 10px; font-weight: 800; color: #6b7280; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+        .promo-preview-card { background: white; border-radius: 12px; border: 1.5px solid #f59e0b; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2); padding: 10px 12px; }
+        .promo-preview-row { display: flex; gap: 10px; align-items: center; }
+        .promo-preview-thumb { width: 36px; height: 36px; border-radius: 8px; background: #ccfbf1; border: 1.5px solid #0f766e; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
         .promo-preview-info { flex: 1; min-width: 0; }
-        .promo-preview-name {
-            font-size: 12px; font-weight: 800; color: #1e293b;
-            display: flex; align-items: center; gap: 4px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .promo-preview-badge {
-            background: #f59e0b; color: white; font-size: 8px; font-weight: 800;
-            padding: 1px 5px; border-radius: 3px; text-transform: uppercase;
-            flex-shrink: 0;
-        }
-        .promo-preview-meta {
-            font-size: 10px; color: #6b7280; margin-top: 2px;
-        }
-        .promo-preview-chips {
-            display: flex; flex-wrap: wrap; gap: 5px;
-            margin-top: 8px;
-        }
-        .promo-preview-chip-umum {
-            background: #fef3c7; color: #92400e;
-            font-size: 9px; font-weight: 700;
-            padding: 3px 7px; border-radius: 5px;
-            max-width: 100%;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .promo-preview-chip-app {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: white;
-            font-size: 9px; font-weight: 800;
-            padding: 3px 7px; border-radius: 5px;
-            box-shadow: 0 1px 4px rgba(245,158,11,0.4);
-            max-width: 100%;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .promo-char-counter {
-            position: absolute; right: 12px; top: 38px;
-            font-size: 11px; font-weight: 700;
-            color: #9ca3af;
-            background: rgba(255,255,255,0.9);
-            padding: 2px 6px; border-radius: 5px;
-        }
+        .promo-preview-name { font-size: 12px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .promo-preview-badge { background: #f59e0b; color: white; font-size: 8px; font-weight: 800; padding: 1px 5px; border-radius: 3px; text-transform: uppercase; flex-shrink: 0; }
+        .promo-preview-meta { font-size: 10px; color: #6b7280; margin-top: 2px; }
+        .promo-preview-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+        .promo-preview-chip-umum { background: #fef3c7; color: #92400e; font-size: 9px; font-weight: 700; padding: 3px 7px; border-radius: 5px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .promo-preview-chip-app { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-size: 9px; font-weight: 800; padding: 3px 7px; border-radius: 5px; box-shadow: 0 1px 4px rgba(245,158,11,0.4); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .promo-char-counter { position: absolute; right: 12px; top: 38px; font-size: 11px; font-weight: 700; color: #9ca3af; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 5px; }
         .promo-char-counter.warn { color: #f59e0b; }
         .promo-char-counter.max { color: #dc2626; }
-        .promo-warn-text {
-            display: none;
-            font-size: 11px; color: #92400e; background: #fef3c7;
-            border: 1px dashed #f59e0b;
-            padding: 6px 8px; border-radius: 6px;
-            margin-top: 6px;
-        }
+        .promo-warn-text { display: none; font-size: 11px; color: #92400e; background: #fef3c7; border: 1px dashed #f59e0b; padding: 6px 8px; border-radius: 6px; margin-top: 6px; }
         .promo-warn-text.show { display: block; }
-        .form-group-promo-app {
-            background: #fffbeb;
-            border: 1.5px dashed #f59e0b;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            position: relative;
-        }
+        .form-group-promo-app { background: #fffbeb; border: 1.5px dashed #f59e0b; padding: 12px; border-radius: 10px; margin-bottom: 15px; position: relative; }
     </style>
 </head>
 <body>
-    <body>
 
+    <!-- ===== MODAL UNIVERSAL ===== -->
     <div class="universal-modal-overlay" id="universalModal">
         <div class="universal-modal-box" id="universalModalBox">
             <span class="universal-modal-icon" id="universalModalIcon">✅</span>
@@ -595,6 +391,7 @@
         </div>
     </div>
 
+    <!-- ===== POPUP NAVIGASI KURIR ===== -->
     <div class="nav-popup-overlay" id="navPopupOverlay">
         <div class="nav-popup-box">
             <div class="nav-popup-header">
@@ -613,6 +410,7 @@
         </div>
     </div>
 
+    <!-- ===== BOTTOM SHEET KATEGORI ===== -->
     <div class="bs-overlay" id="bsOverlay" onclick="tutupSheetKategori()"></div>
     <div class="bottom-sheet-kategori" id="bsKategori">
         <div class="bs-handle"></div>
@@ -635,6 +433,7 @@
         <button class="bs-close-btn" onclick="tutupSheetKategori()">Tutup</button>
     </div>
 
+    <!-- ===== LOGIN VIEW ===== -->
     <div id="login-view" class="login-container hidden">
         <div style="text-align: center; margin-bottom: 15px;">
             <img src="logosegardekat.jpg" alt="SegarDekat" style="width: 100%; max-width: 300px; height: auto;">
@@ -660,6 +459,8 @@
                 </svg>
                 Masuk dengan Google
             </button>
+            <div class="divider-text">atau</div>
+            <button class="btn-userid-login" onclick="tampilkanLoginUserID()">🔑 Masuk dengan User ID</button>
             <div id="login-status" class="status"></div>
             <div class="text-link" onclick="tampilkanLupaPassword()">Lupa Password?</div>
             <div class="text-link" onclick="tampilkanRegistrasi()">Belum punya akun? Daftar di sini</div>
@@ -678,10 +479,29 @@
             <div id="reset-status" class="status"></div>
             <button class="btn-close" onclick="tampilkanLogin()" style="margin-top: 15px;">Kembali ke Login</button>
         </div>
+        <!-- ===== TAHAP 3: Login User ID Owner/Penjaga ===== -->
+        <div id="login-userid-section" class="hidden">
+            <p style="font-size: 14px; color: #4b5563; text-align: center; margin-bottom: 15px;">
+                Masukkan User ID & PIN yang diberikan owner lapak (untuk penjaga) atau User ID owner (untuk owner).
+            </p>
+            <div class="form-group userid-input-wrap">
+                <label>User ID</label>
+                <input type="text" id="login-userid" placeholder="SDO-XXXX-XXXX / SDS-XXXX-XXXX" maxlength="13" oninput="formatUserIDOwner(this)">
+            </div>
+            <div class="form-group pin-input-wrap">
+                <label>PIN 6 Digit</label>
+                <input type="password" id="login-pin" placeholder="••••••" maxlength="6" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+            </div>
+            <button class="btn-userid-login" onclick="loginDenganUserIDOwner()">Masuk dengan User ID</button>
+            <div id="login-userid-status" class="status"></div>
+            <button class="btn-close" onclick="tampilkanLogin()" style="margin-top: 15px;">Kembali ke Login</button>
+        </div>
     </div>
 
+    <!-- ===== DASHBOARD VIEW ===== -->
     <div id="dashboard-view" class="hidden">
         <div class="container">
+            <!-- ===== VIEW UTAMA ===== -->
             <div id="view-utama" class="page-view active">
                 <div class="notif-header">
                     <div></div>
@@ -702,7 +522,7 @@
                     </label>
                 </div>
 
-                <!-- ===== REVISI MULTI-CABANG: Card Cabang Aktif ===== -->
+                <!-- ===== TAHAP 1: Card Cabang Aktif ===== -->
                 <div class="cabang-aktif-card" id="cabangAktifCard" style="display:none;">
                     <div class="cabang-aktif-info">
                         <div class="cabang-aktif-label">🏪 Cabang Aktif</div>
@@ -743,7 +563,6 @@
                         <div class="menu-item-left"><span class="menu-icon">🎉</span> Promo Hari Ini <span id="badge-promo" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-promo">🔒 Premium</div>
                     </a>
-
                     <a href="#" class="menu-item" id="menu-situasional" onclick="bukaFormPremium('ramadan')">
                         <div class="menu-item-left">
                             <span class="menu-icon" id="situasional-menu-ikon">🌙</span>
@@ -752,7 +571,6 @@
                         </div>
                         <div class="menu-item-right" id="lock-situasional">🔒 Premium</div>
                     </a>
-
                     <a href="#" class="menu-item" id="menu-google" onclick="bukaPanduanGoogle()">
                         <div class="menu-item-left"><span class="menu-icon">📍</span> Daftar Google Maps <span id="badge-google" class="badge-premium-active hidden">MITRA</span></div>
                         <div class="menu-item-right" id="lock-google">🔒 Premium</div>
@@ -808,6 +626,7 @@
                 <a href="index.html" class="btn-kembali-konsumen">← Kembali ke Halaman Konsumen</a>
             </div>
 
+            <!-- ===== VIEW NOTIFIKASI ===== -->
             <div id="view-notifikasi" class="page-view">
                 <div class="page-header">
                     <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
@@ -822,6 +641,7 @@
                 <button class="btn-mark-all" onclick="tandaiSemuaNotifDibaca()">Tandai Semua Dibaca</button>
             </div>
 
+            <!-- ===== VIEW AKADEMI ===== -->
             <div id="view-akademi" class="page-view">
                 <div class="page-header">
                     <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
@@ -830,6 +650,7 @@
                 <div id="daftar-akademi-container"></div>
             </div>
 
+            <!-- ===== VIEW MENU ===== -->
             <div id="view-menu" class="page-view">
                 <div class="page-header">
                     <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
@@ -839,6 +660,7 @@
                 <div id="daftar-menu-container"><div class="empty-state">Memuat menu...</div></div>
             </div>
 
+            <!-- ===== VIEW PESANAN ===== -->
             <div id="view-pesanan" class="page-view">
                 <div class="page-header">
                     <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
@@ -851,6 +673,35 @@
                 <div id="daftar-pesanan-container"><div class="empty-state">Memuat pesanan...</div></div>
             </div>
 
+            <!-- ===== TAHAP 2: VIEW KELOLA CABANG ===== -->
+            <div id="view-kelola-cabang" class="page-view">
+                <div class="page-header">
+                    <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
+                    <h2>🏪 Kelola Cabang</h2>
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button class="btn-add-cabang" onclick="tambahCabangBaru()" style="flex: 1; margin: 0;">+ Tambah Cabang</button>
+                    <button class="btn-add-penjaga" onclick="bukaKelolaPenjaga()" style="flex: 1; margin: 0; background: #3b82f6;">👥 Kelola Penjaga</button>
+                </div>
+                <div id="daftar-cabang-container">
+                    <div class="empty-state">Memuat daftar cabang...</div>
+                </div>
+            </div>
+
+            <!-- ===== TAHAP 4: VIEW KELOLA PENJAGA ===== -->
+            <div id="view-kelola-penjaga" class="page-view">
+                <div class="page-header">
+                    <a href="#" class="btn-back" onclick="gantiOwnerMenu('kelola-cabang', document.querySelector('[data-owner-menu=utama]'))">←</a>
+                    <h2>👥 Kelola Penjaga</h2>
+                </div>
+                <div id="penjaga-cabang-info" style="margin-bottom: 15px;"></div>
+                <button class="btn-add-penjaga" onclick="bukaModalTambahPenjaga()">+ Tambah Penjaga Baru</button>
+                <div id="daftar-penjaga-container">
+                    <div class="empty-state">Memuat daftar penjaga...</div>
+                </div>
+            </div>
+
+            <!-- ===== VIEW AKUN ===== -->
             <div id="view-akun" class="page-view">
                 <div class="page-header"><h2>Pengaturan Akun</h2></div>
                 <div class="status-card" style="align-items: flex-start; gap: 15px;">
@@ -861,6 +712,30 @@
                         <div id="badge-status-akun" style="margin-top: 8px; display: inline-block; background: #e5e7eb; color: #4b5563; font-size: 11px; font-weight: bold; padding: 4px 8px; border-radius: 6px;">REGULER</div>
                     </div>
                 </div>
+
+                <!-- ===== TAHAP 3: Card User ID Owner ===== -->
+                <div id="ownerIDCard" class="owner-id-card" style="display: none;">
+                    <div class="owner-id-card-title">🪪 User ID Owner Anda</div>
+                    <div class="owner-id-card-id" id="ownerIDDisplay">SDO-XXXX-XXXX</div>
+                    <div class="owner-id-card-desc">
+                        Gunakan User ID + PIN ini untuk login tanpa email/Google. Simpan baik-baik.
+                    </div>
+                    <div class="owner-id-card-actions">
+                        <button class="owner-id-card-btn" onclick="copyOwnerID()">📋 Copy User ID</button>
+                        <button class="owner-id-card-btn" onclick="gantiPINOwner()">🔒 Ganti PIN</button>
+                    </div>
+                </div>
+
+                <!-- Tombol buat User ID Owner (jika belum punya) -->
+                <div id="ownerIDCreateBtn" style="display: none; margin-bottom: 20px;">
+                    <button class="btn-save" onclick="bukaModalBuatUserIDOwner()" style="background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 12px rgba(245,158,11,0.35);">
+                        🪪 Buat User ID Owner
+                    </button>
+                    <p style="font-size: 12px; color: #6b7280; text-align: center; margin-top: 8px;">
+                        Amankan akun Anda — buat User ID agar bisa login walau lupa email/Google.
+                    </p>
+                </div>
+
                 <div class="menu-section">
                     <h2>Pengaturan</h2>
                     <div class="menu-item" onclick="toggleNotifikasiSuara(this)">
@@ -902,6 +777,7 @@
                 </div>
             </div>
 
+            <!-- ===== VIEW UPGRADE ===== -->
             <div id="view-upgrade" class="page-view">
                 <div class="page-header">
                     <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
@@ -921,6 +797,7 @@
         </div>
     </div>
 
+    <!-- ===== BOTTOM NAV OWNER ===== -->
     <div class="bottom-nav-owner hidden" id="nav-owner">
         <a href="#" class="nav-item-owner active" data-owner-menu="utama" onclick="gantiOwnerMenu('utama', this)">
             <span class="nav-icon-owner">🏠</span> Dasbor
@@ -937,12 +814,12 @@
         </a>
     </div>
 
+    <!-- ===== MODAL PROFIL ===== -->
     <div id="modal-profil" class="modal">
         <div class="modal-content">
             <h2>Edit Profil Kedai</h2>
             <div id="modal-status" class="status" style="text-align: left; margin-bottom: 10px;"></div>
 
-            <!-- Upload Foto Profil -->
             <div class="form-group">
                 <label>Foto Kedai</label>
                 <div class="upload-area" id="uploadAreaProfil" onclick="document.getElementById('inputFotoProfil').click()">
@@ -981,7 +858,6 @@
             </div>
             <div class="form-group"><label>Jam Operasional Normal</label><input type="text" id="edit-jam" placeholder="Cth: 10.00 - 21.00"></div>
 
-            <!-- ===== REVISI: Promo Umum + Preview ===== -->
             <div class="form-group">
                 <label>🎉 Promo Umum <span style="font-weight: 500; font-size: 11px; color: #9ca3af;">(berlaku semua channel, maks 60 karakter)</span></label>
                 <input type="text" id="edit-promo-umum" maxlength="60" placeholder="Cth: Beli 2 Jumbo gratis topping!" oninput="updatePromoPreview()">
@@ -991,7 +867,6 @@
                 </div>
             </div>
 
-            <!-- ===== REVISI: Promo Khusus Aplikasi + Preview ===== -->
             <div class="form-group-promo-app" id="containerPromoApp">
                 <label style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                     🎁 Promo Khusus Aplikasi
@@ -999,15 +874,11 @@
                     <span style="background: #fef3c7; color: #92400e; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">MITRA</span>
                 </label>
                 <div style="position: relative;">
-                    <input type="text" id="edit-promo-aplikasi" maxlength="60"
-                           placeholder="Cth: Gratis topping / Potongan Rp 500 / Prioritas antrean"
-                           oninput="updatePromoPreview()"
-                           style="padding-right: 55px;">
+                    <input type="text" id="edit-promo-aplikasi" maxlength="60" placeholder="Cth: Gratis topping / Potongan Rp 500 / Prioritas antrean" oninput="updatePromoPreview()" style="padding-right: 55px;">
                     <span class="promo-char-counter" id="counterPromoApp">0/60</span>
                 </div>
                 <div style="font-size: 11px; color: #6b7280; margin-top: 6px; line-height: 1.5;">
-                    Hanya tampil untuk konsumen yang memilih <b style="color:#0f766e;">order via aplikasi</b>.
-                    Insentif kecil (Rp 500–1.000) efektif mendorong konsumen pindah dari WA ke aplikasi.
+                    Hanya tampil untuk konsumen yang memilih <b style="color:#0f766e;">order via aplikasi</b>. Insentif kecil (Rp 500–1.000) efektif mendorong konsumen pindah dari WA ke aplikasi.
                 </div>
                 <div class="promo-warn-text" id="promoWarnApp">⚠️ Teks terlalu panjang (mendekati 60 karakter). Bisa terpotong di layar kecil.</div>
 
@@ -1060,6 +931,7 @@
         </div>
     </div>
 
+    <!-- ===== MODAL PREMIUM ===== -->
     <div id="modal-premium" class="modal">
         <div class="modal-content">
             <h2 id="premium-modal-title">Fitur Premium</h2>
@@ -1086,6 +958,7 @@
         </div>
     </div>
 
+    <!-- ===== MODAL GOOGLE MAPS ===== -->
     <div id="modal-google" class="modal">
         <div class="modal-content">
             <h2>🚀 Daftarkan Kedai ke Google Maps</h2>
@@ -1111,6 +984,7 @@
         </div>
     </div>
 
+    <!-- ===== MODAL MENU ===== -->
     <div id="modal-menu" class="modal">
         <div class="modal-content">
             <h2 id="modal-menu-title">Tambah Menu Baru</h2>
@@ -1150,6 +1024,7 @@
         </div>
     </div>
 
+    <!-- ===== MODAL HAPUS MENU ===== -->
     <div id="modal-hapus" class="modal">
         <div class="modal-content" style="text-align: center;">
             <div style="font-size: 40px; margin-bottom: 10px;">🗑️</div>
@@ -1162,8 +1037,92 @@
         </div>
     </div>
 
+    <!-- ===== TAHAP 3: MODAL BUAT USER ID OWNER ===== -->
+    <div class="universal-modal-overlay" id="modalBuatUserIDOwner">
+        <div class="universal-modal-box" style="max-width: 400px;">
+            <span class="universal-modal-icon">🪪</span>
+            <h3>Buat User ID Owner</h3>
+            <p>User ID ini bisa dipakai login owner tanpa email/Google. Simpan baik-baik.</p>
+            <div class="form-group" style="text-align: left;">
+                <label style="font-size: 12px; font-weight: 700; color: #374151; display: block; margin-bottom: 6px;">Nama Panggilan</label>
+                <input type="text" id="inputNamaUserIDOwner" placeholder="Cth: Admin SegarDekat" maxlength="30" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 15px; text-align: left; font-weight: 600; letter-spacing: 0; background: #f9fafb;">
+            </div>
+            <div class="form-group pin-input-wrap" style="text-align: left;">
+                <label style="font-size: 12px; font-weight: 700; color: #374151; display: block; margin-bottom: 6px;">PIN 6 Digit</label>
+                <input type="password" id="inputPinUserIDOwner" placeholder="••••••" maxlength="6" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 18px; text-align: center; letter-spacing: 6px; font-family: 'Courier New', monospace; background: #f9fafb;">
+            </div>
+            <div class="form-group pin-input-wrap" style="text-align: left;">
+                <label style="font-size: 12px; font-weight: 700; color: #374151; display: block; margin-bottom: 6px;">Konfirmasi PIN</label>
+                <input type="password" id="inputPinUserIDOwnerKonfirmasi" placeholder="••••••" maxlength="6" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 18px; text-align: center; letter-spacing: 6px; font-family: 'Courier New', monospace; background: #f9fafb;">
+            </div>
+            <div id="buatUserIDOwnerStatus" class="status"></div>
+            <div class="universal-modal-actions" style="margin-top: 10px;">
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalBuatUserIDOwner()" style="background: #f3f4f6; color: #4b5563;">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="simpanUserIDOwner()" style="background: linear-gradient(135deg, #0f766e, #115e59);">Buat User ID</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TAHAP 4: MODAL TAMBAH PENJAGA ===== -->
+    <div class="universal-modal-overlay" id="modalTambahPenjaga">
+        <div class="universal-modal-box" style="max-width: 400px;">
+            <span class="universal-modal-icon">👥</span>
+            <h3>Tambah Penjaga Cabang</h3>
+            <p>Sistem akan generate User ID & PIN otomatis untuk penjaga. Berikan ke penjaga setelah selesai.</p>
+            <div class="form-group" style="text-align: left;">
+                <label style="font-size: 12px; font-weight: 700; color: #374151; display: block; margin-bottom: 6px;">Nama Penjaga</label>
+                <input type="text" id="inputNamaPenjaga" placeholder="Cth: Budi" maxlength="30" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 15px; text-align: left; font-weight: 600; letter-spacing: 0; background: #f9fafb;">
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label style="font-size: 12px; font-weight: 700; color: #374151; display: block; margin-bottom: 6px;">Cabang yang Dijaga</label>
+                <select id="inputCabangPenjaga" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 15px; background: #f9fafb;">
+                    <option value="">Memuat cabang...</option>
+                </select>
+            </div>
+            <div class="penjaga-modal-info">
+                <b>ℹ️ Info:</b> PIN akan di-generate otomatis. Anda bisa melihat & meresetnya di daftar penjaga nanti.
+            </div>
+            <div id="tambahPenjagaStatus" class="status"></div>
+            <div class="universal-modal-actions" style="margin-top: 10px;">
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalTambahPenjaga()" style="background: #f3f4f6; color: #4b5563;">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="simpanPenjagaBaru()" style="background: #3b82f6;">Tambah Penjaga</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TAHAP 4: MODAL HASIL BUAT PENJAGA ===== -->
+    <div class="universal-modal-overlay" id="modalHasilBuatPenjaga">
+        <div class="universal-modal-box" style="max-width: 400px;">
+            <span class="universal-modal-icon">🎉</span>
+            <h3>Penjaga Berhasil Ditambahkan!</h3>
+            <p>Berikan User ID & PIN ini ke penjaga. <b>Jangan bagikan ke siapa pun.</b></p>
+            <div class="penjaga-info-box" style="margin-bottom: 15px;">
+                <div class="penjaga-info-row">
+                    <span class="penjaga-info-label">Nama</span>
+                    <span class="penjaga-info-value" id="hasilPenjagaNama">-</span>
+                </div>
+                <div class="penjaga-info-row">
+                    <span class="penjaga-info-label">User ID</span>
+                    <span class="penjaga-info-value" id="hasilPenjagaUserID">-</span>
+                </div>
+                <div class="penjaga-info-row">
+                    <span class="penjaga-info-label">PIN</span>
+                    <span class="penjaga-info-value" id="hasilPenjagaPIN">-</span>
+                </div>
+                <div class="penjaga-info-row">
+                    <span class="penjaga-info-label">Cabang</span>
+                    <span class="penjaga-info-value" id="hasilPenjagaCabang">-</span>
+                </div>
+            </div>
+            <div class="universal-modal-actions" style="margin-top: 10px;">
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalHasilBuatPenjaga()" style="background: #f3f4f6; color: #4b5563;">Tutup</button>
+                <button class="btn-universal btn-universal-utama" onclick="copyHasilPenjaga()" style="background: linear-gradient(135deg, #0f766e, #115e59);">📋 Copy Semua</button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script type="module">
+        <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -1200,10 +1159,13 @@
         let akademiModulCache = [];
         let currentModulAktifId = null;
 
-        // ===== REVISI MULTI-CABANG: Variabel owner & cabang =====
+        // ===== TAHAP 1: Variabel owner & cabang =====
         let currentOwnerUid = null;   // UID owner utama (email/Google)
         let daftarCabang = [];        // Array semua cabang milik owner
         let cabangAktifId = null;     // ID cabang yang sedang aktif
+
+        // ===== TAHAP 3: Variabel User ID Owner =====
+        let currentOwnerUserID = null;  // User ID owner (SDO-XXXX-XXXX) jika sudah dibuat
 
         // === PENDING STATE FOTO ===
         let fotoProfilBlobSementara = null;
@@ -1478,9 +1440,9 @@
             rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
             input.value = rupiah;
         };
-        window.tampilkanLogin = function(){document.getElementById('login-section').classList.remove('hidden');document.getElementById('register-section').classList.add('hidden');document.getElementById('forgot-section').classList.add('hidden');};
-        window.tampilkanRegistrasi = function(){document.getElementById('login-section').classList.add('hidden');document.getElementById('register-section').classList.remove('hidden');document.getElementById('forgot-section').classList.add('hidden');};
-        window.tampilkanLupaPassword = function(){document.getElementById('login-section').classList.add('hidden');document.getElementById('register-section').classList.add('hidden');document.getElementById('forgot-section').classList.remove('hidden');};
+        window.tampilkanLogin = function(){document.getElementById('login-section').classList.remove('hidden');document.getElementById('register-section').classList.add('hidden');document.getElementById('forgot-section').classList.add('hidden');document.getElementById('login-userid-section').classList.add('hidden');};
+        window.tampilkanRegistrasi = function(){document.getElementById('login-section').classList.add('hidden');document.getElementById('register-section').classList.remove('hidden');document.getElementById('forgot-section').classList.add('hidden');document.getElementById('login-userid-section').classList.add('hidden');};
+        window.tampilkanLupaPassword = function(){document.getElementById('login-section').classList.add('hidden');document.getElementById('register-section').classList.add('hidden');document.getElementById('forgot-section').classList.remove('hidden');document.getElementById('login-userid-section').classList.add('hidden');};
         window.login = async function() {
             const email = document.getElementById('login-email').value;
             const password = document.getElementById('login-password').value;
@@ -1501,11 +1463,46 @@
             catch (e) { statusDiv.textContent = "Gagal mengirim."; statusDiv.className = "status error"; }
         };
         window.logout = async function() {
-            // Cabang aktif tetap diingat (tidak dihapus) — agar saat login lagi langsung ke cabang yang sama
+            localStorage.removeItem('segardekat_owner_session');
             await signOut(auth);
         };
 
-        // ===== REVISI MULTI-CABANG: Helper Cabang =====
+        // ===== TAHAP 3: Helper User ID Owner =====
+        async function hashPinOwner(pin) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(pin + 'segardekat_salt_2026');
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function generateUserID(prefix) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+            return prefix + '-' + code.substring(0, 4) + '-' + code.substring(4);
+        }
+
+        window.formatUserIDOwner = function(input) {
+            let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            let prefix = 'SDO';
+            if (val.startsWith('SDS')) { prefix = 'SDS'; val = val.substring(3); }
+            else if (val.startsWith('SDO')) { prefix = 'SDO'; val = val.substring(3); }
+            else if (val.startsWith('SDK')) { prefix = 'SDK'; val = val.substring(3); }
+            val = val.substring(0, 8);
+            if (val.length > 4) input.value = prefix + '-' + val.substring(0, 4) + '-' + val.substring(4);
+            else if (val.length > 0) input.value = prefix + '-' + val;
+            else input.value = '';
+        };
+
+        window.tampilkanLoginUserID = function() {
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('register-section').classList.add('hidden');
+            document.getElementById('forgot-section').classList.add('hidden');
+            document.getElementById('login-userid-section').classList.remove('hidden');
+        };
+
+        // ===== TAHAP 1: Helper Cabang =====
         function renderCabangAktif() {
             const card = document.getElementById('cabangAktifCard');
             const namaEl = document.getElementById('cabangAktifNama');
@@ -1517,11 +1514,6 @@
                 card.style.display = 'none';
             }
         }
-
-        window.bukaKelolaCabang = function() {
-            bukaModal('info', 'Kelola Cabang', 
-                'Fitur kelola cabang (tambah cabang baru, ganti cabang aktif, kelola penjaga) akan segera hadir di pembaruan berikutnya.');
-        };
 
         async function muatDaftarCabang() {
             try {
@@ -1558,7 +1550,7 @@
                     .then(()=>{dataKedaiSekarang.ordersCompleted7d=0;dataKedaiSekarang.ordersResetAt=new Date();}).catch(()=>{});
             }
         }
-                function hitungSkorKeaktifan() {
+        function hitungSkorKeaktifan() {
             let skor = 0;
             const lastAct = dataKedaiSekarang.lastActivityAt?.toDate ? dataKedaiSekarang.lastActivityAt.toDate() : (dataKedaiSekarang.lastActivityAt ? new Date(dataKedaiSekarang.lastActivityAt) : null);
             if (lastAct && (new Date()-lastAct)<=7*24*60*60*1000) skor+=10;
@@ -1646,7 +1638,6 @@
                 let currentIndex=dataKedaiSekarang.akademiCurrentIndex||0;
                 if (lastDate!==hariIni){
                     currentIndex=currentIndex+1;
-                    // ===== REVISI MULTI-CABANG: simpan ke users/{ownerUid} =====
                     await updateDoc(doc(db,"users",currentOwnerUid),{
                         akademiCurrentIndex: currentIndex,
                         akademiLastOpenedDate: hariIni,
@@ -1691,7 +1682,6 @@
                 checklistState[index] = !checklistState[index];
                 const newAkademiChecklist = {...(dataKedaiSekarang.akademiChecklist||{})};
                 newAkademiChecklist[modulId] = checklistState;
-                // ===== REVISI MULTI-CABANG: simpan ke users/{ownerUid} =====
                 await updateDoc(doc(db,"users",currentOwnerUid),{
                     akademiChecklist: newAkademiChecklist,
                     lastActivityAt: serverTimestamp()
@@ -1785,12 +1775,13 @@
             checkbox.checked=!checkbox.checked;
             if (checkbox.checked) putarSuaraNotifikasi();
         };
-        window.bukaModalUbahNomorWA = function() {
+                    window.bukaModalUbahNomorWA = function() {
             bukaModal('prompt','Ubah Nomor WhatsApp','Masukkan nomor WhatsApp aktif Anda (contoh: 08123456789)','Simpan','btn-universal-utama',dataKedaiSekarang.nomorWA||'',(nilai)=>{
                 if (nilai){ if(!/^\d+$/.test(nilai)){ bukaModal('error','Format Salah','Nomor WhatsApp hanya boleh berisi angka.'); return; } updateDoc(doc(db,"kedai",currentUserUid,"kontakPrivat","dataKontak"),{nomorWA:nilai}); dataKedaiSekarang.nomorWA=nilai; bukaModal('info','Berhasil','Nomor WhatsApp berhasil diperbarui.'); }
             });
             setTimeout(()=>{ const inputEl=document.getElementById('universalModalInput'); if(inputEl){inputEl.type='tel';inputEl.setAttribute('inputmode','numeric');} },100);
         };
+
         window.bukaModalUbahPassword = function() {
             if (auth.currentUser && auth.currentUser.providerData[0].providerId==='google.com'){ bukaModal('info','Akun Google Terdeteksi','Anda login menggunakan akun Google. Untuk mengubah password, silakan kunjungi pengaturan akun Google Anda (myaccount.google.com).'); return; }
             const modalContent=`<div class="form-group" style="text-align:left;margin-bottom:10px;"><label style="font-size:12px;font-weight:bold;">Password Lama</label><input type="password" id="pass-lama-input" placeholder="Masukkan password lama" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;"></div><div class="form-group" style="text-align:left;"><label style="font-size:12px;font-weight:bold;">Password Baru (Min. 6 Karakter)</label><input type="password" id="pass-baru-input" placeholder="Masukkan password baru" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;"></div>`;
@@ -1874,11 +1865,9 @@
 
         // === MODAL PROFIL ===
         window.bukaModalProfil = function() {
-            // Reset pending state foto
             fotoProfilBlobSementara = null;
             fotoProfilAkanDihapus = false;
 
-            // ===== REVISI MULTI-CABANG: Handle owner baru (belum punya cabang) =====
             const isOwnerBaru = !dataKedaiSekarang.nama;
             if (isOwnerBaru) {
                 document.getElementById('edit-nama').value = '';
@@ -2058,7 +2047,6 @@
                 return;
             }
 
-            // ===== REVISI MULTI-CABANG: Bedakan buat cabang baru vs edit cabang =====
             const isOwnerBaru = !currentUserUid;
 
             let payload = {
@@ -2156,7 +2144,6 @@
                     try{
                         const premiumUntil=new Date();
                         premiumUntil.setDate(premiumUntil.getDate()+30);
-                        // ===== REVISI MULTI-CABANG: premium di users/{ownerUid} =====
                         await setDoc(doc(db,"users",currentOwnerUid),{
                             isPremium: true,
                             premiumUntil: premiumUntil,
@@ -2212,7 +2199,7 @@
             } catch(e){ console.error('Gagal memuat panduan:',e); descEl.innerHTML='<p style="text-align:center;color:#dc2626;">Gagal memuat panduan.</p>'; }
         };
 
-        // === MENU & HARGA (PENDING FOTO MENU) ===
+        // === MENU & HARGA ===
         window.bukaModalMenu = function() {
             document.getElementById('modal-menu-title').textContent = "Tambah Menu Baru";
             document.getElementById('menu-id-edit').value = '';
@@ -2389,8 +2376,7 @@
                 container.innerHTML = html;
             } catch(error){ container.innerHTML='<div class="empty-state">Gagal memuat menu.</div>'; }
         }
-
-        window.toggleBestSeller = async function(id, currentStatus) {
+                    window.toggleBestSeller = async function(id, currentStatus) {
             try { await updateDoc(doc(db,"kedai",currentUserUid,"produk",id),{isBestSeller:!currentStatus}); await muatDaftarMenu(); await updateHasBestSeller(); renderNotifikasi(); }
             catch(e){ bukaModal('error','Gagal','Gagal mengubah status Best Seller.'); }
         };
@@ -2492,6 +2478,568 @@
             if (ikonEl) ikonEl.textContent = situasionalData.ikon||'🌙';
         }
 
+        // ===== TAHAP 3: Login User ID Owner/Penjaga =====
+        window.loginDenganUserIDOwner = async function() {
+            const userId = document.getElementById('login-userid').value.trim().toUpperCase();
+            const pin = document.getElementById('login-pin').value.trim();
+            const statusDiv = document.getElementById('login-userid-status');
+
+            if (!userId || pin.length !== 6) {
+                statusDiv.textContent = 'User ID dan PIN 6 digit wajib diisi.';
+                statusDiv.className = 'status error';
+                return;
+            }
+
+            let expectedRole = null;
+            if (userId.startsWith('SDO-')) expectedRole = 'owner';
+            else if (userId.startsWith('SDS-')) expectedRole = 'penjaga_cabang';
+            else {
+                statusDiv.textContent = 'User ID tidak dikenali. Gunakan prefix SDO- (owner) atau SDS- (penjaga).';
+                statusDiv.className = 'status error';
+                return;
+            }
+
+            statusDiv.textContent = 'Memverifikasi...';
+            statusDiv.className = 'status';
+
+            try {
+                const userSnap = await getDoc(doc(db, 'users', userId));
+                if (!userSnap.exists()) {
+                    statusDiv.textContent = 'User ID tidak ditemukan.';
+                    statusDiv.className = 'status error';
+                    return;
+                }
+
+                const userData = userSnap.data();
+                if (userData.role !== expectedRole) {
+                    statusDiv.textContent = 'User ID tidak sesuai dengan role.';
+                    statusDiv.className = 'status error';
+                    return;
+                }
+
+                const pinHash = await hashPinOwner(pin);
+                if (pinHash !== userData.pinHash) {
+                    statusDiv.textContent = 'PIN salah. Silakan coba lagi.';
+                    statusDiv.className = 'status error';
+                    document.getElementById('login-pin').value = '';
+                    return;
+                }
+
+                try {
+                    await updateDoc(doc(db, 'users', userId), { lastLoginAt: serverTimestamp() });
+                } catch(e) {}
+
+                localStorage.setItem('segardekat_owner_session', JSON.stringify({
+                    type: expectedRole,
+                    userId: userId,
+                    ownerUid: userData.ownerUid || (expectedRole === 'owner' ? userData.userId : null),
+                    cabangId: userData.cabangId || null,
+                    namaPanggilan: userData.namaPanggilan || (expectedRole === 'owner' ? 'Owner' : 'Penjaga')
+                }));
+
+                const { signInAnonymously } = await import('https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js');
+                await signInAnonymously(auth);
+
+                statusDiv.textContent = 'Login berhasil! Mengalihkan...';
+                statusDiv.className = 'status success';
+
+                setTimeout(() => { location.reload(); }, 800);
+            } catch(e) {
+                console.error(e);
+                statusDiv.textContent = 'Gagal login: ' + e.message;
+                statusDiv.className = 'status error';
+            }
+        };
+
+        // ===== TAHAP 3: Buat User ID Owner =====
+        window.bukaModalBuatUserIDOwner = function() {
+            document.getElementById('inputNamaUserIDOwner').value = dataKedaiSekarang.nama || '';
+            document.getElementById('inputPinUserIDOwner').value = '';
+            document.getElementById('inputPinUserIDOwnerKonfirmasi').value = '';
+            document.getElementById('buatUserIDOwnerStatus').textContent = '';
+            document.getElementById('modalBuatUserIDOwner').classList.add('show');
+        };
+
+        window.tutupModalBuatUserIDOwner = function() {
+            document.getElementById('modalBuatUserIDOwner').classList.remove('show');
+        };
+
+        window.simpanUserIDOwner = async function() {
+            const nama = document.getElementById('inputNamaUserIDOwner').value.trim();
+            const pin = document.getElementById('inputPinUserIDOwner').value.trim();
+            const pinKonfirmasi = document.getElementById('inputPinUserIDOwnerKonfirmasi').value.trim();
+            const statusDiv = document.getElementById('buatUserIDOwnerStatus');
+
+            if (!nama) { statusDiv.textContent = 'Nama panggilan wajib diisi.'; statusDiv.className = 'status error'; return; }
+            if (pin.length !== 6) { statusDiv.textContent = 'PIN harus 6 digit.'; statusDiv.className = 'status error'; return; }
+            if (pin !== pinKonfirmasi) { statusDiv.textContent = 'PIN dan konfirmasi tidak cocok.'; statusDiv.className = 'status error'; return; }
+
+            statusDiv.textContent = 'Membuat User ID...';
+            statusDiv.className = 'status';
+
+            try {
+                const userId = generateUserID('SDO');
+                const pinHash = await hashPinOwner(pin);
+
+                await setDoc(doc(db, 'users', userId), {
+                    userId: userId,
+                    pinHash: pinHash,
+                    role: 'owner',
+                    ownerUid: currentOwnerUid,
+                    namaPanggilan: nama,
+                    createdAt: serverTimestamp(),
+                    lastLoginAt: serverTimestamp(),
+                    deviceIds: []
+                });
+
+                await setDoc(doc(db, 'users', currentOwnerUid), {
+                    ownerUserId: userId,
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+
+                currentOwnerUserID = userId;
+                tutupModalBuatUserIDOwner();
+                bukaModal('info', 'User ID Owner Berhasil Dibuat!', 
+                    `User ID: ${userId}\n\nSimpan baik-baik. Gunakan User ID + PIN untuk login tanpa email/Google.`,
+                    'OK', 'btn-universal-utama', '', () => { location.reload(); });
+            } catch(e) {
+                console.error(e);
+                statusDiv.textContent = 'Gagal membuat User ID: ' + e.message;
+                statusDiv.className = 'status error';
+            }
+        };
+
+        window.copyOwnerID = function() {
+            const userId = document.getElementById('ownerIDDisplay').textContent.trim();
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(userId).then(() => {
+                    bukaModal('info', 'Berhasil', 'User ID Owner disalin ke clipboard.');
+                });
+            }
+        };
+
+        window.gantiPINOwner = function() {
+            bukaModal('prompt', 'Ganti PIN Owner', 
+                'Masukkan PIN lama dan PIN baru (6 digit). Pisahkan dengan koma, contoh: 123456,654321',
+                'Simpan', 'btn-universal-utama', '', async (nilai) => {
+                    if (!nilai) return;
+                    const parts = nilai.split(',').map(s => s.trim());
+                    if (parts.length !== 2 || parts[0].length !== 6 || parts[1].length !== 6) {
+                        bukaModal('error', 'Format Salah', 'Format: PIN_lama,PIN_baru (masing-masing 6 digit).');
+                        return;
+                    }
+                    const [pinLama, pinBaru] = parts;
+                    try {
+                        const userSnap = await getDoc(doc(db, 'users', currentOwnerUserID));
+                        if (!userSnap.exists()) { bukaModal('error', 'Gagal', 'User ID Owner tidak ditemukan.'); return; }
+                        const hashLama = await hashPinOwner(pinLama);
+                        if (hashLama !== userSnap.data().pinHash) { bukaModal('error', 'PIN Lama Salah', 'PIN lama tidak sesuai.'); return; }
+                        const hashBaru = await hashPinOwner(pinBaru);
+                        await updateDoc(doc(db, 'users', currentOwnerUserID), { pinHash: hashBaru });
+                        bukaModal('info', 'Berhasil', 'PIN Owner berhasil diganti.');
+                    } catch(e) {
+                        bukaModal('error', 'Gagal', e.message);
+                    }
+                });
+        };
+
+        // ===== TAHAP 2: Kelola Cabang =====
+        window.bukaKelolaCabang = async function() {
+            gantiOwnerMenu('kelola-cabang', document.querySelector('[data-owner-menu=utama]'));
+            renderDaftarCabang();
+            await muatJumlahMenuCabang();
+            renderDaftarCabang();
+        };
+
+        async function muatJumlahMenuCabang() {
+            for (const c of daftarCabang) {
+                try {
+                    const snap = await getDocs(collection(db, 'kedai', c.id, 'produk'));
+                    c._totalProduk = snap.size;
+                } catch(e) { c._totalProduk = 0; }
+            }
+        }
+
+        function renderDaftarCabang() {
+            const container = document.getElementById('daftar-cabang-container');
+            if (!container) return;
+            if (!daftarCabang || daftarCabang.length === 0) {
+                container.innerHTML = '<div class="empty-state">Belum ada cabang. Klik tombol di atas untuk tambah cabang.</div>';
+                return;
+            }
+            let html = '';
+            daftarCabang.forEach(c => {
+                const isAktif = c.id === currentUserUid;
+                const jumlahMenu = c._totalProduk || 0;
+                html += `
+                    <div class="cabang-list-item ${isAktif ? 'aktif' : ''}">
+                        <div class="cabang-list-header">
+                            <div class="cabang-list-nama">
+                                🏪 ${c.nama || 'Tanpa Nama'}
+                                ${isAktif ? '<span class="cabang-list-badge-aktif">AKTIF</span>' : ''}
+                            </div>
+                        </div>
+                        <div class="cabang-list-meta">
+                            📍 ${c.alamat || '-'}<br>
+                            🗺️ ${c.kecamatan || '-'}, ${c.kabupaten || '-'}<br>
+                            ${c.isOpen ? '🟢 Buka' : '🔴 Tutup'} • 
+                            ${c.isPremium ? '👑 Premium' : '⚪ Reguler'} •
+                            📋 ${jumlahMenu} menu
+                        </div>
+                        <div class="cabang-list-actions">
+                            <button class="cabang-list-btn cabang-list-btn-pilih" 
+                                onclick="pilihCabang('${c.id}')" 
+                                ${isAktif ? 'disabled' : ''}>
+                                ${isAktif ? '✓ Cabang Aktif' : 'Pilih'}
+                            </button>
+                            <button class="cabang-list-btn cabang-list-btn-edit" 
+                                onclick="editCabangDariDaftar('${c.id}')">✏️ Edit</button>
+                            <button class="cabang-list-btn cabang-list-btn-hapus" 
+                                onclick="konfirmasiHapusCabang('${c.id}')">🗑️ Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        window.pilihCabang = async function(cabangId) {
+            const cabang = daftarCabang.find(c => c.id === cabangId);
+            if (!cabang) { bukaModal('error', 'Gagal', 'Cabang tidak ditemukan.'); return; }
+            currentUserUid = cabang.id;
+            cabangAktifId = cabang.id;
+            dataKedaiSekarang = cabang;
+            localStorage.setItem('cabangAktif_' + currentOwnerUid, cabang.id);
+            if (unsubscribePesanan) unsubscribePesanan();
+            jumlahPesananPendingSebelumnya = 0;
+            bukaModal('info', 'Cabang Berhasil Dipilih!', 
+                `Sekarang mengelola: ${cabang.nama}.`,
+                'OK', 'btn-universal-utama', '', () => { location.reload(); });
+        };
+
+        window.tambahCabangBaru = async function() {
+            const kategoriDefault = dataKedaiSekarang.kategori || 'es_teh';
+            bukaModal('confirm', 'Tambah Cabang Baru?', 
+                'Cabang baru akan dibuat dengan data kosong (kategori di-copy dari cabang aktif).',
+                'Ya, Tambah', 'btn-universal-utama', '', async () => {
+                    try {
+                        const payload = {
+                            ownerUid: currentOwnerUid,
+                            nama: 'Cabang Baru',
+                            alamat: '', kecamatan: '', kabupaten: '',
+                            kategori: kategoriDefault,
+                            jamOperasional: '',
+                            latitude: null, longitude: null,
+                            isOpen: false, isPremium: false,
+                            hasKurir: false, radiusKurir: '', ongkirKurir: '',
+                            promo: '',
+                            stats: { views: 0, waClicks: 0, favorit: 0 },
+                            createdAt: serverTimestamp()
+                        };
+                        const docRef = await addDoc(collection(db, 'kedai'), payload);
+                        await muatDaftarCabang();
+                        localStorage.setItem('cabangAktif_' + currentOwnerUid, docRef.id);
+                        currentUserUid = docRef.id;
+                        cabangAktifId = docRef.id;
+                        bukaModal('info', 'Cabang Berhasil Dibuat!', 
+                            'Silakan isi profilnya sekarang.',
+                            'Isi Profil', 'btn-universal-utama', '', () => { location.reload(); });
+                    } catch(e) {
+                        console.error(e);
+                        bukaModal('error', 'Gagal', 'Gagal menambah cabang: ' + e.message);
+                    }
+                });
+        };
+
+        window.editCabangDariDaftar = async function(cabangId) {
+            const cabang = daftarCabang.find(c => c.id === cabangId);
+            if (!cabang) { bukaModal('error', 'Gagal', 'Cabang tidak ditemukan.'); return; }
+            if (cabangId !== currentUserUid) {
+                bukaModal('confirm', 'Pindah ke Cabang Ini?', 
+                    `Untuk edit "${cabang.nama}", sistem akan pindah ke cabang ini dulu.`,
+                    'Ya, Pindah & Edit', 'btn-universal-utama', '', async () => {
+                        currentUserUid = cabang.id;
+                        cabangAktifId = cabang.id;
+                        dataKedaiSekarang = cabang;
+                        localStorage.setItem('cabangAktif_' + currentOwnerUid, cabang.id);
+                        location.reload();
+                    });
+                return;
+            }
+            bukaModalProfil();
+        };
+
+        window.konfirmasiHapusCabang = async function(cabangId) {
+            const cabang = daftarCabang.find(c => c.id === cabangId);
+            if (!cabang) { bukaModal('error', 'Gagal', 'Cabang tidak ditemukan.'); return; }
+            if (daftarCabang.length <= 1) {
+                bukaModal('error', 'Tidak Bisa Dihapus', 
+                    'Ini satu-satunya cabang. Minimal harus ada 1 cabang.');
+                return;
+            }
+            bukaModal('confirm', '⚠️ Hapus Cabang?', 
+                `Cabang "${cabang.nama}" akan dihapus PERMANEN. Semua menu, pesanan, data cabang HILANG.\n\nYakin?`,
+                'Ya, Hapus', 'btn-universal-merah', '', async () => {
+                    try {
+                        await deleteDoc(doc(db, 'kedai', cabangId));
+                        await muatDaftarCabang();
+                        if (cabangId === currentUserUid) {
+                            if (daftarCabang.length > 0) {
+                                const cabangBaru = daftarCabang[0];
+                                localStorage.setItem('cabangAktif_' + currentOwnerUid, cabangBaru.id);
+                                bukaModal('info', 'Cabang Dihapus', 
+                                    `Sekarang beralih ke "${cabangBaru.nama}".`,
+                                    'OK', 'btn-universal-utama', '', () => location.reload());
+                            } else {
+                                bukaModal('info', 'Cabang Dihapus', 'Cabang berhasil dihapus.', 'OK', 'btn-universal-utama', '', () => location.reload());
+                            }
+                        } else {
+                            renderDaftarCabang();
+                            bukaModal('info', 'Cabang Dihapus', `Cabang "${cabang.nama}" berhasil dihapus.`);
+                        }
+                    } catch(e) {
+                        console.error(e);
+                        bukaModal('error', 'Gagal', 'Gagal menghapus cabang: ' + e.message);
+                    }
+                });
+        };
+
+        // ===== TAHAP 4: Kelola Penjaga =====
+        window.bukaKelolaPenjaga = function() {
+            gantiOwnerMenu('kelola-penjaga', document.querySelector('[data-owner-menu=utama]'));
+            renderInfoCabangPenjaga();
+            renderDaftarPenjaga();
+        };
+
+        function renderInfoCabangPenjaga() {
+            const container = document.getElementById('penjaga-cabang-info');
+            if (!container) return;
+            container.innerHTML = `
+                <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 12px 14px;">
+                    <div style="font-size: 12px; font-weight: 700; color: #0f766e; margin-bottom: 4px;">🏪 Cabang</div>
+                    <div style="font-size: 15px; font-weight: 800; color: #1e293b;">${dataKedaiSekarang.nama || '-'}</div>
+                </div>
+            `;
+        }
+
+        async function renderDaftarPenjaga() {
+            const container = document.getElementById('daftar-penjaga-container');
+            if (!container) return;
+            container.innerHTML = '<div class="empty-state">Memuat daftar penjaga...</div>';
+
+            try {
+                const q = query(
+                    collection(db, 'users'),
+                    where('role', '==', 'penjaga_cabang'),
+                    where('cabangId', '==', currentUserUid)
+                );
+                const snap = await getDocs(q);
+
+                if (snap.empty) {
+                    container.innerHTML = '<div class="empty-state">Belum ada penjaga di cabang ini.<br>Klik "+ Tambah Penjaga Baru" untuk menambah.</div>';
+                    return;
+                }
+
+                const penjagaList = [];
+                for (const docSnap of snap.docs) {
+                    const data = docSnap.data();
+                    let pinPlain = '-';
+                    try {
+                        const pinSnap = await getDoc(doc(db, 'kedai', currentUserUid, 'penjagaPrivat', docSnap.id));
+                        if (pinSnap.exists()) pinPlain = pinSnap.data().penjagaPinPlain || '-';
+                    } catch(e) {}
+                    penjagaList.push({ id: docSnap.id, ...data, pinPlain });
+                }
+
+                let html = '';
+                penjagaList.forEach(p => {
+                    html += `
+                        <div class="penjaga-card">
+                            <div class="penjaga-card-header">
+                                <div class="penjaga-nama">
+                                    👤 ${p.namaPanggilan || 'Tanpa Nama'}
+                                    <span class="penjaga-badge-cabang">🏪 ${dataKedaiSekarang.nama || '-'}</span>
+                                </div>
+                            </div>
+                            <div class="penjaga-info-box">
+                                <div class="penjaga-info-row">
+                                    <span class="penjaga-info-label">User ID</span>
+                                    <span>
+                                        <span class="penjaga-info-value">${p.userId}</span>
+                                        <button class="penjaga-info-copy" onclick="copyText('${p.userId}')">📋</button>
+                                    </span>
+                                </div>
+                                <div class="penjaga-info-row">
+                                    <span class="penjaga-info-label">PIN</span>
+                                    <span>
+                                        <span class="penjaga-info-value">${p.pinPlain}</span>
+                                        <button class="penjaga-info-copy" onclick="copyText('${p.pinPlain}')">📋</button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="penjaga-actions">
+                                <button class="penjaga-btn penjaga-btn-copy" onclick="copyPenjagaLengkap('${p.namaPanggilan}', '${p.userId}', '${p.pinPlain}')">📋 Copy Semua</button>
+                                <button class="penjaga-btn penjaga-btn-reset" onclick="resetPINPenjaga('${p.id}')">🔄 Reset PIN</button>
+                                <button class="penjaga-btn penjaga-btn-hapus" onclick="konfirmasiHapusPenjaga('${p.id}', '${p.namaPanggilan.replace(/'/g, "\\'")}')">🗑️ Hapus</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            } catch(e) {
+                console.error(e);
+                container.innerHTML = '<div class="empty-state">Gagal memuat daftar penjaga.</div>';
+            }
+        }
+
+        window.bukaModalTambahPenjaga = async function() {
+            document.getElementById('inputNamaPenjaga').value = '';
+            document.getElementById('tambahPenjagaStatus').textContent = '';
+
+            const sel = document.getElementById('inputCabangPenjaga');
+            sel.innerHTML = '<option value="">Memuat cabang...</option>';
+            try {
+                const q = query(collection(db, 'kedai'), where('ownerUid', '==', currentOwnerUid));
+                const snap = await getDocs(q);
+                sel.innerHTML = snap.docs.map(d => `<option value="${d.id}" ${d.id === currentUserUid ? 'selected' : ''}>${d.data().nama || 'Tanpa Nama'}</option>`).join('');
+            } catch(e) {
+                sel.innerHTML = '<option value="">Gagal memuat</option>';
+            }
+
+            document.getElementById('modalTambahPenjaga').classList.add('show');
+        };
+
+        window.tutupModalTambahPenjaga = function() {
+            document.getElementById('modalTambahPenjaga').classList.remove('show');
+        };
+
+        window.simpanPenjagaBaru = async function() {
+            const nama = document.getElementById('inputNamaPenjaga').value.trim();
+            const cabangId = document.getElementById('inputCabangPenjaga').value;
+            const statusDiv = document.getElementById('tambahPenjagaStatus');
+
+            if (!nama) { statusDiv.textContent = 'Nama penjaga wajib diisi.'; statusDiv.className = 'status error'; return; }
+            if (!cabangId) { statusDiv.textContent = 'Cabang wajib dipilih.'; statusDiv.className = 'status error'; return; }
+
+            statusDiv.textContent = 'Membuat akun penjaga...';
+            statusDiv.className = 'status';
+
+            try {
+                const userId = generateUserID('SDS');
+                const pin = String(Math.floor(100000 + Math.random() * 900000));
+                const pinHash = await hashPinOwner(pin);
+
+                await setDoc(doc(db, 'users', userId), {
+                    userId: userId,
+                    pinHash: pinHash,
+                    role: 'penjaga_cabang',
+                    cabangId: cabangId,
+                    ownerUid: currentOwnerUid,
+                    namaPanggilan: nama,
+                    createdAt: serverTimestamp(),
+                    lastLoginAt: serverTimestamp(),
+                    deviceIds: []
+                });
+
+                await setDoc(doc(db, 'kedai', cabangId, 'penjagaPrivat', userId), {
+                    penjagaUserId: userId,
+                    penjagaPinPlain: pin,
+                    penjagaNama: nama,
+                    ditambahkanPada: serverTimestamp()
+                });
+
+                await updateDoc(doc(db, 'kedai', cabangId), {
+                    penjagaUserId: userId
+                });
+
+                tutupModalTambahPenjaga();
+
+                document.getElementById('hasilPenjagaNama').textContent = nama;
+                document.getElementById('hasilPenjagaUserID').textContent = userId;
+                document.getElementById('hasilPenjagaPIN').textContent = pin;
+                document.getElementById('hasilPenjagaCabang').textContent = dataKedaiSekarang.nama || '-';
+                document.getElementById('modalHasilBuatPenjaga').classList.add('show');
+
+                await renderDaftarPenjaga();
+            } catch(e) {
+                console.error(e);
+                statusDiv.textContent = 'Gagal: ' + e.message;
+                statusDiv.className = 'status error';
+            }
+        };
+
+        window.tutupModalHasilBuatPenjaga = function() {
+            document.getElementById('modalHasilBuatPenjaga').classList.remove('show');
+        };
+
+        window.copyHasilPenjaga = function() {
+            const nama = document.getElementById('hasilPenjagaNama').textContent;
+            const userId = document.getElementById('hasilPenjagaUserID').textContent;
+            const pin = document.getElementById('hasilPenjagaPIN').textContent;
+            const cabang = document.getElementById('hasilPenjagaCabang').textContent;
+            const text = `Akun Penjaga SegarDekat\n\nNama: ${nama}\nCabang: ${cabang}\nUser ID: ${userId}\nPIN: ${pin}\n\nLogin di: owner.html → "Masuk dengan User ID"`;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    bukaModal('info', 'Berhasil', 'Data penjaga disalin ke clipboard.');
+                });
+            }
+        };
+
+        window.copyText = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text);
+            }
+        };
+
+        window.copyPenjagaLengkap = function(nama, userId, pin) {
+            const text = `Akun Penjaga SegarDekat\n\nNama: ${nama}\nCabang: ${dataKedaiSekarang.nama || '-'}\nUser ID: ${userId}\nPIN: ${pin}\n\nLogin di: owner.html → "Masuk dengan User ID"`;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    bukaModal('info', 'Berhasil', 'Data penjaga disalin ke clipboard.');
+                });
+            }
+        };
+
+        window.resetPINPenjaga = async function(penjagaId) {
+            bukaModal('confirm', 'Reset PIN Penjaga?', 
+                'PIN baru akan di-generate otomatis. PIN lama tidak berlaku lagi.',
+                'Ya, Reset', 'btn-universal-utama', '', async () => {
+                    try {
+                        const pinBaru = String(Math.floor(100000 + Math.random() * 900000));
+                        const pinHash = await hashPinOwner(pinBaru);
+
+                        await updateDoc(doc(db, 'users', penjagaId), { pinHash: pinHash });
+                        await updateDoc(doc(db, 'kedai', currentUserUid, 'penjagaPrivat', penjagaId), {
+                            penjagaPinPlain: pinBaru
+                        });
+
+                        bukaModal('info', 'PIN Berhasil Direset!', 
+                            `PIN baru: ${pinBaru}\n\nBerikan PIN ini ke penjaga.`,
+                            'OK', 'btn-universal-utama');
+                        await renderDaftarPenjaga();
+                    } catch(e) {
+                        console.error(e);
+                        bukaModal('error', 'Gagal', 'Gagal reset PIN: ' + e.message);
+                    }
+                });
+        };
+
+        window.konfirmasiHapusPenjaga = function(penjagaId, nama) {
+            bukaModal('confirm', '⚠️ Hapus Penjaga?', 
+                `Akun penjaga "${nama}" akan dihapus PERMANEN. Penjaga tidak akan bisa login lagi.\n\nYakin?`,
+                'Ya, Hapus', 'btn-universal-merah', '', async () => {
+                    try {
+                        await deleteDoc(doc(db, 'users', penjagaId));
+                        await deleteDoc(doc(db, 'kedai', currentUserUid, 'penjagaPrivat', penjagaId));
+                        await renderDaftarPenjaga();
+                        bukaModal('info', 'Berhasil', `Penjaga "${nama}" berhasil dihapus.`);
+                    } catch(e) {
+                        console.error(e);
+                        bukaModal('error', 'Gagal', 'Gagal menghapus penjaga: ' + e.message);
+                    }
+                });
+        };
+
         // === AUTH STATE ===
         onAuthStateChanged(auth, async user => {
             if (user){
@@ -2501,12 +3049,83 @@
                     document.getElementById('dashboard-view').classList.add('hidden');
                     document.getElementById('nav-owner').classList.add('hidden');
                 } else {
+                    // Cek session penjaga di localStorage
+                    const sessionStr = localStorage.getItem('segardekat_owner_session');
+                    let session = null;
+                    try { session = JSON.parse(sessionStr); } catch(e) {}
+
+                    if (session && session.type === 'penjaga_cabang') {
+                        // ===== MODE PENJAGA CABANG =====
+                        currentOwnerUid = session.ownerUid;
+                        currentUserUid = session.cabangId;
+                        cabangAktifId = session.cabangId;
+
+                        document.getElementById('login-view').classList.add('hidden');
+                        document.getElementById('dashboard-view').classList.remove('hidden');
+                        document.getElementById('nav-owner').classList.remove('hidden');
+
+                        try {
+                            const cabangSnap = await getDoc(doc(db, 'kedai', session.cabangId));
+                            if (cabangSnap.exists()) {
+                                dataKedaiSekarang = { id: cabangSnap.id, ...cabangSnap.data() };
+                                cekResetMingguan();
+                                await muatSituasionalData(); sesuaikanMenuSituasional();
+                                
+                                const toggle = document.getElementById('toggle-buka');
+                                const desc = document.getElementById('desc-status');
+                                toggle.checked = dataKedaiSekarang.isOpen || false;
+                                desc.textContent = toggle.checked ? "Sedang Buka" : "Sedang Tutup";
+                                desc.style.color = toggle.checked ? "#16a34a" : "#6b7280";
+
+                                const st = dataKedaiSekarang.stats || { views: 0, waClicks: 0, favorit: 0 };
+                                document.getElementById('stat-views').textContent = st.views || 0;
+                                document.getElementById('stat-wa').textContent = st.waClicks || 0;
+                                document.getElementById('stat-favorit').textContent = st.favorit || 0;
+
+                                isPremiumActive = false;
+                                const bannerPremium = document.getElementById('banner-premium-dasbor');
+                                if (bannerPremium) bannerPremium.style.display = 'none';
+
+                                const ownerOnlyMenus = ['menu-promo', 'menu-situasional', 'menu-google', 'menu-akademi', 'menu-upgrade-premium'];
+                                ownerOnlyMenus.forEach(id => {
+                                    const el = document.getElementById(id);
+                                    if (el) el.style.display = 'none';
+                                });
+                                const blokBenefit = document.getElementById('blok-benefit-premium');
+                                if (blokBenefit) blokBenefit.style.display = 'none';
+                                const editProfilItem = document.querySelector('a.menu-item[onclick="bukaModalProfil()"]');
+                                if (editProfilItem) editProfilItem.style.display = 'none';
+
+                                renderNotifikasi();
+                                mulaiListenerPesanan();
+                            }
+                        } catch(e) {
+                            console.error("Error penjaga:", e);
+                        }
+                        return;
+                    }
+
+                    // ===== MODE OWNER UTAMA =====
                     currentOwnerUid = user.uid;
                     document.getElementById('login-view').classList.add('hidden');
                     document.getElementById('dashboard-view').classList.remove('hidden');
                     document.getElementById('nav-owner').classList.remove('hidden');
+
                     try {
-                        // ===== REVISI MULTI-CABANG: Query semua cabang milik owner =====
+                        const ownerSnap = await getDoc(doc(db, 'users', currentOwnerUid));
+                        if (ownerSnap.exists() && ownerSnap.data().ownerUserId) {
+                            currentOwnerUserID = ownerSnap.data().ownerUserId;
+                            document.getElementById('ownerIDDisplay').textContent = currentOwnerUserID;
+                            document.getElementById('ownerIDCard').style.display = 'block';
+                            document.getElementById('ownerIDCreateBtn').style.display = 'none';
+                        } else {
+                            currentOwnerUserID = null;
+                            document.getElementById('ownerIDCard').style.display = 'none';
+                            document.getElementById('ownerIDCreateBtn').style.display = 'block';
+                        }
+                    } catch(e) { console.warn("Gagal cek User ID owner:", e); }
+
+                    try {
                         const cabangList = await muatDaftarCabang();
 
                         if (cabangList.length === 0) {
@@ -2542,7 +3161,6 @@
                         document.getElementById('stat-wa').textContent = st.waClicks||0;
                         document.getElementById('stat-favorit').textContent = st.favorit||0;
 
-                        // ===== REVISI MULTI-CABANG: Premium dari users/{ownerUid} (global) =====
                         let ownerSnap = null;
                         try {
                             ownerSnap = await getDoc(doc(db, "users", currentOwnerUid));
