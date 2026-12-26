@@ -1240,23 +1240,55 @@
     window.tutupModalNama = function() { document.getElementById('modal-ubah-nama').classList.remove('show'); };
 
     window.simpanNamaBaru = async function() {
-        const namaBaru = document.getElementById('input-nama-baru').value.trim();
-        if (namaBaru === '') { bukaModal('error', 'Peringatan', 'Nama tidak boleh kosong!'); return; }
-        const btnSimpan = document.querySelector('.btn-modal-simpan');
-        btnSimpan.textContent = "Menyimpan..."; btnSimpan.disabled = true;
+    const namaBaru = document.getElementById('input-nama-baru').value.trim();
+    if (namaBaru === '') { bukaModal('error', 'Peringatan', 'Nama tidak boleh kosong!'); return; }
 
-        if (!currentUserId) {
-            try { const userCred = await signInAnonymously(auth); currentUserId = userCred.user.uid; } 
-            catch (error) { bukaModal('error', 'Gagal', 'Koneksi gagal.'); btnSimpan.textContent = "Simpan"; btnSimpan.disabled = false; return; }
+    const btnSimpan = document.querySelector('.btn-modal-simpan');
+    btnSimpan.textContent = "Menyimpan..."; btnSimpan.disabled = true;
+
+    if (!currentUserId) {
+        try { const userCred = await signInAnonymously(auth); currentUserId = userCred.user.uid; }
+        catch (error) { bukaModal('error', 'Gagal', 'Koneksi gagal.'); btnSimpan.textContent = "Simpan"; btnSimpan.disabled = false; return; }
+    }
+
+    try {
+        // 1) Simpan nama ke dokumen device
+        await setDoc(doc(db, "users", currentUserId), {
+            namaPanggilan: namaBaru,
+            updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        // 2) Kalau user punya User ID, sinkronkan juga ke dokumen User ID
+        const userIdLinked = (currentUserIDData && currentUserIDData.userId)
+            || localStorage.getItem('segardekat_userId');
+        if (userIdLinked) {
+            await setDoc(doc(db, "users", userIdLinked), {
+                namaPanggilan: namaBaru,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+
+            // Update data lokal supaya kartu & profil langsung sinkron
+            if (currentUserIDData) {
+                currentUserIDData.namaPanggilan = namaBaru;
+            }
         }
-        try {
-            await setDoc(doc(db, "users", currentUserId), { namaPanggilan: namaBaru, updatedAt: serverTimestamp() }, { merge: true });
-            document.getElementById('nama-pengguna').textContent = namaBaru;
-            document.getElementById('avatar-inisial').textContent = namaBaru.charAt(0).toUpperCase();
-            tutupModalNama(); bukaModal('info', 'Berhasil', 'Nama berhasil disimpan!');
-        } catch (error) { bukaModal('error', 'Gagal', 'Gagal menyimpan nama: ' + error.message); } 
-        finally { btnSimpan.textContent = "Simpan"; btnSimpan.disabled = false; }
-    };
+
+        // 3) Update tampilan profil
+        document.getElementById('nama-pengguna').textContent = namaBaru;
+        document.getElementById('avatar-inisial').textContent = namaBaru.charAt(0).toUpperCase();
+
+        // 4) Update tampilan kartu member (kalau sedang tampil)
+        renderKartuMember();
+
+        tutupModalNama();
+        bukaModal('info', 'Berhasil', 'Nama berhasil disimpan!');
+    } catch (error) {
+        bukaModal('error', 'Gagal', 'Gagal menyimpan nama: ' + error.message);
+    } finally {
+        btnSimpan.textContent = "Simpan";
+        btnSimpan.disabled = false;
+    }
+};
 
     window.gantiMenu = function(menu, element) {
         document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
