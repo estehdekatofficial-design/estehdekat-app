@@ -335,14 +335,29 @@
 }
 
 /* Nama User di bawah pill */
-.ko-nama {
+/* User ID di dalam pill putih */
+.ko-userid {
     position: absolute;
-.ko-nama {
-    position: absolute;
-    top: 62%;
-    left: 36%;
+    top: 47%;
+    left: 53%;
     transform: translate(-50%, -50%);
-    width: 30%;
+    width: 56%;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: clamp(12px, 3.2vw, 20px);
+    font-weight: 900;
+    color: #16a34a;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* Nama User di bawah pill */
+.ko-nama {
+    position: absolute;
+    top: 66%;
+    left: 34%;
+    transform: translate(-50%, -50%);
+    width: 28%;
     text-align: center;
     font-size: clamp(10px, 2.6vw, 15px);
     font-weight: 800;
@@ -350,7 +365,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    z-index: 2;
 }
 
 /* Bergabung Sejak */
@@ -370,7 +384,7 @@
 .ko-copy-btn {
     position: absolute;
     top: 47%;
-    right: 2%;          /* dari 6% → 2% supaya keluar dari pill putih */
+    right: 6%;
     transform: translateY(-50%);
     background: #f0fdf4;
     color: #16a34a;
@@ -382,7 +396,6 @@
     cursor: pointer;
     box-shadow: 0 2px 4px rgba(22, 163, 74, 0.15);
     transition: transform 0.15s, background 0.15s;
-    z-index: 2;
 }
 .ko-copy-btn:active { transform: translateY(-50%) scale(0.94); }
 .ko-copy-btn.copied { background: #16a34a; color: white; border-color: #16a34a; }
