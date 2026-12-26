@@ -1648,9 +1648,12 @@
             statusDiv.textContent = "Memproses pesanan...";
             statusDiv.style.color = "#6b7280";
 
-            const ts = Date.now().toString(36).slice(-3).toUpperCase();
-            const rand = Math.random().toString(36).substring(2, 4).toUpperCase();
-            const kodeAmbil = "SGD-" + ts + rand;
+            // ===== REVISI: Format kode pengambilan SDP-XXXX-XXXX =====
+const charsKode = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+let codeAcak = '';
+for (let i = 0; i < 8; i++) codeAcak += charsKode.charAt(Math.floor(Math.random() * charsKode.length));
+const kodeAmbil = 'SDP-' + codeAcak.substring(0, 4) + '-' + codeAcak.substring(4);
+// ===== AKHIR REVISI =====
 
             let itemsPesanan = [];
             let totalHarga = 0;
