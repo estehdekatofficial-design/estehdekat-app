@@ -354,13 +354,14 @@
 
 /* Label "Nama User" di dalam area hijau */
 /* Label "Nama User" di dalam area hijau — naikkan sedikit ke tengah */
+/* Label "Nama User" — naik ke tengah kotak hijau, rata kiri */
 .ko-label-nama {
     position: absolute;
-    top: 60.5%;
-    left: 36%;
-    transform: translate(-50%, -50%);
+    top: 60%;
+    left: 27%;
+    transform: translateY(-50%);
     width: 26%;
-    text-align: center;
+    text-align: left;
     font-size: clamp(9px, 2.1vw, 11px);
     font-weight: 800;
     color: #ffffff;
@@ -369,14 +370,14 @@
     z-index: 2;
 }
 
-/* Nilai nama di area putih */
+/* Nilai nama — rata kiri, sejajar dengan label & tanggal */
 .ko-nama {
     position: absolute;
     top: 67.5%;
-    left: 36%;
-    transform: translate(-50%, -50%);
-    width: 26%;
-    text-align: center;
+    left: 27%;
+    transform: translateY(-50%);
+    width: 30%;
+    text-align: left;
     font-size: clamp(12px, 3.0vw, 16px);
     font-weight: 900;
     color: #15803d;
@@ -386,11 +387,11 @@
     z-index: 2;
 }
 
-/* Label "Bergabung Sejak" digeser agar sejajar dengan nama */
+/* Label "Bergabung Sejak" — rata kiri di garis merah */
 .ko-label-tanggal {
     position: absolute;
     top: 76%;
-    left: 32.5%;
+    left: 27%;
     transform: translateY(-50%);
     width: 32%;
     font-size: clamp(9px, 2.1vw, 11px);
@@ -400,11 +401,11 @@
     z-index: 2;
 }
 
-/* Nilai tanggal sejajar kiri dengan nama */
+/* Nilai tanggal — rata kiri di garis merah */
 .ko-tanggal {
     position: absolute;
     top: 82%;
-    left: 32.5%;
+    left: 27%;
     transform: translateY(-50%);
     width: 32%;
     font-size: clamp(12px, 3.0vw, 16px);
