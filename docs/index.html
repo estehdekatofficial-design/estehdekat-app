@@ -151,7 +151,6 @@
         .cp-promo { background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
         .cp-promo-app-chip { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; box-shadow: 0 2px 5px rgba(245,158,11,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
-        /* === Draft 8 poin 4 & 6: etalase tanpa frame + border hijau tua 1px 70% === */
         .cp-etalase { display: flex; gap: 8px; border-top: 1px dashed #e5e7eb; padding-top: 10px; }
         .cp-menu-item { flex: 1; min-width: 0; text-align: center; background: transparent; padding: 6px 5px; border-radius: 8px; border: 1px solid rgba(15, 118, 110, 0.5); display: flex; flex-direction: column; justify-content: space-between; min-height: auto; }
         .cp-menu-thumb { width: 100%; height: 48px; border-radius: 6px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 5px; position: relative; overflow: hidden; }
@@ -161,8 +160,6 @@
 
         .cp-menu-best-badge { position: absolute; top: 2px; left: 2px; background: linear-gradient(135deg, #f97316, #dc2626); color: white; font-size: 7px; font-weight: 800; padding: 2px 6px 2px 4px; border-radius: 10px 10px 10px 3px; display: inline-flex; align-items: center; gap: 2px; box-shadow: 0 2px 5px rgba(220,38,38,0.4); z-index: 2; animation: pulse-flame 1.5s infinite; text-transform: uppercase; letter-spacing: 0.2px; }
         @keyframes pulse-flame { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-
-        /* cp-footer dihilangkan (Draft 8 poin 5) */
 
         .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
         .carousel-dot { width: 7px; height: 7px; border-radius: 50%; background: #d1d5db; transition: all 0.3s; }
@@ -293,28 +290,74 @@
         .card.card-closed .badge-tutup { filter: grayscale(0); }
         body.dark-mode .card.card-closed { background: #1f2937; border-color: #374151; filter: grayscale(0.5); opacity: 0.7; }
 
+        /* ===== KARTU MEMBER BERBASIS GAMBAR TEMPLATE ===== */
         .member-card-wrap { margin-bottom: 16px; }
-        .member-card { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1.586 / 1; background: #ffffff; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 30px rgba(22, 163, 74, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08); border: 1.5px solid #d1fae5; margin: 0 auto; font-family: system-ui, -apple-system, sans-serif; }
-        .member-card .bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-        .card-content { position: relative; z-index: 1; width: 100%; height: 100%; padding: 5% 5% 4% 5%; display: flex; flex-direction: column; justify-content: space-between; }
-        .card-logo { width: 62%; max-width: 260px; margin-left: 14%; margin-top: -1%; }
-        .card-logo img { width: 100%; height: auto; display: block; }
-        .card-id-row { display: flex; align-items: center; gap: 3%; margin-top: auto; }
-        .card-avatar { width: 20%; aspect-ratio: 1 / 1; border-radius: 50%; background: #ffffff; border: 2.5px solid #86efac; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #16a34a; }
-        .card-avatar svg { width: 70%; height: 70%; fill: #16a34a; }
-        .card-id-pill { flex: 1; background: #16a34a; border-radius: 30px; padding: 2% 3% 2% 5%; display: flex; flex-direction: column; position: relative; overflow: hidden; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25); }
-        .card-id-pill .id-label { color: #ffffff; font-size: clamp(8px, 1.8vw, 10px); font-weight: 700; letter-spacing: 0.3px; margin-bottom: 1%; text-align: center; }
-        .card-id-pill .id-value { background: #ffffff; color: #16a34a; font-family: 'Courier New', monospace; font-size: clamp(10px, 2.4vw, 13px); font-weight: 900; padding: 2% 3%; border-radius: 20px; letter-spacing: 1.5px; text-align: center; }
-        .card-copy-btn { display: flex; align-items: center; justify-content: center; gap: 3px; background: #f0fdf4; color: #16a34a; border: 1.5px solid #86efac; padding: 5px 8px; border-radius: 8px; font-size: clamp(8px, 1.6vw, 10px); font-weight: 800; cursor: pointer; flex-shrink: 0; transition: all 0.15s; box-shadow: 0 2px 4px rgba(22,163,74,0.15); }
-        .card-copy-btn:active { transform: scale(0.94); background: #dcfce7; }
-        .card-copy-btn.copied { background: #16a34a; color: white; border-color: #16a34a; }
-        .card-copy-btn svg { width: 11px; height: 11px; fill: currentColor; }
-        .card-info-row { display: flex; align-items: center; gap: 3%; margin-top: 2.5%; }
-        .card-info-icon { width: 7%; flex-shrink: 0; color: #16a34a; display: flex; align-items: center; justify-content: center; }
-        .card-info-icon svg { width: 100%; height: auto; fill: #16a34a; }
-        .card-info-text { display: flex; flex-direction: column; line-height: 1.15; }
-        .card-info-text .lbl { font-size: clamp(7px, 1.6vw, 9px); color: #16a34a; font-weight: 600; }
-        .card-info-text .val { font-size: clamp(10px, 2.4vw, 13px); color: #16a34a; font-weight: 900; }
+
+        .member-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 3 / 2;
+            margin: 0 auto;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(22, 163, 74, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .kartu-template-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .kartu-overlay { position: absolute; inset: 0; z-index: 1; }
+
+        .ko-userid {
+            position: absolute; top: 47%; left: 53%;
+            transform: translate(-50%, -50%);
+            width: 56%; text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(12px, 3.2vw, 20px);
+            font-weight: 900; color: #16a34a;
+            letter-spacing: 2px; white-space: nowrap;
+        }
+
+        .ko-nama {
+            position: absolute; top: 64%; left: 34%;
+            transform: translate(-50%, -50%);
+            width: 26%; text-align: center;
+            font-size: clamp(10px, 2.6vw, 15px);
+            font-weight: 800; color: #ffffff;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        .ko-tanggal {
+            position: absolute; top: 80%; left: 26%;
+            transform: translateY(-50%);
+            width: 32%;
+            font-size: clamp(10px, 2.5vw, 14px);
+            font-weight: 800; color: #15803d; text-align: left;
+        }
+
+        .ko-copy-btn {
+            position: absolute; top: 47%; right: 5.5%;
+            transform: translateY(-50%);
+            background: #f0fdf4; color: #16a34a;
+            border: 1.5px solid #86efac;
+            padding: 6px 10px; border-radius: 8px;
+            font-size: clamp(8px, 1.8vw, 11px); font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(22, 163, 74, 0.15);
+            transition: transform 0.15s, background 0.15s;
+        }
+        .ko-copy-btn:active { transform: translateY(-50%) scale(0.94); }
+        .ko-copy-btn.copied { background: #16a34a; color: white; border-color: #16a34a; }
 
         .userid-banner { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 16px; padding: 18px 16px; color: white; box-shadow: 0 8px 22px rgba(245, 158, 11, 0.3); position: relative; overflow: hidden; margin-bottom: 14px; }
         .userid-banner::before { content: '🪪'; position: absolute; font-size: 110px; right: -20px; bottom: -30px; opacity: 0.14; transform: rotate(-12deg); }
@@ -534,39 +577,14 @@
                 <div id="useridCardWrap" style="display:none;">
                     <div class="member-card-wrap">
                         <div class="member-card">
-                            <svg class="bg-svg" viewBox="0 0 400 252" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="gradGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16a34a"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
-                                    <linearGradient id="gradYellow" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#facc15"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
-                                </defs>
-                                <path d="M 0,0 L 110,0 C 70,35 25,70 0,95 Z" fill="url(#gradGreen)"/>
-                                <path d="M 0,55 C 40,45 80,25 115,0 L 130,0 C 85,40 35,72 0,90 Z" fill="url(#gradYellow)" opacity="0.95"/>
-                                <path d="M 400,140 C 320,155 220,190 130,220 C 95,232 60,245 30,252 L 400,252 Z" fill="url(#gradGreen)"/>
-                                <path d="M 400,120 C 340,140 250,175 145,205 C 110,216 70,235 45,245 L 30,252 C 60,245 95,232 130,220 C 220,190 320,155 400,140 Z" fill="url(#gradYellow)" opacity="0.95"/>
-                            </svg>
-                            <div class="card-content">
-                                <div class="card-logo">
-                                    <img src="logosegardekat.jpg" alt="SegarDekat" onerror="this.outerHTML='<div style=\'font-size:clamp(14px,3.2vw,18px);font-weight:900;letter-spacing:-.5px;\'><span style=\'color:#16a34a\'>Segar</span><span style=\'color:#f97316;font-style:italic\'>Dekat</span></div>'">
-                                </div>
-                                <div class="card-id-row">
-                                    <div class="card-avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
-                                    <div class="card-id-pill">
-                                        <div class="id-label">Member ID</div>
-                                        <div class="id-value" id="memberIdText">SDK-XXXX-XXXX</div>
-                                    </div>
-                                    <button class="card-copy-btn" onclick="copyMemberId()" id="copyBtn">
-                                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-                                        <span id="copyBtnText">Copy</span>
-                                    </button>
-                                </div>
-                                <div class="card-info-row">
-                                    <div class="card-info-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
-                                    <div class="card-info-text"><span class="lbl">Nama Member</span><span class="val" id="memberNameText">-</span></div>
-                                </div>
-                                <div class="card-info-row">
-                                    <div class="card-info-icon"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg></div>
-                                    <div class="card-info-text"><span class="lbl">Bergabung Sejak</span><span class="val" id="memberSinceText">-</span></div>
-                                </div>
+                            <img src="user-card.webp" alt="Kartu Member SegarDekat" class="kartu-template-bg">
+                            <div class="kartu-overlay">
+                                <div class="ko-userid" id="memberIdText">SDK-XXXX-XXXX</div>
+                                <div class="ko-nama" id="memberNameText">Nama Member</div>
+                                <div class="ko-tanggal" id="memberSinceText">-</div>
+                                <button class="ko-copy-btn" onclick="copyMemberId()" id="copyBtn">
+                                    <span id="copyBtnText">Copy</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -756,7 +774,7 @@
         </div>
     </div>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module">
+    <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
     import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
     import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, setDoc, deleteDoc, serverTimestamp, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -1222,8 +1240,7 @@
         if (element) element.classList.add('active');
         window.scrollTo(0, 0);
     };
-
-    function initPeta() {
+        function initPeta() {
         mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapInstance);
         markersLayer = L.layerGroup().addTo(mapInstance);
@@ -1488,7 +1505,6 @@
         container.innerHTML = favoritKedai.map(k => buatHtmlKartu(k, false)).join('');
     }
 
-    // === Draft 8 poin 3 & 5: .btn-fav dipindah ke .cp-header + footer dihapus ===
     function buatHtmlKartuKompak(data) {
         const isFav = userFavoritIds.includes(data.id);
         const heartIcon = isFav ? '❤️' : '🤍';
@@ -1599,455 +1615,464 @@
                 </div>
             </a>`;
     }
-            async function muatSituasionalData() {
-            try {
-                const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
-                if (snap.exists()) situasionalData = { ...SITUASIONAL_DEFAULT, ...snap.data() };
-                else situasionalData = { ...SITUASIONAL_DEFAULT };
-            } catch(e) { console.warn("Gagal muat situasional:", e); situasionalData = { ...SITUASIONAL_DEFAULT }; }
-        }
 
-        async function muatDataDanLokasi() {
-            await muatSituasionalData();
-            const container = document.getElementById('daftar-kedai');
-            container.innerHTML = '<div class="loading" style="grid-column: 1 / -1;">Memuat data lapak...</div>';
-            let daftarKedai = [];
-            try {
-                const querySnapshot = await getDocs(collection(db, "kedai"));
-                for (const docSnap of querySnapshot.docs) {
-                    let data = docSnap.data(); data.id = docSnap.id; data.isPremium = data.isPremium || false;
-                    if (data.isPremium) {
-                        try {
-                            const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
-                            let daftarMenu = [];
-                            menuSnapshot.forEach(menuDoc => { daftarMenu.push({ id: menuDoc.id, ...menuDoc.data() }); });
-                            data._totalProduk = menuSnapshot.size;
-                            daftarMenu.sort((a, b) => {
-                                const aBest = a.isBestSeller ? 1 : 0;
-                                const bBest = b.isBestSeller ? 1 : 0;
-                                if (aBest !== bBest) return bBest - aBest;
-                                const getTime = (item) => { const t = item.updatedAt || item.createdAt; return t ? (t.toMillis ? t.toMillis() : new Date(t).getTime()) : 0; };
-                                return getTime(b) - getTime(a);
-                            });
-                            let html = '';
-                            daftarMenu.slice(0, 3).forEach(menu => {
-                                const badgeBS = menu.isBestSeller ? '<div class="cp-menu-best-badge">🔥 BEST</div>' : '';
-                                html += `<div class="cp-menu-item">
-                                    <div class="cp-menu-thumb">${badgeBS}${menu.fotoMenu ? `<img src="${menu.fotoMenu}" class="menu-thumb-img" alt="${menu.nama || 'Menu'}" loading="lazy" onerror="this.style.display='none';">` : '🧊'}</div>
-                                    <div class="cp-menu-name">${menu.nama}</div>
-                                    <div class="cp-menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
-                                </div>`;
-                            });
-                            data._etalaseHtml = html;
-                        } catch(e) {}
-                    }
-                    daftarKedai.push(data);
-                }
-            } catch (error) { container.innerHTML = `<div class="error-box" style="grid-column: 1 / -1;">Gagal memuat data.</div>`; return; }
-            if (daftarKedai.length === 0) { container.innerHTML = '<div class="loading" style="grid-column: 1 / -1;">Belum ada lapak terdaftar.</div>'; return; }
-            daftarKedaiGlobal = daftarKedai; terapkanFilterDanRender();
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    (position) => {
-                        userLocation = { lat: position.coords.latitude, lng: position.coords.longitude };
-                        daftarKedai.forEach(k => { k.jarak = (k.latitude && k.longitude) ? hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude) : 99999; });
-                        daftarKedai.sort((a, b) => { if (a.isPremium === b.isPremium) { return a.jarak - b.jarak; } return a.isPremium ? -1 : 1; });
-                        daftarKedaiGlobal = daftarKedai; terapkanFilterDanRender();
-                        if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta' && mapInstance) { mapInstance.setView([userLocation.lat, userLocation.lng], 14); muatPinBoundingBox(); }
-                    },
-                    (error) => { daftarKedai.forEach(k => k.jarak = 99999); terapkanFilterDanRender(); },
-                    { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
-                );
-            }
-        }
+    async function muatSituasionalData() {
+        try {
+            const snap = await getDoc(doc(db, "konten", "fiturSituasional"));
+            if (snap.exists()) situasionalData = { ...SITUASIONAL_DEFAULT, ...snap.data() };
+            else situasionalData = { ...SITUASIONAL_DEFAULT };
+        } catch(e) { console.warn("Gagal muat situasional:", e); situasionalData = { ...SITUASIONAL_DEFAULT }; }
+    }
 
-        let unsubscribeRiwayat = null;
-        let statusPesananTerakhir = {};
-
-        window.muatRiwayatPesanan = function() {
-            const container = document.getElementById('transaksi-konten');
-            const loadingEl = document.getElementById('transaksi-loading');
-            if (!currentUserId) return;
-            if (unsubscribeRiwayat) unsubscribeRiwayat();
-            statusPesananTerakhir = {};
-            loadingEl.style.display = 'block';
-            container.innerHTML = '';
-            getDocs(collection(db, "kedai")).then((kedaiSnapshot) => {
-                const mapNamaKedai = {};
-                const kedaiIds = [];
-                kedaiSnapshot.forEach(d => { mapNamaKedai[d.id] = d.data().nama; kedaiIds.push(d.id); });
-                let semuaPesananCache = {};
-                if (kedaiIds.length === 0) {
-                    loadingEl.style.display = 'none';
-                    container.innerHTML = '<div class="account-page" style="text-align:center; padding-top:40px;"><div style="font-size:60px; margin-bottom:15px;">🧾</div><h2>Belum Ada Pesanan</h2><p>Pesanan Anda akan muncul di sini.</p></div>';
-                    return;
-                }
-                kedaiIds.forEach(kedaiId => {
-                    const q = query(collection(db, "kedai", kedaiId, "pesanan"), where("konsumenUid", "==", currentUserId));
-                    onSnapshot(q, (snapshot) => {
-                        semuaPesananCache[kedaiId] = [];
-                        snapshot.forEach(p => {
-                            const dataPesanan = p.data();
-                            const idPesanan = p.id;
-                            if (statusPesananTerakhir[idPesanan] !== undefined && statusPesananTerakhir[idPesanan] !== dataPesanan.status) {
-                                putarNotifikasiKonsumen();
-                            }
-                            statusPesananTerakhir[idPesanan] = dataPesanan.status;
-                            semuaPesananCache[kedaiId].push({ id: idPesanan, kedaiId, ...dataPesanan });
+    async function muatDataDanLokasi() {
+        await muatSituasionalData();
+        const container = document.getElementById('daftar-kedai');
+        container.innerHTML = '<div class="loading" style="grid-column: 1 / -1;">Memuat data lapak...</div>';
+        let daftarKedai = [];
+        try {
+            const querySnapshot = await getDocs(collection(db, "kedai"));
+            for (const docSnap of querySnapshot.docs) {
+                let data = docSnap.data(); data.id = docSnap.id; data.isPremium = data.isPremium || false;
+                if (data.isPremium) {
+                    try {
+                        const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
+                        let daftarMenu = [];
+                        menuSnapshot.forEach(menuDoc => { daftarMenu.push({ id: menuDoc.id, ...menuDoc.data() }); });
+                        data._totalProduk = menuSnapshot.size;
+                        daftarMenu.sort((a, b) => {
+                            const aBest = a.isBestSeller ? 1 : 0;
+                            const bBest = b.isBestSeller ? 1 : 0;
+                            if (aBest !== bBest) return bBest - aBest;
+                            const getTime = (item) => { const t = item.updatedAt || item.createdAt; return t ? (t.toMillis ? t.toMillis() : new Date(t).getTime()) : 0; };
+                            return getTime(b) - getTime(a);
                         });
-                        renderGabunganPesanan(semuaPesananCache, mapNamaKedai, loadingEl, container);
-                    }, (error) => { console.error("Error listener pesanan:", error); });
-                });
-            }).catch(err => {
-                console.error(err);
-                loadingEl.style.display = 'none';
-                container.innerHTML = '<div class="error-box">Gagal memuat riwayat pesanan.</div>';
-            });
-        };
-
-        function renderGabunganPesanan(cache, mapNama, loadingEl, container) {
-            let semuaPesanan = [];
-            for (const kedaiId in cache) { semuaPesanan = semuaPesanan.concat(cache[kedaiId]); }
-            semuaPesanan.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-            let html = '';
-            let adaPesanan = false;
-            let adaPesananAktif = false;
-            semuaPesanan.forEach(data => {
-                adaPesanan = true;
-                let statusTeks = ""; let warnaStatus = "";
-                const isAntar = data.metodePengambilan === 'antar';
-                if (data.statusUntukKonsumen) statusTeks = data.statusUntukKonsumen;
-                else {
-                    if (data.status === 'pending') statusTeks = "Menunggu Konfirmasi";
-                    else if (data.status === 'diproses') statusTeks = "Sedang Dibuat";
-                    else if (data.status === 'siap_diambil') statusTeks = "Siap Diambil!";
-                    else if (data.status === 'selesai') statusTeks = "Selesai";
+                        let html = '';
+                        daftarMenu.slice(0, 3).forEach(menu => {
+                            const badgeBS = menu.isBestSeller ? '<div class="cp-menu-best-badge">🔥 BEST</div>' : '';
+                            html += `<div class="cp-menu-item">
+                                <div class="cp-menu-thumb">${badgeBS}${menu.fotoMenu ? `<img src="${menu.fotoMenu}" class="menu-thumb-img" alt="${menu.nama || 'Menu'}" loading="lazy" onerror="this.style.display='none';">` : '🧊'}</div>
+                                <div class="cp-menu-name">${menu.nama}</div>
+                                <div class="cp-menu-price">Rp ${menu.harga.toLocaleString('id-ID')}</div>
+                            </div>`;
+                        });
+                        data._etalaseHtml = html;
+                    } catch(e) {}
                 }
-                if (data.status === 'pending') warnaStatus = "#f59e0b";
-                else if (data.status === 'diproses') warnaStatus = "#3b82f6";
-                else if (data.status === 'siap_diambil') warnaStatus = "#10b981";
-                else if (data.status === 'siap_diantar') warnaStatus = "#10b981";
-                else if (data.status === 'dalam_perjalanan') warnaStatus = "#0ea5e9";
-                else if (data.status === 'sudah_sampai') warnaStatus = "#f59e0b";
-                else if (data.status === 'selesai') warnaStatus = "#6b7280";
-                if (['pending', 'diproses', 'siap_diambil', 'siap_diantar', 'dalam_perjalanan', 'sudah_sampai'].includes(data.status)) adaPesananAktif = true;
-                let itemsHtml = data.items.map(i => {
-                    const subtotal = (i.harga || 0) * (i.qty || 0);
-                    return `<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:3px 0;"><div style="flex:1; font-size:13px; color:#374151; line-height:1.4; word-break:break-word;">${i.qty}x ${i.nama}</div><div style="flex-shrink:0; min-width:80px; text-align:right; font-size:13px; font-weight:700; color:#0f766e; white-space:nowrap;">Rp ${subtotal.toLocaleString('id-ID')}</div></div>`;
-                }).join('');
-                let tgl = "-";
-                try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
-                let kodeHtml = data.kodePengambilan ? `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
-                const alamatHtml = isAntar ? `<div style="background:#eff6ff; border-left:4px solid #3b82f6; padding:8px; border-radius:6px; margin-top:8px; font-size:12px; color:#1e40af;"><b>📍 Diantar ke:</b> ${data.alamatAntar || '-'}${data.ongkir ? `<br><b>🚚 Ongkir:</b> Rp ${(data.ongkir || 0).toLocaleString('id-ID')}` : ''}</div>` : '';
-                const labelJam = isAntar ? 'Jam Antar' : 'Jam Ambil';
-                const badgeMetode = isAntar ? '<span style="background:#dbeafe; color:#1e40af; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; margin-left:6px;">🚚 DIANTAR</span>' : '';
-                html += `<div class="settings-list" style="padding: 15px; margin-bottom: 15px; border-left: 4px solid ${warnaStatus};"><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><b>${mapNama[data.kedaiId] || 'Lapak'} ${badgeMetode}</b><span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span></div><div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">${tgl}</div><div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;"><b style="color:#1e293b;">Pesanan:</b><div style="margin-top:4px;">${itemsHtml}</div></div><div style="font-size: 13px; color: #6b7280; margin-top:6px;">${labelJam}: <b>${data.jamAmbil}</b></div>${alamatHtml}<div style="font-weight: bold; margin-top: 5px; text-align: right;">Total: Rp ${data.total.toLocaleString('id-ID')}</div>${kodeHtml}</div>`;
-            });
-            loadingEl.style.display = 'none';
-            if (!adaPesanan) {
+                daftarKedai.push(data);
+            }
+        } catch (error) { container.innerHTML = `<div class="error-box" style="grid-column: 1 / -1;">Gagal memuat data.</div>`; return; }
+        if (daftarKedai.length === 0) { container.innerHTML = '<div class="loading" style="grid-column: 1 / -1;">Belum ada lapak terdaftar.</div>'; return; }
+        daftarKedaiGlobal = daftarKedai; terapkanFilterDanRender();
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    userLocation = { lat: position.coords.latitude, lng: position.coords.longitude };
+                    daftarKedai.forEach(k => { k.jarak = (k.latitude && k.longitude) ? hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude) : 99999; });
+                    daftarKedai.sort((a, b) => { if (a.isPremium === b.isPremium) { return a.jarak - b.jarak; } return a.isPremium ? -1 : 1; });
+                    daftarKedaiGlobal = daftarKedai; terapkanFilterDanRender();
+                    if (document.querySelector('.nav-item.active')?.dataset.menu === 'peta' && mapInstance) { mapInstance.setView([userLocation.lat, userLocation.lng], 14); muatPinBoundingBox(); }
+                },
+                (error) => { daftarKedai.forEach(k => k.jarak = 99999); terapkanFilterDanRender(); },
+                { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+            );
+        }
+    }
+
+    let unsubscribeRiwayat = null;
+    let statusPesananTerakhir = {};
+
+    window.muatRiwayatPesanan = function() {
+        const container = document.getElementById('transaksi-konten');
+        const loadingEl = document.getElementById('transaksi-loading');
+        if (!currentUserId) return;
+        if (unsubscribeRiwayat) unsubscribeRiwayat();
+        statusPesananTerakhir = {};
+        loadingEl.style.display = 'block';
+        container.innerHTML = '';
+        getDocs(collection(db, "kedai")).then((kedaiSnapshot) => {
+            const mapNamaKedai = {};
+            const kedaiIds = [];
+            kedaiSnapshot.forEach(d => { mapNamaKedai[d.id] = d.data().nama; kedaiIds.push(d.id); });
+            let semuaPesananCache = {};
+            if (kedaiIds.length === 0) {
+                loadingEl.style.display = 'none';
                 container.innerHTML = '<div class="account-page" style="text-align:center; padding-top:40px;"><div style="font-size:60px; margin-bottom:15px;">🧾</div><h2>Belum Ada Pesanan</h2><p>Pesanan Anda akan muncul di sini.</p></div>';
-            } else {
-                container.innerHTML = '<div class="section-title">🧾 Riwayat Pesanan Anda</div>' + html;
+                return;
+            }
+            kedaiIds.forEach(kedaiId => {
+                const q = query(collection(db, "kedai", kedaiId, "pesanan"), where("konsumenUid", "==", currentUserId));
+                onSnapshot(q, (snapshot) => {
+                    semuaPesananCache[kedaiId] = [];
+                    snapshot.forEach(p => {
+                        const dataPesanan = p.data();
+                        const idPesanan = p.id;
+                        if (statusPesananTerakhir[idPesanan] !== undefined && statusPesananTerakhir[idPesanan] !== dataPesanan.status) {
+                            putarNotifikasiKonsumen();
+                        }
+                        statusPesananTerakhir[idPesanan] = dataPesanan.status;
+                        semuaPesananCache[kedaiId].push({ id: idPesanan, kedaiId, ...dataPesanan });
+                    });
+                    renderGabunganPesanan(semuaPesananCache, mapNamaKedai, loadingEl, container);
+                }, (error) => { console.error("Error listener pesanan:", error); });
+            });
+        }).catch(err => {
+            console.error(err);
+            loadingEl.style.display = 'none';
+            container.innerHTML = '<div class="error-box">Gagal memuat riwayat pesanan.</div>';
+        });
+    };
+
+    function renderGabunganPesanan(cache, mapNama, loadingEl, container) {
+        let semuaPesanan = [];
+        for (const kedaiId in cache) { semuaPesanan = semuaPesanan.concat(cache[kedaiId]); }
+        semuaPesanan.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+        let html = '';
+        let adaPesanan = false;
+        let adaPesananAktif = false;
+        semuaPesanan.forEach(data => {
+            adaPesanan = true;
+            let statusTeks = ""; let warnaStatus = "";
+            const isAntar = data.metodePengambilan === 'antar';
+            if (data.statusUntukKonsumen) statusTeks = data.statusUntukKonsumen;
+            else {
+                if (data.status === 'pending') statusTeks = "Menunggu Konfirmasi";
+                else if (data.status === 'diproses') statusTeks = "Sedang Dibuat";
+                else if (data.status === 'siap_diambil') statusTeks = "Siap Diambil!";
+                else if (data.status === 'selesai') statusTeks = "Selesai";
+            }
+            if (data.status === 'pending') warnaStatus = "#f59e0b";
+            else if (data.status === 'diproses') warnaStatus = "#3b82f6";
+            else if (data.status === 'siap_diambil') warnaStatus = "#10b981";
+            else if (data.status === 'siap_diantar') warnaStatus = "#10b981";
+            else if (data.status === 'dalam_perjalanan') warnaStatus = "#0ea5e9";
+            else if (data.status === 'sudah_sampai') warnaStatus = "#f59e0b";
+            else if (data.status === 'selesai') warnaStatus = "#6b7280";
+            if (['pending', 'diproses', 'siap_diambil', 'siap_diantar', 'dalam_perjalanan', 'sudah_sampai'].includes(data.status)) adaPesananAktif = true;
+            let itemsHtml = data.items.map(i => {
+                const subtotal = (i.harga || 0) * (i.qty || 0);
+                return `<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:3px 0;"><div style="flex:1; font-size:13px; color:#374151; line-height:1.4; word-break:break-word;">${i.qty}x ${i.nama}</div><div style="flex-shrink:0; min-width:80px; text-align:right; font-size:13px; font-weight:700; color:#0f766e; white-space:nowrap;">Rp ${subtotal.toLocaleString('id-ID')}</div></div>`;
+            }).join('');
+            let tgl = "-";
+            try { tgl = data.createdAt ? data.createdAt.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'; } catch(e){}
+            let kodeHtml = data.kodePengambilan ? `<div style="background:#f3f4f6; color:#4b5563; font-weight:bold; text-align:center; padding:8px; border-radius:6px; margin-top:10px; font-size:14px; letter-spacing:1px;">Kode Ambil: ${data.kodePengambilan}</div>` : '';
+            const alamatHtml = isAntar ? `<div style="background:#eff6ff; border-left:4px solid #3b82f6; padding:8px; border-radius:6px; margin-top:8px; font-size:12px; color:#1e40af;"><b>📍 Diantar ke:</b> ${data.alamatAntar || '-'}${data.ongkir ? `<br><b>🚚 Ongkir:</b> Rp ${(data.ongkir || 0).toLocaleString('id-ID')}` : ''}</div>` : '';
+            const labelJam = isAntar ? 'Jam Antar' : 'Jam Ambil';
+            const badgeMetode = isAntar ? '<span style="background:#dbeafe; color:#1e40af; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; margin-left:6px;">🚚 DIANTAR</span>' : '';
+            html += `<div class="settings-list" style="padding: 15px; margin-bottom: 15px; border-left: 4px solid ${warnaStatus};"><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><b>${mapNama[data.kedaiId] || 'Lapak'} ${badgeMetode}</b><span style="color:${warnaStatus}; font-weight:bold; font-size:12px;">${statusTeks}</span></div><div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">${tgl}</div><div style="font-size: 13px; color: #4b5563; margin-bottom: 5px;"><b style="color:#1e293b;">Pesanan:</b><div style="margin-top:4px;">${itemsHtml}</div></div><div style="font-size: 13px; color: #6b7280; margin-top:6px;">${labelJam}: <b>${data.jamAmbil}</b></div>${alamatHtml}<div style="font-weight: bold; margin-top: 5px; text-align: right;">Total: Rp ${data.total.toLocaleString('id-ID')}</div>${kodeHtml}</div>`;
+        });
+        loadingEl.style.display = 'none';
+        if (!adaPesanan) {
+            container.innerHTML = '<div class="account-page" style="text-align:center; padding-top:40px;"><div style="font-size:60px; margin-bottom:15px;">🧾</div><h2>Belum Ada Pesanan</h2><p>Pesanan Anda akan muncul di sini.</p></div>';
+        } else {
+            container.innerHTML = '<div class="section-title">🧾 Riwayat Pesanan Anda</div>' + html;
+        }
+        const badge = document.getElementById('badge-transaksi-konsumen');
+        if (adaPesananAktif) badge.classList.add('show');
+        else badge.classList.remove('show');
+    }
+
+    async function cekBadgeTransaksiSaja() {
+        if (!currentUserId) return;
+        try {
+            const kedaiSnapshot = await getDocs(collection(db, "kedai"));
+            let adaAktif = false;
+            for (const kedaiDoc of kedaiSnapshot.docs) {
+                const q = query(collection(db, "kedai", kedaiDoc.id, "pesanan"), where("konsumenUid", "==", currentUserId));
+                const snap = await getDocs(q);
+                snap.forEach(p => {
+                    const status = p.data().status;
+                    if (['pending', 'diproses', 'siap_diambil', 'siap_diantar', 'dalam_perjalanan', 'sudah_sampai'].includes(status)) adaAktif = true;
+                });
+                if(adaAktif) break;
             }
             const badge = document.getElementById('badge-transaksi-konsumen');
-            if (adaPesananAktif) badge.classList.add('show');
+            if (adaAktif) badge.classList.add('show');
             else badge.classList.remove('show');
-        }
+        } catch(e) {}
+    }
 
-        async function cekBadgeTransaksiSaja() {
-            if (!currentUserId) return;
-            try {
-                const kedaiSnapshot = await getDocs(collection(db, "kedai"));
-                let adaAktif = false;
-                for (const kedaiDoc of kedaiSnapshot.docs) {
-                    const q = query(collection(db, "kedai", kedaiDoc.id, "pesanan"), where("konsumenUid", "==", currentUserId));
-                    const snap = await getDocs(q);
-                    snap.forEach(p => {
-                        const status = p.data().status;
-                        if (['pending', 'diproses', 'siap_diambil', 'siap_diantar', 'dalam_perjalanan', 'sudah_sampai'].includes(status)) adaAktif = true;
-                    });
-                    if(adaAktif) break;
+    let currentUserIDData = null;
+
+    async function hashPin(pin) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(pin + 'segardekat_salt_2026');
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function generateUserID() {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let code = '';
+        for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+        return 'SDK-' + code.substring(0, 4) + '-' + code.substring(4);
+    }
+
+    function sinkronProfilDariMember(namaMember) {
+        if (!namaMember) return;
+        const namaEl = document.getElementById('nama-pengguna');
+        const avatarEl = document.getElementById('avatar-inisial');
+        if (namaEl) namaEl.textContent = namaMember;
+        if (avatarEl) avatarEl.textContent = namaMember.charAt(0).toUpperCase();
+    }
+
+    async function cekUserIDTersimpan() {
+        if (!currentUserId) return;
+        try {
+            const savedUserId = localStorage.getItem('segardekat_userId');
+            if (savedUserId) {
+                const userSnap = await getDoc(doc(db, "users", savedUserId));
+                if (userSnap.exists() && userSnap.data().userId) {
+                    currentUserIDData = { id: savedUserId, ...userSnap.data() };
+                    renderKartuMember();
+                    sinkronProfilDariMember(currentUserIDData.namaPanggilan);
+                    return;
                 }
-                const badge = document.getElementById('badge-transaksi-konsumen');
-                if (adaAktif) badge.classList.add('show');
-                else badge.classList.remove('show');
-            } catch(e) {}
-        }
-
-        // ===== USER ID SYSTEM =====
-        let currentUserIDData = null;
-
-        async function hashPin(pin) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(pin + 'segardekat_salt_2026');
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        function generateUserID() {
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-            let code = '';
-            for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
-            return 'SDK-' + code.substring(0, 4) + '-' + code.substring(4);
-        }
-
-        function sinkronProfilDariMember(namaMember) {
-            if (!namaMember) return;
-            const namaEl = document.getElementById('nama-pengguna');
-            const avatarEl = document.getElementById('avatar-inisial');
-            if (namaEl) namaEl.textContent = namaMember;
-            if (avatarEl) avatarEl.textContent = namaMember.charAt(0).toUpperCase();
-        }
-
-        async function cekUserIDTersimpan() {
-            if (!currentUserId) return;
-            try {
-                const savedUserId = localStorage.getItem('segardekat_userId');
-                if (savedUserId) {
-                    const userSnap = await getDoc(doc(db, "users", savedUserId));
-                    if (userSnap.exists() && userSnap.data().userId) {
-                        currentUserIDData = { id: savedUserId, ...userSnap.data() };
-                        renderKartuMember();
-                        sinkronProfilDariMember(currentUserIDData.namaPanggilan);
-                        return;
-                    }
+            }
+            const deviceSnap = await getDoc(doc(db, "users", currentUserId));
+            if (deviceSnap.exists() && deviceSnap.data().userId) {
+                const linkedUserId = deviceSnap.data().userId;
+                const linkedSnap = await getDoc(doc(db, "users", linkedUserId));
+                if (linkedSnap.exists()) {
+                    currentUserIDData = { id: linkedUserId, ...linkedSnap.data() };
+                    localStorage.setItem('segardekat_userId', linkedUserId);
+                    renderKartuMember();
+                    sinkronProfilDariMember(currentUserIDData.namaPanggilan);
+                    return;
                 }
-                const deviceSnap = await getDoc(doc(db, "users", currentUserId));
-                if (deviceSnap.exists() && deviceSnap.data().userId) {
-                    const linkedUserId = deviceSnap.data().userId;
-                    const linkedSnap = await getDoc(doc(db, "users", linkedUserId));
-                    if (linkedSnap.exists()) {
-                        currentUserIDData = { id: linkedUserId, ...linkedSnap.data() };
-                        localStorage.setItem('segardekat_userId', linkedUserId);
-                        renderKartuMember();
-                        sinkronProfilDariMember(currentUserIDData.namaPanggilan);
-                        return;
-                    }
-                }
-                currentUserIDData = null;
-                renderKartuMember();
-            } catch (e) { console.warn('Gagal cek User ID:', e); }
-        }
+            }
+            currentUserIDData = null;
+            renderKartuMember();
+        } catch (e) { console.warn('Gagal cek User ID:', e); }
+    }
 
-        function renderKartuMember() {
-            const banner = document.getElementById('useridBanner');
-            const cardWrap = document.getElementById('useridCardWrap');
-            if (!banner || !cardWrap) return;
-            if (currentUserIDData && currentUserIDData.userId) {
-                banner.style.display = 'none';
-                cardWrap.style.display = 'block';
-                document.getElementById('memberIdText').textContent = currentUserIDData.userId;
-                document.getElementById('memberNameText').textContent = currentUserIDData.namaPanggilan || 'Member';
-                if (currentUserIDData.createdAt) {
-                    const tgl = currentUserIDData.createdAt.toDate ? currentUserIDData.createdAt.toDate() : new Date(currentUserIDData.createdAt);
-                    const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][tgl.getMonth()];
-                    document.getElementById('memberSinceText').textContent = `${bulan} ${tgl.getFullYear()}`;
-                } else {
-                    document.getElementById('memberSinceText').textContent = '-';
-                }
+    function renderKartuMember() {
+        const banner = document.getElementById('useridBanner');
+        const cardWrap = document.getElementById('useridCardWrap');
+        if (!banner || !cardWrap) return;
+        if (currentUserIDData && currentUserIDData.userId) {
+            banner.style.display = 'none';
+            cardWrap.style.display = 'block';
+            document.getElementById('memberIdText').textContent = currentUserIDData.userId;
+            document.getElementById('memberNameText').textContent = currentUserIDData.namaPanggilan || 'Member';
+            if (currentUserIDData.createdAt) {
+                const tgl = currentUserIDData.createdAt.toDate ? currentUserIDData.createdAt.toDate() : new Date(currentUserIDData.createdAt);
+                const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][tgl.getMonth()];
+                document.getElementById('memberSinceText').textContent = `${bulan} ${tgl.getFullYear()}`;
             } else {
-                banner.style.display = 'block';
-                cardWrap.style.display = 'none';
+                document.getElementById('memberSinceText').textContent = '-';
+            }
+        } else {
+            banner.style.display = 'block';
+            cardWrap.style.display = 'none';
+        }
+    }
+
+    window.bukaModalBuatUserID = function() {
+        document.getElementById('inputNamaBuatUserID').value = document.getElementById('nama-pengguna').textContent || '';
+        document.getElementById('inputPinBuatUserID').value = '';
+        document.getElementById('modalBuatUserID').classList.add('show');
+    };
+
+    window.bukaModalLoginUserID = function() {
+        const saved = localStorage.getItem('segardekat_userId') || '';
+        document.getElementById('inputUserIDLogin').value = saved;
+        document.getElementById('inputPinLogin').value = '';
+        document.getElementById('modalLoginUserID').classList.add('show');
+        setTimeout(() => {
+            const target = saved ? document.getElementById('inputPinLogin') : document.getElementById('inputUserIDLogin');
+            if (target) target.focus();
+        }, 150);
+    };
+
+    window.bukaModalGantiPIN = function() {
+        document.getElementById('inputPinLama').value = '';
+        document.getElementById('inputPinBaru').value = '';
+        document.getElementById('modalGantiPIN').classList.add('show');
+    };
+    window.tutupModalSpesifik = function(id) { document.getElementById(id).classList.remove('show'); };
+
+    function resetInputLoginPin() {
+        const pinInput = document.getElementById('inputPinLogin');
+        if (pinInput) {
+            pinInput.value = '';
+            setTimeout(() => pinInput.focus(), 100);
+        }
+    }
+
+    window.buatUserIDBaru = async function() {
+        const nama = document.getElementById('inputNamaBuatUserID').value.trim();
+        const pin = document.getElementById('inputPinBuatUserID').value.trim();
+        if (!nama) { tampilkanToast('⚠️ Nama panggilan wajib diisi'); return; }
+        if (pin.length !== 6) { tampilkanToast('⚠️ PIN harus 6 digit'); return; }
+        if (!currentUserId) { tampilkanToast('⚠️ Sistem belum siap, coba lagi'); return; }
+        try {
+            const newUserId = generateUserID();
+            const pinHash = await hashPin(pin);
+            await setDoc(doc(db, "users", newUserId), {
+                userId: newUserId, pinHash: pinHash, namaPanggilan: nama,
+                createdAt: serverTimestamp(), lastLoginAt: serverTimestamp(),
+                deviceIds: [currentUserId]
+            });
+            await setDoc(doc(db, "users", currentUserId), {
+                userId: newUserId, namaPanggilan: nama, updatedAt: serverTimestamp()
+            }, { merge: true });
+            localStorage.setItem('segardekat_userId', newUserId);
+            await cekUserIDTersimpan();
+            tutupModalSpesifik('modalBuatUserID');
+            tampilkanToast('✅ User ID berhasil dibuat: ' + newUserId);
+        } catch (e) {
+            console.error(e);
+            tampilkanToast('❌ Gagal membuat User ID: ' + e.message);
+        }
+    };
+
+    window.loginDenganUserID = async function() {
+        const userId = document.getElementById('inputUserIDLogin').value.trim().toUpperCase();
+        const pin = document.getElementById('inputPinLogin').value.trim();
+        if (!userId || pin.length !== 6) {
+            bukaModal('error', 'Data Belum Lengkap', 'User ID dan PIN 6 digit wajib diisi.');
+            return;
+        }
+
+        if (!auth.currentUser) {
+            try { await signInAnonymously(auth); }
+            catch(e) {
+                bukaModal('error', 'Gagal Koneksi', 'Autentikasi gagal: ' + e.message);
+                return;
             }
         }
+        currentUserId = auth.currentUser.uid;
 
-        window.bukaModalBuatUserID = function() {
-            document.getElementById('inputNamaBuatUserID').value = document.getElementById('nama-pengguna').textContent || '';
-            document.getElementById('inputPinBuatUserID').value = '';
-            document.getElementById('modalBuatUserID').classList.add('show');
-        };
+        let userData;
+        try {
+            const userSnap = await getDoc(doc(db, "users", userId));
+            if (!userSnap.exists() || !userSnap.data().userId) {
+                bukaModal('error', 'User ID Tidak Ditemukan', 'User ID tidak terdaftar. Periksa kembali penulisan User ID Anda.');
+                return;
+            }
+            userData = userSnap.data();
+        } catch(e) {
+            console.error("ERROR getDoc:", e.code, e.message);
+            bukaModal('error', 'Gagal Membaca Data', 'Terjadi kesalahan: ' + e.code);
+            return;
+        }
 
-        window.bukaModalLoginUserID = function() {
-            const saved = localStorage.getItem('segardekat_userId') || '';
-            document.getElementById('inputUserIDLogin').value = saved;
-            document.getElementById('inputPinLogin').value = '';
-            document.getElementById('modalLoginUserID').classList.add('show');
-            setTimeout(() => {
-                const target = saved ? document.getElementById('inputPinLogin') : document.getElementById('inputUserIDLogin');
-                if (target) target.focus();
-            }, 150);
-        };
-
-        window.bukaModalGantiPIN = function() {
-            document.getElementById('inputPinLama').value = '';
-            document.getElementById('inputPinBaru').value = '';
-            document.getElementById('modalGantiPIN').classList.add('show');
-        };
-        window.tutupModalSpesifik = function(id) { document.getElementById(id).classList.remove('show'); };
-
-        function resetInputLoginPin() {
+        const pinHash = await hashPin(pin);
+        if (pinHash !== userData.pinHash) {
+            bukaModal('error', 'PIN Salah', 'PIN yang Anda masukkan tidak sesuai. Silakan coba lagi.');
             const pinInput = document.getElementById('inputPinLogin');
             if (pinInput) {
                 pinInput.value = '';
-                setTimeout(() => pinInput.focus(), 100);
+                setTimeout(() => pinInput.focus(), 400);
             }
+            return;
         }
 
-        window.buatUserIDBaru = async function() {
-            const nama = document.getElementById('inputNamaBuatUserID').value.trim();
-            const pin = document.getElementById('inputPinBuatUserID').value.trim();
-            if (!nama) { tampilkanToast('⚠️ Nama panggilan wajib diisi'); return; }
-            if (pin.length !== 6) { tampilkanToast('⚠️ PIN harus 6 digit'); return; }
-            if (!currentUserId) { tampilkanToast('⚠️ Sistem belum siap, coba lagi'); return; }
-            try {
-                const newUserId = generateUserID();
-                const pinHash = await hashPin(pin);
-                await setDoc(doc(db, "users", newUserId), {
-                    userId: newUserId, pinHash: pinHash, namaPanggilan: nama,
-                    createdAt: serverTimestamp(), lastLoginAt: serverTimestamp(),
-                    deviceIds: [currentUserId]
-                });
-                await setDoc(doc(db, "users", currentUserId), {
-                    userId: newUserId, namaPanggilan: nama, updatedAt: serverTimestamp()
-                }, { merge: true });
-                localStorage.setItem('segardekat_userId', newUserId);
-                await cekUserIDTersimpan();
-                tutupModalSpesifik('modalBuatUserID');
-                tampilkanToast('✅ User ID berhasil dibuat: ' + newUserId);
-            } catch (e) {
-                console.error(e);
-                tampilkanToast('❌ Gagal membuat User ID: ' + e.message);
-            }
-        };
+        try {
+            const devices = userData.deviceIds || [];
+            if (!devices.includes(currentUserId)) devices.push(currentUserId);
+            await updateDoc(doc(db, "users", userId), {
+                lastLoginAt: serverTimestamp(),
+                deviceIds: devices
+            });
+        } catch(e) {
+            console.error("ERROR updateDoc UserID:", e.code, e.message);
+            bukaModal('error', 'Gagal Update', 'Terjadi kesalahan: ' + e.code);
+            return;
+        }
 
-        window.loginDenganUserID = async function() {
-            const userId = document.getElementById('inputUserIDLogin').value.trim().toUpperCase();
-            const pin = document.getElementById('inputPinLogin').value.trim();
-            if (!userId || pin.length !== 6) { tampilkanToast('⚠️ User ID dan PIN wajib diisi'); return; }
+        try {
+            await setDoc(doc(db, "users", currentUserId), {
+                userId: userId,
+                namaPanggilan: userData.namaPanggilan || 'Member',
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+        } catch(e) {
+            console.error("ERROR setDoc device:", e.code, e.message);
+            bukaModal('error', 'Gagal Simpan', 'Terjadi kesalahan: ' + e.code);
+            return;
+        }
 
-            if (!auth.currentUser) {
-                try { await signInAnonymously(auth); } 
-                catch(e) { tampilkanToast('❌ Gagal autentikasi: ' + e.message); return; }
-            }
-            currentUserId = auth.currentUser.uid;
+        localStorage.setItem('segardekat_userId', userId);
+        await cekUserIDTersimpan();
+        tutupModalSpesifik('modalLoginUserID');
+        tampilkanToast('✅ Login berhasil! Data kamu dipulihkan.');
+    };
 
-            let userData;
-            try {
-                const userSnap = await getDoc(doc(db, "users", userId));
-                if (!userSnap.exists() || !userSnap.data().userId) { 
-                    tampilkanToast('❌ User ID tidak ditemukan'); 
-                    resetInputLoginPin();
-                    return; 
-                }
-                userData = userSnap.data();
-            } catch(e) {
-                console.error("ERROR getDoc:", e.code, e.message);
-                tampilkanToast('❌ Gagal baca data (getDoc): ' + e.code);
-                return;
-            }
-
-            const pinHash = await hashPin(pin);
-            if (pinHash !== userData.pinHash) { 
-                tampilkanToast('❌ PIN salah'); 
-                resetInputLoginPin();
+    window.simpanGantiPIN = async function() {
+        const pinLama = document.getElementById('inputPinLama').value.trim();
+        const pinBaru = document.getElementById('inputPinBaru').value.trim();
+        if (pinLama.length !== 6 || pinBaru.length !== 6) { tampilkanToast('⚠️ PIN harus 6 digit'); return; }
+        if (!currentUserIDData || !currentUserIDData.userId) { tampilkanToast('❌ Belum punya User ID'); return; }
+        try {
+            const hashLama = await hashPin(pinLama);
+            if (hashLama !== currentUserIDData.pinHash) { 
+                tampilkanToast('❌ PIN lama salah'); 
+                const inputLama = document.getElementById('inputPinLama');
+                if (inputLama) { inputLama.value = ''; setTimeout(() => inputLama.focus(), 100); }
                 return; 
             }
-
-            try {
-                const devices = userData.deviceIds || [];
-                if (!devices.includes(currentUserId)) devices.push(currentUserId);
-                await updateDoc(doc(db, "users", userId), { 
-                    lastLoginAt: serverTimestamp(), 
-                    deviceIds: devices 
-                });
-            } catch(e) {
-                console.error("ERROR updateDoc UserID:", e.code, e.message);
-                tampilkanToast('❌ Gagal update User ID: ' + e.code);
-                return;
-            }
-
-            try {
-                await setDoc(doc(db, "users", currentUserId), {
-                    userId: userId, 
-                    namaPanggilan: userData.namaPanggilan || 'Member', 
-                    updatedAt: serverTimestamp()
-                }, { merge: true });
-            } catch(e) {
-                console.error("ERROR setDoc device:", e.code, e.message);
-                tampilkanToast('❌ Gagal simpan device: ' + e.code);
-                return;
-            }
-
-            localStorage.setItem('segardekat_userId', userId);
-            await cekUserIDTersimpan();
-            tutupModalSpesifik('modalLoginUserID');
-            tampilkanToast('✅ Login berhasil! Data kamu dipulihkan.');
-        };
-
-        window.simpanGantiPIN = async function() {
-            const pinLama = document.getElementById('inputPinLama').value.trim();
-            const pinBaru = document.getElementById('inputPinBaru').value.trim();
-            if (pinLama.length !== 6 || pinBaru.length !== 6) { tampilkanToast('⚠️ PIN harus 6 digit'); return; }
-            if (!currentUserIDData || !currentUserIDData.userId) { tampilkanToast('❌ Belum punya User ID'); return; }
-            try {
-                const hashLama = await hashPin(pinLama);
-                if (hashLama !== currentUserIDData.pinHash) { 
-                    tampilkanToast('❌ PIN lama salah'); 
-                    const inputLama = document.getElementById('inputPinLama');
-                    if (inputLama) { inputLama.value = ''; setTimeout(() => inputLama.focus(), 100); }
-                    return; 
-                }
-                const hashBaru = await hashPin(pinBaru);
-                await updateDoc(doc(db, "users", currentUserIDData.userId), { pinHash: hashBaru });
-                currentUserIDData.pinHash = hashBaru;
-                tutupModalSpesifik('modalGantiPIN');
-                tampilkanToast('✅ PIN berhasil diubah');
-            } catch (e) {
-                console.error(e);
-                tampilkanToast('❌ Gagal ganti PIN: ' + e.message);
-            }
-        };
-
-        window.copyMemberId = function() {
-            const userId = document.getElementById('memberIdText').textContent.trim();
-            const btn = document.getElementById('copyBtn');
-            const btnText = document.getElementById('copyBtnText');
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(userId).then(() => {
-                    tampilkanCopyFeedback(btn, btnText, userId);
-                }).catch(() => { fallbackCopy(userId, btn, btnText); });
-            } else { fallbackCopy(userId, btn, btnText); }
-        };
-
-        function fallbackCopy(text, btn, btnText) {
-            const ta = document.createElement('textarea');
-            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-            document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); } catch (e) {}
-            ta.remove();
-            tampilkanCopyFeedback(btn, btnText, text);
+            const hashBaru = await hashPin(pinBaru);
+            await updateDoc(doc(db, "users", currentUserIDData.userId), { pinHash: hashBaru });
+            currentUserIDData.pinHash = hashBaru;
+            tutupModalSpesifik('modalGantiPIN');
+            tampilkanToast('✅ PIN berhasil diubah');
+        } catch (e) {
+            console.error(e);
+            tampilkanToast('❌ Gagal ganti PIN: ' + e.message);
         }
+    };
 
-        function tampilkanCopyFeedback(btn, btnText, text) {
-            btn.classList.add('copied');
-            btnText.textContent = 'Tersalin';
-            tampilkanToast('📋 User ID disalin: ' + text);
-            setTimeout(() => { btn.classList.remove('copied'); btnText.textContent = 'Copy'; }, 2000);
-        }
+    window.copyMemberId = function() {
+        const userId = document.getElementById('memberIdText').textContent.trim();
+        const btn = document.getElementById('copyBtn');
+        const btnText = document.getElementById('copyBtnText');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(userId).then(() => {
+                tampilkanCopyFeedback(btn, btnText, userId);
+            }).catch(() => { fallbackCopy(userId, btn, btnText); });
+        } else { fallbackCopy(userId, btn, btnText); }
+    };
 
-        window.formatUserIDInput = function(input) {
-            let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-            if (val.startsWith('SDK')) val = val.substring(3);
-            val = val.substring(0, 8);
-            if (val.length > 4) input.value = 'SDK-' + val.substring(0, 4) + '-' + val.substring(4);
-            else if (val.length > 0) input.value = 'SDK-' + val;
-            else input.value = '';
-        };
+    function fallbackCopy(text, btn, btnText) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        tampilkanCopyFeedback(btn, btnText, text);
+    }
 
-        function tampilkanToast(pesan) {
-            const existing = document.querySelector('.toast-floating');
-            if (existing) existing.remove();
-            const toast = document.createElement('div');
-            toast.className = 'toast-floating';
-            toast.textContent = pesan;
-            document.body.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.2s';
-                setTimeout(() => toast.remove(), 250);
-            }, 2200);
-        }
+    function tampilkanCopyFeedback(btn, btnText, text) {
+        btn.classList.add('copied');
+        btnText.textContent = 'Tersalin';
+        tampilkanToast('📋 User ID disalin: ' + text);
+        setTimeout(() => { btn.classList.remove('copied'); btnText.textContent = 'Copy'; }, 2000);
+    }
+
+    window.formatUserIDInput = function(input) {
+        let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (val.startsWith('SDK')) val = val.substring(3);
+        val = val.substring(0, 8);
+        if (val.length > 4) input.value = 'SDK-' + val.substring(0, 4) + '-' + val.substring(4);
+        else if (val.length > 0) input.value = 'SDK-' + val;
+        else input.value = '';
+    };
+
+    function tampilkanToast(pesan) {
+        const existing = document.querySelector('.toast-floating');
+        if (existing) existing.remove();
+        const toast = document.createElement('div');
+        toast.className = 'toast-floating';
+        toast.textContent = pesan;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.2s';
+            setTimeout(() => toast.remove(), 250);
+        }, 2200);
+    }
     </script>
 </body>
 </html>
