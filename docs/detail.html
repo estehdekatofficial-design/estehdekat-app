@@ -70,7 +70,6 @@
 
         .jarak-info { font-weight: bold; color: #0369a1; margin-top: 5px; font-size: 13px; }
 
-        /* ===== REVISI: Chip promo di hero ===== */
         .hero-promo-row {
             display: flex; flex-wrap: wrap; justify-content: center;
             gap: 6px; margin-top: 10px; margin-bottom: 5px;
@@ -91,7 +90,6 @@
             max-width: 100%;
         }
 
-        /* ===== TOMBOL ORDER: SPLIT 2 KOLOM ===== */
         .cta-split {
             display: flex;
             gap: 10px;
@@ -120,6 +118,7 @@
         .btn-wa-split svg { width: 24px; height: 24px; fill: white; }
         .btn-wa-split .label { line-height: 1.2; }
 
+        /* === REVISI: overflow visible agar badge tidak terpotong === */
         .btn-preorder-split {
             position: relative;
             flex: 1;
@@ -135,7 +134,7 @@
             align-items: center; justify-content: center; gap: 4px;
             transition: all 0.15s;
             min-height: 82px;
-            overflow: hidden;
+            overflow: visible;
         }
         .btn-preorder-split:active {
             transform: scale(0.97);
@@ -143,14 +142,23 @@
         }
         .btn-preorder-split .icon { font-size: 22px; position: relative; z-index: 2; }
         .btn-preorder-split .label { line-height: 1.2; position: relative; z-index: 2; }
-        .btn-preorder-split::before {
+
+        /* === REVISI: efek shine dipindah ke layer dalam agar terpotong rapi === */
+        .btn-preorder-split .shine-layer {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .btn-preorder-split .shine-layer::before {
             content: '';
             position: absolute;
             top: 0; left: -100%;
             width: 60%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
             animation: shine 3s infinite;
-            z-index: 1;
         }
         @keyframes shine {
             0% { left: -100%; }
@@ -159,7 +167,7 @@
         }
         .badge-mini-rekom {
             position: absolute;
-            top: -8px; left: 50%;
+            top: -10px; left: 50%;
             transform: translateX(-50%);
             background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
             color: white;
@@ -516,7 +524,6 @@
             position: relative; z-index: 1;
         }
 
-        /* ===== REVISI: CHECKOUT CHANNEL SECTION ===== */
         .channel-section {
             background: #f9fafb;
             border: 1.5px dashed #d1d5db;
@@ -572,7 +579,6 @@
             text-transform: uppercase;
         }
 
-        /* Kotak Benefit sistem aplikasi */
         .benefit-box {
             margin-top: 10px;
             background: rgba(255,255,255,0.12);
@@ -596,7 +602,6 @@
             content: '✅'; font-size: 10px; flex-shrink: 0;
         }
 
-        /* Bonus owner (kalau promoAplikasi ada) */
         .bonus-owner-box {
             margin-top: 8px;
             background: rgba(245, 158, 11, 0.2);
@@ -763,7 +768,6 @@
                     <div id="detail-info-kurir" style="margin-top: 5px; font-size: 12px; color: #0f766e; font-weight: bold; display: none;">🚚 Layanan Antar Tersedia</div>
                 </div>
 
-                <!-- ===== REVISI: Chip promo di hero ===== -->
                 <div class="hero-promo-row" id="heroPromoRow" style="display:none;">
                     <div class="hero-chip-umum" id="heroChipUmum" style="display:none;">🎉 -</div>
                     <div class="hero-chip-app" id="heroChipApp" style="display:none;">🎁 -</div>
@@ -777,6 +781,7 @@
                         <span class="label">Chat Owner<br>(Tanya-tanya)</span>
                     </button>
                     <button id="detail-preorder" class="btn-preorder-split" onclick="event.stopPropagation(); mulaiPesan();">
+                        <span class="shine-layer"></span>
                         <span class="badge-mini-rekom">⭐ REKOMENDASI</span>
                         <span class="icon">🛒</span>
                         <span class="label">Pesan via Aplikasi</span>
@@ -915,7 +920,6 @@
                     <div class="total-note">💵 Pembayaran dilakukan saat pengambilan (Tunai/QRIS)</div>
                 </div>
 
-                <!-- ===== REVISI: CHANNEL ORDER DI CHECKOUT ===== -->
                 <div class="channel-section">
                     <div class="channel-title">📤 Pilih Cara Pesan</div>
 
@@ -970,11 +974,10 @@
             </div>
         </div>
     </div>
-
-    <script type="module">
+        <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, orderBy, limit, updateDoc, increment, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, where, orderBy, limit, updateDoc, increment, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -1110,6 +1113,26 @@
             return nama.substring(0, nama.length - 3) + "***";
         }
 
+        // === REVISI: cari lapak induk ===
+        async function cariIndukId(ownerUid, fallbackId) {
+            try {
+                const q = query(collection(db, "kedai"), where("ownerUid", "==", ownerUid));
+                const snap = await getDocs(q);
+                const semua = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                const induk = semua.find(c => c.isInduk === true);
+                if (induk) return induk.id;
+                const urut = [...semua].sort((a, b) => {
+                    const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+                    const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+                    return ta - tb;
+                });
+                return urut.length ? urut[0].id : fallbackId;
+            } catch(e) {
+                console.warn('Gagal cari induk:', e);
+                return fallbackId;
+            }
+        }
+
         if (!kedaiId) {
             document.getElementById('tampilan-error').style.display = 'block';
             document.getElementById('konten-detail').style.display = 'none';
@@ -1132,7 +1155,6 @@
                             namaPenggunaSekarang = userSnap.data().namaPanggilan;
                             namaTerisi = true;
                         }
-                        // Kalau belum ada, coba ambil dari User ID yang ter-link
                         if (!namaTerisi && userSnap.exists() && userSnap.data().userId) {
                             const uidLinked = userSnap.data().userId;
                             const linkedSnap = await getDoc(doc(db, "users", uidLinked));
@@ -1205,9 +1227,20 @@
                 const totalUlasan = dataKedaiLengkap.totalUlasan || 0;
                 document.getElementById('detail-rating').textContent = `⭐ ${rating.toFixed(1)} (${totalUlasan} ulasan)`;
 
+                // === REVISI: parsing ongkir & radius aman (anti NaN) ===
                 if (dataKedaiLengkap.hasKurir) {
-                    document.getElementById('detail-info-kurir').style.display = 'block';
-                    document.getElementById('detail-info-kurir').textContent = `🚚 Antar ke Radius ${dataKedaiLengkap.radiusKurir}km (Ongkir: Rp ${parseInt(dataKedaiLengkap.ongkirKurir).toLocaleString('id-ID')})`;
+                    const radius = Number(dataKedaiLengkap.radiusKurir) || 0;
+                    const ongkir = Number(dataKedaiLengkap.ongkirKurir) || 0;
+                    const infoKurir = document.getElementById('detail-info-kurir');
+                    if (radius > 0 && ongkir > 0) {
+                        infoKurir.style.display = 'block';
+                        infoKurir.textContent = `🚚 Antar ke Radius ${radius} km (Ongkir: Rp ${ongkir.toLocaleString('id-ID')})`;
+                    } else if (radius > 0) {
+                        infoKurir.style.display = 'block';
+                        infoKurir.textContent = `🚚 Antar ke Radius ${radius} km`;
+                    } else {
+                        infoKurir.style.display = 'none';
+                    }
                 }
 
                 let iconHero = '🧊';
@@ -1229,7 +1262,6 @@
                     thumbEmoji.textContent = iconHero;
                 }
 
-                // ===== REVISI: Tampilkan chip promo di hero =====
                 const heroPromoRow = document.getElementById('heroPromoRow');
                 const heroChipUmum = document.getElementById('heroChipUmum');
                 const heroChipApp = document.getElementById('heroChipApp');
@@ -1284,10 +1316,15 @@
             }
         }
 
+        // === REVISI: menu selalu dari lapak induk ===
         async function muatMenu(premiumStatus) {
             const container = document.getElementById('detail-daftar-menu');
             try {
-                const menuSnapshot = await getDocs(collection(db, "kedai", kedaiId, "produk"));
+                let targetMenuId = kedaiId;
+                if (dataKedaiLengkap.isInduk !== true && dataKedaiLengkap.ownerUid) {
+                    targetMenuId = await cariIndukId(dataKedaiLengkap.ownerUid, kedaiId);
+                }
+                const menuSnapshot = await getDocs(collection(db, "kedai", targetMenuId, "produk"));
                 if (menuSnapshot.empty) {
                     container.innerHTML = '<div style="text-align:center; color:#6b7280;">Belum ada menu.</div>';
                     return;
@@ -1524,14 +1561,15 @@
                 namaInput.value = (namaPenggunaSekarang !== "Pengguna Anonim") ? namaPenggunaSekarang : "";
             }
 
+            // === REVISI: parsing ongkir aman ===
             if (dataKedaiLengkap.hasKurir) {
                 document.getElementById('container-metode-antar').style.display = 'block';
-                document.getElementById('teks-ongkir').textContent = `Rp ${parseInt(dataKedaiLengkap.ongkirKurir).toLocaleString('id-ID')}`;
+                const ongkir = Number(dataKedaiLengkap.ongkirKurir) || 0;
+                document.getElementById('teks-ongkir').textContent = ongkir > 0 ? `Rp ${ongkir.toLocaleString('id-ID')}` : '';
             } else {
                 document.getElementById('container-metode-antar').style.display = 'none';
             }
 
-            // ===== REVISI: Tampilkan bonus owner kalau ada promoAplikasi =====
             const bonusBox = document.getElementById('bonusOwnerBox');
             const bonusText = document.getElementById('bonusOwnerText');
             if (isPremium && dataKedaiLengkap.promoAplikasi) {
@@ -1566,18 +1604,15 @@
             }
         };
 
-        // ===== REVISI: mulaiPesan (scroll ke menu kalau keranjang kosong) =====
         window.mulaiPesan = function() {
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
                 return;
             }
-            // Kalau keranjang sudah ada isinya → langsung buka checkout
             if (Object.keys(keranjang).length > 0) {
                 bukaCheckout();
                 return;
             }
-            // Kalau kosong → scroll ke daftar menu + toast
             const menuSection = document.getElementById('section-menu-box');
             if (menuSection) {
                 menuSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1628,7 +1663,8 @@
                         return;
                     }
                     metodeAmbil = 'antar';
-                    ongkir = parseInt(dataKedaiLengkap.ongkirKurir) || 0;
+                    // === REVISI: parsing ongkir aman ===
+                    ongkir = Number(dataKedaiLengkap.ongkirKurir) || 0;
                     jamFinal = 'Segera';
                 }
             }
@@ -1648,12 +1684,10 @@
             statusDiv.textContent = "Memproses pesanan...";
             statusDiv.style.color = "#6b7280";
 
-            // ===== REVISI: Format kode pengambilan SDP-XXXX-XXXX =====
-const charsKode = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-let codeAcak = '';
-for (let i = 0; i < 8; i++) codeAcak += charsKode.charAt(Math.floor(Math.random() * charsKode.length));
-const kodeAmbil = 'SDP-' + codeAcak.substring(0, 4) + '-' + codeAcak.substring(4);
-// ===== AKHIR REVISI =====
+            const charsKode = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let codeAcak = '';
+            for (let i = 0; i < 8; i++) codeAcak += charsKode.charAt(Math.floor(Math.random() * charsKode.length));
+            const kodeAmbil = 'SDP-' + codeAcak.substring(0, 4) + '-' + codeAcak.substring(4);
 
             let itemsPesanan = [];
             let totalHarga = 0;
@@ -1670,7 +1704,6 @@ const kodeAmbil = 'SDP-' + codeAcak.substring(0, 4) + '-' + codeAcak.substring(4
 
             totalHarga += ongkir;
 
-            // ===== REVISI: Ambil userId dari device anonim kalau ada =====
             let userIdUntukPesanan = null;
             try {
                 const deviceSnap = await getDoc(doc(db, "users", currentUserId));
@@ -1733,7 +1766,6 @@ const kodeAmbil = 'SDP-' + codeAcak.substring(0, 4) + '-' + codeAcak.substring(4
             }
         };
 
-        // ===== REVISI: Pesan via WhatsApp dengan rincian pesanan =====
         window.pesanViaWhatsApp = async function() {
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
@@ -1772,7 +1804,6 @@ const kodeAmbil = 'SDP-' + codeAcak.substring(0, 4) + '-' + codeAcak.substring(4
                 return;
             }
 
-            // Susun pesan WA
             let total = 0;
             let itemsText = '';
             let no = 1;
@@ -1974,7 +2005,6 @@ const kodeAmbil = 'SDP-' + codeAcak.substring(0, 4) + '-' + codeAcak.substring(4
             }
         }
 
-        // ===== TOAST =====
         function tampilkanToast(pesan) {
             const existing = document.querySelector('.toast-floating');
             if (existing) existing.remove();
