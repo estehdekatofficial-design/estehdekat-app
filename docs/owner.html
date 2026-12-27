@@ -73,9 +73,14 @@
         .cabang-list-btn-pilih:disabled { background: #f59e0b; cursor: default; opacity: 0.8; }
         .cabang-list-btn-edit { background: #e0f2fe; color: #0369a1; }
         .cabang-list-btn-hapus { background: #fee2e2; color: #dc2626; }
+        .cabang-list-btn-hapus:disabled { background: #f3f4f6; color: #9ca3af; cursor: not-allowed; opacity: 0.6; }
         .btn-add-cabang { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; border: none; cursor: pointer; }
 
-        /* === REVISI: blok info staf di kartu cabang === */
+        /* === BADGE INDUK / CABANG === */
+        .cabang-badge-induk { background: linear-gradient(135deg, #0f766e, #115e59); color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .cabang-badge-cabang { background: #e5e7eb; color: #4b5563; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+
+        /* === BLOK INFO STAF === */
         .cabang-staf-box { background: #f0fdfa; border: 1px dashed #5eead4; border-radius: 8px; padding: 10px 12px; }
         .cabang-staf-title { font-size: 10px; font-weight: 800; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
         .cabang-staf-row { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 12px; }
@@ -84,6 +89,19 @@
         .cabang-staf-copy { background: linear-gradient(135deg, #0f766e, #115e59); color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: auto; flex-shrink: 0; white-space: nowrap; }
         .cabang-staf-copy:active { transform: scale(0.95); }
         .cabang-staf-empty { font-size: 11px; color: #9ca3af; font-style: italic; }
+
+        /* === BLOK IZIN CABANG (8 TOGGLE) === */
+        .cabang-izin-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+        .cabang-izin-title { font-size: 10px; font-weight: 800; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+        .izin-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e5e7eb; }
+        .izin-row:last-child { border-bottom: none; }
+        .izin-label { font-size: 12px; color: #374151; font-weight: 600; }
+        .izin-toggle { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+        .izin-toggle input { opacity: 0; width: 0; height: 0; }
+        .izin-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .3s; border-radius: 24px; }
+        .izin-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+        .izin-toggle input:checked + .izin-slider { background-color: #0f766e; }
+        .izin-toggle input:checked + .izin-slider:before { transform: translateX(18px); }
 
         .btn-userid-login { width: 100%; padding: 14px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 4px 12px rgba(245,158,11,0.35); margin-bottom: 15px; transition: transform 0.1s; }
         .btn-userid-login:active { transform: scale(0.97); }
@@ -144,7 +162,7 @@
         .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #4b5563; }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; font-family: inherit; }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15,118,110,0.1); }
-        #map-pin { height: 220px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #d1d5db; }
+        #map-pin, #map-pin-lokasi { height: 220px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #d1d5db; }
         .coord-info { font-size: 12px; color: #6b7280; margin-bottom: 10px; background: #f9fafb; padding: 8px; border-radius: 6px; }
         .coord-info b { color: #0f766e; }
         .btn-save { background: #0f766e; color: white; border: none; padding: 14px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 10px; transition: transform 0.1s, opacity 0.1s; }
@@ -222,9 +240,10 @@
         .bs-option { display: flex; align-items: center; gap: 15px; padding: 15px; border-radius: 12px; cursor: pointer; margin-bottom: 8px; transition: background 0.2s, border 0.2s; border: 2px solid transparent; }
         .bs-option:hover { background: #f3f4f6; }
         .bs-option.selected { background: #f0fdfa; border-color: #0f766e; }
+        .bs-option.disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
         .bs-icon { font-size: 24px; }
         .bs-label { font-size: 15px; font-weight: 600; color: #1e293b; flex: 1; }
-        .bs-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #d1d5db; display: flex; align-items: center; justify-content: center; }
+        .bs-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #d1d5db; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .bs-option.selected .bs-radio { border-color: #0f766e; }
         .bs-option.selected .bs-radio::after { content: ''; width: 10px; height: 10px; background: #0f766e; border-radius: 50%; }
         .bs-close-btn { width: 100%; padding: 15px; background: #f3f4f6; color: #4b5563; border: none; border-radius: 12px; font-weight: bold; font-size: 16px; margin-top: 10px; cursor: pointer; }
@@ -438,6 +457,15 @@
         <button class="bs-close-btn" onclick="tutupSheetKategori()">Tutup</button>
     </div>
 
+    <!-- ===== BOTTOM SHEET PILIHAN GENERIK (C9) ===== -->
+    <div class="bs-overlay" id="bsOverlayPilihan" onclick="tutupSheetPilihan()"></div>
+    <div class="bottom-sheet-kategori" id="bsPilihan">
+        <div class="bs-handle"></div>
+        <div class="bs-title" id="bsPilihanJudul">Pilih</div>
+        <div id="bsPilihanOpsiContainer"></div>
+        <button class="bs-close-btn" onclick="tutupSheetPilihan()">Tutup</button>
+    </div>
+
     <!-- ===== LOGIN VIEW ===== -->
     <div id="login-view" class="login-container hidden">
         <div style="text-align: center; margin-bottom: 15px;">
@@ -527,7 +555,7 @@
 
                 <div class="cabang-aktif-card" id="cabangAktifCard" style="display:none;">
                     <div class="cabang-aktif-info">
-                        <div class="cabang-aktif-label">🏪 Cabang Aktif</div>
+                        <div class="cabang-aktif-label" id="cabangAktifLabel">🏪 Cabang Aktif</div>
                         <div class="cabang-aktif-nama" id="cabangAktifNama">-</div>
                     </div>
                     <button class="cabang-aktif-btn" onclick="bukaKelolaCabang()">Kelola Cabang ›</button>
@@ -555,10 +583,14 @@
                     </div>
                 </div>
 
-                <div class="menu-section">
+                <div class="menu-section" id="menu-section-lapak">
                     <h2>Pengaturan Lapak</h2>
                     <a href="#" class="menu-item" onclick="bukaModalProfil()">
                         <div class="menu-item-left"><span class="menu-icon">🏪</span> Edit Profil Kedai</div>
+                        <div class="menu-item-right">›</div>
+                    </a>
+                    <a href="#" class="menu-item" id="menu-edit-lokasi" onclick="bukaModalEditLokasi()" style="display:none;">
+                        <div class="menu-item-left"><span class="menu-icon">📍</span> Edit Lokasi Cabang</div>
                         <div class="menu-item-right">›</div>
                     </a>
                     <a href="#" class="menu-item" id="menu-promo" onclick="bukaFormPremium('promo')">
@@ -635,7 +667,7 @@
                     <a href="#" class="btn-back" onclick="gantiOwnerMenu('utama', document.querySelector('[data-owner-menu=utama]'))">←</a>
                     <h2>Kelola Menu & Harga</h2>
                 </div>
-                <button class="btn-add-menu" onclick="bukaModalMenu()">+ Tambah Menu Baru</button>
+                <button class="btn-add-menu" id="btn-add-menu" onclick="bukaModalMenu()">+ Tambah Menu Baru</button>
                 <div id="daftar-menu-container"><div class="empty-state">Memuat menu...</div></div>
             </div>
 
@@ -773,7 +805,7 @@
         <a href="#" class="nav-item-owner active" data-owner-menu="utama" onclick="gantiOwnerMenu('utama', this)">
             <span class="nav-icon-owner">🏠</span> Dasbor
         </a>
-        <a href="#" class="nav-item-owner" data-owner-menu="menu" onclick="gantiOwnerMenu('menu', this)">
+        <a href="#" class="nav-item-owner" data-owner-menu="menu" id="nav-menu-harga" onclick="gantiOwnerMenu('menu', this)">
             <span class="nav-icon-owner">📋</span> Menu & Harga
         </a>
         <a href="#" class="nav-item-owner" data-owner-menu="pesanan" onclick="gantiOwnerMenu('pesanan', this)">
@@ -902,6 +934,25 @@
         </div>
     </div>
 
+    <!-- ===== MODAL EDIT LOKASI (C3) ===== -->
+    <div id="modal-edit-lokasi" class="modal">
+        <div class="modal-content">
+            <h2>📍 Edit Lokasi Cabang</h2>
+            <div id="modal-lokasi-status" class="status" style="text-align:left;margin-bottom:10px;"></div>
+            <div class="form-group">
+                <label>Lokasi di Peta *</label>
+                <div id="map-pin-lokasi"></div>
+                <button type="button" class="btn-current-loc" onclick="gunakanLokasiSaatIniLokasi()">📍 Gunakan Posisi Saat Ini</button>
+                <div class="coord-info">Lat: <b id="coord-lat-lokasi">-</b> | Lng: <b id="coord-lng-lokasi">-</b></div>
+            </div>
+            <div class="form-group"><label>Alamat Lengkap *</label><input type="text" id="lokasi-alamat"></div>
+            <div class="form-group"><label>Kecamatan *</label><input type="text" id="lokasi-kecamatan"></div>
+            <div class="form-group"><label>Kabupaten *</label><input type="text" id="lokasi-kabupaten"></div>
+            <button class="btn-save" onclick="simpanLokasiCabang()">Simpan Lokasi</button>
+            <button class="btn-close" onclick="tutupModalEditLokasi()">Batal</button>
+        </div>
+    </div>
+
     <!-- ===== MODAL PREMIUM ===== -->
     <div id="modal-premium" class="modal">
         <div class="modal-content">
@@ -914,10 +965,11 @@
             <div id="form-ramadan-container" class="hidden">
                 <div class="form-group">
                     <label id="label-status-situasional">Status Mode Ramadan</label>
-                    <select id="input-ramadan-status">
-                        <option value="false">Nonaktif (Gunakan Jam Normal)</option>
-                        <option value="true">Aktifkan Mode Ramadan</option>
-                    </select>
+                    <div class="custom-select-trigger" id="ramadanStatusTrigger" onclick="bukaSheetRamadanStatus()">
+                        <span id="ramadanStatusText">Nonaktif (Gunakan Jam Normal)</span>
+                        <span class="chevron">▼</span>
+                    </div>
+                    <input type="hidden" id="input-ramadan-status" value="false">
                 </div>
                 <div class="form-group">
                     <label id="label-jam-situasional">Jam Operasional Ramadan</label>
@@ -980,8 +1032,8 @@
                 <div class="upload-progress-text" id="uploadProgressTextMenu"></div>
                 <div style="font-size:11px; color:#9ca3af; margin-top:6px;">📸 Foto menu hanya tersedia untuk Mitra Premium.</div>
             </div>
-            <div class="form-group"><label>Nama Menu</label><input type="text" id="menu-nama" placeholder="Cth: Es Teh Jumbo Original"></div>
-            <div class="form-group"><label>Harga (Rp)</label><input type="text" id="menu-harga" placeholder="Cth: 8.000" oninput="formatRupiah(this)"></div>
+            <div class="form-group" id="container-nama-menu"><label>Nama Menu</label><input type="text" id="menu-nama" placeholder="Cth: Es Teh Jumbo Original"></div>
+            <div class="form-group" id="container-harga-menu"><label>Harga (Rp)</label><input type="text" id="menu-harga" placeholder="Cth: 8.000" oninput="formatRupiah(this)"></div>
             <div class="form-group" id="container-deskripsi">
                 <label>Deskripsi Menu (Khusus Premium)</label>
                 <textarea id="menu-deskripsi" rows="3" placeholder="Cth: Es teh jumbo dengan gula batu asli..."></textarea>
@@ -1046,9 +1098,11 @@
             </div>
             <div class="form-group" style="text-align: left;">
                 <label style="font-size: 12px; font-weight: 700; color: #374151; display: block; margin-bottom: 6px;">Cabang yang Ditugaskan</label>
-                <select id="inputCabangPenjaga" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 15px; background: #f9fafb;">
-                    <option value="">Memuat cabang...</option>
-                </select>
+                <div class="custom-select-trigger" id="cabangPenjagaTrigger" onclick="bukaSheetCabangPenjaga()">
+                    <span id="cabangPenjagaText">Pilih cabang...</span>
+                    <span class="chevron">▼</span>
+                </div>
+                <input type="hidden" id="inputCabangPenjaga" value="">
             </div>
             <div class="penjaga-modal-info">
                 <b>ℹ️ Info:</b> PIN akan di-generate otomatis. Anda bisa melihat & meresetnya di daftar staf nanti. <b>Satu cabang hanya boleh punya satu staf.</b>
@@ -1093,7 +1147,7 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-            <script type="module">
+        <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -1140,6 +1194,52 @@
         let fotoMenuUrlLama = null;
         let fotoMenuAkanDihapus = false;
 
+        // === STATE MODAL EDIT LOKASI (C3) ===
+        let mapPinLokasi = null;
+        let markerPinLokasi = null;
+        let pendingLatLokasi = null, pendingLngLokasi = null;
+        let geocodeTimeoutLokasi = null;
+
+        // === STATE SHEET PILIHAN GENERIK (C9) ===
+        let sheetPilihanCallback = null;
+
+        // === STATE IZIN STAF ===
+        let sessionSekarang = null;
+        let izinStafSekarang = {};
+
+        const IZIN_DEFAULT = {
+            ubahHarga: false,
+            kelolaMenu: false,
+            aturPromo: false,
+            ubahJam: true,
+            aturKurir: true,
+            bestSeller: false,
+            ubahNomorWA: true,
+            ubahLokasi: true
+        };
+
+        const IZIN_INDUK = {
+            ubahHarga: true,
+            kelolaMenu: true,
+            aturPromo: true,
+            ubahJam: true,
+            aturKurir: true,
+            bestSeller: true,
+            ubahNomorWA: true,
+            ubahLokasi: true
+        };
+
+        const IZIN_LABEL = [
+            { key: 'ubahHarga', icon: '🏷️', label: 'Ubah Harga' },
+            { key: 'kelolaMenu', icon: '📋', label: 'Kelola Menu' },
+            { key: 'aturPromo', icon: '🎉', label: 'Atur Promo' },
+            { key: 'ubahJam', icon: '🕐', label: 'Jam Operasional' },
+            { key: 'aturKurir', icon: '🛵', label: 'Kurir & Ongkir' },
+            { key: 'bestSeller', icon: '🏆', label: 'Best Seller' },
+            { key: 'ubahNomorWA', icon: '📱', label: 'Nomor WA Lapak' },
+            { key: 'ubahLokasi', icon: '📍', label: 'Ubah Lokasi' }
+        ];
+
         const SITUASIONAL_DEFAULT = {
             aktif: false, nama: 'Mode Ramadan', ikon: '🌙',
             deskripsi: 'Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak.',
@@ -1148,6 +1248,79 @@
         };
         let situasionalData = { ...SITUASIONAL_DEFAULT };
 
+        // ============================================================
+        // === C8: PESAN ERROR RAMAH ===
+        // ============================================================
+        function pesanErrorRamah(e) {
+            const code = e?.code || '';
+            const msg = (e?.message || '').toLowerCase();
+
+            if (code.includes('permission-denied') || msg.includes('insufficient permissions') || msg.includes('missing or insufficient')) {
+                return 'Anda tidak memiliki izin untuk melakukan aksi ini. Pastikan login dengan akun yang benar.';
+            }
+            if (code === 'auth/wrong-password') return 'Password lama salah. Silakan coba lagi.';
+            if (code === 'auth/email-already-in-use') return 'Email sudah terdaftar. Silakan login atau gunakan email lain.';
+            if (code === 'auth/invalid-email') return 'Format email tidak valid.';
+            if (code === 'auth/weak-password') return 'Password terlalu lemah (minimal 6 karakter).';
+            if (code === 'auth/user-not-found') return 'Akun tidak ditemukan. Periksa kembali email Anda.';
+            if (code === 'auth/too-many-requests') return 'Terlalu banyak percobaan. Coba lagi beberapa saat.';
+            if (code === 'auth/network-request-failed' || msg.includes('network') || msg.includes('offline')) {
+                return 'Koneksi internet bermasalah. Periksa jaringan Anda.';
+            }
+            if (code === 'auth/popup-closed-by-user') return 'Login dibatalkan.';
+            if (code === 'auth/popup-blocked') return 'Popup login diblokir browser. Izinkan popup lalu coba lagi.';
+            if (code === 'auth/requires-recent-login') return 'Sesi Anda sudah lama. Silakan login ulang lalu coba lagi.';
+            if (msg.includes('failed to fetch') || msg.includes('networkerror')) {
+                return 'Gagal terhubung ke server. Periksa koneksi internet Anda.';
+            }
+            if (msg.includes('upload gagal') || msg.includes('gagal upload')) {
+                return 'Gagal mengupload foto. Coba lagi.';
+            }
+            if (msg.includes('gagal konversi') || msg.includes('gagal memuat gambar')) {
+                return 'Gagal memproses gambar. Pastikan file JPG/PNG/WebP yang valid.';
+            }
+            return 'Terjadi kesalahan. Silakan coba lagi.';
+        }
+
+        // ============================================================
+        // === C9: BOTTOM SHEET PILIHAN GENERIK ===
+        // ============================================================
+        window.bukaSheetPilihan = function(judul, opsi, onPilih) {
+            document.getElementById('bsPilihanJudul').textContent = judul;
+            const container = document.getElementById('bsPilihanOpsiContainer');
+            let html = '';
+            opsi.forEach((o, i) => {
+                const cls = `bs-option${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}`;
+                html += `<div class="${cls}" onclick="${o.disabled ? '' : `pilihSheetPilihan(${i})`}">
+                    ${o.icon ? `<span class="bs-icon">${o.icon}</span>` : ''}
+                    <span class="bs-label">${o.label}</span>
+                    <div class="bs-radio"></div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            sheetPilihanCallback = function(idx) {
+                const dipilih = opsi[idx];
+                if (!dipilih || dipilih.disabled) return;
+                onPilih(dipilih);
+                tutupSheetPilihan();
+            };
+            document.getElementById('bsOverlayPilihan').classList.add('show');
+            document.getElementById('bsPilihan').classList.add('show');
+        };
+
+        window.pilihSheetPilihan = function(idx) {
+            if (sheetPilihanCallback) sheetPilihanCallback(idx);
+        };
+
+        window.tutupSheetPilihan = function() {
+            document.getElementById('bsOverlayPilihan').classList.remove('show');
+            document.getElementById('bsPilihan').classList.remove('show');
+            sheetPilihanCallback = null;
+        };
+
+        // ============================================================
+        // === UPLOAD FOTO (R2) ===
+        // ============================================================
         async function kompresKeWebP(file, maxWidth = 800, quality = 0.8) {
             return new Promise((resolve, reject) => {
                 const img = new Image();
@@ -1239,7 +1412,7 @@
                 setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 1200);
             } catch (e) {
                 text.textContent = 'Gagal: ' + e.message;
-                bukaModal('error', 'Gagal Kompres', e.message);
+                bukaModal('error', 'Gagal Kompres', pesanErrorRamah(e));
             }
         };
 
@@ -1291,7 +1464,7 @@
                 setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 1200);
             } catch (e) {
                 text.textContent = 'Gagal: ' + e.message;
-                bukaModal('error', 'Gagal Kompres', e.message);
+                bukaModal('error', 'Gagal Kompres', pesanErrorRamah(e));
             }
         };
 
@@ -1327,6 +1500,9 @@
             } catch (e) { console.warn("Audio diblokir browser", e); }
         }
 
+        // ============================================================
+        // === MODAL UNIVERSAL ===
+        // ============================================================
         let modalCallback = null, modalCancelCallback = null;
         window.bukaModal = function(mode, title, desc, btnText='OK', btnClass='btn-universal-utama', defaultValue='', callback=null, cancelCallback=null) {
             const iconEl = document.getElementById('universalModalIcon');
@@ -1363,21 +1539,27 @@
         document.getElementById('universalModalBtnBatal').onclick = window.eksekusiModalBatal;
         document.getElementById('universalModalBtnUtama').onclick = function(){ if (window.eksekusiModal) window.eksekusiModal(); else tutupModal(); };
 
+        // ============================================================
+        // === SHEET KATEGORI ===
+        // ============================================================
         window.bukaSheetKategori = function() {
             document.getElementById('bsOverlay').classList.add('show');
             document.getElementById('bsKategori').classList.add('show');
             document.getElementById('categoryTrigger').classList.add('active');
             const currentVal = document.getElementById('edit-kategori').value;
-            document.querySelectorAll('.bs-option').forEach(opt => { opt.classList.remove('selected'); if(opt.getAttribute('onclick').includes(`'${currentVal}'`)) opt.classList.add('selected'); });
+            document.querySelectorAll('#bsKategori .bs-option').forEach(opt => { opt.classList.remove('selected'); if(opt.getAttribute('onclick').includes(`'${currentVal}'`)) opt.classList.add('selected'); });
         };
         window.tutupSheetKategori = function() { document.getElementById('bsOverlay').classList.remove('show'); document.getElementById('bsKategori').classList.remove('show'); document.getElementById('categoryTrigger').classList.remove('active'); };
         window.pilihKategoriSheet = function(value, label, icon, element) {
             document.getElementById('edit-kategori').value = value;
             document.getElementById('selectedCategoryText').innerHTML = `<span style="margin-right:8px;">${icon}</span> ${label}`;
-            document.querySelectorAll('.bs-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('#bsKategori .bs-option').forEach(opt => opt.classList.remove('selected'));
             element.classList.add('selected'); tutupSheetKategori();
         };
 
+        // ============================================================
+        // === AUTH ===
+        // ============================================================
         window.togglePassword = function() {
             const input = document.getElementById('login-password');
             const btn = document.getElementById('btn-toggle-pass');
@@ -1388,7 +1570,8 @@
             const provider = new GoogleAuthProvider();
             const statusDiv = document.getElementById('login-status');
             statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
-            try { await signInWithPopup(auth, provider); } catch (e) { statusDiv.textContent = "Gagal login Google: "+e.message; statusDiv.className="status error"; }
+            try { await signInWithPopup(auth, provider); }
+            catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className="status error"; }
         };
         window.formatRupiah = function(input) {
             let angka = input.value.replace(/[^,\d]/g, '').toString();
@@ -1434,19 +1617,21 @@
             const password = document.getElementById('login-password').value;
             const statusDiv = document.getElementById('login-status');
             statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
-            try { await signInWithEmailAndPassword(auth, email, password); } catch (e) { statusDiv.textContent = "Gagal: Email atau Password salah."; statusDiv.className = "status error"; }
+            try { await signInWithEmailAndPassword(auth, email, password); }
+            catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className = "status error"; }
         };
         window.registrasi = async function() {
             const email = document.getElementById('reg-email').value;
             const password = document.getElementById('reg-password').value;
             const statusDiv = document.getElementById('reg-status');
-            try { await createUserWithEmailAndPassword(auth, email, password); } catch (e) { statusDiv.textContent = "Gagal: "+e.message; statusDiv.className="status error"; }
+            try { await createUserWithEmailAndPassword(auth, email, password); }
+            catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className="status error"; }
         };
         window.resetPassword = async function() {
             const email = document.getElementById('reset-email').value;
             const statusDiv = document.getElementById('reset-status');
             try { await sendPasswordResetEmail(auth, email); statusDiv.textContent = "Tautan reset terkirim!"; statusDiv.className = "status success"; }
-            catch (e) { statusDiv.textContent = "Gagal mengirim."; statusDiv.className = "status error"; }
+            catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className = "status error"; }
         };
         window.logout = async function() {
             localStorage.removeItem('segardekat_owner_session');
@@ -1495,12 +1680,21 @@
             gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'));
         };
 
+        // ============================================================
+        // === CABANG HELPERS ===
+        // ============================================================
         function renderCabangAktif() {
             const card = document.getElementById('cabangAktifCard');
             const namaEl = document.getElementById('cabangAktifNama');
+            const labelEl = document.getElementById('cabangAktifLabel');
             if (!card || !namaEl) return;
             if (dataKedaiSekarang && dataKedaiSekarang.nama) {
                 namaEl.textContent = dataKedaiSekarang.nama;
+                if (labelEl) {
+                    labelEl.textContent = dataKedaiSekarang.isInduk
+                        ? '🏠 LAPAK INDUK (Etalase Utama)'
+                        : '🏪 CABANG';
+                }
                 card.style.display = 'flex';
             } else {
                 card.style.display = 'none';
@@ -1512,6 +1706,33 @@
                 const q = query(collection(db, "kedai"), where("ownerUid", "==", currentOwnerUid));
                 const snap = await getDocs(q);
                 daftarCabang = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                // === C1: Auto-migrasi penanda lapak induk ===
+                const sudahAdaInduk = daftarCabang.some(c => c.isInduk === true);
+                if (!sudahAdaInduk && daftarCabang.length > 0) {
+                    const urut = [...daftarCabang].sort((a, b) => {
+                        const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+                        const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+                        return ta - tb;
+                    });
+                    const induk = urut[0];
+                    try {
+                        await updateDoc(doc(db, 'kedai', induk.id), { isInduk: true });
+                        induk.isInduk = true;
+                    } catch(e) { console.warn('Gagal tandai lapak induk:', e); }
+                }
+
+                // === C2: Auto-migrasi izinCabang ===
+                for (const c of daftarCabang) {
+                    if (!c.izinCabang) {
+                        const izinDefault = c.isInduk ? { ...IZIN_INDUK } : { ...IZIN_DEFAULT };
+                        try {
+                            await updateDoc(doc(db, 'kedai', c.id), { izinCabang: izinDefault });
+                            c.izinCabang = izinDefault;
+                        } catch(e) { console.warn('Gagal isi izinCabang default:', e); }
+                    }
+                }
+
                 return daftarCabang;
             } catch(e) {
                 console.error("Gagal muat daftar cabang:", e);
@@ -1533,6 +1754,9 @@
             }
         }
 
+        // ============================================================
+        // === NOTIFIKASI & AKADEMI ===
+        // ============================================================
         function cekResetMingguan() {
             const tujuhHari = 7*24*60*60*1000;
             const lastReset = dataKedaiSekarang.ordersResetAt?.toDate ? dataKedaiSekarang.ordersResetAt.toDate() : (dataKedaiSekarang.ordersResetAt ? new Date(dataKedaiSekarang.ordersResetAt) : null);
@@ -1739,6 +1963,9 @@
             window.eksekusiModal = function(){ window.eksekusiModal=asli; tutupModal(); gantiOwnerMenu('upgrade',document.querySelector('[data-owner-menu=akun]')); };
         };
 
+        // ============================================================
+        // === NAVIGASI MENU OWNER ===
+        // ============================================================
         window.gantiOwnerMenu = function(menu, element) {
             document.querySelectorAll('.page-view').forEach(page=>page.classList.remove('active'));
             document.getElementById('view-'+menu).classList.add('active');
@@ -1765,15 +1992,34 @@
             checkbox.checked=!checkbox.checked;
             if (checkbox.checked) putarSuaraNotifikasi();
         };
+
+        // === C7: Ubah Nomor WA (cek izin + update 2 tempat) ===
         window.bukaModalUbahNomorWA = function() {
-            bukaModal('prompt','Ubah Nomor WhatsApp','Masukkan nomor WhatsApp aktif Anda (contoh: 08123456789)','Simpan','btn-universal-utama',dataKedaiSekarang.nomorWA||'',(nilai)=>{
-                if (nilai){ if(!/^\d+$/.test(nilai)){ bukaModal('error','Format Salah','Nomor WhatsApp hanya boleh berisi angka.'); return; } updateDoc(doc(db,"kedai",currentUserUid,"kontakPrivat","dataKontak"),{nomorWA:nilai}); dataKedaiSekarang.nomorWA=nilai; bukaModal('info','Berhasil','Nomor WhatsApp berhasil diperbarui.'); }
+            if (sessionSekarang && sessionSekarang.type === 'penjaga_cabang') {
+                if (!izinStafSekarang.ubahNomorWA) {
+                    bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf mengubah Nomor WA lapak.');
+                    return;
+                }
+            }
+            bukaModal('prompt','Ubah Nomor WhatsApp Lapak',
+                'Masukkan nomor WhatsApp aktif lapak (contoh: 08123456789). Nomor ini yang akan dihubungi konsumen.',
+                'Simpan','btn-universal-utama',dataKedaiSekarang.nomorWA||'', async (nilai)=>{
+                if (!nilai) return;
+                if (!/^\d+$/.test(nilai)){ bukaModal('error','Format Salah','Nomor WhatsApp hanya boleh berisi angka.'); return; }
+                try {
+                    await updateDoc(doc(db,"kedai",currentUserUid),{ nomorWA:nilai, lastActivityAt:serverTimestamp() });
+                    await setDoc(doc(db,"kedai",currentUserUid,"kontakPrivat","dataKontak"),{ nomorWA:nilai },{ merge: true });
+                    dataKedaiSekarang.nomorWA=nilai;
+                    bukaModal('info','Berhasil','Nomor WhatsApp lapak berhasil diperbarui.');
+                } catch(e) {
+                    bukaModal('error','Gagal', pesanErrorRamah(e));
+                }
             });
             setTimeout(()=>{ const inputEl=document.getElementById('universalModalInput'); if(inputEl){inputEl.type='tel';inputEl.setAttribute('inputmode','numeric');} },100);
         };
 
         window.bukaModalUbahPassword = function() {
-            if (auth.currentUser && auth.currentUser.providerData[0].providerId==='google.com'){ bukaModal('info','Akun Google Terdeteksi','Anda login menggunakan akun Google. Untuk mengubah password, silakan kunjungi pengaturan akun Google Anda (myaccount.google.com).'); return; }
+            if (auth.currentUser && auth.currentUser.providerData[0] && auth.currentUser.providerData[0].providerId==='google.com'){ bukaModal('info','Akun Google Terdeteksi','Anda login menggunakan akun Google. Untuk mengubah password, silakan kunjungi pengaturan akun Google Anda (myaccount.google.com).'); return; }
             const modalContent=`<div class="form-group" style="text-align:left;margin-bottom:10px;"><label style="font-size:12px;font-weight:bold;">Password Lama</label><input type="password" id="pass-lama-input" placeholder="Masukkan password lama" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;"></div><div class="form-group" style="text-align:left;"><label style="font-size:12px;font-weight:bold;">Password Baru (Min. 6 Karakter)</label><input type="password" id="pass-baru-input" placeholder="Masukkan password baru" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;"></div>`;
             document.getElementById('universalModalTitle').textContent='Ubah Password';
             document.getElementById('universalModalIcon').textContent='🔒';
@@ -1790,7 +2036,7 @@
                 if(!passLama||!passBaru){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal','Password lama dan baru wajib diisi.'); return; }
                 if(passBaru.length<6){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal','Password baru minimal 6 karakter.'); return; }
                 try { const credential=EmailAuthProvider.credential(auth.currentUser.email,passLama); await reauthenticateWithCredential(auth.currentUser,credential); await updatePassword(auth.currentUser,passBaru); window.eksekusiModal=fungsiEksekusiAsli; tutupModal(); bukaModal('info','Berhasil','Password Anda berhasil diperbarui.'); }
-                catch(error){ window.eksekusiModal=fungsiEksekusiAsli; if(error.code==='auth/wrong-password') bukaModal('error','Password Lama Salah','Password lama yang Anda masukkan tidak sesuai. Silakan coba lagi.'); else bukaModal('error','Gagal','Terjadi kesalahan: '+error.message); }
+                catch(error){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal', pesanErrorRamah(error)); }
             };
         };
 
@@ -1800,7 +2046,7 @@
             desc.textContent = isOpen?"Sedang Buka":"Sedang Tutup";
             desc.style.color = isOpen?"#16a34a":"#6b7280";
             if (currentUserUid){
-                try { await updateDoc(doc(db,"kedai",currentUserUid),{isOpen:isOpen,lastActivityAt:serverTimestamp()}); dataKedaiSekarang.isOpen=isOpen; renderNotifikasi(); } catch(e){}
+                try { await updateDoc(doc(db,"kedai",currentUserUid),{isOpen:isOpen,lastActivityAt:serverTimestamp()}); dataKedaiSekarang.isOpen=isOpen; renderNotifikasi(); } catch(e){ bukaModal('error','Gagal', pesanErrorRamah(e)); }
             }
         };
         window.toggleKurir = function() {
@@ -1808,6 +2054,9 @@
             document.getElementById('input-kurir-container').style.display = isChecked?'block':'none';
         };
 
+        // ============================================================
+        // === MAP PROFIL ===
+        // ============================================================
         function initMapPin(lat, lng) {
             const defaultLat=lat||-6.2615, defaultLng=lng||106.8106;
             if(mapPin){mapPin.remove();mapPin=null;}
@@ -1836,7 +2085,7 @@
             },1000);
         }
         window.gunakanLokasiSaatIni = function() {
-            const btn=document.querySelector('.btn-current-loc');
+            const btn=document.querySelector('#modal-profil .btn-current-loc');
             const originalText=btn.innerHTML; btn.innerHTML="⏳ Mencari Lokasi..."; btn.disabled=true;
             if (navigator.geolocation){
                 navigator.geolocation.getCurrentPosition(pos=>{
@@ -1852,6 +2101,137 @@
             else initMapPin(null,null);
         }
 
+        // ============================================================
+        // === C3: MODAL EDIT LOKASI TERPISAH ===
+        // ============================================================
+        window.bukaModalEditLokasi = function() {
+            if (sessionSekarang && sessionSekarang.type === 'penjaga_cabang') {
+                if (!izinStafSekarang.ubahLokasi) {
+                    bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf mengubah lokasi cabang.');
+                    return;
+                }
+            }
+            document.getElementById('modal-lokasi-status').textContent = '';
+            document.getElementById('lokasi-alamat').value = dataKedaiSekarang.alamat || '';
+            document.getElementById('lokasi-kecamatan').value = dataKedaiSekarang.kecamatan || '';
+            document.getElementById('lokasi-kabupaten').value = dataKedaiSekarang.kabupaten || '';
+            document.getElementById('modal-edit-lokasi').style.display = 'block';
+            const lat = dataKedaiSekarang.latitude || null;
+            const lng = dataKedaiSekarang.longitude || null;
+            setTimeout(() => {
+                initMapPinLokasi(lat, lng);
+                if (lat && lng) {
+                    pendingLatLokasi = lat;
+                    pendingLngLokasi = lng;
+                    document.getElementById('coord-lat-lokasi').textContent = lat.toFixed(6);
+                    document.getElementById('coord-lng-lokasi').textContent = lng.toFixed(6);
+                }
+            }, 200);
+            setTimeout(() => { if (mapPinLokasi) mapPinLokasi.invalidateSize(); }, 350);
+        };
+
+        window.tutupModalEditLokasi = function() {
+            document.getElementById('modal-edit-lokasi').style.display = 'none';
+            if (mapPinLokasi) { mapPinLokasi.remove(); mapPinLokasi = null; markerPinLokasi = null; }
+        };
+
+        function initMapPinLokasi(lat, lng) {
+            const defaultLat = lat || dataKedaiSekarang.latitude || -6.2615;
+            const defaultLng = lng || dataKedaiSekarang.longitude || 106.8106;
+            if (mapPinLokasi) { mapPinLokasi.remove(); mapPinLokasi = null; }
+            mapPinLokasi = L.map('map-pin-lokasi').setView([defaultLat, defaultLng], 15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapPinLokasi);
+            markerPinLokasi = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(mapPinLokasi);
+            markerPinLokasi.on('dragend', e => { const p = e.target.getLatLng(); updateCoordInfoLokasi(p.lat, p.lng); });
+            mapPinLokasi.on('click', e => { markerPinLokasi.setLatLng(e.latlng); updateCoordInfoLokasi(e.latlng.lat, e.latlng.lng); });
+        }
+
+        function updateCoordInfoLokasi(lat, lng) {
+            pendingLatLokasi = lat; pendingLngLokasi = lng;
+            document.getElementById('coord-lat-lokasi').textContent = lat.toFixed(6);
+            document.getElementById('coord-lng-lokasi').textContent = lng.toFixed(6);
+            const alamatInput = document.getElementById('lokasi-alamat');
+            const kecInput = document.getElementById('lokasi-kecamatan');
+            const kabInput = document.getElementById('lokasi-kabupaten');
+            alamatInput.placeholder = 'Mencari alamat...';
+            if (geocodeTimeoutLokasi) clearTimeout(geocodeTimeoutLokasi);
+            geocodeTimeoutLokasi = setTimeout(() => {
+                fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`)
+                .then(res => res.json()).then(data => {
+                    if (data && data.display_name) {
+                        const addr = data.address;
+                        const jalan = addr.road || addr.pedestrian || addr.suburb || '';
+                        const desa = addr.village || addr.suburb || '';
+                        alamatInput.value = jalan ? `${jalan}${desa ? ', ' + desa : ''}` : data.display_name.split(', ').slice(0, 3).join(', ');
+                        kecInput.value = addr.suburb || addr.city_district || addr.town || addr.village || '';
+                        kabInput.value = addr.city || addr.county || addr.state_district || '';
+                    }
+                }).catch(() => {});
+            }, 1000);
+        }
+
+        window.gunakanLokasiSaatIniLokasi = function() {
+            const btn = document.querySelector('#modal-edit-lokasi .btn-current-loc');
+            const original = btn.innerHTML;
+            btn.innerHTML = '⏳ Mencari Lokasi...'; btn.disabled = true;
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    const lat = pos.coords.latitude, lng = pos.coords.longitude;
+                    if (markerPinLokasi) markerPinLokasi.setLatLng([lat, lng]);
+                    if (mapPinLokasi) mapPinLokasi.setView([lat, lng], 16);
+                    updateCoordInfoLokasi(lat, lng);
+                    btn.innerHTML = original; btn.disabled = false;
+                }, () => {
+                    bukaModal('error', 'Gagal', 'Gagal mendapatkan lokasi. Pastikan GPS aktif dan izin diberikan.');
+                    btn.innerHTML = original; btn.disabled = false;
+                });
+            } else {
+                bukaModal('error', 'Tidak Didukung', 'Browser Anda tidak mendukung Geolocation.');
+                btn.innerHTML = original; btn.disabled = false;
+            }
+        };
+
+        window.simpanLokasiCabang = async function() {
+            const alamat = document.getElementById('lokasi-alamat').value.trim();
+            const kecamatan = document.getElementById('lokasi-kecamatan').value.trim();
+            const kabupaten = document.getElementById('lokasi-kabupaten').value.trim();
+            const statusDiv = document.getElementById('modal-lokasi-status');
+            if (!alamat || !kecamatan || !kabupaten) {
+                statusDiv.textContent = 'Alamat, Kecamatan, dan Kabupaten wajib diisi.';
+                statusDiv.className = 'status error';
+                return;
+            }
+            if (pendingLatLokasi === null || pendingLngLokasi === null) {
+                statusDiv.textContent = 'Tentukan lokasi di peta terlebih dahulu.';
+                statusDiv.className = 'status error';
+                return;
+            }
+            statusDiv.textContent = 'Menyimpan...';
+            statusDiv.className = 'status';
+            try {
+                await updateDoc(doc(db, 'kedai', currentUserUid), {
+                    latitude: pendingLatLokasi,
+                    longitude: pendingLngLokasi,
+                    alamat, kecamatan, kabupaten,
+                    lastActivityAt: serverTimestamp()
+                });
+                dataKedaiSekarang.latitude = pendingLatLokasi;
+                dataKedaiSekarang.longitude = pendingLngLokasi;
+                dataKedaiSekarang.alamat = alamat;
+                dataKedaiSekarang.kecamatan = kecamatan;
+                dataKedaiSekarang.kabupaten = kabupaten;
+                statusDiv.textContent = 'Lokasi berhasil disimpan!';
+                statusDiv.className = 'status success';
+                setTimeout(() => { tutupModalEditLokasi(); }, 1200);
+            } catch(e) {
+                statusDiv.textContent = pesanErrorRamah(e);
+                statusDiv.className = 'status error';
+            }
+        };
+
+        // ============================================================
+        // === MODAL PROFIL ===
+        // ============================================================
         window.bukaModalProfil = function() {
             fotoProfilBlobSementara = null;
             fotoProfilAkanDihapus = false;
@@ -1949,7 +2329,6 @@
             const promoApp = document.getElementById('edit-promo-aplikasi').value.trim();
             const counter = document.getElementById('counterPromoApp');
             const warn = document.getElementById('promoWarnApp');
-
             if (counter) {
                 const len = promoApp.length;
                 counter.textContent = `${len}/60`;
@@ -1961,7 +2340,6 @@
                 if (promoApp.length >= 50) warn.classList.add('show');
                 else warn.classList.remove('show');
             }
-
             const previewChipUmum = document.getElementById('previewChipUmum');
             const previewUmumBox = document.getElementById('promoPreviewUmumBox');
             if (promoUmum) {
@@ -1970,12 +2348,10 @@
             } else {
                 previewUmumBox.style.display = 'none';
             }
-
             const previewAppBox = document.getElementById('promoPreviewAppBox');
             const previewNama = document.getElementById('previewNamaLapak');
             const previewChipApp = document.getElementById('previewChipApp');
             const previewChipUmum2 = document.getElementById('previewChipUmum2');
-
             if (promoApp) {
                 previewAppBox.style.display = 'block';
                 previewNama.textContent = dataKedaiSekarang.nama || 'Nama Lapak';
@@ -2031,7 +2407,7 @@
                 }
             } catch (e) {
                 text.textContent = 'Gagal upload foto';
-                bukaModal('error','Gagal Upload Foto', e.message);
+                bukaModal('error','Gagal Upload Foto', pesanErrorRamah(e));
                 return;
             }
 
@@ -2053,6 +2429,8 @@
 
             try {
                 if (isOwnerBaru) {
+                    payload.isInduk = true; // === C1: lapak pertama = induk ===
+                    payload.izinCabang = { ...IZIN_INDUK };
                     payload.isOpen = false;
                     payload.stats = { views: 0, waClicks: 0, favorit: 0 };
                     payload.createdAt = serverTimestamp();
@@ -2071,9 +2449,12 @@
                 }
                 setTimeout(()=>{ progress.classList.remove('show'); text.classList.remove('show'); bar.style.width='0%'; }, 800);
                 bukaModal('info','Berhasil Disimpan!','Data profil kedai Anda telah berhasil diperbarui di sistem SegarDekat.','Selesai','btn-universal-utama','',()=>{ tutupModalProfil(); renderNotifikasi(); });
-            } catch(e){ bukaModal('error','Gagal Menyimpan','Terjadi kesalahan saat menyimpan data: '+e.message); }
+            } catch(e){ bukaModal('error','Gagal Menyimpan', pesanErrorRamah(e)); }
         };
 
+        // ============================================================
+        // === PREMIUM ===
+        // ============================================================
         window.bukaAjakanPremium = function(namaFitur) {
             const iconEl=document.getElementById('universalModalIcon');
             const titleEl=document.getElementById('universalModalTitle');
@@ -2109,21 +2490,36 @@
                 document.getElementById('input-ramadan-jam').placeholder=situasionalData.placeholderJam||'Cth: 15.00 - 22.00';
                 document.getElementById('form-promo-container').classList.add('hidden');
                 document.getElementById('form-ramadan-container').classList.remove('hidden');
-                document.getElementById('input-ramadan-status').value = dataKedaiSekarang.modeRamadan?"true":"false";
+                const statusRamadan = dataKedaiSekarang.modeRamadan ? "true" : "false";
+                document.getElementById('input-ramadan-status').value = statusRamadan;
+                document.getElementById('ramadanStatusText').textContent = statusRamadan === 'true' ? 'Aktifkan Mode Ramadan' : 'Nonaktif (Gunakan Jam Normal)';
                 document.getElementById('input-ramadan-jam').value = dataKedaiSekarang.jamOperasionalRamadan||'';
             }
         };
         window.tutupModalPremium = function() { document.getElementById('modal-premium').style.display='none'; };
+
+        // === C9: Bottom sheet status Ramadan ===
+        window.bukaSheetRamadanStatus = function() {
+            const current = document.getElementById('input-ramadan-status').value === 'true';
+            bukaSheetPilihan('Status Mode Ramadan', [
+                { value: 'false', label: 'Nonaktif (Gunakan Jam Normal)', icon: '⚪', selected: !current },
+                { value: 'true', label: 'Aktifkan Mode Ramadan', icon: '🌙', selected: current }
+            ], (dipilih) => {
+                document.getElementById('input-ramadan-status').value = dipilih.value;
+                document.getElementById('ramadanStatusText').textContent = dipilih.label;
+            });
+        };
+
         window.simpanPromo = async function() {
             const promo=document.getElementById('input-promo').value.trim();
             try { await updateDoc(doc(db,"kedai",currentUserUid),{promo,lastActivityAt:serverTimestamp()}); dataKedaiSekarang.promo=promo; document.getElementById('premium-modal-status').textContent="Promo disimpan!"; document.getElementById('premium-modal-status').className="status success"; setTimeout(()=>{tutupModalPremium();renderNotifikasi();},1500); }
-            catch(e){ document.getElementById('premium-modal-status').textContent="Gagal menyimpan."; document.getElementById('premium-modal-status').className="status error"; }
+            catch(e){ document.getElementById('premium-modal-status').textContent=pesanErrorRamah(e); document.getElementById('premium-modal-status').className="status error"; }
         };
         window.simpanRamadan = async function() {
             const status=document.getElementById('input-ramadan-status').value==="true";
             const jam=document.getElementById('input-ramadan-jam').value.trim();
             try { await updateDoc(doc(db,"kedai",currentUserUid),{modeRamadan:status,jamOperasionalRamadan:jam,lastActivityAt:serverTimestamp()}); dataKedaiSekarang.modeRamadan=status; dataKedaiSekarang.jamOperasionalRamadan=jam; document.getElementById('premium-modal-status').textContent="Pengaturan disimpan!"; document.getElementById('premium-modal-status').className="status success"; setTimeout(()=>{tutupModalPremium();renderNotifikasi();},1500); }
-            catch(e){ document.getElementById('premium-modal-status').textContent="Gagal menyimpan."; document.getElementById('premium-modal-status').className="status error"; }
+            catch(e){ document.getElementById('premium-modal-status').textContent=pesanErrorRamah(e); document.getElementById('premium-modal-status').className="status error"; }
         };
         window.aktifkanPremiumSimulasi = function() {
             bukaModal('confirm','Aktifkan Premium?','Aktifkan simulasi Premium selama 30 hari?','Ya, Aktifkan','btn-universal-utama','',()=>{
@@ -2137,7 +2533,7 @@
                             updatedAt: serverTimestamp()
                         }, { merge: true });
                         bukaModal('info','Berhasil','Selamat! Akun Anda sekarang Premium. Semua cabang otomatis premium.','OK','btn-universal-utama','',()=>location.reload());
-                    } catch(e){ bukaModal('error','Gagal','Gagal mengaktifkan premium.'); }
+                    } catch(e){ bukaModal('error','Gagal', pesanErrorRamah(e)); }
                 })();
             });
         };
@@ -2186,7 +2582,16 @@
             } catch(e){ console.error('Gagal memuat panduan:',e); descEl.innerHTML='<p style="text-align:center;color:#dc2626;">Gagal memuat panduan.</p>'; }
         };
 
+        // ============================================================
+        // === MENU & HARGA ===
+        // ============================================================
         window.bukaModalMenu = function() {
+            // === C4: cek izin staf ===
+            const isStaf = sessionSekarang && sessionSekarang.type === 'penjaga_cabang';
+            if (isStaf && !izinStafSekarang.kelolaMenu) {
+                bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf menambah menu.');
+                return;
+            }
             document.getElementById('modal-menu-title').textContent = "Tambah Menu Baru";
             document.getElementById('menu-id-edit').value = '';
             document.getElementById('menu-nama').value = '';
@@ -2204,6 +2609,10 @@
             previewM.style.display = 'none'; previewM.src = '';
             placeholderM.style.display = 'flex'; actionsM.style.display = 'none';
 
+            // Tampilkan field sesuai izin
+            document.getElementById('container-nama-menu').style.display = 'block';
+            document.getElementById('container-harga-menu').style.display = 'block';
+
             if (!isPremiumActive) {
                 const currentMenuCount = document.querySelectorAll('#daftar-menu-container .product-card').length;
                 if (currentMenuCount >= 5) { bukaModal('error','Batas Menu Tercapai','Akun Reguler hanya dapat menambahkan maksimal 5 menu. Upgrade ke Premium untuk menu tanpa batas.'); return; }
@@ -2219,6 +2628,16 @@
         };
 
         window.bukaModalEditMenu = function(id, nama, harga, deskripsi, isBestSeller, fotoMenu) {
+            const isStaf = sessionSekarang && sessionSekarang.type === 'penjaga_cabang';
+            const bolehKelola = !isStaf || izinStafSekarang.kelolaMenu;
+            const bolehHarga = !isStaf || izinStafSekarang.ubahHarga;
+            const bolehBestSeller = !isStaf || izinStafSekarang.bestSeller;
+
+            if (isStaf && !bolehKelola && !bolehHarga && !bolehBestSeller) {
+                bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf mengubah menu.');
+                return;
+            }
+
             document.getElementById('modal-menu-title').textContent = "Edit Menu";
             document.getElementById('menu-id-edit').value = id;
             document.getElementById('menu-nama').value = nama;
@@ -2241,14 +2660,22 @@
                 placeholderM.style.display = 'flex'; actionsM.style.display = 'none';
             }
 
+            // === C6: tampilkan field sesuai izin ===
+            document.getElementById('container-nama-menu').style.display = bolehKelola ? 'block' : 'none';
+            document.getElementById('menu-nama').disabled = !bolehKelola;
+            document.getElementById('container-harga-menu').style.display = bolehHarga ? 'block' : 'none';
+            document.getElementById('menu-harga').disabled = !bolehHarga;
+
             if (!isPremiumActive) {
                 document.getElementById('container-deskripsi').style.display = 'none';
                 document.getElementById('container-bestseller').style.display = 'none';
                 document.getElementById('container-foto-menu').style.display = 'none';
             } else {
-                document.getElementById('container-deskripsi').style.display = 'block';
-                document.getElementById('container-bestseller').style.display = 'flex';
-                document.getElementById('container-foto-menu').style.display = 'block';
+                document.getElementById('container-deskripsi').style.display = bolehKelola ? 'block' : 'none';
+                document.getElementById('menu-deskripsi').disabled = !bolehKelola;
+                document.getElementById('container-bestseller').style.display = bolehBestSeller ? 'flex' : 'none';
+                document.getElementById('menu-bestseller').disabled = !bolehBestSeller;
+                document.getElementById('container-foto-menu').style.display = bolehKelola ? 'block' : 'none';
             }
             document.getElementById('modal-menu').style.display = 'block';
         };
@@ -2266,8 +2693,24 @@
             const deskripsi = document.getElementById('menu-deskripsi').value.trim();
             const isBestSeller = document.getElementById('menu-bestseller').checked;
             const statusDiv = document.getElementById('modal-menu-status');
+            const isStaf = sessionSekarang && sessionSekarang.type === 'penjaga_cabang';
+
             if (!nama || !hargaFormatted) { statusDiv.textContent = "Nama dan Harga wajib!"; statusDiv.className = "status error"; return; }
             const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
+
+            // === C4: cek izin staf ===
+            if (isStaf) {
+                if (!idEdit && !izinStafSekarang.kelolaMenu) {
+                    statusDiv.textContent = 'Anda tidak diizinkan menambah menu.';
+                    statusDiv.className = 'status error';
+                    return;
+                }
+                if (idEdit && !izinStafSekarang.kelolaMenu && !izinStafSekarang.ubahHarga && !izinStafSekarang.bestSeller) {
+                    statusDiv.textContent = 'Anda tidak diizinkan mengubah menu ini.';
+                    statusDiv.className = 'status error';
+                    return;
+                }
+            }
 
             let fotoMenuUrlBaru = fotoMenuUrlLama || '';
             const progressM = document.getElementById('uploadProgressMenu');
@@ -2291,7 +2734,7 @@
                     }
                 } catch (e) {
                     textM.textContent = 'Gagal upload foto';
-                    statusDiv.textContent = "Gagal upload foto: " + e.message;
+                    statusDiv.textContent = pesanErrorRamah(e);
                     statusDiv.className = "status error";
                     return;
                 }
@@ -2318,7 +2761,7 @@
                     tutupModalMenu(); statusDiv.textContent="";
                     await muatDaftarMenu(); if(isPremiumActive) await updateHasBestSeller(); renderNotifikasi();
                 },1200);
-            } catch(e){ statusDiv.textContent="Gagal menyimpan."; statusDiv.className="status error"; }
+            } catch(e){ statusDiv.textContent=pesanErrorRamah(e); statusDiv.className="status error"; }
         };
 
         async function updateHasBestSeller() {
@@ -2335,14 +2778,28 @@
             try {
                 const querySnapshot = await getDocs(collection(db,"kedai",currentUserUid,"produk"));
                 if (querySnapshot.empty){ container.innerHTML='<div class="empty-state">Belum ada menu.</div>'; return; }
+
+                const isStaf = sessionSekarang && sessionSekarang.type === 'penjaga_cabang';
+                const bolehKelola = !isStaf || izinStafSekarang.kelolaMenu;
+                const bolehHarga = !isStaf || izinStafSekarang.ubahHarga;
+                const bolehBestSeller = !isStaf || izinStafSekarang.bestSeller;
+
                 let html='';
                 querySnapshot.forEach(doc=>{
                     const data = doc.data();
                     let starHtml = '';
-                    if (isPremiumActive) starHtml = `<button class="btn-bestseller" onclick="toggleBestSeller('${doc.id}', ${data.isBestSeller||false})" title="Tandai Best Seller">${data.isBestSeller?'⭐':'☆'}</button>`;
+                    if (isPremiumActive && bolehBestSeller) starHtml = `<button class="btn-bestseller" onclick="toggleBestSeller('${doc.id}', ${data.isBestSeller||false})" title="Tandai Best Seller">${data.isBestSeller?'⭐':'☆'}</button>`;
                     const thumbHtml = (data.fotoMenu && isPremiumActive)
                         ? `<img src="${data.fotoMenu}" class="product-thumb" alt="Foto Menu" onerror="this.style.display='none'">`
                         : `<div class="product-thumb-empty">🍹</div>`;
+
+                    // === C6: tombol edit/hapus sesuai izin ===
+                    const tombolEdit = (bolehKelola || bolehHarga || bolehBestSeller)
+                        ? `<button class="btn-edit-menu" onclick="bukaModalEditMenu('${doc.id}', '${data.nama.replace(/'/g,"\\'")}', ${data.harga}, '${(data.deskripsi||'').replace(/'/g,"\\'")}', ${data.isBestSeller||false}, '${data.fotoMenu||''}')">✏️ Edit</button>`
+                        : '';
+                    const tombolHapus = bolehKelola
+                        ? `<button class="btn-hapus" onclick="konfirmasiHapus('${doc.id}', '${data.nama.replace(/'/g,"\\'")}')">🗑️ Hapus</button>`
+                        : '';
 
                     html += `<div class="product-card">
                         <div class="product-card-top">
@@ -2354,8 +2811,8 @@
                             ${starHtml}
                         </div>
                         <div class="product-card-bottom">
-                            <button class="btn-edit-menu" onclick="bukaModalEditMenu('${doc.id}', '${data.nama.replace(/'/g,"\\'")}', ${data.harga}, '${(data.deskripsi||'').replace(/'/g,"\\'")}', ${data.isBestSeller||false}, '${data.fotoMenu||''}')">✏️ Edit</button>
-                            <button class="btn-hapus" onclick="konfirmasiHapus('${doc.id}', '${data.nama.replace(/'/g,"\\'")}')">🗑️ Hapus</button>
+                            ${tombolEdit}
+                            ${tombolHapus}
                         </div>
                     </div>`;
                 });
@@ -2364,18 +2821,35 @@
         }
 
         window.toggleBestSeller = async function(id, currentStatus) {
+            const isStaf = sessionSekarang && sessionSekarang.type === 'penjaga_cabang';
+            if (isStaf && !izinStafSekarang.bestSeller) {
+                bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf mengubah status Best Seller.');
+                return;
+            }
             try { await updateDoc(doc(db,"kedai",currentUserUid,"produk",id),{isBestSeller:!currentStatus}); await muatDaftarMenu(); await updateHasBestSeller(); renderNotifikasi(); }
-            catch(e){ bukaModal('error','Gagal','Gagal mengubah status Best Seller.'); }
+            catch(e){ bukaModal('error','Gagal', pesanErrorRamah(e)); }
         };
-        window.konfirmasiHapus = function(id, nama) { idMenuYangAkanDihapus=id; document.getElementById('hapus-nama-menu').textContent=nama; document.getElementById('modal-hapus').style.display='block'; };
+        window.konfirmasiHapus = function(id, nama) {
+            const isStaf = sessionSekarang && sessionSekarang.type === 'penjaga_cabang';
+            if (isStaf && !izinStafSekarang.kelolaMenu) {
+                bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf menghapus menu.');
+                return;
+            }
+            idMenuYangAkanDihapus=id;
+            document.getElementById('hapus-nama-menu').textContent=nama;
+            document.getElementById('modal-hapus').style.display='block';
+        };
         window.tutupModalHapus = function() { document.getElementById('modal-hapus').style.display='none'; idMenuYangAkanDihapus=null; };
         document.getElementById('btn-konfirmasi-hapus').addEventListener('click', async () => {
             if (idMenuYangAkanDihapus){
                 try { await deleteDoc(doc(db,"kedai",currentUserUid,"produk",idMenuYangAkanDihapus)); tutupModalHapus(); await muatDaftarMenu(); if(isPremiumActive) await updateHasBestSeller(); renderNotifikasi(); }
-                catch(e){ bukaModal('error','Gagal','Gagal menghapus menu.'); }
+                catch(e){ bukaModal('error','Gagal', pesanErrorRamah(e)); }
             }
         });
 
+        // ============================================================
+        // === PESANAN ===
+        // ============================================================
         window.gantiTabPesanan = function(tab) {
             tabPesananAktif = tab;
             document.getElementById('tab-aktif').classList.toggle('active', tab==='aktif');
@@ -2426,7 +2900,7 @@
 
         window.menujuAlamat = async function(pesananId, lat, lng, alamat) {
             const statusMap = {'pending':'Menunggu Konfirmasi','diproses':'Sedang Dibuat','siap_diambil':'Siap Diambil','siap_diantar':'Siap Diantar','dalam_perjalanan':'Kurir Dalam Perjalanan','sudah_sampai':'Sudah Sampai','selesai':'Selesai'};
-            const lanjutJalan = async () => { try { await updateDoc(doc(db,"kedai",currentUserUid,"pesanan",pesananId),{status:'dalam_perjalanan',statusUntukKonsumen:statusMap['dalam_perjalanan']}); } catch(e){ console.error(e); bukaModal('error','Gagal','Gagal mengubah status pesanan.'); } };
+            const lanjutJalan = async () => { try { await updateDoc(doc(db,"kedai",currentUserUid,"pesanan",pesananId),{status:'dalam_perjalanan',statusUntukKonsumen:statusMap['dalam_perjalanan']}); } catch(e){ console.error(e); bukaModal('error','Gagal', pesanErrorRamah(e)); } };
             const bukaMaps = async () => { await lanjutJalan(); let mapsUrl; if(lat&&lng) mapsUrl=`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`; else if(alamat) mapsUrl=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(alamat)}`; else { bukaModal('error','Alamat Kosong','Alamat pengiriman tidak tersedia.'); return; } window.open(mapsUrl,'_blank'); };
             const alamatTeks = alamat||'(Alamat tidak tersedia)';
             document.getElementById('navPopupAlamat').innerHTML = `<span>📍</span><span><b>Alamat:</b> ${alamatTeks}</span>`;
@@ -2448,7 +2922,7 @@
                     else { await updateDoc(kedaiRef,{ordersCompleted7d:increment(1),lastActivityAt:serverTimestamp()}); dataKedaiSekarang.ordersCompleted7d=(dataKedaiSekarang.ordersCompleted7d||0)+1; }
                     renderNotifikasi();
                 }
-            } catch(e){ bukaModal('error','Gagal','Gagal mengubah status pesanan.'); }
+            } catch(e){ bukaModal('error','Gagal', pesanErrorRamah(e)); }
         };
 
         async function muatSituasionalData() {
@@ -2464,6 +2938,9 @@
             if (ikonEl) ikonEl.textContent = situasionalData.ikon||'🌙';
         }
 
+        // ============================================================
+        // === LOGIN USER ID OWNER/STAF ===
+        // ============================================================
         window.loginDenganUserIDOwner = async function() {
             const userId = document.getElementById('login-userid').value.trim().toUpperCase();
             const pin = document.getElementById('login-pin').value.trim();
@@ -2519,7 +2996,7 @@
                     await updateDoc(doc(db, 'users', userId), { lastLoginAt: serverTimestamp() });
                 } catch(e) {}
 
-                // === REVISI: daftarkan device → owner/penjaga agar Rules mengenali login via User ID ===
+                // === Daftarkan device → owner/penjaga agar Rules mengenali login via User ID ===
                 try {
                     const deviceUid = auth.currentUser.uid;
                     if (expectedRole === 'owner') {
@@ -2552,11 +3029,14 @@
                 setTimeout(() => { location.reload(); }, 800);
             } catch(e) {
                 console.error(e);
-                statusDiv.textContent = 'Gagal login: ' + e.message;
+                statusDiv.textContent = pesanErrorRamah(e);
                 statusDiv.className = 'status error';
             }
         };
 
+        // ============================================================
+        // === USER ID OWNER ===
+        // ============================================================
         window.bukaModalBuatUserIDOwner = function() {
             document.getElementById('inputNamaUserIDOwner').value = dataKedaiSekarang.nama || '';
             document.getElementById('inputPinUserIDOwner').value = '';
@@ -2604,12 +3084,12 @@
 
                 currentOwnerUserID = userId;
                 tutupModalBuatUserIDOwner();
-                bukaModal('info', 'User ID Owner Berhasil Dibuat!', 
+                bukaModal('info', 'User ID Owner Berhasil Dibuat!',
                     `User ID: ${userId}\n\nSimpan baik-baik. Gunakan User ID + PIN untuk login tanpa email/Google.`,
                     'OK', 'btn-universal-utama', '', () => { location.reload(); });
             } catch(e) {
                 console.error(e);
-                statusDiv.textContent = 'Gagal membuat User ID: ' + e.message;
+                statusDiv.textContent = 'Gagal membuat User ID: ' + pesanErrorRamah(e);
                 statusDiv.className = 'status error';
             }
         };
@@ -2624,7 +3104,7 @@
         };
 
         window.gantiPINOwner = function() {
-            bukaModal('prompt', 'Ganti PIN Owner', 
+            bukaModal('prompt', 'Ganti PIN Owner',
                 'Masukkan PIN lama dan PIN baru (6 digit). Pisahkan dengan koma, contoh: 123456,654321',
                 'Simpan', 'btn-universal-utama', '', async (nilai) => {
                     if (!nilai) return;
@@ -2643,13 +3123,13 @@
                         await updateDoc(doc(db, 'users', currentOwnerUserID), { pinHash: hashBaru });
                         bukaModal('info', 'Berhasil', 'PIN Owner berhasil diganti.');
                     } catch(e) {
-                        bukaModal('error', 'Gagal', e.message);
+                        bukaModal('error', 'Gagal', pesanErrorRamah(e));
                     }
                 });
         };
 
         // ============================================================
-        // === KELOLA CABANG — INFO STAF DI KARTU CABANG ===
+        // === KELOLA CABANG ===
         // ============================================================
         window.bukaKelolaCabang = async function() {
             gantiOwnerMenu('kelola-cabang', document.querySelector('[data-owner-menu=utama]'));
@@ -2667,7 +3147,6 @@
 
                 c._stafInfo = null;
                 try {
-                    // === REVISI: filter ownerUid agar lolos Rules ===
                     const qStaf = query(
                         collection(db, 'users'),
                         where('role', '==', 'penjaga_cabang'),
@@ -2704,7 +3183,12 @@
             let html = '';
             daftarCabang.forEach(c => {
                 const isAktif = c.id === currentUserUid;
+                const isInduk = c.isInduk === true;
                 const jumlahMenu = c._totalProduk || 0;
+
+                const badgeInduk = isInduk
+                    ? '<span class="cabang-badge-induk">🏠 INDUK</span>'
+                    : '<span class="cabang-badge-cabang">🏪 CABANG</span>';
 
                 let stafHtml = '';
                 if (c._stafInfo) {
@@ -2719,7 +3203,7 @@
                             <div class="cabang-staf-row">
                                 <span class="cabang-staf-label">PIN</span>
                                 <span class="cabang-staf-value">${s.pin}</span>
-                                <button class="cabang-staf-copy" onclick="copyStafCabang('${s.nama.replace(/'/g,"\\'")}','${c.nama.replace(/'/g,"\\'")}','${s.userId}','${s.pin}')">📋 Copy</button>
+                                <button class="cabang-staf-copy" onclick="copyStafCabang('${s.nama.replace(/'/g,"\\'")}','${(c.nama||'').replace(/'/g,"\\'")}','${s.userId}','${s.pin}')">📋 Copy</button>
                             </div>
                         </div>
                     `;
@@ -2727,11 +3211,34 @@
                     stafHtml = `<div class="cabang-staf-box"><div class="cabang-staf-empty">Belum ada staf di cabang ini.</div></div>`;
                 }
 
+                // === C2: blok izin cabang (hanya non-induk) ===
+                let izinHtml = '';
+                if (!isInduk) {
+                    const izin = c.izinCabang || IZIN_DEFAULT;
+                    let rows = '';
+                    IZIN_LABEL.forEach(item => {
+                        const checked = izin[item.key] === true;
+                        rows += `<div class="izin-row">
+                            <span class="izin-label">${item.icon} ${item.label}</span>
+                            <label class="izin-toggle">
+                                <input type="checkbox" ${checked ? 'checked' : ''} onchange="ubahIzinCabang('${c.id}','${item.key}', this.checked)">
+                                <span class="izin-slider"></span>
+                            </label>
+                        </div>`;
+                    });
+                    izinHtml = `<div class="cabang-izin-box"><div class="cabang-izin-title">🔐 Izin Cabang</div>${rows}</div>`;
+                }
+
+                const tombolHapus = isInduk
+                    ? `<button class="cabang-list-btn cabang-list-btn-hapus" disabled title="Lapak induk tidak bisa dihapus">🗑️ Hapus</button>`
+                    : `<button class="cabang-list-btn cabang-list-btn-hapus" onclick="konfirmasiHapusCabang('${c.id}')">🗑️ Hapus</button>`;
+
                 html += `
                     <div class="cabang-list-item ${isAktif ? 'aktif' : ''}">
                         <div class="cabang-list-header">
                             <div class="cabang-list-nama">
                                 🏪 ${c.nama || 'Tanpa Nama'}
+                                ${badgeInduk}
                                 ${isAktif ? '<span class="cabang-list-badge-aktif">AKTIF</span>' : ''}
                             </div>
                         </div>
@@ -2743,6 +3250,7 @@
                             📋 ${jumlahMenu} menu
                         </div>
                         ${stafHtml}
+                        ${izinHtml}
                         <div class="cabang-list-actions">
                             <button class="cabang-list-btn cabang-list-btn-pilih" 
                                 onclick="pilihCabang('${c.id}')" 
@@ -2751,14 +3259,29 @@
                             </button>
                             <button class="cabang-list-btn cabang-list-btn-edit" 
                                 onclick="editCabangDariDaftar('${c.id}')">✏️ Edit</button>
-                            <button class="cabang-list-btn cabang-list-btn-hapus" 
-                                onclick="konfirmasiHapusCabang('${c.id}')">🗑️ Hapus</button>
+                            ${tombolHapus}
                         </div>
                     </div>
                 `;
             });
             container.innerHTML = html;
         }
+
+        // === C2: ubah izin cabang langsung tersimpan ===
+        window.ubahIzinCabang = async function(cabangId, key, value) {
+            const cabang = daftarCabang.find(c => c.id === cabangId);
+            if (!cabang) return;
+            const izinBaru = { ...(cabang.izinCabang || IZIN_DEFAULT) };
+            izinBaru[key] = value;
+            try {
+                await updateDoc(doc(db, 'kedai', cabangId), { izinCabang: izinBaru });
+                cabang.izinCabang = izinBaru;
+            } catch(e) {
+                bukaModal('error', 'Gagal', pesanErrorRamah(e));
+                // revert checkbox
+                renderDaftarCabang();
+            }
+        };
 
         window.copyStafCabang = function(namaStaf, namaCabang, userId, pin) {
             const text = `Akun Staf SegarDekat\n\nNama: ${namaStaf}\nCabang: ${namaCabang}\nUser ID: ${userId}\nPIN: ${pin}\n\nLogin di: owner.html → "Masuk dengan User ID"`;
@@ -2778,14 +3301,14 @@
             localStorage.setItem('cabangAktif_' + currentOwnerUid, cabang.id);
             if (unsubscribePesanan) unsubscribePesanan();
             jumlahPesananPendingSebelumnya = 0;
-            bukaModal('info', 'Cabang Berhasil Dipilih!', 
+            bukaModal('info', 'Cabang Berhasil Dipilih!',
                 `Sekarang mengelola: ${cabang.nama}.`,
                 'OK', 'btn-universal-utama', '', () => { location.reload(); });
         };
 
         window.tambahCabangBaru = async function() {
             const kategoriDefault = dataKedaiSekarang.kategori || 'es_teh';
-            bukaModal('confirm', 'Tambah Cabang Baru?', 
+            bukaModal('confirm', 'Tambah Cabang Baru?',
                 'Cabang baru akan dibuat dengan data kosong (kategori di-copy dari cabang aktif).',
                 'Ya, Tambah', 'btn-universal-utama', '', async () => {
                     try {
@@ -2800,6 +3323,8 @@
                             hasKurir: false, radiusKurir: '', ongkirKurir: '',
                             promo: '',
                             stats: { views: 0, waClicks: 0, favorit: 0 },
+                            isInduk: false,
+                            izinCabang: { ...IZIN_DEFAULT },
                             createdAt: serverTimestamp()
                         };
                         const docRef = await addDoc(collection(db, 'kedai'), payload);
@@ -2807,12 +3332,12 @@
                         localStorage.setItem('cabangAktif_' + currentOwnerUid, docRef.id);
                         currentUserUid = docRef.id;
                         cabangAktifId = docRef.id;
-                        bukaModal('info', 'Cabang Berhasil Dibuat!', 
+                        bukaModal('info', 'Cabang Berhasil Dibuat!',
                             'Silakan isi profilnya sekarang.',
                             'Isi Profil', 'btn-universal-utama', '', () => { location.reload(); });
                     } catch(e) {
                         console.error(e);
-                        bukaModal('error', 'Gagal', 'Gagal menambah cabang: ' + e.message);
+                        bukaModal('error', 'Gagal', 'Gagal menambah cabang: ' + pesanErrorRamah(e));
                     }
                 });
         };
@@ -2821,7 +3346,7 @@
             const cabang = daftarCabang.find(c => c.id === cabangId);
             if (!cabang) { bukaModal('error', 'Gagal', 'Cabang tidak ditemukan.'); return; }
             if (cabangId !== currentUserUid) {
-                bukaModal('confirm', 'Pindah ke Cabang Ini?', 
+                bukaModal('confirm', 'Pindah ke Cabang Ini?',
                     `Untuk edit "${cabang.nama}", sistem akan pindah ke cabang ini dulu.`,
                     'Ya, Pindah & Edit', 'btn-universal-utama', '', async () => {
                         currentUserUid = cabang.id;
@@ -2835,18 +3360,19 @@
             bukaModalProfil();
         };
 
-        // ============================================================
-        // === HAPUS CABANG = HAPUS STAF + PESANAN ===
-        // ============================================================
         window.konfirmasiHapusCabang = async function(cabangId) {
             const cabang = daftarCabang.find(c => c.id === cabangId);
             if (!cabang) { bukaModal('error', 'Gagal', 'Cabang tidak ditemukan.'); return; }
+            if (cabang.isInduk === true) {
+                bukaModal('error', 'Tidak Bisa Dihapus', 'Lapak Induk tidak bisa dihapus karena berisi etalase utama.');
+                return;
+            }
             if (daftarCabang.length <= 1) {
-                bukaModal('error', 'Tidak Bisa Dihapus', 
+                bukaModal('error', 'Tidak Bisa Dihapus',
                     'Ini satu-satunya cabang. Minimal harus ada 1 cabang.');
                 return;
             }
-            bukaModal('confirm', '⚠️ Hapus Cabang?', 
+            bukaModal('confirm', '⚠️ Hapus Cabang?',
                 `Cabang "${cabang.nama}" akan dihapus PERMANEN.\n\nSemua data berikut ikut terhapus:\n• Akun staf (User ID & PIN)\n• Semua pesanan cabang\n• Data cabang\n\nEtalase menu TIDAK dihapus (mengikuti lapak induk).\n\nYakin?`,
                 'Ya, Hapus', 'btn-universal-merah', '', async () => {
                     try {
@@ -2857,7 +3383,6 @@
                             where('ownerUid', '==', currentOwnerUid)
                         );
                         const snapStaf = await getDocs(qStaf);
-
                         const snapPesanan = await getDocs(collection(db, 'kedai', cabangId, 'pesanan'));
 
                         const semuaRef = [];
@@ -2882,7 +3407,7 @@
                             if (daftarCabang.length > 0) {
                                 const cabangBaru = daftarCabang[0];
                                 localStorage.setItem('cabangAktif_' + currentOwnerUid, cabangBaru.id);
-                                bukaModal('info', 'Cabang Dihapus', 
+                                bukaModal('info', 'Cabang Dihapus',
                                     `Sekarang beralih ke "${cabangBaru.nama}".`,
                                     'OK', 'btn-universal-utama', '', () => location.reload());
                             } else {
@@ -2895,13 +3420,13 @@
                         }
                     } catch(e) {
                         console.error(e);
-                        bukaModal('error', 'Gagal', 'Gagal menghapus cabang: ' + e.message);
+                        bukaModal('error', 'Gagal', 'Gagal menghapus cabang: ' + pesanErrorRamah(e));
                     }
                 });
         };
 
         // ============================================================
-        // === KELOLA STAF — 1 CABANG = 1 STAF ===
+        // === KELOLA STAF (1 CABANG = 1 STAF) ===
         // ============================================================
         window.bukaKelolaPenjaga = function() {
             gantiOwnerMenu('kelola-penjaga', document.querySelector('[data-owner-menu=utama]'));
@@ -2920,7 +3445,6 @@
             `;
         }
 
-        // === REVISI: tambah filter ownerUid agar lolos Rules ===
         async function renderDaftarPenjaga() {
             const container = document.getElementById('daftar-penjaga-container');
             const btnTambah = document.getElementById('btn-tambah-penjaga');
@@ -2990,7 +3514,7 @@
                             <div class="penjaga-actions">
                                 <button class="penjaga-btn penjaga-btn-copy" onclick="copyPenjagaLengkap('${p.namaPanggilan}', '${p.userId}', '${p.pinPlain}')">📋 Copy Semua</button>
                                 <button class="penjaga-btn penjaga-btn-reset" onclick="resetPINPenjaga('${p.id}')">🔄 Reset PIN</button>
-                                <button class="penjaga-btn penjaga-btn-hapus" onclick="konfirmasiHapusPenjaga('${p.id}', '${p.namaPanggilan.replace(/'/g, "\\'")}')">🗑️ Hapus</button>
+                                <button class="penjaga-btn penjaga-btn-hapus" onclick="konfirmasiHapusPenjaga('${p.id}', '${(p.namaPanggilan||'').replace(/'/g, "\\'")}')">🗑️ Hapus</button>
                             </div>
                         </div>
                     `;
@@ -3002,13 +3526,13 @@
             }
         }
 
-        // === REVISI: tambah filter ownerUid pada query staf ===
         window.bukaModalTambahPenjaga = async function() {
             document.getElementById('inputNamaPenjaga').value = '';
             document.getElementById('tambahPenjagaStatus').textContent = '';
+            document.getElementById('cabangPenjagaText').textContent = 'Pilih cabang...';
+            document.getElementById('inputCabangPenjaga').value = '';
+            window._opsiCabangPenjaga = [];
 
-            const sel = document.getElementById('inputCabangPenjaga');
-            sel.innerHTML = '<option value="">Memuat cabang...</option>';
             try {
                 const q = query(collection(db, 'kedai'), where('ownerUid', '==', currentOwnerUid));
                 const snap = await getDocs(q);
@@ -3029,17 +3553,43 @@
                     console.warn('Gagal cek staf per cabang:', e);
                 }
 
-                sel.innerHTML = snap.docs.map(d => {
+                window._opsiCabangPenjaga = snap.docs.map(d => {
                     const sudahAda = cabangDenganStaf.has(d.id);
                     const nama = d.data().nama || 'Tanpa Nama';
-                    return `<option value="${d.id}" ${d.id === currentUserUid ? 'selected' : ''} ${sudahAda ? 'disabled' : ''}>${nama}${sudahAda ? ' (sudah ada staf)' : ''}</option>`;
-                }).join('');
+                    return {
+                        value: d.id,
+                        label: `${nama}${sudahAda ? ' (sudah ada staf)' : ''}`,
+                        icon: sudahAda ? '🔒' : '🏪',
+                        disabled: sudahAda,
+                        selected: d.id === currentUserUid
+                    };
+                });
+
+                // Auto-pilih cabang aktif jika belum ada staf
+                const auto = window._opsiCabangPenjaga.find(o => o.selected && !o.disabled);
+                if (auto) {
+                    document.getElementById('inputCabangPenjaga').value = auto.value;
+                    document.getElementById('cabangPenjagaText').textContent = auto.label;
+                }
             } catch(e) {
                 console.error('Gagal memuat cabang:', e);
-                sel.innerHTML = '<option value="">Gagal memuat</option>';
+                bukaModal('error', 'Gagal', pesanErrorRamah(e));
             }
 
             document.getElementById('modalTambahPenjaga').classList.add('show');
+        };
+
+        // === C9: bottom sheet pilih cabang ===
+        window.bukaSheetCabangPenjaga = function() {
+            const opsi = window._opsiCabangPenjaga || [];
+            if (opsi.length === 0) {
+                bukaModal('error', 'Tidak Ada Cabang', 'Belum ada cabang yang bisa dipilih.');
+                return;
+            }
+            bukaSheetPilihan('Pilih Cabang', opsi, (dipilih) => {
+                document.getElementById('inputCabangPenjaga').value = dipilih.value;
+                document.getElementById('cabangPenjagaText').textContent = dipilih.label;
+            });
         };
 
         window.tutupModalTambahPenjaga = function() {
@@ -3094,9 +3644,7 @@
                     ditambahkanPada: serverTimestamp()
                 });
 
-                await updateDoc(doc(db, 'kedai', cabangId), {
-                    penjagaUserId: userId
-                });
+                await updateDoc(doc(db, 'kedai', cabangId), { penjagaUserId: userId });
 
                 tutupModalTambahPenjaga();
 
@@ -3112,7 +3660,7 @@
                 }
             } catch(e) {
                 console.error(e);
-                statusDiv.textContent = 'Gagal: ' + e.message;
+                statusDiv.textContent = 'Gagal: ' + pesanErrorRamah(e);
                 statusDiv.className = 'status error';
             }
         };
@@ -3150,7 +3698,7 @@
         };
 
         window.resetPINPenjaga = async function(penjagaId) {
-            bukaModal('confirm', 'Reset PIN Staf?', 
+            bukaModal('confirm', 'Reset PIN Staf?',
                 'PIN baru akan di-generate otomatis. PIN lama tidak berlaku lagi.',
                 'Ya, Reset', 'btn-universal-utama', '', async () => {
                     try {
@@ -3162,7 +3710,7 @@
                             penjagaPinPlain: pinBaru
                         });
 
-                        bukaModal('info', 'PIN Berhasil Direset!', 
+                        bukaModal('info', 'PIN Berhasil Direset!',
                             `PIN baru: ${pinBaru}\n\nBerikan PIN ini ke staf.`,
                             'OK', 'btn-universal-utama');
                         await renderDaftarPenjaga();
@@ -3171,13 +3719,13 @@
                         }
                     } catch(e) {
                         console.error(e);
-                        bukaModal('error', 'Gagal', 'Gagal reset PIN: ' + e.message);
+                        bukaModal('error', 'Gagal', 'Gagal reset PIN: ' + pesanErrorRamah(e));
                     }
                 });
         };
 
         window.konfirmasiHapusPenjaga = function(penjagaId, nama) {
-            bukaModal('confirm', '⚠️ Hapus Staf?', 
+            bukaModal('confirm', '⚠️ Hapus Staf?',
                 `Akun staf "${nama}" akan dihapus PERMANEN. Staf tidak akan bisa login lagi.\n\nSetelah dihapus, cabang ini bisa ditambah staf baru.\n\nYakin?`,
                 'Ya, Hapus', 'btn-universal-merah', '', async () => {
                     try {
@@ -3193,10 +3741,36 @@
                         bukaModal('info', 'Berhasil', `Staf "${nama}" berhasil dihapus.`);
                     } catch(e) {
                         console.error(e);
-                        bukaModal('error', 'Gagal', 'Gagal menghapus staf: ' + e.message);
+                        bukaModal('error', 'Gagal', 'Gagal menghapus staf: ' + pesanErrorRamah(e));
                     }
                 });
         };
+
+        // ============================================================
+        // === C5: ATUR VISIBILITAS NAVIGASI STAF ===
+        // ============================================================
+        function aturNavigasiStaf() {
+            const izin = izinStafSekarang;
+            const tampilMenu = izin.kelolaMenu || izin.ubahHarga || izin.bestSeller;
+
+            const navMenu = document.getElementById('nav-menu-harga');
+            if (navMenu) navMenu.style.display = tampilMenu ? 'flex' : 'none';
+
+            const btnAddMenu = document.getElementById('btn-add-menu');
+            if (btnAddMenu) btnAddMenu.style.display = izin.kelolaMenu ? 'block' : 'none';
+
+            // Edit lokasi
+            const menuEditLokasi = document.getElementById('menu-edit-lokasi');
+            if (menuEditLokasi) menuEditLokasi.style.display = izin.ubahLokasi ? 'flex' : 'none';
+
+            // Promo
+            const menuPromo = document.getElementById('menu-promo');
+            if (menuPromo) menuPromo.style.display = izin.aturPromo ? 'flex' : 'none';
+
+            // Jam operasional / situasional
+            const menuSituasional = document.getElementById('menu-situasional');
+            if (menuSituasional) menuSituasional.style.display = izin.ubahJam ? 'flex' : 'none';
+        }
 
         // ============================================================
         // === AUTH STATE ===
@@ -3205,6 +3779,7 @@
             const sessionStr = localStorage.getItem('segardekat_owner_session');
             let session = null;
             try { session = JSON.parse(sessionStr); } catch(e) {}
+            sessionSekarang = session;
 
             if (session && session.type === 'penjaga_cabang') {
                 currentOwnerUid = session.ownerUid;
@@ -3219,6 +3794,8 @@
                     const cabangSnap = await getDoc(doc(db, 'kedai', session.cabangId));
                     if (cabangSnap.exists()) {
                         dataKedaiSekarang = { id: cabangSnap.id, ...cabangSnap.data() };
+                        izinStafSekarang = dataKedaiSekarang.izinCabang || { ...IZIN_DEFAULT };
+
                         cekResetMingguan();
                         await muatSituasionalData(); sesuaikanMenuSituasional();
 
@@ -3242,13 +3819,18 @@
                         const bannerPremium = document.getElementById('banner-premium-dasbor');
                         if (bannerPremium) bannerPremium.style.display = 'none';
 
-                        document.querySelectorAll('#view-utama .menu-section').forEach(sec => {
-                            const promoBtn = sec.querySelector('#menu-promo');
-                            const editBtn = sec.querySelector('a.menu-item[onclick="bukaModalProfil()"]');
-                            if (promoBtn || editBtn) {
-                                sec.style.display = 'none';
-                            }
-                        });
+                        // Sembunyikan menu profil khusus owner
+                        const menuSectionLapak = document.getElementById('menu-section-lapak');
+                        if (menuSectionLapak) {
+                            const editProfil = menuSectionLapak.querySelector('a.menu-item[onclick="bukaModalProfil()"]');
+                            if (editProfil) editProfil.style.display = 'none';
+                            const menuGoogle = document.getElementById('menu-google');
+                            if (menuGoogle) menuGoogle.style.display = 'none';
+                            const menuAkademi = document.getElementById('menu-akademi');
+                            if (menuAkademi) menuAkademi.style.display = 'none';
+                            const menuUpgrade = document.getElementById('menu-upgrade-premium');
+                            if (menuUpgrade) menuUpgrade.style.display = 'none';
+                        }
 
                         const blokBenefit = document.getElementById('blok-benefit-premium');
                         if (blokBenefit) blokBenefit.style.display = 'none';
@@ -3256,16 +3838,12 @@
                         const btnKembali = document.querySelector('.btn-kembali-konsumen');
                         if (btnKembali) btnKembali.style.display = 'none';
 
-                        document.querySelectorAll('.nav-item-owner').forEach(item => {
-                            if (item.dataset.ownerMenu === 'menu') {
-                                item.style.display = 'none';
-                            }
-                        });
-
                         const ownerIDCreateBtn = document.getElementById('ownerIDCreateBtn');
                         if (ownerIDCreateBtn) ownerIDCreateBtn.style.display = 'none';
                         const ownerIDCard = document.getElementById('ownerIDCard');
                         if (ownerIDCard) ownerIDCard.style.display = 'none';
+
+                        aturNavigasiStaf();
 
                         renderNotifikasi();
                         mulaiListenerPesanan();
@@ -3284,9 +3862,18 @@
                     document.getElementById('nav-owner').classList.add('hidden');
                 } else {
                     currentOwnerUid = user.uid;
+                    izinStafSekarang = {};
                     document.getElementById('login-view').classList.add('hidden');
                     document.getElementById('dashboard-view').classList.remove('hidden');
                     document.getElementById('nav-owner').classList.remove('hidden');
+
+                    // Pastikan nav Menu & Harga tampil untuk owner
+                    const navMenu = document.getElementById('nav-menu-harga');
+                    if (navMenu) navMenu.style.display = 'flex';
+                    const btnAddMenu = document.getElementById('btn-add-menu');
+                    if (btnAddMenu) btnAddMenu.style.display = 'block';
+                    const menuEditLokasi = document.getElementById('menu-edit-lokasi');
+                    if (menuEditLokasi) menuEditLokasi.style.display = 'flex';
 
                     try {
                         const ownerSnap = await getDoc(doc(db, 'users', currentOwnerUid));
@@ -3389,6 +3976,7 @@
                 currentOwnerUid = null;
                 daftarCabang = [];
                 cabangAktifId = null;
+                izinStafSekarang = {};
                 if (unsubscribePesanan) unsubscribePesanan();
                 document.getElementById('login-view').classList.remove('hidden');
                 document.getElementById('dashboard-view').classList.add('hidden');
