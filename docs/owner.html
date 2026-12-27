@@ -75,6 +75,16 @@
         .cabang-list-btn-hapus { background: #fee2e2; color: #dc2626; }
         .btn-add-cabang { display: block; width: 100%; background: #0f766e; color: white; text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; border: none; cursor: pointer; }
 
+        /* === REVISI: blok info staf di kartu cabang === */
+        .cabang-staf-box { background: #f0fdfa; border: 1px dashed #5eead4; border-radius: 8px; padding: 10px 12px; }
+        .cabang-staf-title { font-size: 10px; font-weight: 800; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+        .cabang-staf-row { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 12px; }
+        .cabang-staf-label { color: #6b7280; font-weight: 700; font-size: 11px; min-width: 58px; }
+        .cabang-staf-value { font-family: 'Courier New', monospace; font-weight: 800; color: #0f766e; font-size: 13px; letter-spacing: 1px; word-break: break-all; }
+        .cabang-staf-copy { background: linear-gradient(135deg, #0f766e, #115e59); color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: auto; flex-shrink: 0; white-space: nowrap; }
+        .cabang-staf-copy:active { transform: scale(0.95); }
+        .cabang-staf-empty { font-size: 11px; color: #9ca3af; font-style: italic; }
+
         .btn-userid-login { width: 100%; padding: 14px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 4px 12px rgba(245,158,11,0.35); margin-bottom: 15px; transition: transform 0.1s; }
         .btn-userid-login:active { transform: scale(0.97); }
         .userid-input-wrap input { font-size: 16px; font-weight: 800; letter-spacing: 2px; text-align: center; font-family: 'Courier New', monospace; text-transform: uppercase; }
@@ -661,7 +671,8 @@
                     <h2>👥 Kelola Staf</h2>
                 </div>
                 <div id="penjaga-cabang-info" style="margin-bottom: 15px;"></div>
-                <button class="btn-add-penjaga" onclick="bukaModalTambahPenjaga()">+ Tambah Staf Baru</button>
+                <button class="btn-add-penjaga" id="btn-tambah-penjaga" onclick="bukaModalTambahPenjaga()">+ Tambah Staf Baru</button>
+                <div id="penjaga-sudah-ada-info" style="display:none; margin-bottom:15px;"></div>
                 <div id="daftar-penjaga-container">
                     <div class="empty-state">Memuat daftar staf...</div>
                 </div>
@@ -1040,7 +1051,7 @@
                 </select>
             </div>
             <div class="penjaga-modal-info">
-                <b>ℹ️ Info:</b> PIN akan di-generate otomatis. Anda bisa melihat & meresetnya di daftar staf nanti.
+                <b>ℹ️ Info:</b> PIN akan di-generate otomatis. Anda bisa melihat & meresetnya di daftar staf nanti. <b>Satu cabang hanya boleh punya satu staf.</b>
             </div>
             <div id="tambahPenjagaStatus" class="status"></div>
             <div class="universal-modal-actions" style="margin-top: 10px;">
@@ -1082,10 +1093,10 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script type="module">
+        <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
@@ -1367,7 +1378,6 @@
             element.classList.add('selected'); tutupSheetKategori();
         };
 
-        // === REVISI: Toggle Password & Auth helpers ===
         window.togglePassword = function() {
             const input = document.getElementById('login-password');
             const btn = document.getElementById('btn-toggle-pass');
@@ -1451,7 +1461,6 @@
             return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
-        // === REVISI: generateUserID pakai crypto.getRandomValues ===
         function generateUserID(prefix) {
             const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
             const arr = new Uint8Array(8);
@@ -1461,7 +1470,6 @@
             return prefix + '-' + code.substring(0, 4) + '-' + code.substring(4);
         }
 
-        // === REVISI: generateUserIDUnik dengan cek getDoc ===
         async function generateUserIDUnik(prefix) {
             for (let coba = 0; coba < 10; coba++) {
                 const id = generateUserID(prefix);
@@ -1483,7 +1491,6 @@
             else input.value = '';
         };
 
-        // === REVISI: fungsi bukaHalamanUpgrade yang hilang ===
         window.bukaHalamanUpgrade = function() {
             gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'));
         };
@@ -2543,7 +2550,6 @@
             document.getElementById('modalBuatUserIDOwner').classList.remove('show');
         };
 
-        // === REVISI: pakai generateUserIDUnik ===
         window.simpanUserIDOwner = async function() {
             const nama = document.getElementById('inputNamaUserIDOwner').value.trim();
             const pin = document.getElementById('inputPinUserIDOwner').value.trim();
@@ -2623,19 +2629,50 @@
                 });
         };
 
+        // ============================================================
+        // === REVISI: KELOLA CABANG — INFO STAF DI KARTU CABANG ===
+        // ============================================================
         window.bukaKelolaCabang = async function() {
             gantiOwnerMenu('kelola-cabang', document.querySelector('[data-owner-menu=utama]'));
             renderDaftarCabang();
-            await muatJumlahMenuCabang();
+            await muatInfoCabang();
             renderDaftarCabang();
         };
 
-        async function muatJumlahMenuCabang() {
+        // === REVISI: ganti nama & perluas — muat jumlah menu + info staf per cabang ===
+        async function muatInfoCabang() {
             for (const c of daftarCabang) {
+                // jumlah menu
                 try {
                     const snap = await getDocs(collection(db, 'kedai', c.id, 'produk'));
                     c._totalProduk = snap.size;
                 } catch(e) { c._totalProduk = 0; }
+
+                // === REVISI: info staf (1 cabang = 1 staf) ===
+                c._stafInfo = null;
+                try {
+                    const qStaf = query(
+                        collection(db, 'users'),
+                        where('role', '==', 'penjaga_cabang'),
+                        where('cabangId', '==', c.id)
+                    );
+                    const snapStaf = await getDocs(qStaf);
+                    if (!snapStaf.empty) {
+                        const docStaf = snapStaf.docs[0];
+                        const dataStaf = docStaf.data();
+                        let pinPlain = '-';
+                        try {
+                            const pinSnap = await getDoc(doc(db, 'kedai', c.id, 'penjagaPrivat', docStaf.id));
+                            if (pinSnap.exists()) pinPlain = pinSnap.data().penjagaPinPlain || '-';
+                        } catch(e) {}
+                        c._stafInfo = {
+                            id: docStaf.id,
+                            nama: dataStaf.namaPanggilan || 'Staf',
+                            userId: dataStaf.userId || docStaf.id,
+                            pin: pinPlain
+                        };
+                    }
+                } catch(e) { console.warn('Gagal muat staf cabang:', e); }
             }
         }
 
@@ -2650,6 +2687,29 @@
             daftarCabang.forEach(c => {
                 const isAktif = c.id === currentUserUid;
                 const jumlahMenu = c._totalProduk || 0;
+
+                // === REVISI: blok info staf ===
+                let stafHtml = '';
+                if (c._stafInfo) {
+                    const s = c._stafInfo;
+                    stafHtml = `
+                        <div class="cabang-staf-box">
+                            <div class="cabang-staf-title">👤 Staf Cabang: ${s.nama}</div>
+                            <div class="cabang-staf-row">
+                                <span class="cabang-staf-label">User ID</span>
+                                <span class="cabang-staf-value">${s.userId}</span>
+                            </div>
+                            <div class="cabang-staf-row">
+                                <span class="cabang-staf-label">PIN</span>
+                                <span class="cabang-staf-value">${s.pin}</span>
+                                <button class="cabang-staf-copy" onclick="copyStafCabang('${s.nama.replace(/'/g,"\\'")}','${c.nama.replace(/'/g,"\\'")}','${s.userId}','${s.pin}')">📋 Copy</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    stafHtml = `<div class="cabang-staf-box"><div class="cabang-staf-empty">Belum ada staf di cabang ini.</div></div>`;
+                }
+
                 html += `
                     <div class="cabang-list-item ${isAktif ? 'aktif' : ''}">
                         <div class="cabang-list-header">
@@ -2665,6 +2725,7 @@
                             ${c.isPremium ? '👑 Premium' : '⚪ Reguler'} •
                             📋 ${jumlahMenu} menu
                         </div>
+                        ${stafHtml}
                         <div class="cabang-list-actions">
                             <button class="cabang-list-btn cabang-list-btn-pilih" 
                                 onclick="pilihCabang('${c.id}')" 
@@ -2681,6 +2742,16 @@
             });
             container.innerHTML = html;
         }
+
+        // === REVISI: copy UID + PIN staf dalam satu tombol ===
+        window.copyStafCabang = function(namaStaf, namaCabang, userId, pin) {
+            const text = `Akun Staf SegarDekat\n\nNama: ${namaStaf}\nCabang: ${namaCabang}\nUser ID: ${userId}\nPIN: ${pin}\n\nLogin di: owner.html → "Masuk dengan User ID"`;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    bukaModal('info', 'Berhasil', 'User ID & PIN staf disalin ke clipboard.');
+                });
+            }
+        };
 
         window.pilihCabang = async function(cabangId) {
             const cabang = daftarCabang.find(c => c.id === cabangId);
@@ -2748,6 +2819,9 @@
             bukaModalProfil();
         };
 
+        // ============================================================
+        // === REVISI: HAPUS CABANG = HAPUS STAF + PESANAN ===
+        // ============================================================
         window.konfirmasiHapusCabang = async function(cabangId) {
             const cabang = daftarCabang.find(c => c.id === cabangId);
             if (!cabang) { bukaModal('error', 'Gagal', 'Cabang tidak ditemukan.'); return; }
@@ -2757,11 +2831,40 @@
                 return;
             }
             bukaModal('confirm', '⚠️ Hapus Cabang?', 
-                `Cabang "${cabang.nama}" akan dihapus PERMANEN. Semua menu, pesanan, data cabang HILANG.\n\nYakin?`,
+                `Cabang "${cabang.nama}" akan dihapus PERMANEN.\n\nSemua data berikut ikut terhapus:\n• Akun staf (User ID & PIN)\n• Semua pesanan cabang\n• Data cabang\n\nEtalase menu TIDAK dihapus (mengikuti lapak induk).\n\nYakin?`,
                 'Ya, Hapus', 'btn-universal-merah', '', async () => {
                     try {
-                        await deleteDoc(doc(db, 'kedai', cabangId));
+                        // 1) Ambil semua staf di cabang ini
+                        const qStaf = query(
+                            collection(db, 'users'),
+                            where('role', '==', 'penjaga_cabang'),
+                            where('cabangId', '==', cabangId)
+                        );
+                        const snapStaf = await getDocs(qStaf);
+
+                        // 2) Ambil semua pesanan cabang ini
+                        const snapPesanan = await getDocs(collection(db, 'kedai', cabangId, 'pesanan'));
+
+                        // 3) Hapus dalam batch (max 500 per batch; kalau lebih, loop)
+                        const semuaRef = [];
+                        snapStaf.docs.forEach(d => {
+                            semuaRef.push(doc(db, 'users', d.id));
+                            semuaRef.push(doc(db, 'kedai', cabangId, 'penjagaPrivat', d.id));
+                        });
+                        snapPesanan.docs.forEach(d => {
+                            semuaRef.push(doc(db, 'kedai', cabangId, 'pesanan', d.id));
+                        });
+                        semuaRef.push(doc(db, 'kedai', cabangId));
+
+                        // Batch hapus
+                        for (let i = 0; i < semuaRef.length; i += 450) {
+                            const batch = writeBatch(db);
+                            semuaRef.slice(i, i + 450).forEach(ref => batch.delete(ref));
+                            await batch.commit();
+                        }
+
                         await muatDaftarCabang();
+
                         if (cabangId === currentUserUid) {
                             if (daftarCabang.length > 0) {
                                 const cabangBaru = daftarCabang[0];
@@ -2773,6 +2876,7 @@
                                 bukaModal('info', 'Cabang Dihapus', 'Cabang berhasil dihapus.', 'OK', 'btn-universal-utama', '', () => location.reload());
                             }
                         } else {
+                            await muatInfoCabang();
                             renderDaftarCabang();
                             bukaModal('info', 'Cabang Dihapus', `Cabang "${cabang.nama}" berhasil dihapus.`);
                         }
@@ -2783,6 +2887,9 @@
                 });
         };
 
+        // ============================================================
+        // === REVISI: KELOLA STAF — 1 CABANG = 1 STAF ===
+        // ============================================================
         window.bukaKelolaPenjaga = function() {
             gantiOwnerMenu('kelola-penjaga', document.querySelector('[data-owner-menu=utama]'));
             renderInfoCabangPenjaga();
@@ -2802,6 +2909,8 @@
 
         async function renderDaftarPenjaga() {
             const container = document.getElementById('daftar-penjaga-container');
+            const btnTambah = document.getElementById('btn-tambah-penjaga');
+            const sudahAdaInfo = document.getElementById('penjaga-sudah-ada-info');
             if (!container) return;
             container.innerHTML = '<div class="empty-state">Memuat daftar staf...</div>';
 
@@ -2815,7 +2924,16 @@
 
                 if (snap.empty) {
                     container.innerHTML = '<div class="empty-state">Belum ada staf di cabang ini.<br>Klik "+ Tambah Staf Baru" untuk menambah.</div>';
+                    if (btnTambah) { btnTambah.style.display = 'block'; btnTambah.disabled = false; btnTambah.textContent = '+ Tambah Staf Baru'; }
+                    if (sudahAdaInfo) sudahAdaInfo.style.display = 'none';
                     return;
+                }
+
+                // === REVISI: karena 1 cabang = 1 staf, sembunyikan tombol tambah ===
+                if (btnTambah) { btnTambah.style.display = 'none'; }
+                if (sudahAdaInfo) {
+                    sudahAdaInfo.style.display = 'block';
+                    sudahAdaInfo.innerHTML = `<div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:10px;padding:12px 14px;font-size:12px;color:#92400e;line-height:1.6;"><b>ℹ️ Info:</b> Satu cabang hanya boleh punya <b>satu staf</b>. Untuk mengganti staf, hapus staf lama terlebih dahulu.</div>`;
                 }
 
                 const penjagaList = [];
@@ -2879,7 +2997,20 @@
             try {
                 const q = query(collection(db, 'kedai'), where('ownerUid', '==', currentOwnerUid));
                 const snap = await getDocs(q);
-                sel.innerHTML = snap.docs.map(d => `<option value="${d.id}" ${d.id === currentUserUid ? 'selected' : ''}>${d.data().nama || 'Tanpa Nama'}</option>`).join('');
+
+                // === REVISI: tandai cabang yang sudah punya staf, nonaktifkan opsi ===
+                const cabangDenganStaf = new Set();
+                const snapStaf = await getDocs(query(collection(db, 'users'), where('role', '==', 'penjaga_cabang')));
+                snapStaf.forEach(d => {
+                    const data = d.data();
+                    if (data.cabangId) cabangDenganStaf.add(data.cabangId);
+                });
+
+                sel.innerHTML = snap.docs.map(d => {
+                    const sudahAda = cabangDenganStaf.has(d.id);
+                    const nama = d.data().nama || 'Tanpa Nama';
+                    return `<option value="${d.id}" ${d.id === currentUserUid ? 'selected' : ''} ${sudahAda ? 'disabled' : ''}>${nama}${sudahAda ? ' (sudah ada staf)' : ''}</option>`;
+                }).join('');
             } catch(e) {
                 sel.innerHTML = '<option value="">Gagal memuat</option>';
             }
@@ -2891,7 +3022,7 @@
             document.getElementById('modalTambahPenjaga').classList.remove('show');
         };
 
-        // === REVISI: pakai generateUserIDUnik ===
+        // === REVISI: cek 1 cabang = 1 staf sebelum simpan ===
         window.simpanPenjagaBaru = async function() {
             const nama = document.getElementById('inputNamaPenjaga').value.trim();
             const cabangId = document.getElementById('inputCabangPenjaga').value;
@@ -2904,6 +3035,19 @@
             statusDiv.className = 'status';
 
             try {
+                // === REVISI: cek apakah cabang sudah punya staf ===
+                const qCek = query(
+                    collection(db, 'users'),
+                    where('role', '==', 'penjaga_cabang'),
+                    where('cabangId', '==', cabangId)
+                );
+                const snapCek = await getDocs(qCek);
+                if (!snapCek.empty) {
+                    statusDiv.textContent = 'Cabang ini sudah punya staf. Hapus staf lama dulu sebelum menambah yang baru.';
+                    statusDiv.className = 'status error';
+                    return;
+                }
+
                 const userId = await generateUserIDUnik('SDS');
                 const pin = String(Math.floor(100000 + Math.random() * 900000));
                 const pinHash = await hashPinOwner(pin);
@@ -2940,6 +3084,10 @@
                 document.getElementById('modalHasilBuatPenjaga').classList.add('show');
 
                 await renderDaftarPenjaga();
+                // refresh kartu cabang kalau lagi di halaman kelola cabang
+                if (document.getElementById('view-kelola-cabang').classList.contains('active')) {
+                    await muatInfoCabang(); renderDaftarCabang();
+                }
             } catch(e) {
                 console.error(e);
                 statusDiv.textContent = 'Gagal: ' + e.message;
@@ -2996,6 +3144,9 @@
                             `PIN baru: ${pinBaru}\n\nBerikan PIN ini ke staf.`,
                             'OK', 'btn-universal-utama');
                         await renderDaftarPenjaga();
+                        if (document.getElementById('view-kelola-cabang').classList.contains('active')) {
+                            await muatInfoCabang(); renderDaftarCabang();
+                        }
                     } catch(e) {
                         console.error(e);
                         bukaModal('error', 'Gagal', 'Gagal reset PIN: ' + e.message);
@@ -3003,14 +3154,22 @@
                 });
         };
 
+        // === REVISI: hapus staf = reset penjagaUserId di kedai + hapus privasi ===
         window.konfirmasiHapusPenjaga = function(penjagaId, nama) {
             bukaModal('confirm', '⚠️ Hapus Staf?', 
-                `Akun staf "${nama}" akan dihapus PERMANEN. Staf tidak akan bisa login lagi.\n\nYakin?`,
+                `Akun staf "${nama}" akan dihapus PERMANEN. Staf tidak akan bisa login lagi.\n\nSetelah dihapus, cabang ini bisa ditambah staf baru.\n\nYakin?`,
                 'Ya, Hapus', 'btn-universal-merah', '', async () => {
                     try {
                         await deleteDoc(doc(db, 'users', penjagaId));
                         await deleteDoc(doc(db, 'kedai', currentUserUid, 'penjagaPrivat', penjagaId));
+                        // reset penjagaUserId agar cabang bisa tambah staf baru
+                        try {
+                            await updateDoc(doc(db, 'kedai', currentUserUid), { penjagaUserId: null });
+                        } catch(e) {}
                         await renderDaftarPenjaga();
+                        if (document.getElementById('view-kelola-cabang').classList.contains('active')) {
+                            await muatInfoCabang(); renderDaftarCabang();
+                        }
                         bukaModal('info', 'Berhasil', `Staf "${nama}" berhasil dihapus.`);
                     } catch(e) {
                         console.error(e);
@@ -3019,6 +3178,9 @@
                 });
         };
 
+        // ============================================================
+        // === AUTH STATE ===
+        // ============================================================
         onAuthStateChanged(auth, async user => {
             const sessionStr = localStorage.getItem('segardekat_owner_session');
             let session = null;
