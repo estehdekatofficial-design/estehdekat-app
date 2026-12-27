@@ -2988,35 +2988,48 @@
             }
         }
 
-        window.bukaModalTambahPenjaga = async function() {
-            document.getElementById('inputNamaPenjaga').value = '';
-            document.getElementById('tambahPenjagaStatus').textContent = '';
+       window.bukaModalTambahPenjaga = async function() {
+    document.getElementById('inputNamaPenjaga').value = '';
+    document.getElementById('tambahPenjagaStatus').textContent = '';
 
-            const sel = document.getElementById('inputCabangPenjaga');
-            sel.innerHTML = '<option value="">Memuat cabang...</option>';
-            try {
-                const q = query(collection(db, 'kedai'), where('ownerUid', '==', currentOwnerUid));
-                const snap = await getDocs(q);
+    const sel = document.getElementById('inputCabangPenjaga');
+    sel.innerHTML = '<option value="">Memuat cabang...</option>';
+    try {
+        // 1) Ambil cabang milik owner ini
+        const q = query(collection(db, 'kedai'), where('ownerUid', '==', currentOwnerUid));
+        const snap = await getDocs(q);
 
-                // === REVISI: tandai cabang yang sudah punya staf, nonaktifkan opsi ===
-                const cabangDenganStaf = new Set();
-                const snapStaf = await getDocs(query(collection(db, 'users'), where('role', '==', 'penjaga_cabang')));
-                snapStaf.forEach(d => {
-                    const data = d.data();
-                    if (data.cabangId) cabangDenganStaf.add(data.cabangId);
-                });
+        // 2) Ambil staf HANYA milik owner ini (filter ownerUid — sesuai Rules)
+        const cabangDenganStaf = new Set();
+        try {
+            const qStaf = query(
+                collection(db, 'users'),
+                where('role', '==', 'penjaga_cabang'),
+                where('ownerUid', '==', currentOwnerUid)
+            );
+            const snapStaf = await getDocs(qStaf);
+            snapStaf.forEach(d => {
+                const data = d.data();
+                if (data.cabangId) cabangDenganStaf.add(data.cabangId);
+            });
+        } catch(e) {
+            // Jangan gagalkan modal jika cek staf gagal;
+            // pengecekan final tetap di simpanPenjagaBaru()
+            console.warn('Gagal cek staf per cabang:', e);
+        }
 
-                sel.innerHTML = snap.docs.map(d => {
-                    const sudahAda = cabangDenganStaf.has(d.id);
-                    const nama = d.data().nama || 'Tanpa Nama';
-                    return `<option value="${d.id}" ${d.id === currentUserUid ? 'selected' : ''} ${sudahAda ? 'disabled' : ''}>${nama}${sudahAda ? ' (sudah ada staf)' : ''}</option>`;
-                }).join('');
-            } catch(e) {
-                sel.innerHTML = '<option value="">Gagal memuat</option>';
-            }
+        sel.innerHTML = snap.docs.map(d => {
+            const sudahAda = cabangDenganStaf.has(d.id);
+            const nama = d.data().nama || 'Tanpa Nama';
+            return `<option value="${d.id}" ${d.id === currentUserUid ? 'selected' : ''} ${sudahAda ? 'disabled' : ''}>${nama}${sudahAda ? ' (sudah ada staf)' : ''}</option>`;
+        }).join('');
+    } catch(e) {
+        console.error('Gagal memuat cabang:', e);
+        sel.innerHTML = '<option value="">Gagal memuat</option>';
+    }
 
-            document.getElementById('modalTambahPenjaga').classList.add('show');
-        };
+    document.getElementById('modalTambahPenjaga').classList.add('show');
+};
 
         window.tutupModalTambahPenjaga = function() {
             document.getElementById('modalTambahPenjaga').classList.remove('show');
