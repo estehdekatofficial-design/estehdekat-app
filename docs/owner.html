@@ -1171,7 +1171,7 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-        <script type="module">
+            <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -1218,13 +1218,13 @@
         let fotoMenuUrlLama = null;
         let fotoMenuAkanDihapus = false;
 
-        // === STATE MODAL EDIT LOKASI (C3) ===
+        // === STATE MODAL EDIT LOKASI ===
         let mapPinLokasi = null;
         let markerPinLokasi = null;
         let pendingLatLokasi = null, pendingLngLokasi = null;
         let geocodeTimeoutLokasi = null;
 
-        // === STATE SHEET PILIHAN GENERIK (C9) ===
+        // === STATE SHEET PILIHAN GENERIK ===
         let sheetPilihanCallback = null;
 
         // === STATE IZIN STAF ===
@@ -1273,7 +1273,25 @@
         let situasionalData = { ...SITUASIONAL_DEFAULT };
 
         // ============================================================
-        // === C8: PESAN ERROR RAMAH ===
+        // === HELPER: ID LAPAK INDUK (ETALASE UTAMA) ===
+        // ============================================================
+        function getIndukId() {
+            if (daftarCabang && daftarCabang.length > 0) {
+                const induk = daftarCabang.find(c => c.isInduk === true);
+                if (induk) return induk.id;
+                // Fallback: lapak paling awal dibuat
+                const urut = [...daftarCabang].sort((a, b) => {
+                    const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+                    const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+                    return ta - tb;
+                });
+                return urut[0].id;
+            }
+            return currentUserUid;
+        }
+
+        // ============================================================
+        // === PESAN ERROR RAMAH ===
         // ============================================================
         function pesanErrorRamah(e) {
             const code = e?.code || '';
@@ -1307,7 +1325,7 @@
         }
 
         // ============================================================
-        // === C9: BOTTOM SHEET PILIHAN GENERIK ===
+        // === BOTTOM SHEET PILIHAN GENERIK ===
         // ============================================================
         window.bukaSheetPilihan = function(judul, opsi, onPilih) {
             document.getElementById('bsPilihanJudul').textContent = judul;
@@ -1731,7 +1749,6 @@
                 const snap = await getDocs(q);
                 daftarCabang = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-                // === C1: Auto-migrasi penanda lapak induk ===
                 const sudahAdaInduk = daftarCabang.some(c => c.isInduk === true);
                 if (!sudahAdaInduk && daftarCabang.length > 0) {
                     const urut = [...daftarCabang].sort((a, b) => {
@@ -1746,7 +1763,6 @@
                     } catch(e) { console.warn('Gagal tandai lapak induk:', e); }
                 }
 
-                // === C2: Auto-migrasi izinCabang ===
                 for (const c of daftarCabang) {
                     if (!c.izinCabang) {
                         const izinDefault = c.isInduk ? { ...IZIN_INDUK } : { ...IZIN_DEFAULT };
@@ -2017,7 +2033,6 @@
             if (checkbox.checked) putarSuaraNotifikasi();
         };
 
-        // === C7: Ubah Nomor WA (cek izin + update 2 tempat) ===
         window.bukaModalUbahNomorWA = function() {
             if (sessionSekarang && sessionSekarang.type === 'penjaga_cabang') {
                 if (!izinStafSekarang.ubahNomorWA) {
@@ -2126,7 +2141,7 @@
         }
 
         // ============================================================
-        // === C3: MODAL EDIT LOKASI TERPISAH ===
+        // === MODAL EDIT LOKASI TERPISAH ===
         // ============================================================
         window.bukaModalEditLokasi = function() {
             if (sessionSekarang && sessionSekarang.type === 'penjaga_cabang') {
@@ -2453,7 +2468,7 @@
 
             try {
                 if (isOwnerBaru) {
-                    payload.isInduk = true; // === C1: lapak pertama = induk ===
+                    payload.isInduk = true;
                     payload.izinCabang = { ...IZIN_INDUK };
                     payload.isOpen = false;
                     payload.stats = { views: 0, waClicks: 0, favorit: 0 };
@@ -2522,7 +2537,6 @@
         };
         window.tutupModalPremium = function() { document.getElementById('modal-premium').style.display='none'; };
 
-        // === C9: Bottom sheet status Ramadan ===
         window.bukaSheetRamadanStatus = function() {
             const current = document.getElementById('input-ramadan-status').value === 'true';
             bukaSheetPilihan('Status Mode Ramadan', [
@@ -2607,10 +2621,9 @@
         };
 
         // ============================================================
-        // === MENU & HARGA ===
+        // === MENU & HARGA (ETALASE DARI LAPAK INDUK) ===
         // ============================================================
         window.bukaModalMenu = function() {
-            // === C4: cek izin staf ===
             const isStaf = sessionSekarang && sessionSekarang.type === 'penjaga_cabang';
             if (isStaf && !izinStafSekarang.kelolaMenu) {
                 bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf menambah menu.');
@@ -2633,7 +2646,6 @@
             previewM.style.display = 'none'; previewM.src = '';
             placeholderM.style.display = 'flex'; actionsM.style.display = 'none';
 
-            // Tampilkan field sesuai izin
             document.getElementById('container-nama-menu').style.display = 'block';
             document.getElementById('container-harga-menu').style.display = 'block';
 
@@ -2684,7 +2696,6 @@
                 placeholderM.style.display = 'flex'; actionsM.style.display = 'none';
             }
 
-            // === C6: tampilkan field sesuai izin ===
             document.getElementById('container-nama-menu').style.display = bolehKelola ? 'block' : 'none';
             document.getElementById('menu-nama').disabled = !bolehKelola;
             document.getElementById('container-harga-menu').style.display = bolehHarga ? 'block' : 'none';
@@ -2722,7 +2733,6 @@
             if (!nama || !hargaFormatted) { statusDiv.textContent = "Nama dan Harga wajib!"; statusDiv.className = "status error"; return; }
             const hargaAsli = parseInt(hargaFormatted.replace(/\./g, ''));
 
-            // === C4: cek izin staf ===
             if (isStaf) {
                 if (!idEdit && !izinStafSekarang.kelolaMenu) {
                     statusDiv.textContent = 'Anda tidak diizinkan menambah menu.';
@@ -2771,15 +2781,17 @@
                 payload.fotoMenu = fotoMenuUrlBaru;
             }
             try {
+                // === ETALASE SELALU DI LAPAK INDUK ===
+                const targetId = getIndukId();
                 if (idEdit) {
-                    await updateDoc(doc(db,"kedai",currentUserUid,"produk",idEdit), payload);
+                    await updateDoc(doc(db,"kedai",targetId,"produk",idEdit), payload);
                     statusDiv.textContent = "Menu berhasil diperbarui!"; statusDiv.className = "status success";
                 } else {
                     payload.createdAt = serverTimestamp();
-                    await addDoc(collection(db,"kedai",currentUserUid,"produk"), payload);
+                    await addDoc(collection(db,"kedai",targetId,"produk"), payload);
                     statusDiv.textContent = "Menu ditambahkan!"; statusDiv.className = "status success";
                 }
-                try { await updateDoc(doc(db,"kedai",currentUserUid),{lastActivityAt:serverTimestamp()}); } catch(e){}
+                try { await updateDoc(doc(db,"kedai",targetId),{lastActivityAt:serverTimestamp()}); } catch(e){}
                 setTimeout(async()=>{
                     progressM.classList.remove('show'); textM.classList.remove('show'); barM.style.width='0%';
                     tutupModalMenu(); statusDiv.textContent="";
@@ -2790,9 +2802,13 @@
 
         async function updateHasBestSeller() {
             try {
-                const snap = await getDocs(collection(db,"kedai",currentUserUid,"produk"));
+                const targetId = getIndukId();
+                const snap = await getDocs(collection(db,"kedai",targetId,"produk"));
                 let adaBestSeller=false; snap.forEach(d=>{ if(d.data().isBestSeller) adaBestSeller=true; });
-                if (dataKedaiSekarang.hasBestSeller!==adaBestSeller){ await updateDoc(doc(db,"kedai",currentUserUid),{hasBestSeller:adaBestSeller}); dataKedaiSekarang.hasBestSeller=adaBestSeller; }
+                if (dataKedaiSekarang.hasBestSeller!==adaBestSeller){
+                    await updateDoc(doc(db,"kedai",targetId),{hasBestSeller:adaBestSeller});
+                    dataKedaiSekarang.hasBestSeller=adaBestSeller;
+                }
             } catch(e){}
         }
 
@@ -2800,7 +2816,9 @@
             const container = document.getElementById('daftar-menu-container');
             container.innerHTML = '<div class="empty-state">Memuat menu...</div>';
             try {
-                const querySnapshot = await getDocs(collection(db,"kedai",currentUserUid,"produk"));
+                // === ETALASE SELALU DARI LAPAK INDUK ===
+                const targetId = getIndukId();
+                const querySnapshot = await getDocs(collection(db,"kedai",targetId,"produk"));
                 if (querySnapshot.empty){ container.innerHTML='<div class="empty-state">Belum ada menu.</div>'; return; }
 
                 const isStaf = sessionSekarang && sessionSekarang.type === 'penjaga_cabang';
@@ -2817,7 +2835,6 @@
                         ? `<img src="${data.fotoMenu}" class="product-thumb" alt="Foto Menu" onerror="this.style.display='none'">`
                         : `<div class="product-thumb-empty">🍹</div>`;
 
-                    // === C6: tombol edit/hapus sesuai izin ===
                     const tombolEdit = (bolehKelola || bolehHarga || bolehBestSeller)
                         ? `<button class="btn-edit-menu" onclick="bukaModalEditMenu('${doc.id}', '${data.nama.replace(/'/g,"\\'")}', ${data.harga}, '${(data.deskripsi||'').replace(/'/g,"\\'")}', ${data.isBestSeller||false}, '${data.fotoMenu||''}')">✏️ Edit</button>`
                         : '';
@@ -2850,7 +2867,11 @@
                 bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf mengubah status Best Seller.');
                 return;
             }
-            try { await updateDoc(doc(db,"kedai",currentUserUid,"produk",id),{isBestSeller:!currentStatus}); await muatDaftarMenu(); await updateHasBestSeller(); renderNotifikasi(); }
+            try {
+                const targetId = getIndukId();
+                await updateDoc(doc(db,"kedai",targetId,"produk",id),{isBestSeller:!currentStatus});
+                await muatDaftarMenu(); await updateHasBestSeller(); renderNotifikasi();
+            }
             catch(e){ bukaModal('error','Gagal', pesanErrorRamah(e)); }
         };
         window.konfirmasiHapus = function(id, nama) {
@@ -2866,7 +2887,11 @@
         window.tutupModalHapus = function() { document.getElementById('modal-hapus').style.display='none'; idMenuYangAkanDihapus=null; };
         document.getElementById('btn-konfirmasi-hapus').addEventListener('click', async () => {
             if (idMenuYangAkanDihapus){
-                try { await deleteDoc(doc(db,"kedai",currentUserUid,"produk",idMenuYangAkanDihapus)); tutupModalHapus(); await muatDaftarMenu(); if(isPremiumActive) await updateHasBestSeller(); renderNotifikasi(); }
+                try {
+                    const targetId = getIndukId();
+                    await deleteDoc(doc(db,"kedai",targetId,"produk",idMenuYangAkanDihapus));
+                    tutupModalHapus(); await muatDaftarMenu(); if(isPremiumActive) await updateHasBestSeller(); renderNotifikasi();
+                }
                 catch(e){ bukaModal('error','Gagal', pesanErrorRamah(e)); }
             }
         });
@@ -3020,7 +3045,6 @@
                     await updateDoc(doc(db, 'users', userId), { lastLoginAt: serverTimestamp() });
                 } catch(e) {}
 
-                // === Daftarkan device → owner/penjaga agar Rules mengenali login via User ID ===
                 try {
                     const deviceUid = auth.currentUser.uid;
                     if (expectedRole === 'owner') {
@@ -3163,9 +3187,10 @@
         };
 
         async function muatInfoCabang() {
+            const indukId = getIndukId();
             for (const c of daftarCabang) {
                 try {
-                    const snap = await getDocs(collection(db, 'kedai', c.id, 'produk'));
+                    const snap = await getDocs(collection(db, 'kedai', indukId, 'produk'));
                     c._totalProduk = snap.size;
                 } catch(e) { c._totalProduk = 0; }
 
@@ -3235,7 +3260,6 @@
                     stafHtml = `<div class="cabang-staf-box"><div class="cabang-staf-empty">Belum ada staf di cabang ini.</div></div>`;
                 }
 
-                // === C2: blok izin cabang (hanya non-induk) ===
                 let izinHtml = '';
                 if (!isInduk) {
                     const izin = c.izinCabang || IZIN_DEFAULT;
@@ -3291,7 +3315,6 @@
             container.innerHTML = html;
         }
 
-        // === C2: ubah izin cabang langsung tersimpan ===
         window.ubahIzinCabang = async function(cabangId, key, value) {
             const cabang = daftarCabang.find(c => c.id === cabangId);
             if (!cabang) return;
@@ -3302,7 +3325,6 @@
                 cabang.izinCabang = izinBaru;
             } catch(e) {
                 bukaModal('error', 'Gagal', pesanErrorRamah(e));
-                // revert checkbox
                 renderDaftarCabang();
             }
         };
@@ -3450,7 +3472,7 @@
         };
 
         // ============================================================
-        // === KELOLA STAF (1 CABANG = 1 STAF) ===
+        // === KELOLA STAF ===
         // ============================================================
         window.bukaKelolaPenjaga = function() {
             gantiOwnerMenu('kelola-penjaga', document.querySelector('[data-owner-menu=utama]'));
@@ -3589,7 +3611,6 @@
                     };
                 });
 
-                // Auto-pilih cabang aktif jika belum ada staf
                 const auto = window._opsiCabangPenjaga.find(o => o.selected && !o.disabled);
                 if (auto) {
                     document.getElementById('inputCabangPenjaga').value = auto.value;
@@ -3603,7 +3624,6 @@
             document.getElementById('modalTambahPenjaga').classList.add('show');
         };
 
-        // === C9: bottom sheet pilih cabang ===
         window.bukaSheetCabangPenjaga = function() {
             const opsi = window._opsiCabangPenjaga || [];
             if (opsi.length === 0) {
@@ -3771,7 +3791,7 @@
         };
 
         // ============================================================
-        // === C5: ATUR VISIBILITAS NAVIGASI STAF ===
+        // === ATUR VISIBILITAS NAVIGASI STAF ===
         // ============================================================
         function aturNavigasiStaf() {
             const izin = izinStafSekarang;
@@ -3783,15 +3803,12 @@
             const btnAddMenu = document.getElementById('btn-add-menu');
             if (btnAddMenu) btnAddMenu.style.display = izin.kelolaMenu ? 'block' : 'none';
 
-            // Edit lokasi
             const menuEditLokasi = document.getElementById('menu-edit-lokasi');
             if (menuEditLokasi) menuEditLokasi.style.display = izin.ubahLokasi ? 'flex' : 'none';
 
-            // Promo
             const menuPromo = document.getElementById('menu-promo');
             if (menuPromo) menuPromo.style.display = izin.aturPromo ? 'flex' : 'none';
 
-            // Jam operasional / situasional
             const menuSituasional = document.getElementById('menu-situasional');
             if (menuSituasional) menuSituasional.style.display = izin.ubahJam ? 'flex' : 'none';
         }
@@ -3820,6 +3837,9 @@
                         dataKedaiSekarang = { id: cabangSnap.id, ...cabangSnap.data() };
                         izinStafSekarang = dataKedaiSekarang.izinCabang || { ...IZIN_DEFAULT };
 
+                        // Muat daftar cabang agar getIndukId() tahu lapak induk
+                        await muatDaftarCabang();
+
                         cekResetMingguan();
                         await muatSituasionalData(); sesuaikanMenuSituasional();
 
@@ -3843,7 +3863,6 @@
                         const bannerPremium = document.getElementById('banner-premium-dasbor');
                         if (bannerPremium) bannerPremium.style.display = 'none';
 
-                        // Sembunyikan menu profil khusus owner
                         const menuSectionLapak = document.getElementById('menu-section-lapak');
                         if (menuSectionLapak) {
                             const editProfil = menuSectionLapak.querySelector('a.menu-item[onclick="bukaModalProfil()"]');
@@ -3891,7 +3910,6 @@
                     document.getElementById('dashboard-view').classList.remove('hidden');
                     document.getElementById('nav-owner').classList.remove('hidden');
 
-                    // Pastikan nav Menu & Harga tampil untuk owner
                     const navMenu = document.getElementById('nav-menu-harga');
                     if (navMenu) navMenu.style.display = 'flex';
                     const btnAddMenu = document.getElementById('btn-add-menu');
