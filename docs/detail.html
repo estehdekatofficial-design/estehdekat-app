@@ -118,7 +118,6 @@
         .btn-wa-split svg { width: 24px; height: 24px; fill: white; }
         .btn-wa-split .label { line-height: 1.2; }
 
-        /* === REVISI: overflow visible agar badge tidak terpotong === */
         .btn-preorder-split {
             position: relative;
             flex: 1;
@@ -143,7 +142,6 @@
         .btn-preorder-split .icon { font-size: 22px; position: relative; z-index: 2; }
         .btn-preorder-split .label { line-height: 1.2; position: relative; z-index: 2; }
 
-        /* === REVISI: efek shine dipindah ke layer dalam agar terpotong rapi === */
         .btn-preorder-split .shine-layer {
             position: absolute;
             inset: 0;
@@ -262,6 +260,7 @@
         .menu-item-gratis:first-child { padding-top: 0; }
         
         .menu-foto-gratis { width: 50px; height: 50px; border-radius: 8px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; border: 1px solid #e2e8f0; }
+        .menu-foto-gratis svg { width: 28px; height: 28px; }
         .menu-info-gratis { flex: 1; }
         .menu-name-gratis { font-weight: 600; color: #475569; margin-bottom: 4px; font-size: 15px; }
         .menu-price-gratis { font-weight: bold; color: #0f766e; font-size: 14px; }
@@ -974,7 +973,7 @@
             </div>
         </div>
     </div>
-        <script type="module">
+    <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, where, orderBy, limit, updateDoc, increment, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -1006,6 +1005,62 @@
         
         let dataKedaiLengkap = {};
         let isOwnerSendiri = false;
+
+        // === REVISI: SVG ikon menu identitas SegarDekat ===
+        function svgIkonMenu(kategori) {
+            const base = 'viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+            if (kategori === 'jus') {
+                return `<svg xmlns="http://www.w3.org/2000/svg" ${base}>
+                    <path d="M7 7h10l-1 6H8L7 7z"/>
+                    <line x1="9" y1="13" x2="9" y2="19"/>
+                    <line x1="15" y1="13" x2="15" y2="19"/>
+                    <line x1="7.5" y1="20" x2="16.5" y2="20"/>
+                    <path d="M8.2 9.5h7.6" stroke="#f59e0b" stroke-width="2"/>
+                    <circle cx="16.5" cy="5.5" r="1.8" fill="#f59e0b" stroke="none"/>
+                    <line x1="10" y1="7" x2="12.5" y2="3.5"/>
+                    <circle cx="13.2" cy="3.2" r="1" fill="#16a34a" stroke="none"/>
+                </svg>`;
+            }
+            if (kategori === 'sop_buah') {
+                return `<svg xmlns="http://www.w3.org/2000/svg" ${base}>
+                    <path d="M4.5 11h15c0 4.5-3.4 8-7.5 8s-7.5-3.5-7.5-8z"/>
+                    <circle cx="8.5" cy="9.5" r="1.6" fill="#f59e0b" stroke="none"/>
+                    <circle cx="12" cy="8.5" r="1.6" fill="#16a34a" stroke="none"/>
+                    <circle cx="15.5" cy="9.5" r="1.6" fill="#ef4444" stroke="none"/>
+                    <line x1="18" y1="4" x2="15" y2="8"/>
+                    <ellipse cx="18.3" cy="3.4" rx="1.4" ry="1.8" fill="#0f766e" stroke="none"/>
+                </svg>`;
+            }
+            if (kategori === 'es_kekinian') {
+                return `<svg xmlns="http://www.w3.org/2000/svg" ${base}>
+                    <path d="M7 8h10l-1 11H8L7 8z"/>
+                    <rect x="6" y="6.5" width="12" height="2" rx="1" fill="#f59e0b" stroke="none"/>
+                    <line x1="14" y1="3" x2="14.5" y2="7"/>
+                    <circle cx="9.5" cy="16.5" r="0.9" fill="#0f766e" stroke="none"/>
+                    <circle cx="12" cy="17" r="0.9" fill="#0f766e" stroke="none"/>
+                    <circle cx="14.3" cy="16.3" r="0.9" fill="#0f766e" stroke="none"/>
+                    <circle cx="11" cy="14.8" r="0.9" fill="#0f766e" stroke="none"/>
+                </svg>`;
+            }
+            if (kategori === 'lainnya') {
+                return `<svg xmlns="http://www.w3.org/2000/svg" ${base}>
+                    <path d="M6.5 7h11l-1.2 12.5H7.7L6.5 7z"/>
+                    <line x1="8.5" y1="12" x2="15.5" y2="12"/>
+                    <line x1="13.5" y1="3.5" x2="13" y2="7"/>
+                    <path d="M13.5 3.5c1.2-.6 2.5 0 2.8 1.2"/>
+                    <circle cx="10.5" cy="15.5" r="1" fill="#f59e0b" stroke="none"/>
+                </svg>`;
+            }
+            // Default: es_teh (termasuk 'keduanya' / tidak dikenal)
+            return `<svg xmlns="http://www.w3.org/2000/svg" ${base}>
+                <path d="M6 7h12l-1.2 13H7.2L6 7z"/>
+                <line x1="8" y1="11" x2="16" y2="11"/>
+                <rect x="8.5" y="3.2" width="3" height="3" rx="0.5" fill="#f59e0b" stroke="none"/>
+                <rect x="12.5" y="3.8" width="3" height="3" rx="0.5" fill="#f59e0b" stroke="none"/>
+                <path d="M14 3.5c1.2-.8 2.8-.2 3 1.2"/>
+                <line x1="14.2" y1="4.5" x2="13.5" y2="7"/>
+            </svg>`;
+        }
 
         let modalCallback = null;
         window.bukaModal = function(mode, title, desc, btnText = 'OK', btnClass = 'btn-universal-utama', callback = null) {
@@ -1113,7 +1168,6 @@
             return nama.substring(0, nama.length - 3) + "***";
         }
 
-        // === REVISI: cari lapak induk ===
         async function cariIndukId(ownerUid, fallbackId) {
             try {
                 const q = query(collection(db, "kedai"), where("ownerUid", "==", ownerUid));
@@ -1227,7 +1281,6 @@
                 const totalUlasan = dataKedaiLengkap.totalUlasan || 0;
                 document.getElementById('detail-rating').textContent = `⭐ ${rating.toFixed(1)} (${totalUlasan} ulasan)`;
 
-                // === REVISI: parsing ongkir & radius aman (anti NaN) ===
                 if (dataKedaiLengkap.hasKurir) {
                     const radius = Number(dataKedaiLengkap.radiusKurir) || 0;
                     const ongkir = Number(dataKedaiLengkap.ongkirKurir) || 0;
@@ -1316,7 +1369,6 @@
             }
         }
 
-        // === REVISI: menu selalu dari lapak induk ===
         async function muatMenu(premiumStatus) {
             const container = document.getElementById('detail-daftar-menu');
             try {
@@ -1376,11 +1428,13 @@
                     });
                     html += '</div>';
                 } else {
+                    // === REVISI: pakai SVG custom khas SegarDekat ===
+                    const ikonSvg = svgIkonMenu(dataKedaiLengkap.kategori);
                     html = '<div class="menu-list-gratis">';
                     daftarMenuLengkap.forEach(menu => {
                         html += `
                             <div class="menu-item-gratis" onclick="tambahKeKeranjang('${menu.id}')">
-                                <div class="menu-foto-gratis">🧊</div>
+                                <div class="menu-foto-gratis">${ikonSvg}</div>
                                 <div class="menu-info-gratis">
                                     <div class="menu-name-gratis">${menu.nama}</div>
                                     <div class="menu-price-gratis">Rp ${menu.harga.toLocaleString('id-ID')}</div>
@@ -1561,7 +1615,6 @@
                 namaInput.value = (namaPenggunaSekarang !== "Pengguna Anonim") ? namaPenggunaSekarang : "";
             }
 
-            // === REVISI: parsing ongkir aman ===
             if (dataKedaiLengkap.hasKurir) {
                 document.getElementById('container-metode-antar').style.display = 'block';
                 const ongkir = Number(dataKedaiLengkap.ongkirKurir) || 0;
@@ -1663,7 +1716,6 @@
                         return;
                     }
                     metodeAmbil = 'antar';
-                    // === REVISI: parsing ongkir aman ===
                     ongkir = Number(dataKedaiLengkap.ongkirKurir) || 0;
                     jamFinal = 'Segera';
                 }
