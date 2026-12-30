@@ -68,6 +68,14 @@
             box-shadow: 0 2px 5px rgba(245,158,11,0.3);
         }
 
+        /* === TIER SYSTEM: BADGE TIER === */
+        .badge-tier { display: inline-flex; align-items: center; gap: 3px; color: white; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); flex-shrink: 0; }
+        .badge-tier-premium1 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .badge-tier-premium2 { background: linear-gradient(135deg, #94a3b8, #64748b); }
+        .badge-tier-premium3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .badge-tier-enterprise { background: linear-gradient(135deg, #78350f, #1c1917); }
+        .badge-tier-basic { background: #e5e7eb; color: #4b5563; }
+
         .jarak-info { font-weight: bold; color: #0369a1; margin-top: 5px; font-size: 13px; }
 
         .hero-promo-row {
@@ -578,6 +586,49 @@
             text-transform: uppercase;
         }
 
+        /* === KOTAK INFO BENEFIT ORDER VIA APLIKASI === */
+        .channel-benefit-info {
+            background: #fefce8;
+            border: 1.5px dashed #facc15;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+        .benefit-info-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #713f12;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .benefit-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .benefit-info-list li {
+            font-size: 12px;
+            color: #713f12;
+            line-height: 1.45;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            font-weight: 500;
+        }
+        .benefit-info-list li::before {
+            content: '✅';
+            font-size: 10px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
         .benefit-box {
             margin-top: 10px;
             background: rgba(255,255,255,0.12);
@@ -676,7 +727,6 @@
     </style>
 </head>
 <body>
-
     <div class="universal-modal-overlay" id="universalModal">
         <div class="universal-modal-box" id="universalModalBox">
             <span class="universal-modal-icon" id="universalModalIcon">✅</span>
@@ -714,7 +764,7 @@
             <span id="detailMenuIcon">🧊</span>
             <img id="detailMenuImg" class="detail-img-foto" style="display:none;" alt="Foto Menu" onclick="zoomFoto(this.src)">
             <div class="badge-group">
-                <div class="badge-premium-menu">MITRA</div>
+                <div class="badge-tier" id="badgeTierMenu" style="display:none;"></div>
                 <div class="badge-best-seller-flame" id="badgeBestSellerMenu" style="display:none;">🔥 BEST SELLER</div>
             </div>
             <button class="btn-close-detail" onclick="tutupDetailMenu()">✕</button>
@@ -935,6 +985,16 @@
                         <span style="font-size:20px; color:#128C7E; opacity:0.7;">›</span>
                     </button>
 
+                    <div class="channel-benefit-info">
+                        <div class="benefit-info-title">✨ Kenapa pesan via aplikasi?</div>
+                        <ul class="benefit-info-list">
+                            <li>Dapat kode ambil unik</li>
+                            <li>Lacak status pesanan</li>
+                            <li>Riwayat pesanan tersimpan</li>
+                            <li>Bisa kasih ulasan</li>
+                        </ul>
+                    </div>
+
                     <button class="channel-btn channel-btn-app" onclick="prosesPesanan()">
                         <span class="badge-rekom">⭐ Rekomendasi</span>
                         <div style="display: flex; align-items: center; gap: 12px; width: 100%;">
@@ -945,23 +1005,15 @@
                             </div>
                             <span style="font-size:20px; color:white; opacity:0.7;">›</span>
                         </div>
-                        <div class="benefit-box">
-                            <div class="benefit-title">✨ Benefit order via aplikasi:</div>
-                            <ul class="benefit-list">
-                                <li>Dapat kode ambil unik</li>
-                                <li>Lacak status pesanan</li>
-                                <li>Riwayat pesanan tersimpan</li>
-                                <li>Bisa kasih ulasan</li>
-                            </ul>
-                        </div>
-                        <div class="bonus-owner-box" id="bonusOwnerBox" style="display:none;">
-                            <span class="bonus-icon">🎁</span>
-                            <div class="bonus-text">
-                                Bonus dari owner:
-                                <small id="bonusOwnerText">-</small>
-                            </div>
-                        </div>
                     </button>
+
+                    <div class="bonus-owner-box" id="bonusOwnerBox" style="display:none; background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 10px 12px; margin-top: 10px; display: flex; align-items: center; gap: 8px;">
+                        <span class="bonus-icon">🎁</span>
+                        <div class="bonus-text" style="font-size: 12px; font-weight: 700; color: #92400e; line-height: 1.3;">
+                            Bonus dari owner:
+                            <small id="bonusOwnerText" style="display: block; font-weight: 500; font-size: 11px; color: #78350f; margin-top: 2px;">-</small>
+                        </div>
+                    </div>
 
                     <div class="wa-no-bonus">
                         Order via WA tidak dapat kode ambil & tracking
@@ -973,6 +1025,7 @@
             </div>
         </div>
     </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -1005,6 +1058,15 @@
         
         let dataKedaiLengkap = {};
         let isOwnerSendiri = false;
+
+        // === TIER SYSTEM: helper badge tier ===
+        function getTierBadgeInfo(tier) {
+            if (tier === 'enterprise') return { badgeClass: 'badge-tier-enterprise', badgeText: '🏆 ENTERPRISE' };
+            if (tier === 'premium3') return { badgeClass: 'badge-tier-premium3', badgeText: '👑 MITRA' };
+            if (tier === 'premium2') return { badgeClass: 'badge-tier-premium2', badgeText: '👑 MITRA' };
+            if (tier === 'premium1') return { badgeClass: 'badge-tier-premium1', badgeText: '👑 MITRA' };
+            return null; // basic → tidak ada badge
+        }
 
         // === REVISI: SVG ikon menu identitas SegarDekat ===
         function svgIkonMenu(kategori) {
@@ -1264,6 +1326,8 @@
 
                 dataKedaiLengkap = docSnap.data();
                 isPremium = dataKedaiLengkap.isPremium || false;
+                // === TIER SYSTEM: normalisasi tier (fallback data lama) ===
+                dataKedaiLengkap.tier = dataKedaiLengkap.tier || (isPremium ? 'premium1' : 'basic');
                 
                 if (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.uid === dataKedaiLengkap.ownerUid) {
                     isOwnerSendiri = true;
@@ -1272,8 +1336,13 @@
                 
                 try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) {}
                 
+                // === TIER SYSTEM: badge hero sesuai tier, basic tanpa badge ===
                 const namaEl = document.getElementById('detail-nama');
-                namaEl.innerHTML = `${dataKedaiLengkap.nama || "Tanpa Nama"} ${isPremium ? '<span class="badge-premium-hero">👑 MITRA</span>' : ''}`;
+                const tierBadgeHero = getTierBadgeInfo(dataKedaiLengkap.tier);
+                const badgeHeroHtml = tierBadgeHero
+                    ? `<span class="badge-tier ${tierBadgeHero.badgeClass}">${tierBadgeHero.badgeText}</span>`
+                    : '';
+                namaEl.innerHTML = `${dataKedaiLengkap.nama || "Tanpa Nama"} ${badgeHeroHtml}`;
                 
                 document.getElementById('detail-alamat').textContent = `🗺️ ${dataKedaiLengkap.alamat || '-'}`;
                 
@@ -1481,6 +1550,20 @@
                 document.getElementById('badgeBestSellerMenu').style.display = 'inline-flex';
             } else {
                 document.getElementById('badgeBestSellerMenu').style.display = 'none';
+            }
+
+            // === TIER SYSTEM: badge tier di bottom sheet menu ===
+            const badgeTierEl = document.getElementById('badgeTierMenu');
+            if (badgeTierEl) {
+                const tierMenu = dataKedaiLengkap.tier || (isPremium ? 'premium1' : 'basic');
+                const tierBadgeMenu = getTierBadgeInfo(tierMenu);
+                if (tierBadgeMenu) {
+                    badgeTierEl.className = `badge-tier ${tierBadgeMenu.badgeClass}`;
+                    badgeTierEl.textContent = tierBadgeMenu.badgeText;
+                    badgeTierEl.style.display = 'inline-flex';
+                } else {
+                    badgeTierEl.style.display = 'none';
+                }
             }
 
             document.getElementById('bsDetailOverlay').classList.add('show');
