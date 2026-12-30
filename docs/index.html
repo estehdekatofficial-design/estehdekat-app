@@ -366,7 +366,7 @@
                 <img src="logosegardekat.jpg" alt="SegarDekat" class="brand-logo-img" id="brand-logo">
             </div>
             <div class="search-box" id="search-container">
-                <input type="text" id="input-search" class="input-search" placeholder="Cari lapak, es teh, jus, wilayah..." onkeydown="if(event.key === 'Enter'){ event.preventDefault(); eksekusiPencarian(); }">
+                <input type="search" id="input-search" class="input-search" placeholder="Cari lapak, es teh, jus, wilayah..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" onkeydown="if(event.key === 'Enter'){ event.preventDefault(); eksekusiPencarian(); }">
                 <button onclick="eksekusiPencarian()" aria-label="Cari">
                     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
@@ -1094,6 +1094,7 @@ window.simpanNamaBaru = async function() {
     }
 };
 
+// === REVISI: gantiMenu — top #peta-wrapper dinamis ===
 window.gantiMenu = function(menu, element) {
     document.querySelectorAll('.page-content').forEach(page => page.style.display = 'none');
     document.getElementById('peta-wrapper').style.display = 'none';
@@ -1116,7 +1117,13 @@ window.gantiMenu = function(menu, element) {
     if (filterWrap) filterWrap.style.display = 'none';
 
     if (menu === 'peta') {
-        document.getElementById('peta-wrapper').style.display = 'block';
+        // === REVISI: top peta dinamis sesuai tinggi header ===
+        const headerEl = document.getElementById('main-header');
+        const petaWrapper = document.getElementById('peta-wrapper');
+        if (headerEl && petaWrapper) {
+            petaWrapper.style.top = headerEl.offsetHeight + 'px';
+        }
+        petaWrapper.style.display = 'block';
         isPetaMode = true;
         if (!mapInstance) { initPeta(); } else { setTimeout(() => { mapInstance.invalidateSize(); }, 100); muatPinBoundingBox(); }
     } else {
@@ -1161,6 +1168,18 @@ window.gantiMenu = function(menu, element) {
     if (element) element.classList.add('active');
     window.scrollTo(0, 0);
 };
+
+// === REVISI: resize listener — update top peta + invalidateSize ===
+window.addEventListener('resize', () => {
+    if (isPetaMode) {
+        const headerEl = document.getElementById('main-header');
+        const petaWrapper = document.getElementById('peta-wrapper');
+        if (headerEl && petaWrapper) {
+            petaWrapper.style.top = headerEl.offsetHeight + 'px';
+            if (mapInstance) mapInstance.invalidateSize();
+        }
+    }
+});
 
 function initPeta() {
     mapInstance = L.map('peta-container').setView([-6.2615, 106.8106], 13);
@@ -1398,7 +1417,6 @@ function terapkanFilterDanRender() {
 
     const hariIni = new Date().toDateString();
 
-    // Premium: filter radius 3 km + buka → urut jarak → rotasi harian
     let premiumSemua = hasil.filter(k => k.isPremium && k.isOpen && (k.jarak === 99999 || k.jarak <= RADIUS_CAROUSEL_KM));
     premiumSemua.sort((a, b) => {
         if (Math.abs((a.jarak || 0) - (b.jarak || 0)) > 0.5) return (a.jarak || 0) - (b.jarak || 0);
@@ -1408,11 +1426,9 @@ function terapkanFilterDanRender() {
     const mitraCarousel = premiumSemua.slice(0, BATAS_CAROUSEL);
     const sisaPremium = premiumSemua.slice(BATAS_CAROUSEL);
 
-    // Basic: urut jarak (tanpa rotasi)
     let basic = hasil.filter(k => !k.isPremium);
     basic.sort((a, b) => (a.jarak || 0) - (b.jarak || 0));
 
-    // Interpolasi P-B-P-B untuk grid
     const gridInterpolasi = [];
     const maxLen = Math.max(sisaPremium.length, basic.length);
     for (let i = 0; i < maxLen; i++) {
