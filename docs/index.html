@@ -39,10 +39,10 @@
         .search-box input::placeholder { transition: opacity 0.35s ease; }
         .search-box input.fade-out::placeholder { opacity: 0; }
 
-        .search-box button { 
+        .search-box button[type="submit"] { 
             background: #0f766e; color: white; border: none; padding: 0 10px; border-radius: 7px; font-size: 16px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; height: 32px;
         }
-        .search-box button svg { width: 16px; height: 16px; fill: white; }
+        .search-box button[type="submit"] svg { width: 16px; height: 16px; fill: white; }
 
         .btn-filter-search {
             background: #e5e7eb; color: #4b5563; border: none; padding: 0 9px; border-radius: 7px; height: 32px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 16px; position: relative; transition: background 0.2s, color 0.2s;
@@ -211,6 +211,19 @@
         .map-popup-card a { background: #0f766e; color: white; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; display: inline-block;}
         .popup-badge-mitra { background: #f59e0b; color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 3px; }
 
+        /* === TIER SYSTEM: BADGE TIER === */
+        .badge-tier { display: inline-flex; align-items: center; gap: 3px; color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); flex-shrink: 0; }
+        .badge-tier-premium1 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .badge-tier-premium2 { background: linear-gradient(135deg, #94a3b8, #64748b); }
+        .badge-tier-premium3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .badge-tier-enterprise { background: linear-gradient(135deg, #78350f, #1c1917); }
+        .badge-tier-basic { background: #e5e7eb; color: #4b5563; }
+        .popup-badge-tier { display: inline-flex; align-items: center; gap: 2px; color: white; font-size: 8px; font-weight: 800; padding: 2px 5px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.2px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+        .popup-badge-tier.badge-tier-premium1 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .popup-badge-tier.badge-tier-premium2 { background: linear-gradient(135deg, #94a3b8, #64748b); }
+        .popup-badge-tier.badge-tier-premium3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .popup-badge-tier.badge-tier-enterprise { background: linear-gradient(135deg, #78350f, #1c1917); }
+
         .account-page { padding: 10px 0; }
         .profile-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding: 15px; background: white; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         .avatar-circle { width: 60px; height: 60px; border-radius: 50%; background: #ccfbf1; color: #0f766e; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; }
@@ -366,12 +379,16 @@
                 <img src="logosegardekat.jpg" alt="SegarDekat" class="brand-logo-img" id="brand-logo">
             </div>
             <div class="search-box" id="search-container">
-                <input type="search" id="input-search" class="input-search" placeholder="Cari lapak, es teh, jus, wilayah..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" onkeydown="if(event.key === 'Enter'){ event.preventDefault(); eksekusiPencarian(); }">
-                <button onclick="eksekusiPencarian()" aria-label="Cari">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-                    </svg>
-                </button>
+                <form role="search" autocomplete="off" onsubmit="event.preventDefault(); eksekusiPencarian();" style="display:flex; align-items:center; gap:5px; flex:1; min-width:0; margin:0;">
+                    <input type="text" name="fakeusernameremembered" tabindex="-1" aria-hidden="true" style="display:none;">
+                    <input type="password" name="fakepasswordremembered" tabindex="-1" aria-hidden="true" style="display:none;">
+                    <input type="search" id="input-search" name="cari-lapak" class="input-search" placeholder="Cari lapak, es teh, jus, wilayah..." autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-lpignore="true" data-form-type="other" onkeydown="if(event.key === 'Enter'){ event.preventDefault(); eksekusiPencarian(); }">
+                    <button type="submit" aria-label="Cari">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                    </button>
+                </form>
                 <button class="btn-filter-search" id="btn-filter-search" onclick="bukaSheet()" aria-label="Filter">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                         <line x1="4" y1="6" x2="20" y2="6"/>
@@ -700,6 +717,15 @@ const SITUASIONAL_DEFAULT = {
     warnaTeks: '#92400e'
 };
 let situasionalData = { ...SITUASIONAL_DEFAULT };
+
+// === TIER SYSTEM: helper badge tier ===
+function getTierBadgeInfo(tier) {
+    if (tier === 'enterprise') return { badgeClass: 'badge-tier-enterprise', badgeText: '🏆 ENTERPRISE' };
+    if (tier === 'premium3') return { badgeClass: 'badge-tier-premium3', badgeText: '👑 MITRA' };
+    if (tier === 'premium2') return { badgeClass: 'badge-tier-premium2', badgeText: '👑 MITRA' };
+    if (tier === 'premium1') return { badgeClass: 'badge-tier-premium1', badgeText: '👑 MITRA' };
+    return null; // basic → tidak ada badge
+}
 
 // === DRAFT 9: Konstanta rotasi carousel ===
 const RADIUS_CAROUSEL_KM = 3;
@@ -1231,6 +1257,7 @@ function gambarPinDariData(dataArray) {
         else if (k.kategori === 'sop_buah') iconPin = '🍧';
         else if (k.kategori === 'es_kekinian') iconPin = '🧋';
         else if (k.kategori === 'lainnya') iconPin = '🥤';
+        // === TIER SYSTEM: marker pulse ring tetap untuk semua tier premium (opsi A) ===
         let premiumClass = k.isPremium ? 'premium' : '';
         let customIcon = L.divIcon({
             className: '',
@@ -1243,7 +1270,10 @@ function gambarPinDariData(dataArray) {
             const jarak = hitungJarak(userLocation.lat, userLocation.lng, k.latitude, k.longitude);
             jarakTeks = jarak < 1 ? `${Math.round(jarak*1000)} m` : `${jarak.toFixed(1)} km`;
         }
-        const badgeMitra = k.isPremium ? '<span class="popup-badge-mitra">👑 MITRA</span>' : '';
+        // === TIER SYSTEM: badge popup sesuai tier, kosong untuk basic ===
+        const tierK = k.tier || (k.isPremium ? 'premium1' : 'basic');
+        const tierBadge = getTierBadgeInfo(tierK);
+        const badgeMitra = tierBadge ? `<span class="popup-badge-tier ${tierBadge.badgeClass}">${tierBadge.badgeText}</span>` : '';
         let fotoHtml = '';
         if (k.isPremium) {
             if (k.fotoProfil) fotoHtml = `<div class="popup-foto-premium"><img src="${k.fotoProfil}" alt="Foto ${k.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconPin}';"></div>`;
@@ -1398,8 +1428,7 @@ window.toggleFavorit = async function(event, kedaiId) {
     terapkanFilterDanRender();
     if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
 };
-
-// === DRAFT 9: Filter + rotasi harian + interpolasi P-B-P-B ===
+        // === DRAFT 9: Filter + rotasi harian + interpolasi P-B-P-B ===
 function terapkanFilterDanRender() {
     let hasil = daftarKedaiGlobal.filter(k => {
         if (keywordSearch) {
@@ -1500,6 +1529,11 @@ function buatHtmlKartuKompak(data) {
         </div>
     ` : '';
 
+    // === TIER SYSTEM: badge sesuai tier (carousel = premium, jadi badge selalu tampil) ===
+    const tierData = data.tier || (data.isPremium ? 'premium1' : 'basic');
+    const tierBadge = getTierBadgeInfo(tierData);
+    const badgeTierHtml = tierBadge ? `<span class="badge-tier ${tierBadge.badgeClass}">${tierBadge.badgeText}</span>` : '';
+
     return `
         <a href="${linkDetail}" class="card-premium">
             <div>
@@ -1508,7 +1542,7 @@ function buatHtmlKartuKompak(data) {
                     <div class="cp-info">
                         <div class="cp-name">
                             ${data.nama}
-                            <span class="cp-badge-mitra">👑 MITRA</span>
+                            ${badgeTierHtml}
                         </div>
                         <div class="cp-meta">
                             <b>📍 ${jarakTeks}</b> • ${rating} ${statusBadge}
@@ -1554,7 +1588,12 @@ function buatHtmlKartu(data, isMitraBlok) {
         ? `<img src="${data.fotoProfil}" class="foto-profil-kartu" alt="${data.nama || 'Lapak'}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${iconKategori}';">`
         : `${iconKategori}`;
     const premiumClass = data.isPremium ? ' card-premium-grid' : '';
-    const badgeMitraPojok = data.isPremium ? '<span class="badge-mitra-pojok">👑 MITRA</span>' : '';
+    // === TIER SYSTEM: badge pojok sesuai tier, hanya untuk premium (basic tidak dapat badge) ===
+    const tierData = data.tier || (data.isPremium ? 'premium1' : 'basic');
+    const tierBadge = getTierBadgeInfo(tierData);
+    const badgeMitraPojok = (data.isPremium && tierBadge)
+        ? `<span class="badge-tier ${tierBadge.badgeClass}" style="position:absolute; top:6px; left:6px; z-index:3; box-shadow:0 2px 4px rgba(0,0,0,0.15);">${tierBadge.badgeText}</span>`
+        : '';
     return `
         <a href="${linkDetail}" class="card${isTutupReguler ? ' card-closed' : ''}${premiumClass}">
             <button class="btn-fav" onclick="toggleFavorit(event, '${data.id}')">${heartIcon}</button>
@@ -1595,6 +1634,8 @@ function buatHtmlKartu(data, isMitraBlok) {
             const querySnapshot = await getDocs(collection(db, "kedai"));
             for (const docSnap of querySnapshot.docs) {
                 let data = docSnap.data(); data.id = docSnap.id; data.isPremium = data.isPremium || false;
+                // === TIER SYSTEM: normalisasi tier (fallback data lama) ===
+                data.tier = data.tier || (data.isPremium ? 'premium1' : 'basic');
                 if (data.isPremium) {
                     try {
                         const menuSnapshot = await getDocs(collection(db, "kedai", data.id, "produk"));
