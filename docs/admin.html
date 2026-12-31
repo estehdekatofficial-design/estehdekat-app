@@ -41,7 +41,19 @@
         .badge-gratis { background: #e5e7eb; color: #4b5563; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
         .badge-buka { background: #dcfce7; color: #166534; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
         .badge-tutup { background: #fee2e2; color: #991b1b; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
-        
+
+        /* === TIER SYSTEM: BADGE TIER ADMIN === */
+        .badge-tier { display: inline-flex; align-items: center; gap: 3px; color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); flex-shrink: 0; }
+        .badge-tier-premium1 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .badge-tier-premium2 { background: linear-gradient(135deg, #94a3b8, #64748b); }
+        .badge-tier-premium3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .badge-tier-enterprise { background: linear-gradient(135deg, #78350f, #1c1917); }
+        .badge-tier-basic { background: #e5e7eb; color: #4b5563; }
+        .kedai-until-info { font-size: 10px; color: #6b7280; margin-top: 3px; font-weight: 600; }
+
+        .btn-atur-tier { background: #0f766e; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap; transition: transform 0.1s, background 0.2s; }
+        .btn-atur-tier:active { transform: scale(0.96); background: #115e59; }
+
         .toggle-switch { position: relative; display: inline-block; width: 52px; height: 28px; flex-shrink: 0; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; }
         .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 28px; }
@@ -160,6 +172,26 @@
 
         .situasional-preview { padding: 12px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 800; margin-bottom: 12px; }
         .search-input { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; margin-bottom: 10px; background: #f9fafb; }
+
+        /* === MODAL ATUR TIER === */
+        .tier-radio-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+        .tier-radio-option { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.2s; background: #f9fafb; }
+        .tier-radio-option:hover { background: #f3f4f6; }
+        .tier-radio-option.selected { border-color: #0f766e; background: #f0fdfa; }
+        .tier-radio-option input[type="radio"] { width: 18px; height: 18px; accent-color: #0f766e; flex-shrink: 0; margin: 0; }
+        .tier-radio-label { flex: 1; }
+        .tier-radio-label b { display: block; font-size: 13px; color: #1e293b; font-weight: 800; margin-bottom: 2px; }
+        .tier-radio-label small { font-size: 11px; color: #6b7280; }
+        .durasi-radio-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .durasi-radio-option { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.2s; background: #f9fafb; font-size: 12px; font-weight: 700; color: #4b5563; }
+        .durasi-radio-option:hover { background: #f3f4f6; }
+        .durasi-radio-option.selected { border-color: #0f766e; background: #f0fdfa; color: #0f766e; }
+        .durasi-radio-option input[type="radio"] { width: 16px; height: 16px; accent-color: #0f766e; flex-shrink: 0; margin: 0; }
+        .modal-tier-box { background: white; width: 100%; max-width: 480px; border-radius: 16px; padding: 20px; max-height: 92vh; overflow-y: auto; }
+        .modal-tier-box h3 { margin: 0 0 14px; font-size: 16px; color: #1e293b; }
+        .modal-tier-actions { display: flex; gap: 10px; margin-top: 6px; }
+        .btn-modal-batal { flex: 1; background: #f3f4f6; color: #4b5563; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
+        .btn-modal-simpan { flex: 1; background: #0f766e; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -196,6 +228,7 @@
                 <button class="tab-btn" onclick="bukaTabAdmin('ulasan', this)">⭐ Ulasan</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('akademi', this)">🎓 Akademi</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('situasional', this)">🎯 Fitur Situasional</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('pengaturanTier', this)">⚙️ Pengaturan Tier</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('snk', this)">📄 Syarat & Privasi</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('panduanKonsumen', this)">📖 Panduan Konsumen</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('panduanOwner', this)">📖 Panduan Owner</button>
@@ -210,7 +243,7 @@
 
             <div id="panel-lapak" class="tab-panel">
                 <div class="info-box">
-                    <strong>Info:</strong> Sakelar mengubah status kedai menjadi <b>Premium (MITRA)</b> atau <b>Gratis/Reguler</b>. Badge BUKA/TUTUP menunjukkan status lapak saat ini.
+                    <strong>Info:</strong> Klik <b>⚙️ Atur Tier</b> untuk mengatur tier Premium (Basic / Premium 1–3 / Enterprise) dan masa berlakunya.
                 </div>
                 <div class="search-input">
                     <input type="text" id="search-lapak" placeholder="🔍 Cari nama lapak atau alamat..." oninput="renderDaftarLapak()" style="width:100%; padding:8px; border:none; background:transparent; font-size:13px; outline:none;">
@@ -307,6 +340,56 @@
                     <button class="btn-save" onclick="simpanSituasional()">💾 Simpan Pengaturan</button>
                     <button class="btn-reset" onclick="resetSituasional()">🔄 Reset ke Default (Mode Ramadan)</button>
                     <div id="situasional-status-msg" class="status-msg"></div>
+                </div>
+            </div>
+
+            <div id="panel-pengaturanTier" class="tab-panel">
+                <div class="info-box">
+                    <strong>Pengaturan Tier & Carousel:</strong> Atur jumlah lapak di carousel, radius premium untuk carousel, jumlah lapak basic di grid, jumlah lapak premium di "Lapak Lainnya", dan batas cabang per tier. Semua nilai dipakai oleh halaman Owner & Konsumen.
+                </div>
+                <div class="content-card">
+                    <h3>🎠 Carousel & Grid</h3>
+                    <div class="form-group">
+                        <label>Jumlah Lapak Premium di Carousel</label>
+                        <input type="number" id="set-carousel-max" min="1" placeholder="2" value="2">
+                    </div>
+                    <div class="form-group">
+                        <label>Radius Premium di Carousel (km)</label>
+                        <input type="number" id="set-carousel-radius" min="1" placeholder="3" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label>Jumlah Lapak Basic di Grid</label>
+                        <input type="number" id="set-grid-basic-max" min="1" placeholder="20" value="20">
+                    </div>
+                    <div class="form-group">
+                        <label>Jumlah Lapak Premium di "Lapak Lainnya"</label>
+                        <input type="number" id="set-lapak-lainnya-premium-max" min="1" placeholder="10" value="10">
+                    </div>
+                </div>
+                <div class="content-card">
+                    <h3>🏪 Batas Cabang per Tier</h3>
+                    <div class="form-group">
+                        <label>Basic (cabang)</label>
+                        <input type="number" id="set-tier-basic" min="1" placeholder="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Premium 1 (cabang)</label>
+                        <input type="number" id="set-tier-premium1" min="1" placeholder="5" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label>Premium 2 (cabang)</label>
+                        <input type="number" id="set-tier-premium2" min="1" placeholder="15" value="15">
+                    </div>
+                    <div class="form-group">
+                        <label>Premium 3 (cabang)</label>
+                        <input type="number" id="set-tier-premium3" min="1" placeholder="50" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label>Enterprise (cabang) — kosongkan untuk tak terbatas</label>
+                        <input type="number" id="set-tier-enterprise" min="1" placeholder="Tak terbatas">
+                    </div>
+                    <button class="btn-save" onclick="simpanPengaturanTier()">💾 Simpan Pengaturan</button>
+                    <div id="pengaturan-tier-status" class="status-msg"></div>
                 </div>
             </div>
 
@@ -421,8 +504,88 @@
         </div>
     </div>
 
+    <!-- === MODAL ATUR TIER LAPAK === -->
+    <div id="modal-atur-tier" class="modal">
+        <div class="modal-tier-box">
+            <h3 id="modal-atur-tier-title">⚙️ Atur Tier Lapak</h3>
+            <div style="font-size:12px; color:#6b7280; margin-bottom:12px;" id="modal-atur-tier-nama">-</div>
+
+            <div style="font-size:12px; font-weight:800; color:#374151; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:8px;">Pilih Tier</div>
+            <div class="tier-radio-list" id="tier-radio-list">
+                <label class="tier-radio-option" data-tier="basic">
+                    <input type="radio" name="pilih_tier" value="basic">
+                    <div class="tier-radio-label">
+                        <b>Basic (Gratis)</b>
+                        <small>1 cabang • fitur dasar</small>
+                    </div>
+                </label>
+                <label class="tier-radio-option" data-tier="premium1">
+                    <input type="radio" name="pilih_tier" value="premium1">
+                    <div class="tier-radio-label">
+                        <b>🔵 Premium 1</b>
+                        <small>1–5 cabang • Rp 39.000 / Rp 34.000</small>
+                    </div>
+                </label>
+                <label class="tier-radio-option" data-tier="premium2">
+                    <input type="radio" name="pilih_tier" value="premium2">
+                    <div class="tier-radio-label">
+                        <b>🥈 Premium 2</b>
+                        <small>6–15 cabang • Rp 29.000 / cabang</small>
+                    </div>
+                </label>
+                <label class="tier-radio-option" data-tier="premium3">
+                    <input type="radio" name="pilih_tier" value="premium3">
+                    <div class="tier-radio-label">
+                        <b>🟠 Premium 3</b>
+                        <small>16–50 cabang • Rp 24.000 / cabang</small>
+                    </div>
+                </label>
+                <label class="tier-radio-option" data-tier="enterprise">
+                    <input type="radio" name="pilih_tier" value="enterprise">
+                    <div class="tier-radio-label">
+                        <b>🏆 Enterprise</b>
+                        <small>50+ cabang • Rp 19.000 / cabang</small>
+                    </div>
+                </label>
+            </div>
+
+            <div id="durasi-section">
+                <div style="font-size:12px; font-weight:800; color:#374151; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:8px;">Masa Berlaku</div>
+                <div class="durasi-radio-group">
+                    <label class="durasi-radio-option" data-durasi="7">
+                        <input type="radio" name="pilih_durasi" value="7">
+                        7 hari
+                    </label>
+                    <label class="durasi-radio-option" data-durasi="14">
+                        <input type="radio" name="pilih_durasi" value="14">
+                        14 hari
+                    </label>
+                    <label class="durasi-radio-option selected" data-durasi="30">
+                        <input type="radio" name="pilih_durasi" value="30" checked>
+                        30 hari
+                    </label>
+                    <label class="durasi-radio-option" data-durasi="60">
+                        <input type="radio" name="pilih_durasi" value="60">
+                        60 hari
+                    </label>
+                    <label class="durasi-radio-option" data-durasi="365" style="grid-column: 1 / -1;">
+                        <input type="radio" name="pilih_durasi" value="365">
+                        1 tahun
+                    </label>
+                </div>
+            </div>
+
+            <div id="modal-atur-tier-status" class="status-msg"></div>
+
+            <div class="modal-tier-actions">
+                <button class="btn-modal-batal" onclick="tutupModalAturTier()">Batal</button>
+                <button class="btn-modal-simpan" onclick="simpanAturTier()">💾 Simpan</button>
+            </div>
+        </div>
+    </div>
+
     <script type="module">
-                import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc, getDoc, setDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
@@ -448,6 +611,24 @@
         let filterUlasanAktif = 'semua';
         let dataImportValid = null;
         let modeImportAktif = 'tambah';
+        let kedaiIdAturTierAktif = null;
+
+        // === TIER SYSTEM: Konstanta & helper ===
+        const TIER_DEFINITIONS = {
+            basic: { nama: 'Basic', badgeClass: 'badge-tier-basic', badgeText: 'BASIC' },
+            premium1: { nama: 'Premium 1', badgeClass: 'badge-tier-premium1', badgeText: '👑 MITRA' },
+            premium2: { nama: 'Premium 2', badgeClass: 'badge-tier-premium2', badgeText: '👑 MITRA' },
+            premium3: { nama: 'Premium 3', badgeClass: 'badge-tier-premium3', badgeText: '👑 MITRA' },
+            enterprise: { nama: 'Enterprise', badgeClass: 'badge-tier-enterprise', badgeText: '🏆 ENTERPRISE' }
+        };
+
+        function getTierBadgeInfo(tier) {
+            if (tier === 'enterprise') return { badgeClass: 'badge-tier-enterprise', badgeText: '🏆 ENTERPRISE' };
+            if (tier === 'premium3') return { badgeClass: 'badge-tier-premium3', badgeText: '👑 MITRA' };
+            if (tier === 'premium2') return { badgeClass: 'badge-tier-premium2', badgeText: '👑 MITRA' };
+            if (tier === 'premium1') return { badgeClass: 'badge-tier-premium1', badgeText: '👑 MITRA' };
+            return { badgeClass: 'badge-tier-basic', badgeText: 'BASIC' };
+        }
 
         window.loginAdmin = async function() {
             const email = document.getElementById('admin-email').value;
@@ -470,6 +651,7 @@
             if (tab === 'ulasan') { filterUlasan('semua', document.getElementById('subtab-ulasan-semua')); muatUlasanAdmin(); }
             if (tab === 'akademi') { filterModulAdmin('semua', document.getElementById('subtab-semua')); muatModulAdmin(); }
             if (tab === 'situasional') muatSituasional();
+            if (tab === 'pengaturanTier') muatPengaturanTier();
             if (tab === 'snk') muatSNK();
             if (tab === 'panduanKonsumen') muatPanduanKonsumen();
             if (tab === 'panduanOwner') muatPanduanOwner();
@@ -561,7 +743,7 @@
         }
 
         // ============================================================
-        // ===== FITUR 2: LAPAK ======================================
+        // ===== FITUR 2: LAPAK (DENGAN TIER) ========================
         // ============================================================
         async function muatDataKedai() {
             const container = document.getElementById('daftar-kedai-admin');
@@ -606,49 +788,268 @@
                 const id = data.id;
                 const isPremium = data.isPremium === true;
                 const isOpen = data.isOpen === true;
-                const badge = isPremium ? '<span class="badge-premium">PREMIUM</span>' : '<span class="badge-gratis">REGULER</span>';
+                // === TIER SYSTEM: badge tier sesuai isPremium + tier ===
+                const tierAktif = isPremium ? (data.tier || 'premium1') : 'basic';
+                const tierBadge = getTierBadgeInfo(tierAktif);
+                const badgeTier = `<span class="badge-tier ${tierBadge.badgeClass}">${tierBadge.badgeText}</span>`;
                 const badgeBuka = isOpen ? '<span class="badge-buka">BUKA</span>' : '<span class="badge-tutup">TUTUP</span>';
-                const checked = isPremium ? 'checked' : '';
                 const nama = data.nama || '(Belum diisi)';
                 const alamat = data.alamat || '(Belum diisi)';
+
+                // === TIER SYSTEM: info tanggal berakhir ===
+                let untilHtml = '';
+                if (isPremium && data.premiumUntil) {
+                    try {
+                        const untilDate = data.premiumUntil.toDate ? data.premiumUntil.toDate() : new Date(data.premiumUntil);
+                        const untilText = untilDate.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'});
+                        untilHtml = `<div class="kedai-until-info">⏰ Berlaku s/d ${untilText}</div>`;
+                    } catch(e) {}
+                }
+
                 html += `
                     <div class="kedai-card">
                         <div class="kedai-info">
-                            <h3>${nama} ${badge} ${badgeBuka}</h3>
+                            <h3>${nama} ${badgeTier} ${badgeBuka}</h3>
                             <p>📍 ${alamat}</p>
+                            ${untilHtml}
                         </div>
-                        <label class="toggle-switch">
-                            <input type="checkbox" ${checked} onchange="ubahStatusPremium('${id}', this)">
-                            <span class="slider"></span>
-                        </label>
+                        <button class="btn-atur-tier" onclick="bukaModalAturTier('${id}')">⚙️ Atur Tier</button>
                     </div>`;
             });
             container.innerHTML = html;
         };
 
-        window.ubahStatusPremium = async function(idKedai, element) {
-            const isPremiumBaru = element.checked;
-            const badgeElement = element.parentElement.parentElement.querySelector('.badge-premium, .badge-gratis');
-            if (isPremiumBaru) { badgeElement.className = 'badge-premium'; badgeElement.textContent = 'PREMIUM'; }
-            else { badgeElement.className = 'badge-gratis'; badgeElement.textContent = 'REGULER'; }
-            try {
-                const kedaiRef = doc(db, "kedai", idKedai);
-                await updateDoc(kedaiRef, {
-                    isPremium: isPremiumBaru,
-                    premiumUntil: isPremiumBaru ? new Date(Date.now() + 30*24*60*60*1000) : null
+        // ============================================================
+        // ===== MODAL ATUR TIER =====================================
+        // ============================================================
+        window.bukaModalAturTier = function(idKedai) {
+            const kedai = daftarKedaiCache.find(k => k.id === idKedai);
+            if (!kedai) { alert('Data lapak tidak ditemukan.'); return; }
+            kedaiIdAturTierAktif = idKedai;
+
+            document.getElementById('modal-atur-tier-nama').textContent = `🏪 ${kedai.nama || '(Tanpa Nama)'}`;
+            document.getElementById('modal-atur-tier-status').textContent = '';
+            document.getElementById('modal-atur-tier-status').className = 'status-msg';
+
+            const isPremium = kedai.isPremium === true;
+            const tierAktif = isPremium ? (kedai.tier || 'premium1') : 'basic';
+
+            // Set radio tier
+            document.querySelectorAll('#tier-radio-list .tier-radio-option').forEach(opt => {
+                const val = opt.dataset.tier;
+                const radio = opt.querySelector('input[type="radio"]');
+                if (val === tierAktif) {
+                    radio.checked = true;
+                    opt.classList.add('selected');
+                } else {
+                    radio.checked = false;
+                    opt.classList.remove('selected');
+                }
+            });
+
+            // Set radio durasi default 30
+            document.querySelectorAll('.durasi-radio-option').forEach(opt => {
+                const val = opt.dataset.durasi;
+                const radio = opt.querySelector('input[type="radio"]');
+                if (val === '30') {
+                    radio.checked = true;
+                    opt.classList.add('selected');
+                } else {
+                    radio.checked = false;
+                    opt.classList.remove('selected');
+                }
+            });
+
+            updateDurasiVisibility();
+
+            document.getElementById('modal-atur-tier').classList.add('show');
+        };
+
+        window.tutupModalAturTier = function() {
+            document.getElementById('modal-atur-tier').classList.remove('show');
+            kedaiIdAturTierAktif = null;
+        };
+
+        function updateDurasiVisibility() {
+            const tierSelected = document.querySelector('#tier-radio-list .tier-radio-option.selected')?.dataset.tier || 'basic';
+            const durasiSection = document.getElementById('durasi-section');
+            if (tierSelected === 'basic') {
+                durasiSection.style.opacity = '0.4';
+                durasiSection.style.pointerEvents = 'none';
+            } else {
+                durasiSection.style.opacity = '1';
+                durasiSection.style.pointerEvents = 'auto';
+            }
+        }
+
+        // Event listener: tier radio
+        document.querySelectorAll('#tier-radio-list .tier-radio-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                document.querySelectorAll('#tier-radio-list .tier-radio-option').forEach(o => {
+                    o.classList.remove('selected');
+                    o.querySelector('input[type="radio"]').checked = false;
                 });
-                const idx = daftarKedaiCache.findIndex(k => k.id === idKedai);
-                if (idx >= 0) daftarKedaiCache[idx].isPremium = isPremiumBaru;
-            } catch (error) {
-                console.error("Gagal update:", error);
-                alert("Gagal menyimpan perubahan.");
-                element.checked = !isPremiumBaru;
-                muatDataKedai();
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+                updateDurasiVisibility();
+            });
+        });
+
+        // Event listener: durasi radio
+        document.querySelectorAll('.durasi-radio-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                document.querySelectorAll('.durasi-radio-option').forEach(o => {
+                    o.classList.remove('selected');
+                    o.querySelector('input[type="radio"]').checked = false;
+                });
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        window.simpanAturTier = async function() {
+            if (!kedaiIdAturTierAktif) return;
+            const tierSelected = document.querySelector('#tier-radio-list .tier-radio-option.selected')?.dataset.tier;
+            if (!tierSelected) {
+                const st = document.getElementById('modal-atur-tier-status');
+                st.textContent = 'Pilih tier terlebih dahulu.';
+                st.className = 'status-msg err';
+                return;
+            }
+
+            const statusDiv = document.getElementById('modal-atur-tier-status');
+            statusDiv.textContent = 'Menyimpan...';
+            statusDiv.className = 'status-msg';
+
+            const isBasic = tierSelected === 'basic';
+            let premiumUntil = null;
+
+            if (!isBasic) {
+                const durasiSelected = document.querySelector('.durasi-radio-option.selected')?.dataset.durasi;
+                if (!durasiSelected) {
+                    statusDiv.textContent = 'Pilih masa berlaku.';
+                    statusDiv.className = 'status-msg err';
+                    return;
+                }
+                const days = parseInt(durasiSelected) || 30;
+                const untilDate = new Date();
+                untilDate.setDate(untilDate.getDate() + days);
+                premiumUntil = untilDate;
+            }
+
+            try {
+                const ref = doc(db, "kedai", kedaiIdAturTierAktif);
+                await updateDoc(ref, {
+                    isPremium: !isBasic,
+                    tier: tierSelected,
+                    premiumUntil: premiumUntil,
+                    tierManual: true
+                });
+
+                // Update cache lokal
+                const idx = daftarKedaiCache.findIndex(k => k.id === kedaiIdAturTierAktif);
+                if (idx >= 0) {
+                    daftarKedaiCache[idx].isPremium = !isBasic;
+                    daftarKedaiCache[idx].tier = tierSelected;
+                    daftarKedaiCache[idx].premiumUntil = premiumUntil;
+                    daftarKedaiCache[idx].tierManual = true;
+                }
+
+                statusDiv.textContent = '✅ Berhasil disimpan!';
+                statusDiv.className = 'status-msg ok';
+
+                renderDaftarLapak();
+                setTimeout(() => { tutupModalAturTier(); }, 800);
+            } catch(e) {
+                console.error(e);
+                statusDiv.textContent = '❌ Gagal: ' + e.message;
+                statusDiv.className = 'status-msg err';
             }
         };
 
         // ============================================================
-        // ===== FITUR 3: MODERASI ULASAN ============================
+        // ===== FITUR 3: PENGATURAN TIER & CAROUSEL =================
+        // ============================================================
+        const PENGATURAN_TIER_DEFAULT = {
+            carouselMax: 2,
+            carouselRadiusKm: 3,
+            gridBasicMax: 20,
+            lapakLainnyaPremiumMax: 10,
+            tierBatas: {
+                basic: 1,
+                premium1: 5,
+                premium2: 15,
+                premium3: 50,
+                enterprise: null
+            }
+        };
+
+        async function muatPengaturanTier() {
+            try {
+                const snap = await getDoc(doc(db, "konten", "pengaturanTier"));
+                const data = snap.exists() ? snap.data() : PENGATURAN_TIER_DEFAULT;
+                const tierBatas = data.tierBatas || PENGATURAN_TIER_DEFAULT.tierBatas;
+
+                document.getElementById('set-carousel-max').value = data.carouselMax ?? PENGATURAN_TIER_DEFAULT.carouselMax;
+                document.getElementById('set-carousel-radius').value = data.carouselRadiusKm ?? PENGATURAN_TIER_DEFAULT.carouselRadiusKm;
+                document.getElementById('set-grid-basic-max').value = data.gridBasicMax ?? PENGATURAN_TIER_DEFAULT.gridBasicMax;
+                document.getElementById('set-lapak-lainnya-premium-max').value = data.lapakLainnyaPremiumMax ?? PENGATURAN_TIER_DEFAULT.lapakLainnyaPremiumMax;
+
+                document.getElementById('set-tier-basic').value = tierBatas.basic ?? '';
+                document.getElementById('set-tier-premium1').value = tierBatas.premium1 ?? '';
+                document.getElementById('set-tier-premium2').value = tierBatas.premium2 ?? '';
+                document.getElementById('set-tier-premium3').value = tierBatas.premium3 ?? '';
+                document.getElementById('set-tier-enterprise').value = tierBatas.enterprise ?? '';
+            } catch(e) {
+                console.error("Gagal muat pengaturan tier:", e);
+            }
+        }
+
+        window.simpanPengaturanTier = async function() {
+            const statusDiv = document.getElementById('pengaturan-tier-status');
+            statusDiv.textContent = 'Menyimpan...';
+            statusDiv.className = 'status-msg';
+
+            const carouselMax = parseInt(document.getElementById('set-carousel-max').value) || PENGATURAN_TIER_DEFAULT.carouselMax;
+            const carouselRadiusKm = parseFloat(document.getElementById('set-carousel-radius').value) || PENGATURAN_TIER_DEFAULT.carouselRadiusKm;
+            const gridBasicMax = parseInt(document.getElementById('set-grid-basic-max').value) || PENGATURAN_TIER_DEFAULT.gridBasicMax;
+            const lapakLainnyaPremiumMax = parseInt(document.getElementById('set-lapak-lainnya-premium-max').value) || PENGATURAN_TIER_DEFAULT.lapakLainnyaPremiumMax;
+
+            const tierBatasBasic = parseInt(document.getElementById('set-tier-basic').value) || null;
+            const tierBatasPremium1 = parseInt(document.getElementById('set-tier-premium1').value) || null;
+            const tierBatasPremium2 = parseInt(document.getElementById('set-tier-premium2').value) || null;
+            const tierBatasPremium3 = parseInt(document.getElementById('set-tier-premium3').value) || null;
+            const tierBatasEnterpriseRaw = document.getElementById('set-tier-enterprise').value.trim();
+            const tierBatasEnterprise = tierBatasEnterpriseRaw === '' ? null : parseInt(tierBatasEnterpriseRaw);
+
+            const payload = {
+                carouselMax,
+                carouselRadiusKm,
+                gridBasicMax,
+                lapakLainnyaPremiumMax,
+                tierBatas: {
+                    basic: tierBatasBasic,
+                    premium1: tierBatasPremium1,
+                    premium2: tierBatasPremium2,
+                    premium3: tierBatasPremium3,
+                    enterprise: tierBatasEnterprise
+                },
+                updatedAt: serverTimestamp()
+            };
+
+            try {
+                await setDoc(doc(db, "konten", "pengaturanTier"), payload, { merge: true });
+                statusDiv.textContent = '✅ Pengaturan berhasil disimpan!';
+                statusDiv.className = 'status-msg ok';
+            } catch(e) {
+                console.error(e);
+                statusDiv.textContent = '❌ Gagal: ' + e.message;
+                statusDiv.className = 'status-msg err';
+            }
+        };
+
+        // ============================================================
+        // ===== FITUR 4: MODERASI ULASAN ============================
         // ============================================================
         window.filterUlasan = function(filter, btn) {
             filterUlasanAktif = filter;
@@ -789,9 +1190,8 @@
                 alert("Gagal hapus: " + e.message);
             }
         };
-
-        // ============================================================
-        // ===== FITUR 4: AKADEMI ====================================
+                // ============================================================
+        // ===== FITUR 5: AKADEMI ====================================
         // ============================================================
         window.filterModulAdmin = function(filter, btn) {
             filterModulAktif = filter;
@@ -1137,7 +1537,7 @@
         };
 
         // ============================================================
-        // ===== FITUR 5: FITUR SITUASIONAL ==========================
+        // ===== FITUR 6: FITUR SITUASIONAL ==========================
         // ============================================================
         const SITUASIONAL_DEFAULT = {
             aktif: false,
