@@ -248,10 +248,34 @@
         .chevron { font-size: 12px; color: #6b7280; transition: transform 0.2s; }
         .custom-select-trigger.active .chevron { transform: rotate(180deg); }
 
-        .bs-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10050; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; }
-        .bs-overlay.show { opacity: 1; visibility: visible; }
-        .bottom-sheet-kategori { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-radius: 20px 20px 0 0; z-index: 10051; padding: 20px; max-width: 500px; margin: 0 auto; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); transform: translateY(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
-        .bottom-sheet-kategori.show { transform: translateY(0); }
+        .bs-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 10050;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.bs-overlay.show { opacity: 1; visibility: visible; }
+        .bottom-sheet-kategori {
+    position: fixed;
+    bottom: 0;
+    left: 0; right: 0;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    z-index: 10051;
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    transform: translateY(100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+.bottom-sheet-kategori.show {
+    transform: translateY(0);
+}
         .bs-handle { width: 40px; height: 5px; background: #d1d5db; border-radius: 5px; margin: 0 auto 20px auto; }
         .bs-title { font-size: 16px; font-weight: 800; color: #1e293b; margin-bottom: 15px; text-align: center; }
         .bs-option { display: flex; align-items: center; gap: 15px; padding: 15px; border-radius: 12px; cursor: pointer; margin-bottom: 8px; transition: background 0.2s, border 0.2s; border: 2px solid transparent; }
@@ -344,7 +368,23 @@
         .checklist-text.checked { text-decoration: line-through; color:#9ca3af; }
 
         .leaflet-control-attribution { display: none !important; }
-        .leaflet-container::after { content: '© SegarDekat • Data © OpenStreetMap'; position: absolute; bottom: 6px; right: 10px; font-size: 9.5px; color: #6b7280; background: rgba(255,255,255,0.9); padding: 3px 8px; border-radius: 6px; z-index: 500; font-family: system-ui, -apple-system, sans-serif; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.12); font-weight: 600; white-space: nowrap; }
+        .leaflet-container::after {
+            content: '© SegarDekat • Data © OpenStreetMap';
+            position: absolute;
+            bottom: 6px;
+            right: 10px;
+            font-size: 9.5px;
+            color: #6b7280;
+            background: rgba(255,255,255,0.9);
+            padding: 3px 8px;
+            border-radius: 6px;
+            z-index: 500;
+            font-family: system-ui, -apple-system, sans-serif;
+            pointer-events: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            font-weight: 600;
+            white-space: nowrap;
+        }
 
         .nav-popup-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 10000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; padding: 16px; }
         .nav-popup-overlay.show { opacity: 1; visibility: visible; }
@@ -1193,1009 +1233,1039 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, serverTimestamp, onSnapshot, query, where, increment, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
-        authDomain: "estehdekat.firebaseapp.com",
-        projectId: "estehdekat",
-        storageBucket: "estehdekat.firebasestorage.app",
-        messagingSenderId: "584743819618",
-        appId: "1:584743819618:web:8274211076e840ed00743b"
-    };
+const firebaseConfig = {
+    apiKey: "AIzaSyA40xFADzGPOFxaz4DMBwd8mXqxY7FLf0g",
+    authDomain: "estehdekat.firebaseapp.com",
+    projectId: "estehdekat",
+    storageBucket: "estehdekat.firebasestorage.app",
+    messagingSenderId: "584743819618",
+    appId: "1:584743819618:web:8274211076e840ed00743b"
+};
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-    const R2_WORKER = 'https://upload-foto.admin-segardekat.workers.dev';
+const R2_WORKER = 'https://upload-foto.admin-segardekat.workers.dev';
 
-    let currentUserUid = null;
-    let dataKedaiSekarang = {};
-    let isPremiumActive = false;
-    let idMenuYangAkanDihapus = null;
-    let mapPin = null;
-    let markerPin = null;
-    let pendingLat = null, pendingLng = null;
-    let geocodeTimeout = null;
-    let unsubscribePesanan = null;
-    let tabPesananAktif = 'aktif';
-    let jumlahPesananPendingSebelumnya = 0;
-    let semuaPesananCache = [];
-    let filterNotifAktif = 'semua';
-    let akademiModulCache = [];
-    let currentModulAktifId = null;
+let currentUserUid = null;
+let dataKedaiSekarang = {};
+let isPremiumActive = false;
+let idMenuYangAkanDihapus = null;
+let mapPin = null;
+let markerPin = null;
+let pendingLat = null, pendingLng = null;
+let geocodeTimeout = null;
+let unsubscribePesanan = null;
+let tabPesananAktif = 'aktif';
+let jumlahPesananPendingSebelumnya = 0;
+let semuaPesananCache = [];
+let filterNotifAktif = 'semua';
+let akademiModulCache = [];
+let currentModulAktifId = null;
 
-    let currentOwnerUid = null;
-    let daftarCabang = [];
-    let cabangAktifId = null;
-    let currentOwnerUserID = null;
+let currentOwnerUid = null;
+let daftarCabang = [];
+let cabangAktifId = null;
+let currentOwnerUserID = null;
 
-    let fotoProfilBlobSementara = null;
-    let fotoProfilAkanDihapus = false;
-    let fotoMenuBlobSementara = null;
-    let fotoMenuUrlLama = null;
-    let fotoMenuAkanDihapus = false;
+let fotoProfilBlobSementara = null;
+let fotoProfilAkanDihapus = false;
+let fotoMenuBlobSementara = null;
+let fotoMenuUrlLama = null;
+let fotoMenuAkanDihapus = false;
 
-    let mapPinLokasi = null;
-    let markerPinLokasi = null;
-    let pendingLatLokasi = null, pendingLngLokasi = null;
-    let geocodeTimeoutLokasi = null;
+let mapPinLokasi = null;
+let markerPinLokasi = null;
+let pendingLatLokasi = null, pendingLngLokasi = null;
+let geocodeTimeoutLokasi = null;
 
-    let sheetPilihanCallback = null;
+let sheetPilihanCallback = null;
 
-    let sessionSekarang = null;
-    let izinStafSekarang = {};
+let sessionSekarang = null;
+let izinStafSekarang = {};
 
-    // === TIER SYSTEM: Konstanta ===
-    const TIER_DEFINITIONS = {
-        basic: { nama: 'Basic', minCabang: 1, maxCabang: 1, badgeClass: 'badge-tier-basic', badgeText: 'BASIC', harga: 'Gratis' },
-        premium1: { nama: 'Premium 1', minCabang: 1, maxCabang: 5, badgeClass: 'badge-tier-premium1', badgeText: '👑 MITRA', harga: 'Rp 39.000 (1 cabang) / Rp 34.000 (2–5 cabang)' },
-        premium2: { nama: 'Premium 2', minCabang: 6, maxCabang: 15, badgeClass: 'badge-tier-premium2', badgeText: '👑 MITRA', harga: 'Rp 29.000/cabang' },
-        premium3: { nama: 'Premium 3', minCabang: 16, maxCabang: 50, badgeClass: 'badge-tier-premium3', badgeText: '👑 MITRA', harga: 'Rp 24.000/cabang' },
-        enterprise: { nama: 'Enterprise', minCabang: 51, maxCabang: Infinity, badgeClass: 'badge-tier-enterprise', badgeText: '🏆 ENTERPRISE', harga: 'Rp 19.000/cabang' }
-    };
+// === TIER SYSTEM: Konstanta ===
+const TIER_DEFINITIONS = {
+    basic: { nama: 'Basic', minCabang: 1, maxCabang: 1, badgeClass: 'badge-tier-basic', badgeText: 'BASIC', harga: 'Gratis' },
+    premium1: { nama: 'Premium 1', minCabang: 1, maxCabang: 5, badgeClass: 'badge-tier-premium1', badgeText: '👑 MITRA', harga: 'Rp 39.000 (1 cabang) / Rp 34.000 (2–5 cabang)' },
+    premium2: { nama: 'Premium 2', minCabang: 6, maxCabang: 15, badgeClass: 'badge-tier-premium2', badgeText: '👑 MITRA', harga: 'Rp 29.000/cabang' },
+    premium3: { nama: 'Premium 3', minCabang: 16, maxCabang: 50, badgeClass: 'badge-tier-premium3', badgeText: '👑 MITRA', harga: 'Rp 24.000/cabang' },
+    enterprise: { nama: 'Enterprise', minCabang: 51, maxCabang: Infinity, badgeClass: 'badge-tier-enterprise', badgeText: '🏆 ENTERPRISE', harga: 'Rp 19.000/cabang' }
+};
 
-    // === TIER SYSTEM: tentukan tier berdasarkan jumlah cabang + status premium ===
-    function tentukanTier(jumlahCabang, isPremium = isPremiumActive) {
-        if (!isPremium) return 'basic';
-        if (jumlahCabang <= 5) return 'premium1';
-        if (jumlahCabang <= 15) return 'premium2';
-        if (jumlahCabang <= 50) return 'premium3';
-        return 'enterprise';
+// === TIER SYSTEM: tentukan tier berdasarkan jumlah cabang + status premium ===
+function tentukanTier(jumlahCabang, isPremium = isPremiumActive) {
+    if (!isPremium) return 'basic';
+    if (jumlahCabang <= 5) return 'premium1';
+    if (jumlahCabang <= 15) return 'premium2';
+    if (jumlahCabang <= 50) return 'premium3';
+    return 'enterprise';
+}
+
+// === PENGATURAN TIER: default & variabel global (dari admin) ===
+const TIER_BATAS_DEFAULT = { basic: 1, premium1: 5, premium2: 15, premium3: 50, enterprise: null };
+let tierBatasAktif = { ...TIER_BATAS_DEFAULT };
+
+async function muatTierBatas() {
+    try {
+        const snap = await getDoc(doc(db, "konten", "pengaturanTier"));
+        if (snap.exists() && snap.data().tierBatas) {
+            const tb = snap.data().tierBatas;
+            tierBatasAktif = {
+                basic: Number(tb.basic) > 0 ? Number(tb.basic) : TIER_BATAS_DEFAULT.basic,
+                premium1: Number(tb.premium1) > 0 ? Number(tb.premium1) : TIER_BATAS_DEFAULT.premium1,
+                premium2: Number(tb.premium2) > 0 ? Number(tb.premium2) : TIER_BATAS_DEFAULT.premium2,
+                premium3: Number(tb.premium3) > 0 ? Number(tb.premium3) : TIER_BATAS_DEFAULT.premium3,
+                enterprise: (tb.enterprise === null || tb.enterprise === undefined || tb.enterprise === '')
+                    ? null
+                    : (Number(tb.enterprise) > 0 ? Number(tb.enterprise) : null)
+            };
+        } else {
+            tierBatasAktif = { ...TIER_BATAS_DEFAULT };
+        }
+    } catch (e) {
+        console.warn("Gagal muat tierBatas:", e);
+        tierBatasAktif = { ...TIER_BATAS_DEFAULT };
     }
+}
 
-    function getBatasCabang(tier) {
-        if (tier === 'basic') return 1;
-        if (tier === 'premium1') return 5;
-        if (tier === 'premium2') return 15;
-        if (tier === 'premium3') return 50;
-        if (tier === 'enterprise') return Infinity;
-        return 1;
+function getBatasCabang(tier) {
+    if (tier === 'enterprise') {
+        const v = tierBatasAktif.enterprise;
+        return (v === null || v === undefined || v <= 0) ? Infinity : Number(v);
     }
+    if (tier === 'basic') return Number(tierBatasAktif.basic) > 0 ? Number(tierBatasAktif.basic) : 1;
+    if (tier === 'premium1') return Number(tierBatasAktif.premium1) > 0 ? Number(tierBatasAktif.premium1) : 5;
+    if (tier === 'premium2') return Number(tierBatasAktif.premium2) > 0 ? Number(tierBatasAktif.premium2) : 15;
+    if (tier === 'premium3') return Number(tierBatasAktif.premium3) > 0 ? Number(tierBatasAktif.premium3) : 50;
+    return 1;
+}
 
-    function getNextTierLabel(tier) {
-        if (tier === 'basic') return 'Premium 1';
-        if (tier === 'premium1') return 'Premium 2';
-        if (tier === 'premium2') return 'Premium 3';
-        if (tier === 'premium3') return 'Enterprise';
-        return 'Premium 1';
+function getNextTierLabel(tier) {
+    if (tier === 'basic') return 'Premium 1';
+    if (tier === 'premium1') return 'Premium 2';
+    if (tier === 'premium2') return 'Premium 3';
+    if (tier === 'premium3') return 'Enterprise';
+    return 'Premium 1';
+}
+
+function getTierInfo(tier) {
+    return TIER_DEFINITIONS[tier] || TIER_DEFINITIONS.basic;
+}
+
+const IZIN_DEFAULT = {
+    ubahHarga: false,
+    kelolaMenu: false,
+    aturPromo: false,
+    ubahJam: true,
+    aturKurir: true,
+    bestSeller: false,
+    ubahNomorWA: true,
+    ubahLokasi: true
+};
+
+const IZIN_INDUK = {
+    ubahHarga: true,
+    kelolaMenu: true,
+    aturPromo: true,
+    ubahJam: true,
+    aturKurir: true,
+    bestSeller: true,
+    ubahNomorWA: true,
+    ubahLokasi: true
+};
+
+const IZIN_LABEL = [
+    { key: 'ubahHarga', icon: '🏷️', label: 'Ubah Harga' },
+    { key: 'kelolaMenu', icon: '📋', label: 'Kelola Menu' },
+    { key: 'aturPromo', icon: '🎉', label: 'Atur Promo' },
+    { key: 'ubahJam', icon: '🕐', label: 'Jam Operasional' },
+    { key: 'aturKurir', icon: '🛵', label: 'Kurir & Ongkir' },
+    { key: 'bestSeller', icon: '🏆', label: 'Best Seller' },
+    { key: 'ubahNomorWA', icon: '📱', label: 'Nomor WA Lapak' },
+    { key: 'ubahLokasi', icon: '📍', label: 'Ubah Lokasi' }
+];
+
+const SITUASIONAL_DEFAULT = {
+    aktif: false, nama: 'Mode Ramadan', ikon: '🌙',
+    deskripsi: 'Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak.',
+    labelJam: 'Jam Operasional Ramadan', placeholderJam: 'Cth: 15.00 - 22.00',
+    badgeTeks: '🌙 RAMADAN', warnaBadge: '#fef3c7', warnaTeks: '#92400e'
+};
+let situasionalData = { ...SITUASIONAL_DEFAULT };
+
+function getIndukId() {
+    if (daftarCabang && daftarCabang.length > 0) {
+        const induk = daftarCabang.find(c => c.isInduk === true);
+        if (induk) return induk.id;
+        const urut = [...daftarCabang].sort((a, b) => {
+            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+            return ta - tb;
+        });
+        return urut[0].id;
     }
+    return currentUserUid;
+}
 
-    function getTierInfo(tier) {
-        return TIER_DEFINITIONS[tier] || TIER_DEFINITIONS.basic;
+function pesanErrorRamah(e) {
+    const code = e?.code || '';
+    const msg = (e?.message || '').toLowerCase();
+
+    if (code.includes('permission-denied') || msg.includes('insufficient permissions') || msg.includes('missing or insufficient')) {
+        return 'Anda tidak memiliki izin untuk melakukan aksi ini. Pastikan login dengan akun yang benar.';
     }
+    if (code === 'auth/wrong-password') return 'Password lama salah. Silakan coba lagi.';
+    if (code === 'auth/email-already-in-use') return 'Email sudah terdaftar. Silakan login atau gunakan email lain.';
+    if (code === 'auth/invalid-email') return 'Format email tidak valid.';
+    if (code === 'auth/weak-password') return 'Password terlalu lemah (minimal 6 karakter).';
+    if (code === 'auth/user-not-found') return 'Akun tidak ditemukan. Periksa kembali email Anda.';
+    if (code === 'auth/too-many-requests') return 'Terlalu banyak percobaan. Coba lagi beberapa saat.';
+    if (code === 'auth/network-request-failed' || msg.includes('network') || msg.includes('offline')) {
+        return 'Koneksi internet bermasalah. Periksa jaringan Anda.';
+    }
+    if (code === 'auth/popup-closed-by-user') return 'Login dibatalkan.';
+    if (code === 'auth/popup-blocked') return 'Popup login diblokir browser. Izinkan popup lalu coba lagi.';
+    if (code === 'auth/requires-recent-login') return 'Sesi Anda sudah lama. Silakan login ulang lalu coba lagi.';
+    if (msg.includes('failed to fetch') || msg.includes('networkerror')) {
+        return 'Gagal terhubung ke server. Periksa koneksi internet Anda.';
+    }
+    if (msg.includes('upload gagal') || msg.includes('gagal upload')) {
+        return 'Gagal mengupload foto. Coba lagi.';
+    }
+    if (msg.includes('gagal konversi') || msg.includes('gagal memuat gambar')) {
+        return 'Gagal memproses gambar. Pastikan file JPG/PNG/WebP yang valid.';
+    }
+    return 'Terjadi kesalahan. Silakan coba lagi.';
+}
 
-    const IZIN_DEFAULT = {
-        ubahHarga: false,
-        kelolaMenu: false,
-        aturPromo: false,
-        ubahJam: true,
-        aturKurir: true,
-        bestSeller: false,
-        ubahNomorWA: true,
-        ubahLokasi: true
+window.bukaSheetPilihan = function(judul, opsi, onPilih) {
+    document.getElementById('bsPilihanJudul').textContent = judul;
+    const container = document.getElementById('bsPilihanOpsiContainer');
+    let html = '';
+    opsi.forEach((o, i) => {
+        const cls = `bs-option${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}`;
+        html += `<div class="${cls}" onclick="${o.disabled ? '' : `pilihSheetPilihan(${i})`}">
+            ${o.icon ? `<span class="bs-icon">${o.icon}</span>` : ''}
+            <span class="bs-label">${o.label}</span>
+            <div class="bs-radio"></div>
+        </div>`;
+    });
+    container.innerHTML = html;
+    sheetPilihanCallback = function(idx) {
+        const dipilih = opsi[idx];
+        if (!dipilih || dipilih.disabled) return;
+        onPilih(dipilih);
+        tutupSheetPilihan();
     };
+    document.getElementById('bsOverlayPilihan').classList.add('show');
+    document.getElementById('bsPilihan').classList.add('show');
+};
 
-    const IZIN_INDUK = {
-        ubahHarga: true,
-        kelolaMenu: true,
-        aturPromo: true,
-        ubahJam: true,
-        aturKurir: true,
-        bestSeller: true,
-        ubahNomorWA: true,
-        ubahLokasi: true
-    };
+window.pilihSheetPilihan = function(idx) {
+    if (sheetPilihanCallback) sheetPilihanCallback(idx);
+};
 
-    const IZIN_LABEL = [
-        { key: 'ubahHarga', icon: '🏷️', label: 'Ubah Harga' },
-        { key: 'kelolaMenu', icon: '📋', label: 'Kelola Menu' },
-        { key: 'aturPromo', icon: '🎉', label: 'Atur Promo' },
-        { key: 'ubahJam', icon: '🕐', label: 'Jam Operasional' },
-        { key: 'aturKurir', icon: '🛵', label: 'Kurir & Ongkir' },
-        { key: 'bestSeller', icon: '🏆', label: 'Best Seller' },
-        { key: 'ubahNomorWA', icon: '📱', label: 'Nomor WA Lapak' },
-        { key: 'ubahLokasi', icon: '📍', label: 'Ubah Lokasi' }
-    ];
+window.tutupSheetPilihan = function() {
+    document.getElementById('bsOverlayPilihan').classList.remove('show');
+    document.getElementById('bsPilihan').classList.remove('show');
+    sheetPilihanCallback = null;
+};
 
-    const SITUASIONAL_DEFAULT = {
-        aktif: false, nama: 'Mode Ramadan', ikon: '🌙',
-        deskripsi: 'Aktifkan mode Ramadan untuk menyesuaikan jam operasional & tampilan lapak.',
-        labelJam: 'Jam Operasional Ramadan', placeholderJam: 'Cth: 15.00 - 22.00',
-        badgeTeks: '🌙 RAMADAN', warnaBadge: '#fef3c7', warnaTeks: '#92400e'
-    };
-    let situasionalData = { ...SITUASIONAL_DEFAULT };
+async function kompresKeWebP(file, maxWidth = 800, quality = 0.8) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+            URL.revokeObjectURL(url);
+            let { width, height } = img;
+            if (width > maxWidth) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            canvas.toBlob(blob => {
+                if (!blob) return reject(new Error('Gagal konversi WebP'));
+                resolve(blob);
+            }, 'image/webp', quality);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Gagal memuat gambar')); };
+        img.src = url;
+    });
+}
 
-    function getIndukId() {
-        if (daftarCabang && daftarCabang.length > 0) {
-            const induk = daftarCabang.find(c => c.isInduk === true);
-            if (induk) return induk.id;
+async function uploadKeR2(blob, prefix = 'foto') {
+    const namaFile = `${prefix}-${Date.now()}.webp`;
+    const formData = new FormData();
+    formData.append('file', blob, namaFile);
+    const res = await fetch(`${R2_WORKER}/upload`, { method: 'POST', body: formData });
+    if (!res.ok) throw new Error('Upload gagal: ' + res.status);
+    const data = await res.json();
+    return data.url;
+}
+
+function urlKeKey(url) {
+    try {
+        const u = new URL(url);
+        if (u.pathname.startsWith('/image/')) return u.pathname.slice('/image/'.length);
+        return u.pathname.replace(/^\//, '');
+    } catch (e) { return null; }
+}
+
+async function hapusDariR2(url) {
+    if (!url) return;
+    const key = urlKeKey(url);
+    if (!key) return;
+    try {
+        const res = await fetch(`${R2_WORKER}/delete`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key })
+        });
+        if (!res.ok) console.warn('Hapus R2 gagal:', res.status);
+    } catch (e) {
+        console.warn('Gagal hapus file di R2:', e);
+    }
+}
+
+window.handleUploadFotoProfil = async function(input) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { bukaModal('error', 'Terlalu Besar', 'Maks 5 MB sebelum kompres.'); return; }
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) { bukaModal('error', 'Format Salah', 'Hanya JPG/PNG/WebP.'); return; }
+
+    const preview = document.getElementById('previewFotoProfil');
+    const placeholder = document.getElementById('placeholderFotoProfil');
+    const actions = document.getElementById('uploadActionsProfil');
+    const progress = document.getElementById('uploadProgressProfil');
+    const bar = document.getElementById('uploadProgressBarProfil');
+    const text = document.getElementById('uploadProgressTextProfil');
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+    actions.style.display = 'flex';
+    progress.classList.add('show');
+    text.classList.add('show');
+    text.textContent = 'Mengompres...';
+    bar.style.width = '30%';
+
+    try {
+        const webpBlob = await kompresKeWebP(file, 800, 0.8);
+        fotoProfilBlobSementara = webpBlob;
+        fotoProfilAkanDihapus = false;
+        bar.style.width = '100%';
+        text.textContent = 'Siap disimpan (klik Simpan Perubahan)';
+        setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 1200);
+    } catch (e) {
+        text.textContent = 'Gagal: ' + e.message;
+        bukaModal('error', 'Gagal Kompres', pesanErrorRamah(e));
+    }
+};
+
+window.hapusFotoProfil = function() {
+    const preview = document.getElementById('previewFotoProfil');
+    const placeholder = document.getElementById('placeholderFotoProfil');
+    const actions = document.getElementById('uploadActionsProfil');
+    preview.style.display = 'none';
+    preview.src = '';
+    placeholder.style.display = 'flex';
+    actions.style.display = 'none';
+    fotoProfilBlobSementara = null;
+    fotoProfilAkanDihapus = true;
+};
+
+window.klikUploadFotoMenu = function() {
+    if (!isPremiumActive) { bukaAjakanPremium('Foto Menu'); return; }
+    document.getElementById('inputFotoMenu').click();
+};
+
+window.handleUploadFotoMenu = async function(input) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { bukaModal('error', 'Terlalu Besar', 'Maks 5 MB sebelum kompres.'); return; }
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) { bukaModal('error', 'Format Salah', 'Hanya JPG/PNG/WebP.'); return; }
+
+    const preview = document.getElementById('previewFotoMenu');
+    const placeholder = document.getElementById('placeholderFotoMenu');
+    const actions = document.getElementById('uploadActionsMenu');
+    const progress = document.getElementById('uploadProgressMenu');
+    const bar = document.getElementById('uploadProgressBarMenu');
+    const text = document.getElementById('uploadProgressTextMenu');
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+    actions.style.display = 'flex';
+    progress.classList.add('show');
+    text.classList.add('show');
+    text.textContent = 'Mengompres...';
+    bar.style.width = '30%';
+
+    try {
+        const webpBlob = await kompresKeWebP(file, 600, 0.8);
+        fotoMenuBlobSementara = webpBlob;
+        fotoMenuAkanDihapus = false;
+        bar.style.width = '100%';
+        text.textContent = 'Siap disimpan (klik Simpan Menu)';
+        setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 1200);
+    } catch (e) {
+        text.textContent = 'Gagal: ' + e.message;
+        bukaModal('error', 'Gagal Kompres', pesanErrorRamah(e));
+    }
+};
+
+window.hapusFotoMenu = function() {
+    const preview = document.getElementById('previewFotoMenu');
+    const placeholder = document.getElementById('placeholderFotoMenu');
+    const actions = document.getElementById('uploadActionsMenu');
+    preview.style.display = 'none';
+    preview.src = '';
+    placeholder.style.display = 'flex';
+    actions.style.display = 'none';
+    fotoMenuBlobSementara = null;
+    fotoMenuAkanDihapus = true;
+};
+
+let audioCtx = null;
+function putarSuaraNotifikasi() {
+    try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const playTone = (freq, startDelay, duration) => {
+            setTimeout(() => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + duration);
+            }, startDelay);
+        };
+        playTone(800,0,0.2); playTone(1200,250,0.2); playTone(800,500,0.2); playTone(1200,750,0.2); playTone(1600,1000,0.6);
+    } catch (e) { console.warn("Audio diblokir browser", e); }
+}
+
+let modalCallback = null, modalCancelCallback = null;
+window.bukaModal = function(mode, title, desc, btnText='OK', btnClass='btn-universal-utama', defaultValue='', callback=null, cancelCallback=null) {
+    const iconEl = document.getElementById('universalModalIcon');
+    if (mode==='info'){iconEl.textContent='✅';iconEl.style.color='#16a34a';}
+    else if(mode==='error'){iconEl.textContent='❌';iconEl.style.color='#dc2626';}
+    else if(mode==='confirm'){iconEl.textContent='⚠️';iconEl.style.color='#dc2626';}
+    else if(mode==='prompt'){iconEl.textContent='✏️';iconEl.style.color='#f59e0b';}
+    document.getElementById('universalModalTitle').textContent = title;
+    document.getElementById('universalModalDesc').textContent = desc;
+    const btnUtama = document.getElementById('universalModalBtnUtama');
+    btnUtama.textContent = btnText;
+    btnUtama.className = 'btn-universal ' + btnClass;
+    if (mode==='info'||mode==='error') document.getElementById('universalModalActions').classList.add('single');
+    else document.getElementById('universalModalActions').classList.remove('single');
+    const inputEl = document.getElementById('universalModalInput');
+    if (mode==='prompt'){inputEl.style.display='block';inputEl.value=defaultValue;setTimeout(()=>inputEl.focus(),500);}
+    else inputEl.style.display='none';
+    modalCallback = callback; modalCancelCallback = cancelCallback;
+    document.getElementById('universalModalBtnBatal').textContent = 'Batal';
+    document.getElementById('universalModal').classList.add('show');
+};
+window.tutupModal = function() {
+    const overlay = document.getElementById('universalModal');
+    overlay.classList.remove('show');
+    modalCallback=null; modalCancelCallback=null;
+};
+window.eksekusiModal = function() {
+    let nilaiInput = null;
+    if (document.getElementById('universalModalInput').style.display==='block') nilaiInput = document.getElementById('universalModalInput').value.trim();
+    if (modalCallback) modalCallback(nilaiInput);
+    tutupModal();
+};
+window.eksekusiModalBatal = function() { if (modalCancelCallback) modalCancelCallback(); tutupModal(); };
+document.getElementById('universalModalBtnBatal').onclick = window.eksekusiModalBatal;
+document.getElementById('universalModalBtnUtama').onclick = function(){ if (window.eksekusiModal) window.eksekusiModal(); else tutupModal(); };
+
+window.bukaSheetKategori = function() {
+    document.getElementById('bsOverlay').classList.add('show');
+    document.getElementById('bsKategori').classList.add('show');
+    document.getElementById('categoryTrigger').classList.add('active');
+    const currentVal = document.getElementById('edit-kategori').value;
+    document.querySelectorAll('#bsKategori .bs-option').forEach(opt => { opt.classList.remove('selected'); if(opt.getAttribute('onclick').includes(`'${currentVal}'`)) opt.classList.add('selected'); });
+};
+window.tutupSheetKategori = function() { document.getElementById('bsOverlay').classList.remove('show'); document.getElementById('bsKategori').classList.remove('show'); document.getElementById('categoryTrigger').classList.remove('active'); };
+window.pilihKategoriSheet = function(value, label, icon, element) {
+    document.getElementById('edit-kategori').value = value;
+    document.getElementById('selectedCategoryText').innerHTML = `<span style="margin-right:8px;">${icon}</span> ${label}`;
+    document.querySelectorAll('#bsKategori .bs-option').forEach(opt => opt.classList.remove('selected'));
+    element.classList.add('selected'); tutupSheetKategori();
+};
+
+window.togglePassword = function() {
+    const input = document.getElementById('login-password');
+    const btn = document.getElementById('btn-toggle-pass');
+    if (input.type==='password'){input.type='text';btn.textContent='🙈';}
+    else {input.type='password';btn.textContent='👁️';}
+};
+window.loginGoogle = async function() {
+    const provider = new GoogleAuthProvider();
+    const statusDiv = document.getElementById('login-status');
+    statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
+    try { await signInWithPopup(auth, provider); }
+    catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className="status error"; }
+};
+window.formatRupiah = function(input) {
+    let angka = input.value.replace(/[^,\d]/g, '').toString();
+    let split = angka.split(','); let sisa = split[0].length % 3;
+    let rupiah = split[0].substr(0, sisa);
+    let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+    if (ribuan){ let sep = sisa ? '.' : ''; rupiah += sep + ribuan.join('.'); }
+    rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
+    input.value = rupiah;
+};
+
+window.tampilkanLogin = function(){
+    document.getElementById('login-section').classList.remove('hidden');
+    document.getElementById('register-section').classList.add('hidden');
+    document.getElementById('forgot-section').classList.add('hidden');
+    document.getElementById('login-userid-section').classList.add('hidden');
+    document.getElementById('login-view-title').textContent = 'Login Owner & Staf';
+};
+window.tampilkanRegistrasi = function(){
+    document.getElementById('login-section').classList.add('hidden');
+    document.getElementById('register-section').classList.remove('hidden');
+    document.getElementById('forgot-section').classList.add('hidden');
+    document.getElementById('login-userid-section').classList.add('hidden');
+    document.getElementById('login-view-title').textContent = 'Daftar Akun Owner';
+};
+window.tampilkanLupaPassword = function(){
+    document.getElementById('login-section').classList.add('hidden');
+    document.getElementById('register-section').classList.add('hidden');
+    document.getElementById('forgot-section').classList.remove('hidden');
+    document.getElementById('login-userid-section').classList.add('hidden');
+    document.getElementById('login-view-title').textContent = 'Lupa Password';
+};
+window.tampilkanLoginUserID = function() {
+    document.getElementById('login-section').classList.add('hidden');
+    document.getElementById('register-section').classList.add('hidden');
+    document.getElementById('forgot-section').classList.add('hidden');
+    document.getElementById('login-userid-section').classList.remove('hidden');
+    document.getElementById('login-view-title').textContent = 'Login Owner & Staf';
+};
+
+window.login = async function() {
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    const statusDiv = document.getElementById('login-status');
+    statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
+    try { await signInWithEmailAndPassword(auth, email, password); }
+    catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className = "status error"; }
+};
+window.registrasi = async function() {
+    const email = document.getElementById('reg-email').value;
+    const password = document.getElementById('reg-password').value;
+    const statusDiv = document.getElementById('reg-status');
+    try { await createUserWithEmailAndPassword(auth, email, password); }
+    catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className="status error"; }
+};
+window.resetPassword = async function() {
+    const email = document.getElementById('reset-email').value;
+    const statusDiv = document.getElementById('reset-status');
+    try { await sendPasswordResetEmail(auth, email); statusDiv.textContent = "Tautan reset terkirim!"; statusDiv.className = "status success"; }
+    catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className = "status error"; }
+};
+window.logout = async function() {
+    localStorage.removeItem('segardekat_owner_session');
+    await signOut(auth);
+};
+
+async function hashPinOwner(pin) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(pin + 'segardekat_salt_2026');
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function generateUserID(prefix) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const arr = new Uint8Array(8);
+    crypto.getRandomValues(arr);
+    let code = '';
+    for (let i = 0; i < 8; i++) code += chars[arr[i] % chars.length];
+    return prefix + '-' + code.substring(0, 4) + '-' + code.substring(4);
+}
+
+async function generateUserIDUnik(prefix) {
+    for (let coba = 0; coba < 10; coba++) {
+        const id = generateUserID(prefix);
+        const snap = await getDoc(doc(db, 'users', id));
+        if (!snap.exists()) return id;
+    }
+    throw new Error('Gagal generate User ID unik setelah 10 percobaan.');
+}
+
+window.formatUserIDOwner = function(input) {
+    let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    let prefix = 'SDO';
+    if (val.startsWith('SDS')) { prefix = 'SDS'; val = val.substring(3); }
+    else if (val.startsWith('SDO')) { prefix = 'SDO'; val = val.substring(3); }
+    else if (val.startsWith('SDK')) { prefix = 'SDK'; val = val.substring(3); }
+    val = val.substring(0, 8);
+    if (val.length > 4) input.value = prefix + '-' + val.substring(0, 4) + '-' + val.substring(4);
+    else if (val.length > 0) input.value = prefix + '-' + val;
+    else input.value = '';
+};
+
+window.bukaHalamanUpgrade = function() {
+    gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'));
+};
+
+// === TIER SYSTEM: Render info tier di halaman Kelola Cabang ===
+function renderInfoTier() {
+    const container = document.getElementById('tierInfoContent');
+    const ctaBox = document.getElementById('ctaUpgradeCabang');
+    const ctaText = document.getElementById('ctaUpgradeText');
+    if (!container) return;
+
+    const jumlahCabang = daftarCabang.length;
+    const tierSekarang = dataKedaiSekarang.tier || tentukanTier(jumlahCabang);
+    const batas = getBatasCabang(tierSekarang);
+    const infoTier = getTierInfo(tierSekarang);
+
+    container.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+            <span class="badge-tier ${infoTier.badgeClass}">${infoTier.badgeText}</span>
+            <b style="color: #0f766e;">${infoTier.nama}</b>
+        </div>
+        <div style="font-size: 12px;">
+            Jumlah cabang: <b>${jumlahCabang}</b> / <b>${batas === Infinity ? '∞' : batas}</b>
+            ${isPremiumActive ? '' : ' (Akun Basic — maks 1 cabang)'}
+        </div>
+        <div style="font-size: 11.5px; margin-top: 4px; opacity: 0.9;">
+            ${batas === Infinity ? 'Anda di tier tertinggi (Enterprise). Tidak ada batas cabang.' : `Batas tier Anda: <b>${batas} cabang</b>. ${jumlahCabang >= batas ? 'Sudah mencapai batas — upgrade untuk tambah cabang.' : `Sisa ${batas - jumlahCabang} cabang lagi.`}`}
+        </div>
+    `;
+
+    if (ctaBox && ctaText) {
+        if (batas !== Infinity && jumlahCabang >= batas) {
+            ctaBox.style.display = 'block';
+            const nextTier = getNextTierLabel(tierSekarang);
+            ctaText.textContent = `Anda sudah mencapai batas ${batas} cabang. Upgrade ke ${nextTier} untuk menambah kapasitas.`;
+        } else if (batas !== Infinity && jumlahCabang >= batas - 1) {
+            ctaBox.style.display = 'block';
+            ctaText.textContent = `Hampir mencapai batas cabang. Upgrade tier untuk kapasitas lebih besar.`;
+        } else {
+            ctaBox.style.display = 'none';
+        }
+    }
+}
+
+async function updateCabangCountDanTier() {
+    if (!currentOwnerUid) return;
+    const jumlahCabang = daftarCabang.length;
+    const tierBaru = tentukanTier(jumlahCabang, isPremiumActive);
+    const batch = writeBatch(db);
+    let perluUpdate = false;
+    for (const c of daftarCabang) {
+        if (c.tierManual === true) continue;
+        if (c.cabangCount !== jumlahCabang || c.tier !== tierBaru) {
+            batch.update(doc(db, 'kedai', c.id), { cabangCount: jumlahCabang, tier: tierBaru });
+            c.cabangCount = jumlahCabang;
+            c.tier = tierBaru;
+            perluUpdate = true;
+        }
+    }
+    if (perluUpdate) {
+        try { await batch.commit(); } catch(e) { console.warn('Gagal update tier batch:', e); }
+    }
+    if (dataKedaiSekarang && dataKedaiSekarang.tierManual !== true) {
+        dataKedaiSekarang.cabangCount = jumlahCabang;
+        dataKedaiSekarang.tier = tierBaru;
+    }
+}
+
+function renderCabangAktif() {
+    const card = document.getElementById('cabangAktifCard');
+    const namaEl = document.getElementById('cabangAktifNama');
+    const labelEl = document.getElementById('cabangAktifLabel');
+    if (!card || !namaEl) return;
+    if (dataKedaiSekarang && dataKedaiSekarang.nama) {
+        namaEl.textContent = dataKedaiSekarang.nama;
+        if (labelEl) {
+            labelEl.textContent = dataKedaiSekarang.isInduk
+                ? '🏠 LAPAK INDUK (Etalase Utama)'
+                : '🏪 CABANG';
+        }
+        card.style.display = 'flex';
+    } else {
+        card.style.display = 'none';
+    }
+}
+
+async function muatDaftarCabang() {
+    try {
+        const q = query(collection(db, "kedai"), where("ownerUid", "==", currentOwnerUid));
+        const snap = await getDocs(q);
+        daftarCabang = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        const sudahAdaInduk = daftarCabang.some(c => c.isInduk === true);
+        if (!sudahAdaInduk && daftarCabang.length > 0) {
             const urut = [...daftarCabang].sort((a, b) => {
                 const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
                 const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
                 return ta - tb;
             });
-            return urut[0].id;
+            const induk = urut[0];
+            try {
+                await updateDoc(doc(db, 'kedai', induk.id), { isInduk: true });
+                induk.isInduk = true;
+            } catch(e) { console.warn('Gagal tandai lapak induk:', e); }
         }
-        return currentUserUid;
-    }
 
-    function pesanErrorRamah(e) {
-        const code = e?.code || '';
-        const msg = (e?.message || '').toLowerCase();
-
-        if (code.includes('permission-denied') || msg.includes('insufficient permissions') || msg.includes('missing or insufficient')) {
-            return 'Anda tidak memiliki izin untuk melakukan aksi ini. Pastikan login dengan akun yang benar.';
-        }
-        if (code === 'auth/wrong-password') return 'Password lama salah. Silakan coba lagi.';
-        if (code === 'auth/email-already-in-use') return 'Email sudah terdaftar. Silakan login atau gunakan email lain.';
-        if (code === 'auth/invalid-email') return 'Format email tidak valid.';
-        if (code === 'auth/weak-password') return 'Password terlalu lemah (minimal 6 karakter).';
-        if (code === 'auth/user-not-found') return 'Akun tidak ditemukan. Periksa kembali email Anda.';
-        if (code === 'auth/too-many-requests') return 'Terlalu banyak percobaan. Coba lagi beberapa saat.';
-        if (code === 'auth/network-request-failed' || msg.includes('network') || msg.includes('offline')) {
-            return 'Koneksi internet bermasalah. Periksa jaringan Anda.';
-        }
-        if (code === 'auth/popup-closed-by-user') return 'Login dibatalkan.';
-        if (code === 'auth/popup-blocked') return 'Popup login diblokir browser. Izinkan popup lalu coba lagi.';
-        if (code === 'auth/requires-recent-login') return 'Sesi Anda sudah lama. Silakan login ulang lalu coba lagi.';
-        if (msg.includes('failed to fetch') || msg.includes('networkerror')) {
-            return 'Gagal terhubung ke server. Periksa koneksi internet Anda.';
-        }
-        if (msg.includes('upload gagal') || msg.includes('gagal upload')) {
-            return 'Gagal mengupload foto. Coba lagi.';
-        }
-        if (msg.includes('gagal konversi') || msg.includes('gagal memuat gambar')) {
-            return 'Gagal memproses gambar. Pastikan file JPG/PNG/WebP yang valid.';
-        }
-        return 'Terjadi kesalahan. Silakan coba lagi.';
-    }
-
-    window.bukaSheetPilihan = function(judul, opsi, onPilih) {
-        document.getElementById('bsPilihanJudul').textContent = judul;
-        const container = document.getElementById('bsPilihanOpsiContainer');
-        let html = '';
-        opsi.forEach((o, i) => {
-            const cls = `bs-option${o.selected ? ' selected' : ''}${o.disabled ? ' disabled' : ''}`;
-            html += `<div class="${cls}" onclick="${o.disabled ? '' : `pilihSheetPilihan(${i})`}">
-                ${o.icon ? `<span class="bs-icon">${o.icon}</span>` : ''}
-                <span class="bs-label">${o.label}</span>
-                <div class="bs-radio"></div>
-            </div>`;
-        });
-        container.innerHTML = html;
-        sheetPilihanCallback = function(idx) {
-            const dipilih = opsi[idx];
-            if (!dipilih || dipilih.disabled) return;
-            onPilih(dipilih);
-            tutupSheetPilihan();
-        };
-        document.getElementById('bsOverlayPilihan').classList.add('show');
-        document.getElementById('bsPilihan').classList.add('show');
-    };
-
-    window.pilihSheetPilihan = function(idx) {
-        if (sheetPilihanCallback) sheetPilihanCallback(idx);
-    };
-
-    window.tutupSheetPilihan = function() {
-        document.getElementById('bsOverlayPilihan').classList.remove('show');
-        document.getElementById('bsPilihan').classList.remove('show');
-        sheetPilihanCallback = null;
-    };
-
-    async function kompresKeWebP(file, maxWidth = 800, quality = 0.8) {
-        return new Promise((resolve, reject) => {
-            const img = new Image();
-            const url = URL.createObjectURL(file);
-            img.onload = () => {
-                URL.revokeObjectURL(url);
-                let { width, height } = img;
-                if (width > maxWidth) {
-                    height = Math.round((height * maxWidth) / width);
-                    width = maxWidth;
-                }
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-                canvas.toBlob(blob => {
-                    if (!blob) return reject(new Error('Gagal konversi WebP'));
-                    resolve(blob);
-                }, 'image/webp', quality);
-            };
-            img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Gagal memuat gambar')); };
-            img.src = url;
-        });
-    }
-
-    async function uploadKeR2(blob, prefix = 'foto') {
-        const namaFile = `${prefix}-${Date.now()}.webp`;
-        const formData = new FormData();
-        formData.append('file', blob, namaFile);
-        const res = await fetch(`${R2_WORKER}/upload`, { method: 'POST', body: formData });
-        if (!res.ok) throw new Error('Upload gagal: ' + res.status);
-        const data = await res.json();
-        return data.url;
-    }
-
-    function urlKeKey(url) {
-        try {
-            const u = new URL(url);
-            if (u.pathname.startsWith('/image/')) return u.pathname.slice('/image/'.length);
-            return u.pathname.replace(/^\//, '');
-        } catch (e) { return null; }
-    }
-
-    async function hapusDariR2(url) {
-        if (!url) return;
-        const key = urlKeKey(url);
-        if (!key) return;
-        try {
-            const res = await fetch(`${R2_WORKER}/delete`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ key })
-            });
-            if (!res.ok) console.warn('Hapus R2 gagal:', res.status);
-        } catch (e) {
-            console.warn('Gagal hapus file di R2:', e);
-        }
-    }
-
-    window.handleUploadFotoProfil = async function(input) {
-        const file = input.files[0];
-        if (!file) return;
-        if (file.size > 5 * 1024 * 1024) { bukaModal('error', 'Terlalu Besar', 'Maks 5 MB sebelum kompres.'); return; }
-        if (!['image/jpeg','image/png','image/webp'].includes(file.type)) { bukaModal('error', 'Format Salah', 'Hanya JPG/PNG/WebP.'); return; }
-
-        const preview = document.getElementById('previewFotoProfil');
-        const placeholder = document.getElementById('placeholderFotoProfil');
-        const actions = document.getElementById('uploadActionsProfil');
-        const progress = document.getElementById('uploadProgressProfil');
-        const bar = document.getElementById('uploadProgressBarProfil');
-        const text = document.getElementById('uploadProgressTextProfil');
-
-        preview.src = URL.createObjectURL(file);
-        preview.style.display = 'block';
-        placeholder.style.display = 'none';
-        actions.style.display = 'flex';
-        progress.classList.add('show');
-        text.classList.add('show');
-        text.textContent = 'Mengompres...';
-        bar.style.width = '30%';
-
-        try {
-            const webpBlob = await kompresKeWebP(file, 800, 0.8);
-            fotoProfilBlobSementara = webpBlob;
-            fotoProfilAkanDihapus = false;
-            bar.style.width = '100%';
-            text.textContent = 'Siap disimpan (klik Simpan Perubahan)';
-            setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 1200);
-        } catch (e) {
-            text.textContent = 'Gagal: ' + e.message;
-            bukaModal('error', 'Gagal Kompres', pesanErrorRamah(e));
-        }
-    };
-
-    window.hapusFotoProfil = function() {
-        const preview = document.getElementById('previewFotoProfil');
-        const placeholder = document.getElementById('placeholderFotoProfil');
-        const actions = document.getElementById('uploadActionsProfil');
-        preview.style.display = 'none';
-        preview.src = '';
-        placeholder.style.display = 'flex';
-        actions.style.display = 'none';
-        fotoProfilBlobSementara = null;
-        fotoProfilAkanDihapus = true;
-    };
-
-    window.klikUploadFotoMenu = function() {
-        if (!isPremiumActive) { bukaAjakanPremium('Foto Menu'); return; }
-        document.getElementById('inputFotoMenu').click();
-    };
-
-    window.handleUploadFotoMenu = async function(input) {
-        const file = input.files[0];
-        if (!file) return;
-        if (file.size > 5 * 1024 * 1024) { bukaModal('error', 'Terlalu Besar', 'Maks 5 MB sebelum kompres.'); return; }
-        if (!['image/jpeg','image/png','image/webp'].includes(file.type)) { bukaModal('error', 'Format Salah', 'Hanya JPG/PNG/WebP.'); return; }
-
-        const preview = document.getElementById('previewFotoMenu');
-        const placeholder = document.getElementById('placeholderFotoMenu');
-        const actions = document.getElementById('uploadActionsMenu');
-        const progress = document.getElementById('uploadProgressMenu');
-        const bar = document.getElementById('uploadProgressBarMenu');
-        const text = document.getElementById('uploadProgressTextMenu');
-
-        preview.src = URL.createObjectURL(file);
-        preview.style.display = 'block';
-        placeholder.style.display = 'none';
-        actions.style.display = 'flex';
-        progress.classList.add('show');
-        text.classList.add('show');
-        text.textContent = 'Mengompres...';
-        bar.style.width = '30%';
-
-        try {
-            const webpBlob = await kompresKeWebP(file, 600, 0.8);
-            fotoMenuBlobSementara = webpBlob;
-            fotoMenuAkanDihapus = false;
-            bar.style.width = '100%';
-            text.textContent = 'Siap disimpan (klik Simpan Menu)';
-            setTimeout(() => { progress.classList.remove('show'); text.classList.remove('show'); bar.style.width = '0%'; }, 1200);
-        } catch (e) {
-            text.textContent = 'Gagal: ' + e.message;
-            bukaModal('error', 'Gagal Kompres', pesanErrorRamah(e));
-        }
-    };
-
-    window.hapusFotoMenu = function() {
-        const preview = document.getElementById('previewFotoMenu');
-        const placeholder = document.getElementById('placeholderFotoMenu');
-        const actions = document.getElementById('uploadActionsMenu');
-        preview.style.display = 'none';
-        preview.src = '';
-        placeholder.style.display = 'flex';
-        actions.style.display = 'none';
-        fotoMenuBlobSementara = null;
-        fotoMenuAkanDihapus = true;
-    };
-
-    let audioCtx = null;
-    function putarSuaraNotifikasi() {
-        try {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const playTone = (freq, startDelay, duration) => {
-                setTimeout(() => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'square';
-                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                    gain.gain.setValueAtTime(1, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-                    osc.connect(gain); gain.connect(audioCtx.destination);
-                    osc.start(); osc.stop(audioCtx.currentTime + duration);
-                }, startDelay);
-            };
-            playTone(800,0,0.2); playTone(1200,250,0.2); playTone(800,500,0.2); playTone(1200,750,0.2); playTone(1600,1000,0.6);
-        } catch (e) { console.warn("Audio diblokir browser", e); }
-    }
-
-    let modalCallback = null, modalCancelCallback = null;
-    window.bukaModal = function(mode, title, desc, btnText='OK', btnClass='btn-universal-utama', defaultValue='', callback=null, cancelCallback=null) {
-        const iconEl = document.getElementById('universalModalIcon');
-        if (mode==='info'){iconEl.textContent='✅';iconEl.style.color='#16a34a';}
-        else if(mode==='error'){iconEl.textContent='❌';iconEl.style.color='#dc2626';}
-        else if(mode==='confirm'){iconEl.textContent='⚠️';iconEl.style.color='#dc2626';}
-        else if(mode==='prompt'){iconEl.textContent='✏️';iconEl.style.color='#f59e0b';}
-        document.getElementById('universalModalTitle').textContent = title;
-        document.getElementById('universalModalDesc').textContent = desc;
-        const btnUtama = document.getElementById('universalModalBtnUtama');
-        btnUtama.textContent = btnText;
-        btnUtama.className = 'btn-universal ' + btnClass;
-        if (mode==='info'||mode==='error') document.getElementById('universalModalActions').classList.add('single');
-        else document.getElementById('universalModalActions').classList.remove('single');
-        const inputEl = document.getElementById('universalModalInput');
-        if (mode==='prompt'){inputEl.style.display='block';inputEl.value=defaultValue;setTimeout(()=>inputEl.focus(),500);}
-        else inputEl.style.display='none';
-        modalCallback = callback; modalCancelCallback = cancelCallback;
-        document.getElementById('universalModalBtnBatal').textContent = 'Batal';
-        document.getElementById('universalModal').classList.add('show');
-    };
-    window.tutupModal = function() {
-        const overlay = document.getElementById('universalModal');
-        overlay.classList.remove('show');
-        modalCallback=null; modalCancelCallback=null;
-    };
-    window.eksekusiModal = function() {
-        let nilaiInput = null;
-        if (document.getElementById('universalModalInput').style.display==='block') nilaiInput = document.getElementById('universalModalInput').value.trim();
-        if (modalCallback) modalCallback(nilaiInput);
-        tutupModal();
-    };
-    window.eksekusiModalBatal = function() { if (modalCancelCallback) modalCancelCallback(); tutupModal(); };
-    document.getElementById('universalModalBtnBatal').onclick = window.eksekusiModalBatal;
-    document.getElementById('universalModalBtnUtama').onclick = function(){ if (window.eksekusiModal) window.eksekusiModal(); else tutupModal(); };
-
-    window.bukaSheetKategori = function() {
-        document.getElementById('bsOverlay').classList.add('show');
-        document.getElementById('bsKategori').classList.add('show');
-        document.getElementById('categoryTrigger').classList.add('active');
-        const currentVal = document.getElementById('edit-kategori').value;
-        document.querySelectorAll('#bsKategori .bs-option').forEach(opt => { opt.classList.remove('selected'); if(opt.getAttribute('onclick').includes(`'${currentVal}'`)) opt.classList.add('selected'); });
-    };
-    window.tutupSheetKategori = function() { document.getElementById('bsOverlay').classList.remove('show'); document.getElementById('bsKategori').classList.remove('show'); document.getElementById('categoryTrigger').classList.remove('active'); };
-    window.pilihKategoriSheet = function(value, label, icon, element) {
-        document.getElementById('edit-kategori').value = value;
-        document.getElementById('selectedCategoryText').innerHTML = `<span style="margin-right:8px;">${icon}</span> ${label}`;
-        document.querySelectorAll('#bsKategori .bs-option').forEach(opt => opt.classList.remove('selected'));
-        element.classList.add('selected'); tutupSheetKategori();
-    };
-
-    window.togglePassword = function() {
-        const input = document.getElementById('login-password');
-        const btn = document.getElementById('btn-toggle-pass');
-        if (input.type==='password'){input.type='text';btn.textContent='🙈';}
-        else {input.type='password';btn.textContent='👁️';}
-    };
-    window.loginGoogle = async function() {
-        const provider = new GoogleAuthProvider();
-        const statusDiv = document.getElementById('login-status');
-        statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
-        try { await signInWithPopup(auth, provider); }
-        catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className="status error"; }
-    };
-    window.formatRupiah = function(input) {
-        let angka = input.value.replace(/[^,\d]/g, '').toString();
-        let split = angka.split(','); let sisa = split[0].length % 3;
-        let rupiah = split[0].substr(0, sisa);
-        let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
-        if (ribuan){ let sep = sisa ? '.' : ''; rupiah += sep + ribuan.join('.'); }
-        rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
-        input.value = rupiah;
-    };
-
-    window.tampilkanLogin = function(){
-        document.getElementById('login-section').classList.remove('hidden');
-        document.getElementById('register-section').classList.add('hidden');
-        document.getElementById('forgot-section').classList.add('hidden');
-        document.getElementById('login-userid-section').classList.add('hidden');
-        document.getElementById('login-view-title').textContent = 'Login Owner & Staf';
-    };
-    window.tampilkanRegistrasi = function(){
-        document.getElementById('login-section').classList.add('hidden');
-        document.getElementById('register-section').classList.remove('hidden');
-        document.getElementById('forgot-section').classList.add('hidden');
-        document.getElementById('login-userid-section').classList.add('hidden');
-        document.getElementById('login-view-title').textContent = 'Daftar Akun Owner';
-    };
-    window.tampilkanLupaPassword = function(){
-        document.getElementById('login-section').classList.add('hidden');
-        document.getElementById('register-section').classList.add('hidden');
-        document.getElementById('forgot-section').classList.remove('hidden');
-        document.getElementById('login-userid-section').classList.add('hidden');
-        document.getElementById('login-view-title').textContent = 'Lupa Password';
-    };
-    window.tampilkanLoginUserID = function() {
-        document.getElementById('login-section').classList.add('hidden');
-        document.getElementById('register-section').classList.add('hidden');
-        document.getElementById('forgot-section').classList.add('hidden');
-        document.getElementById('login-userid-section').classList.remove('hidden');
-        document.getElementById('login-view-title').textContent = 'Login Owner & Staf';
-    };
-
-    window.login = async function() {
-        const email = document.getElementById('login-email').value;
-        const password = document.getElementById('login-password').value;
-        const statusDiv = document.getElementById('login-status');
-        statusDiv.textContent = "Memproses..."; statusDiv.className = "status";
-        try { await signInWithEmailAndPassword(auth, email, password); }
-        catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className = "status error"; }
-    };
-    window.registrasi = async function() {
-        const email = document.getElementById('reg-email').value;
-        const password = document.getElementById('reg-password').value;
-        const statusDiv = document.getElementById('reg-status');
-        try { await createUserWithEmailAndPassword(auth, email, password); }
-        catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className="status error"; }
-    };
-    window.resetPassword = async function() {
-        const email = document.getElementById('reset-email').value;
-        const statusDiv = document.getElementById('reset-status');
-        try { await sendPasswordResetEmail(auth, email); statusDiv.textContent = "Tautan reset terkirim!"; statusDiv.className = "status success"; }
-        catch (e) { statusDiv.textContent = pesanErrorRamah(e); statusDiv.className = "status error"; }
-    };
-    window.logout = async function() {
-        localStorage.removeItem('segardekat_owner_session');
-        await signOut(auth);
-    };
-
-    async function hashPinOwner(pin) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(pin + 'segardekat_salt_2026');
-        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    function generateUserID(prefix) {
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-        const arr = new Uint8Array(8);
-        crypto.getRandomValues(arr);
-        let code = '';
-        for (let i = 0; i < 8; i++) code += chars[arr[i] % chars.length];
-        return prefix + '-' + code.substring(0, 4) + '-' + code.substring(4);
-    }
-
-    async function generateUserIDUnik(prefix) {
-        for (let coba = 0; coba < 10; coba++) {
-            const id = generateUserID(prefix);
-            const snap = await getDoc(doc(db, 'users', id));
-            if (!snap.exists()) return id;
-        }
-        throw new Error('Gagal generate User ID unik setelah 10 percobaan.');
-    }
-
-    window.formatUserIDOwner = function(input) {
-        let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-        let prefix = 'SDO';
-        if (val.startsWith('SDS')) { prefix = 'SDS'; val = val.substring(3); }
-        else if (val.startsWith('SDO')) { prefix = 'SDO'; val = val.substring(3); }
-        else if (val.startsWith('SDK')) { prefix = 'SDK'; val = val.substring(3); }
-        val = val.substring(0, 8);
-        if (val.length > 4) input.value = prefix + '-' + val.substring(0, 4) + '-' + val.substring(4);
-        else if (val.length > 0) input.value = prefix + '-' + val;
-        else input.value = '';
-    };
-
-    window.bukaHalamanUpgrade = function() {
-        gantiOwnerMenu('upgrade', document.querySelector('[data-owner-menu=akun]'));
-    };
-
-    // === TIER SYSTEM: Render info tier di halaman Kelola Cabang ===
-    function renderInfoTier() {
-        const container = document.getElementById('tierInfoContent');
-        const ctaBox = document.getElementById('ctaUpgradeCabang');
-        const ctaText = document.getElementById('ctaUpgradeText');
-        if (!container) return;
-
-        const jumlahCabang = daftarCabang.length;
-        const tierSekarang = dataKedaiSekarang.tier || tentukanTier(jumlahCabang);
-        const batas = getBatasCabang(tierSekarang);
-        const infoTier = getTierInfo(tierSekarang);
-
-        container.innerHTML = `
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
-                <span class="badge-tier ${infoTier.badgeClass}">${infoTier.badgeText}</span>
-                <b style="color: #0f766e;">${infoTier.nama}</b>
-            </div>
-            <div style="font-size: 12px;">
-                Jumlah cabang: <b>${jumlahCabang}</b> / <b>${batas === Infinity ? '∞' : batas}</b>
-                ${isPremiumActive ? '' : ' (Akun Basic — maks 1 cabang)'}
-            </div>
-            <div style="font-size: 11.5px; margin-top: 4px; opacity: 0.9;">
-                ${batas === Infinity ? 'Anda di tier tertinggi (Enterprise). Tidak ada batas cabang.' : `Batas tier Anda: <b>${batas} cabang</b>. ${jumlahCabang >= batas ? 'Sudah mencapai batas — upgrade untuk tambah cabang.' : `Sisa ${batas - jumlahCabang} cabang lagi.`}`}
-            </div>
-        `;
-
-        if (ctaBox && ctaText) {
-            if (batas !== Infinity && jumlahCabang >= batas) {
-                ctaBox.style.display = 'block';
-                const nextTier = getNextTierLabel(tierSekarang);
-                ctaText.textContent = `Anda sudah mencapai batas ${batas} cabang. Upgrade ke ${nextTier} untuk menambah kapasitas.`;
-            } else if (batas !== Infinity && jumlahCabang >= batas - 1) {
-                ctaBox.style.display = 'block';
-                ctaText.textContent = `Hampir mencapai batas cabang. Upgrade tier untuk kapasitas lebih besar.`;
-            } else {
-                ctaBox.style.display = 'none';
-            }
-        }
-    }
-
-    async function updateCabangCountDanTier() {
-        if (!currentOwnerUid) return;
-        const jumlahCabang = daftarCabang.length;
-        const tierBaru = tentukanTier(jumlahCabang, isPremiumActive);
-        const batch = writeBatch(db);
-        let perluUpdate = false;
         for (const c of daftarCabang) {
-            if (c.tierManual === true) continue;
-            if (c.cabangCount !== jumlahCabang || c.tier !== tierBaru) {
-                batch.update(doc(db, 'kedai', c.id), { cabangCount: jumlahCabang, tier: tierBaru });
-                c.cabangCount = jumlahCabang;
-                c.tier = tierBaru;
-                perluUpdate = true;
-            }
-        }
-        if (perluUpdate) {
-            try { await batch.commit(); } catch(e) { console.warn('Gagal update tier batch:', e); }
-        }
-        if (dataKedaiSekarang && dataKedaiSekarang.tierManual !== true) {
-            dataKedaiSekarang.cabangCount = jumlahCabang;
-            dataKedaiSekarang.tier = tierBaru;
-        }
-    }
-
-    function renderCabangAktif() {
-        const card = document.getElementById('cabangAktifCard');
-        const namaEl = document.getElementById('cabangAktifNama');
-        const labelEl = document.getElementById('cabangAktifLabel');
-        if (!card || !namaEl) return;
-        if (dataKedaiSekarang && dataKedaiSekarang.nama) {
-            namaEl.textContent = dataKedaiSekarang.nama;
-            if (labelEl) {
-                labelEl.textContent = dataKedaiSekarang.isInduk
-                    ? '🏠 LAPAK INDUK (Etalase Utama)'
-                    : '🏪 CABANG';
-            }
-            card.style.display = 'flex';
-        } else {
-            card.style.display = 'none';
-        }
-    }
-
-    async function muatDaftarCabang() {
-        try {
-            const q = query(collection(db, "kedai"), where("ownerUid", "==", currentOwnerUid));
-            const snap = await getDocs(q);
-            daftarCabang = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-
-            const sudahAdaInduk = daftarCabang.some(c => c.isInduk === true);
-            if (!sudahAdaInduk && daftarCabang.length > 0) {
-                const urut = [...daftarCabang].sort((a, b) => {
-                    const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-                    const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-                    return ta - tb;
-                });
-                const induk = urut[0];
+            if (!c.izinCabang) {
+                const izinDefault = c.isInduk ? { ...IZIN_INDUK } : { ...IZIN_DEFAULT };
                 try {
-                    await updateDoc(doc(db, 'kedai', induk.id), { isInduk: true });
-                    induk.isInduk = true;
-                } catch(e) { console.warn('Gagal tandai lapak induk:', e); }
+                    await updateDoc(doc(db, 'kedai', c.id), { izinCabang: izinDefault });
+                    c.izinCabang = izinDefault;
+                } catch(e) { console.warn('Gagal isi izinCabang default:', e); }
             }
-
-            for (const c of daftarCabang) {
-                if (!c.izinCabang) {
-                    const izinDefault = c.isInduk ? { ...IZIN_INDUK } : { ...IZIN_DEFAULT };
-                    try {
-                        await updateDoc(doc(db, 'kedai', c.id), { izinCabang: izinDefault });
-                        c.izinCabang = izinDefault;
-                    } catch(e) { console.warn('Gagal isi izinCabang default:', e); }
-                }
-            }
-
-            // === TIER SYSTEM: Update cabangCount + tier semua cabang ===
-            await updateCabangCountDanTier();
-
-            return daftarCabang;
-        } catch(e) {
-            console.error("Gagal muat daftar cabang:", e);
-            return [];
         }
-    }
 
-    async function muatAkademiOwner() {
-        try {
-            const snap = await getDoc(doc(db, "users", currentOwnerUid));
-            if (snap.exists()) {
-                const data = snap.data();
-                dataKedaiSekarang.akademiCurrentIndex = data.akademiCurrentIndex || 0;
-                dataKedaiSekarang.akademiLastOpenedDate = data.akademiLastOpenedDate || '';
-                dataKedaiSekarang.akademiChecklist = data.akademiChecklist || {};
-            }
-        } catch(e) {
-            console.warn("Gagal muat akademi owner:", e);
+        // === TIER SYSTEM: Update cabangCount + tier semua cabang ===
+        await updateCabangCountDanTier();
+
+        return daftarCabang;
+    } catch(e) {
+        console.error("Gagal muat daftar cabang:", e);
+        return [];
+    }
+}
+
+async function muatAkademiOwner() {
+    try {
+        const snap = await getDoc(doc(db, "users", currentOwnerUid));
+        if (snap.exists()) {
+            const data = snap.data();
+            dataKedaiSekarang.akademiCurrentIndex = data.akademiCurrentIndex || 0;
+            dataKedaiSekarang.akademiLastOpenedDate = data.akademiLastOpenedDate || '';
+            dataKedaiSekarang.akademiChecklist = data.akademiChecklist || {};
         }
+    } catch(e) {
+        console.warn("Gagal muat akademi owner:", e);
     }
+}
 
-    function cekResetMingguan() {
-        const tujuhHari = 7*24*60*60*1000;
-        const lastReset = dataKedaiSekarang.ordersResetAt?.toDate ? dataKedaiSekarang.ordersResetAt.toDate() : (dataKedaiSekarang.ordersResetAt ? new Date(dataKedaiSekarang.ordersResetAt) : null);
-        if (lastReset && (new Date()-lastReset) > tujuhHari) {
-            updateDoc(doc(db,"kedai",currentUserUid),{ordersCompleted7d:0,ordersResetAt:serverTimestamp()})
-                .then(()=>{dataKedaiSekarang.ordersCompleted7d=0;dataKedaiSekarang.ordersResetAt=new Date();}).catch(()=>{});
-        }
+function cekResetMingguan() {
+    const tujuhHari = 7*24*60*60*1000;
+    const lastReset = dataKedaiSekarang.ordersResetAt?.toDate ? dataKedaiSekarang.ordersResetAt.toDate() : (dataKedaiSekarang.ordersResetAt ? new Date(dataKedaiSekarang.ordersResetAt) : null);
+    if (lastReset && (new Date()-lastReset) > tujuhHari) {
+        updateDoc(doc(db,"kedai",currentUserUid),{ordersCompleted7d:0,ordersResetAt:serverTimestamp()})
+            .then(()=>{dataKedaiSekarang.ordersCompleted7d=0;dataKedaiSekarang.ordersResetAt=new Date();}).catch(()=>{});
     }
-    function hitungSkorKeaktifan() {
-        let skor = 0;
-        const lastAct = dataKedaiSekarang.lastActivityAt?.toDate ? dataKedaiSekarang.lastActivityAt.toDate() : (dataKedaiSekarang.lastActivityAt ? new Date(dataKedaiSekarang.lastActivityAt) : null);
-        if (lastAct && (new Date()-lastAct)<=7*24*60*60*1000) skor+=10;
-        if (dataKedaiSekarang.hasBestSeller) skor+=15;
-        skor += Math.min((dataKedaiSekarang.ordersCompleted7d||0)*5,25);
-        if (dataKedaiSekarang.promo) skor+=5;
-        if (dataKedaiSekarang.modeRamadan) skor+=5;
-        if (dataKedaiSekarang.isOpen) skor+=5;
-        if ((dataKedaiSekarang.ratingRataRata||0)>=4.5) skor+=10;
-        return skor;
+}
+function hitungSkorKeaktifan() {
+    let skor = 0;
+    const lastAct = dataKedaiSekarang.lastActivityAt?.toDate ? dataKedaiSekarang.lastActivityAt.toDate() : (dataKedaiSekarang.lastActivityAt ? new Date(dataKedaiSekarang.lastActivityAt) : null);
+    if (lastAct && (new Date()-lastAct)<=7*24*60*60*1000) skor+=10;
+    if (dataKedaiSekarang.hasBestSeller) skor+=15;
+    skor += Math.min((dataKedaiSekarang.ordersCompleted7d||0)*5,25);
+    if (dataKedaiSekarang.promo) skor+=5;
+    if (dataKedaiSekarang.modeRamadan) skor+=5;
+    if (dataKedaiSekarang.isOpen) skor+=5;
+    if ((dataKedaiSekarang.ratingRataRata||0)>=4.5) skor+=10;
+    return skor;
+}
+function generateNotifikasi() {
+    const notifs=[]; const today=new Date().toISOString().slice(0,10);
+    const orders7d=dataKedaiSekarang.ordersCompleted7d||0; const skor=hitungSkorKeaktifan();
+    if (!isPremiumActive && orders7d<5) notifs.push({id:`challenge-preorder-${today}`,tipe:'challenge',ikon:'🎯',judul:'Tantangan Minggu Ini',pesan:`Selesaikan 5 Order minggu ini untuk dapat Premium gratis 7 hari!`,progress:{current:orders7d,max:5},aksi:{label:'Lihat Detail',target:'pesanan'}});
+    if (isPremiumActive && skor>=80) notifs.push({id:`achievement-carousel-${today}`,tipe:'achievement',ikon:'👑',judul:'Selamat! Anda Masuk Carousel!',pesan:'Lapak Anda terpilih masuk 10 Mitra Teraktif hari ini.',aksi:{label:'Lihat Carousel',target:'utama'}});
+    if (!dataKedaiSekarang.isOpen) notifs.push({id:`warning-tutup-${today}`,tipe:'warning',ikon:'⚠️',judul:'Lapak Anda Tutup Hari Ini',pesan:'Lapak yang tutup tidak masuk rekomendasi. Buka sekarang agar konsumen bisa menemukan Anda!',aksi:{label:'Buka Lapak Sekarang',target:'buka'}});
+    if (isPremiumActive && skor<80) notifs.push({id:`challenge-skor-${today}`,tipe:'challenge',ikon:'📊',judul:'Tingkatkan Skor Keaktifan',pesan:`Skor Anda ${skor}, butuh ${80-skor} poin lagi untuk masuk Carousel Mitra.`,progress:{current:skor,max:80},aksi:{label:'Tambah Menu Best Seller',target:'menu'}});
+    if (isPremiumActive && dataKedaiSekarang.premiumUntil) {
+        const untilDate = dataKedaiSekarang.premiumUntil.toDate ? dataKedaiSekarang.premiumUntil.toDate() : new Date(dataKedaiSekarang.premiumUntil);
+        const sisaHari = Math.ceil((untilDate-new Date())/(24*60*60*1000));
+        if (sisaHari<=7 && sisaHari>=0) notifs.push({id:`warning-premium-${today}`,tipe:'warning',ikon:'⏰',judul:`Premium Berakhir ${sisaHari} Hari Lagi`,pesan:`Perpanjang sekarang agar tetap masuk carousel.`,aksi:{label:'Perpanjang Premium',target:'upgrade'}});
     }
-    function generateNotifikasi() {
-        const notifs=[]; const today=new Date().toISOString().slice(0,10);
-        const orders7d=dataKedaiSekarang.ordersCompleted7d||0; const skor=hitungSkorKeaktifan();
-        if (!isPremiumActive && orders7d<5) notifs.push({id:`challenge-preorder-${today}`,tipe:'challenge',ikon:'🎯',judul:'Tantangan Minggu Ini',pesan:`Selesaikan 5 Order minggu ini untuk dapat Premium gratis 7 hari!`,progress:{current:orders7d,max:5},aksi:{label:'Lihat Detail',target:'pesanan'}});
-        if (isPremiumActive && skor>=80) notifs.push({id:`achievement-carousel-${today}`,tipe:'achievement',ikon:'👑',judul:'Selamat! Anda Masuk Carousel!',pesan:'Lapak Anda terpilih masuk 10 Mitra Teraktif hari ini.',aksi:{label:'Lihat Carousel',target:'utama'}});
-        if (!dataKedaiSekarang.isOpen) notifs.push({id:`warning-tutup-${today}`,tipe:'warning',ikon:'⚠️',judul:'Lapak Anda Tutup Hari Ini',pesan:'Lapak yang tutup tidak masuk rekomendasi. Buka sekarang agar konsumen bisa menemukan Anda!',aksi:{label:'Buka Lapak Sekarang',target:'buka'}});
-        if (isPremiumActive && skor<80) notifs.push({id:`challenge-skor-${today}`,tipe:'challenge',ikon:'📊',judul:'Tingkatkan Skor Keaktifan',pesan:`Skor Anda ${skor}, butuh ${80-skor} poin lagi untuk masuk Carousel Mitra.`,progress:{current:skor,max:80},aksi:{label:'Tambah Menu Best Seller',target:'menu'}});
-        if (isPremiumActive && dataKedaiSekarang.premiumUntil) {
-            const untilDate = dataKedaiSekarang.premiumUntil.toDate ? dataKedaiSekarang.premiumUntil.toDate() : new Date(dataKedaiSekarang.premiumUntil);
-            const sisaHari = Math.ceil((untilDate-new Date())/(24*60*60*1000));
-            if (sisaHari<=7 && sisaHari>=0) notifs.push({id:`warning-premium-${today}`,tipe:'warning',ikon:'⏰',judul:`Premium Berakhir ${sisaHari} Hari Lagi`,pesan:`Perpanjang sekarang agar tetap masuk carousel.`,aksi:{label:'Perpanjang Premium',target:'upgrade'}});
-        }
-        if (dataKedaiSekarang.promo) notifs.push({id:`info-promo-${today}`,tipe:'info',ikon:'🎟️',judul:'Kode Promo Aktif',pesan:`Promo "${dataKedaiSekarang.promo}" sedang tampil di lapak Anda.`,aksi:{label:'Lihat Laporan',target:'utama'}});
-        if (!isPremiumActive && skor>=40) notifs.push({id:`info-reguler-aktif-${today}`,tipe:'info',ikon:'⭐',judul:'Lapak Anda Aktif!',pesan:'Pertahankan untuk dapat badge Lapak Aktif & peluang masuk Lapak Pilihan Hari Ini.',aksi:{label:'Tambah Menu Best Seller',target:'menu'}});
-        const modulHariIni=getModulAktifUntukUser(); const namaLapak=dataKedaiSekarang.nama||'Lapak Kamu';
-        if (modulHariIni) notifs.push({id:`akademi-harian-${today}-${modulHariIni.id}`,tipe:'info',ikon:modulHariIni.ikon||'🎓',judul:`🎓 Hai, ${namaLapak}! Modul Hari Ini: ${modulHariIni.judul}`,pesan:isPremiumActive?`${modulHariIni.deskripsi||'Baca modul baru hari ini untuk menambah wawasan.'}`:`Modul baru menunggumu! Upgrade Premium untuk baca lengkap.`,aksi:{label:'📖 Baca Modul',target:`modul:${modulHariIni.id}`}});
-        else if (akademiModulCache.length>0 && (dataKedaiSekarang.akademiCurrentIndex||0)>=akademiModulCache.length) notifs.push({id:`akademi-selesai-${today}`,tipe:'achievement',ikon:'🏆',judul:`🎉 Selamat, ${namaLapak}!`,pesan:'Kamu sudah menyelesaikan semua modul Akademi SegarDekat. Terus praktikkan ilmunya ya!',aksi:{label:'Lihat Akademi',target:'akademi'}});
-        return notifs;
-    }
-    function getNotifReadIds(){try{return JSON.parse(localStorage.getItem('notifReadIds_'+currentUserUid)||'[]');}catch(e){return[];}}
-    function setNotifReadIds(ids){try{localStorage.setItem('notifReadIds_'+currentUserUid,JSON.stringify(ids));}catch(e){}}
+    if (dataKedaiSekarang.promo) notifs.push({id:`info-promo-${today}`,tipe:'info',ikon:'🎟️',judul:'Kode Promo Aktif',pesan:`Promo "${dataKedaiSekarang.promo}" sedang tampil di lapak Anda.`,aksi:{label:'Lihat Laporan',target:'utama'}});
+    if (!isPremiumActive && skor>=40) notifs.push({id:`info-reguler-aktif-${today}`,tipe:'info',ikon:'⭐',judul:'Lapak Anda Aktif!',pesan:'Pertahankan untuk dapat badge Lapak Aktif & peluang masuk Lapak Pilihan Hari Ini.',aksi:{label:'Tambah Menu Best Seller',target:'menu'}});
+    const modulHariIni=getModulAktifUntukUser(); const namaLapak=dataKedaiSekarang.nama||'Lapak Kamu';
+    if (modulHariIni) notifs.push({id:`akademi-harian-${today}-${modulHariIni.id}`,tipe:'info',ikon:modulHariIni.ikon||'🎓',judul:`🎓 Hai, ${namaLapak}! Modul Hari Ini: ${modulHariIni.judul}`,pesan:isPremiumActive?`${modulHariIni.deskripsi||'Baca modul baru hari ini untuk menambah wawasan.'}`:`Modul baru menunggumu! Upgrade Premium untuk baca lengkap.`,aksi:{label:'📖 Baca Modul',target:`modul:${modulHariIni.id}`}});
+    else if (akademiModulCache.length>0 && (dataKedaiSekarang.akademiCurrentIndex||0)>=akademiModulCache.length) notifs.push({id:`akademi-selesai-${today}`,tipe:'achievement',ikon:'🏆',judul:`🎉 Selamat, ${namaLapak}!`,pesan:'Kamu sudah menyelesaikan semua modul Akademi SegarDekat. Terus praktikkan ilmunya ya!',aksi:{label:'Lihat Akademi',target:'akademi'}});
+    return notifs;
+}
+function getNotifReadIds(){try{return JSON.parse(localStorage.getItem('notifReadIds_'+currentUserUid)||'[]');}catch(e){return[];}}
+function setNotifReadIds(ids){try{localStorage.setItem('notifReadIds_'+currentUserUid,JSON.stringify(ids));}catch(e){}}
 
-    window.filterNotifikasi = function(filter, btn) {
-        filterNotifAktif = filter;
-        document.querySelectorAll('.notif-filter-btn').forEach(b=>b.classList.remove('active'));
-        if(btn) btn.classList.add('active');
-        renderNotifikasi();
-    };
-    window.renderNotifikasi = function() {
-        const container = document.getElementById('daftar-notifikasi-container');
-        if(!container) return;
-        const notifs = generateNotifikasi();
-        let filtered = notifs;
-        if (filterNotifAktif==='akademi') filtered = notifs.filter(n=>n.id.startsWith('akademi-')||(n.aksi&&n.aksi.target&&(n.aksi.target.startsWith('modul:')||n.aksi.target==='akademi')));
-        else if (filterNotifAktif==='lainnya') filtered = notifs.filter(n=>!(n.id.startsWith('akademi-')||(n.aksi&&n.aksi.target&&(n.aksi.target.startsWith('modul:')||n.aksi.target==='akademi'))));
-        const readIds = getNotifReadIds(); let unread=0;
-        if (filtered.length===0){ container.innerHTML='<div class="empty-state">Tidak ada notifikasi saat ini.</div>'; updateBadgeNotif(0); return; }
-        let html='';
-        filtered.forEach(n=>{
-            const isUnread = !readIds.includes(n.id); if(isUnread) unread++;
-            html += `<div class="notif-card ${n.tipe} ${isUnread?'unread':''}">${isUnread?'<div class="unread-dot"></div>':''}<div class="notif-icon-wrap">${n.ikon}</div><div class="notif-body"><div class="notif-title">${n.judul}</div><div class="notif-desc">${n.pesan}</div>${n.progress?`<div class="notif-progress"><div class="notif-progress-bar" style="width:${Math.min(100,(n.progress.current/n.progress.max)*100)}%;"></div></div><div class="notif-progress-text">Progress: ${n.progress.current} / ${n.progress.max}</div>`:''}${n.aksi?`<button class="notif-action-btn" onclick="jalankanAksiNotif('${n.aksi.target}')">${n.aksi.label}</button>`:''}<div class="notif-time">${isUnread?'Baru':'Sudah dibaca'}</div></div></div>`;
-        });
-        container.innerHTML = html; updateBadgeNotif(unread);
-    };
-    function updateBadgeNotif(count) {
-        const badge = document.getElementById('badge-notif-count');
-        if (badge) { if(count>0){badge.textContent=count;badge.style.display='flex';} else badge.style.display='none'; }
-    }
-    window.tandaiSemuaNotifDibaca = function() { const notifs=generateNotifikasi(); setNotifReadIds(notifs.map(n=>n.id)); renderNotifikasi(); };
-    window.jalankanAksiNotif = function(target) {
-        const notifs = generateNotifikasi(); setNotifReadIds(notifs.map(n=>n.id));
-        if (target==='buka'){ document.getElementById('toggle-buka').checked=true; ubahStatus(); gantiOwnerMenu('utama',document.querySelector('[data-owner-menu=utama]')); }
-        else if (target==='menu') gantiOwnerMenu('menu',document.querySelector('[data-owner-menu=menu]'));
-        else if (target==='pesanan') gantiOwnerMenu('pesanan',document.querySelector('[data-owner-menu=pesanan]'));
-        else if (target==='upgrade') gantiOwnerMenu('upgrade',document.querySelector('[data-owner-menu=akun]'));
-        else if (target.startsWith('modul:')){ const idModul=target.split(':')[1]; if(isPremiumActive) bukaModulAkademi(idModul); else bukaModulAkademiBlur(idModul); }
-        else if (target==='akademi') bukaAkademi();
-        else gantiOwnerMenu('utama',document.querySelector('[data-owner-menu=utama]'));
-    };
+window.filterNotifikasi = function(filter, btn) {
+    filterNotifAktif = filter;
+    document.querySelectorAll('.notif-filter-btn').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    renderNotifikasi();
+};
+window.renderNotifikasi = function() {
+    const container = document.getElementById('daftar-notifikasi-container');
+    if(!container) return;
+    const notifs = generateNotifikasi();
+    let filtered = notifs;
+    if (filterNotifAktif==='akademi') filtered = notifs.filter(n=>n.id.startsWith('akademi-')||(n.aksi&&n.aksi.target&&(n.aksi.target.startsWith('modul:')||n.aksi.target==='akademi')));
+    else if (filterNotifAktif==='lainnya') filtered = notifs.filter(n=>!(n.id.startsWith('akademi-')||(n.aksi&&n.aksi.target&&(n.aksi.target.startsWith('modul:')||n.aksi.target==='akademi'))));
+    const readIds = getNotifReadIds(); let unread=0;
+    if (filtered.length===0){ container.innerHTML='<div class="empty-state">Tidak ada notifikasi saat ini.</div>'; updateBadgeNotif(0); return; }
+    let html='';
+    filtered.forEach(n=>{
+        const isUnread = !readIds.includes(n.id); if(isUnread) unread++;
+        html += `<div class="notif-card ${n.tipe} ${isUnread?'unread':''}">${isUnread?'<div class="unread-dot"></div>':''}<div class="notif-icon-wrap">${n.ikon}</div><div class="notif-body"><div class="notif-title">${n.judul}</div><div class="notif-desc">${n.pesan}</div>${n.progress?`<div class="notif-progress"><div class="notif-progress-bar" style="width:${Math.min(100,(n.progress.current/n.progress.max)*100)}%;"></div></div><div class="notif-progress-text">Progress: ${n.progress.current} / ${n.progress.max}</div>`:''}${n.aksi?`<button class="notif-action-btn" onclick="jalankanAksiNotif('${n.aksi.target}')">${n.aksi.label}</button>`:''}<div class="notif-time">${isUnread?'Baru':'Sudah dibaca'}</div></div></div>`;
+    });
+    container.innerHTML = html; updateBadgeNotif(unread);
+};
+function updateBadgeNotif(count) {
+    const badge = document.getElementById('badge-notif-count');
+    if (badge) { if(count>0){badge.textContent=count;badge.style.display='flex';} else badge.style.display='none'; }
+}
+window.tandaiSemuaNotifDibaca = function() { const notifs=generateNotifikasi(); setNotifReadIds(notifs.map(n=>n.id)); renderNotifikasi(); };
+window.jalankanAksiNotif = function(target) {
+    const notifs = generateNotifikasi(); setNotifReadIds(notifs.map(n=>n.id));
+    if (target==='buka'){ document.getElementById('toggle-buka').checked=true; ubahStatus(); gantiOwnerMenu('utama',document.querySelector('[data-owner-menu=utama]')); }
+    else if (target==='menu') gantiOwnerMenu('menu',document.querySelector('[data-owner-menu=menu]'));
+    else if (target==='pesanan') gantiOwnerMenu('pesanan',document.querySelector('[data-owner-menu=pesanan]'));
+    else if (target==='upgrade') gantiOwnerMenu('upgrade',document.querySelector('[data-owner-menu=akun]'));
+    else if (target.startsWith('modul:')){ const idModul=target.split(':')[1]; if(isPremiumActive) bukaModulAkademi(idModul); else bukaModulAkademiBlur(idModul); }
+    else if (target==='akademi') bukaAkademi();
+    else gantiOwnerMenu('utama',document.querySelector('[data-owner-menu=utama]'));
+};
 
-    async function muatAkademiDariFirestore() {
-        try {
-            const snap = await getDocs(collection(db,"akademi"));
-            let arr=[];
-            snap.forEach(d=>{const data=d.data(); if(data.aktif!==false) arr.push({id:d.id,...data});});
-            arr.sort((a,b)=>(a.urutan||99)-(b.urutan||99));
-            akademiModulCache = arr; return arr;
-        } catch(e){ console.error("Gagal memuat akademi:",e); return []; }
-    }
-    async function updateProgresAkademiHarian() {
-        try {
-            const hariIni=new Date().toISOString().slice(0,10);
-            const lastDate=dataKedaiSekarang.akademiLastOpenedDate||'';
-            let currentIndex=dataKedaiSekarang.akademiCurrentIndex||0;
-            if (lastDate!==hariIni){
-                currentIndex=currentIndex+1;
-                await updateDoc(doc(db,"users",currentOwnerUid),{
-                    akademiCurrentIndex: currentIndex,
-                    akademiLastOpenedDate: hariIni,
-                    lastActivityAt: serverTimestamp()
-                });
-                dataKedaiSekarang.akademiCurrentIndex=currentIndex;
-                dataKedaiSekarang.akademiLastOpenedDate=hariIni;
-            }
-        } catch(e){ console.warn("Gagal update progres akademi:",e); }
-    }
-    function getModulAktifUntukUser() {
-        if (!akademiModulCache||akademiModulCache.length===0) return null;
-        const idx = dataKedaiSekarang.akademiCurrentIndex||0;
-        if (idx<=0) return null; if (idx>akademiModulCache.length) return null;
-        return akademiModulCache[idx-1];
-    }
-
-    window.bukaAkademi = async function() {
-        const container = document.getElementById('daftar-akademi-container');
-        container.innerHTML = '<div class="empty-state">Memuat modul akademi...</div>';
-        const modul = await muatAkademiDariFirestore();
-        if (modul.length===0){ container.innerHTML='<div class="empty-state">Belum ada modul akademi. Silakan hubungi Admin.</div>'; }
-        else {
-            const idxUser = dataKedaiSekarang.akademiCurrentIndex||0;
-            container.innerHTML = modul.map((m,i)=>{
-                const urutan=i+1; let badgeProgress=''; let modulClass='';
-                if (urutan<idxUser){ badgeProgress='<span class="akademi-progress-badge done">✅ Sudah Dibaca</span>'; }
-                else if (urutan===idxUser){ badgeProgress='<span class="akademi-progress-badge today">📖 Modul Hari Ini</span>'; modulClass='today'; }
-                else { badgeProgress='<span class="akademi-progress-badge locked">🔒 Belum Terbuka</span>'; modulClass='locked'; }
-                const isLocked = urutan>idxUser; const bisaDibuka = !isLocked||isPremiumActive;
-                const aksi = bisaDibuka?`bukaModulAkademi('${m.id}')`:`bukaModulAkademiBlur('${m.id}')`;
-                return `<div class="akademi-modul ${modulClass}" onclick="${aksi}"><div class="akademi-icon">${m.ikon||'📘'}</div><div class="akademi-info"><div class="akademi-title">${m.judul||'Tanpa Judul'} ${badgeProgress}</div><div class="akademi-desc">${m.deskripsi||'-'}</div><div class="akademi-badge">⏱️ ${m.durasi||2} menit baca • ⭐ ${m.poin||0} poin</div></div></div>`;
-            }).join('');
-        }
-        gantiOwnerMenu('akademi',document.querySelector('[data-owner-menu=utama]'));
-    };
-
-    async function toggleChecklistItem(modulId, index) {
-        try {
-            let checklistState = (dataKedaiSekarang.akademiChecklist||{})[modulId]||[];
-            while (checklistState.length<=index) checklistState.push(false);
-            checklistState[index] = !checklistState[index];
-            const newAkademiChecklist = {...(dataKedaiSekarang.akademiChecklist||{})};
-            newAkademiChecklist[modulId] = checklistState;
+async function muatAkademiDariFirestore() {
+    try {
+        const snap = await getDocs(collection(db,"akademi"));
+        let arr=[];
+        snap.forEach(d=>{const data=d.data(); if(data.aktif!==false) arr.push({id:d.id,...data});});
+        arr.sort((a,b)=>(a.urutan||99)-(b.urutan||99));
+        akademiModulCache = arr; return arr;
+    } catch(e){ console.error("Gagal memuat akademi:",e); return []; }
+}
+async function updateProgresAkademiHarian() {
+    try {
+        const hariIni=new Date().toISOString().slice(0,10);
+        const lastDate=dataKedaiSekarang.akademiLastOpenedDate||'';
+        let currentIndex=dataKedaiSekarang.akademiCurrentIndex||0;
+        if (lastDate!==hariIni){
+            currentIndex=currentIndex+1;
             await updateDoc(doc(db,"users",currentOwnerUid),{
-                akademiChecklist: newAkademiChecklist,
+                akademiCurrentIndex: currentIndex,
+                akademiLastOpenedDate: hariIni,
                 lastActivityAt: serverTimestamp()
             });
-            dataKedaiSekarang.akademiChecklist = newAkademiChecklist;
-            if (currentModulAktifId===modulId) bukaModulAkademi(modulId,true);
-        } catch(e){ console.warn("Gagal simpan checklist:",e); }
+            dataKedaiSekarang.akademiCurrentIndex=currentIndex;
+            dataKedaiSekarang.akademiLastOpenedDate=hariIni;
+        }
+    } catch(e){ console.warn("Gagal update progres akademi:",e); }
+}
+function getModulAktifUntukUser() {
+    if (!akademiModulCache||akademiModulCache.length===0) return null;
+    const idx = dataKedaiSekarang.akademiCurrentIndex||0;
+    if (idx<=0) return null; if (idx>akademiModulCache.length) return null;
+    return akademiModulCache[idx-1];
+}
+
+window.bukaAkademi = async function() {
+    const container = document.getElementById('daftar-akademi-container');
+    container.innerHTML = '<div class="empty-state">Memuat modul akademi...</div>';
+    const modul = await muatAkademiDariFirestore();
+    if (modul.length===0){ container.innerHTML='<div class="empty-state">Belum ada modul akademi. Silakan hubungi Admin.</div>'; }
+    else {
+        const idxUser = dataKedaiSekarang.akademiCurrentIndex||0;
+        container.innerHTML = modul.map((m,i)=>{
+            const urutan=i+1; let badgeProgress=''; let modulClass='';
+            if (urutan<idxUser){ badgeProgress='<span class="akademi-progress-badge done">✅ Sudah Dibaca</span>'; }
+            else if (urutan===idxUser){ badgeProgress='<span class="akademi-progress-badge today">📖 Modul Hari Ini</span>'; modulClass='today'; }
+            else { badgeProgress='<span class="akademi-progress-badge locked">🔒 Belum Terbuka</span>'; modulClass='locked'; }
+            const isLocked = urutan>idxUser; const bisaDibuka = !isLocked||isPremiumActive;
+            const aksi = bisaDibuka?`bukaModulAkademi('${m.id}')`:`bukaModulAkademiBlur('${m.id}')`;
+            return `<div class="akademi-modul ${modulClass}" onclick="${aksi}"><div class="akademi-icon">${m.ikon||'📘'}</div><div class="akademi-info"><div class="akademi-title">${m.judul||'Tanpa Judul'} ${badgeProgress}</div><div class="akademi-desc">${m.deskripsi||'-'}</div><div class="akademi-badge">⏱️ ${m.durasi||2} menit baca • ⭐ ${m.poin||0} poin</div></div></div>`;
+        }).join('');
     }
+    gantiOwnerMenu('akademi',document.querySelector('[data-owner-menu=utama]'));
+};
 
-    window.bukaModulAkademi = async function(id, skipAnimation) {
-        currentModulAktifId = id;
-        const m = akademiModulCache.find(x=>x.id===id);
-        if (!m){ bukaModal('error','Gagal','Modul tidak ditemukan.'); return; }
-        const iconEl=document.getElementById('universalModalIcon');
-        const titleEl=document.getElementById('universalModalTitle');
-        const descEl=document.getElementById('universalModalDesc');
-        const inputEl=document.getElementById('universalModalInput');
-        const actionsEl=document.getElementById('universalModalActions');
-        const btnUtama=document.getElementById('universalModalBtnUtama');
-        iconEl.textContent = m.ikon||'📘'; iconEl.style.color='#0f766e';
-        titleEl.textContent = m.judul||'Modul Akademi';
-        descEl.innerHTML='<p style="text-align:center;">Memuat modul...</p>';
-        inputEl.style.display='none'; actionsEl.classList.add('single');
-        btnUtama.textContent='Tutup'; btnUtama.className='btn-universal btn-universal-utama';
-        document.getElementById('universalModal').classList.add('show');
-        try {
-            const snap = await getDoc(doc(db,"akademi",id));
-            if (!snap.exists()){ descEl.innerHTML='<p style="text-align:center;">Modul tidak ditemukan.</p>'; return; }
-            const data = snap.data();
-            const judul=data.judul||'Modul Akademi';
-            const konten=data.konten||'';
-            const langkah=Array.isArray(data.langkah)?data.langkah:[];
-            const checklist=Array.isArray(data.checklist)?data.checklist:[];
-            const checklistState=(dataKedaiSekarang.akademiChecklist||{})[id]||[];
-            let html = `<div style="text-align:left;font-size:13px;line-height:1.6;color:#4b5563;max-height:55vh;overflow-y:auto;padding-right:5px;">`;
-            if (konten) html += `<div style="margin-bottom:10px;">${konten}</div>`;
-            if (langkah.length>0){ html+=`<h4 style="font-size:13px;color:#0f766e;margin:12px 0 6px 0;">Langkah-langkah:</h4><ol style="padding-left:18px;margin:0 0 10px 0;">`; langkah.forEach(l=>{html+=`<li style="margin-bottom:4px;">${l}</li>`;}); html+=`</ol>`; }
-            if (checklist.length>0){ html+=`<h4 style="font-size:13px;color:#0f766e;margin:12px 0 6px 0;">Checklist:</h4><ul style="list-style:none;padding-left:0;margin:0 0 10px 0;">`; checklist.forEach((c,i)=>{ const checked=checklistState[i]===true; html+=`<li class="checklist-item" onclick="toggleChecklistItem('${id}',${i})"><div class="checklist-box ${checked?'checked':''}">${checked?'✔':''}</div><span class="checklist-text ${checked?'checked':''}">${c}</span></li>`; }); html+=`</ul>`; }
-            if (!konten&&langkah.length===0&&checklist.length===0) html+=`<p style="text-align:center;">Konten modul belum diisi.</p>`;
-            html += `</div>`;
-            titleEl.textContent = judul; descEl.innerHTML = html;
-        } catch(e){ console.error('Gagal memuat modul:',e); descEl.innerHTML='<p style="text-align:center;color:#dc2626;">Gagal memuat modul.</p>'; }
-    };
-
-    window.bukaModulAkademiBlur = async function(id) {
-        const snap = await getDoc(doc(db,"akademi",id));
-        if (!snap.exists()){ bukaModal('error','Gagal','Modul tidak ditemukan.'); return; }
-        const m = snap.data();
-        const iconEl=document.getElementById('universalModalIcon');
-        const titleEl=document.getElementById('universalModalTitle');
-        const descEl=document.getElementById('universalModalDesc');
-        const inputEl=document.getElementById('universalModalInput');
-        const actionsEl=document.getElementById('universalModalActions');
-        const btnUtama=document.getElementById('universalModalBtnUtama');
-        const btnBatal=document.getElementById('universalModalBtnBatal');
-        iconEl.textContent = m.ikon||'📘'; iconEl.style.color='#0f766e';
-        titleEl.textContent = m.judul||'Modul Akademi';
-        descEl.innerHTML = `<div style="text-align:left;font-size:13px;line-height:1.6;color:#4b5563;max-height:55vh;overflow-y:auto;padding-right:5px;"><p style="margin-bottom:10px;"><b>${m.deskripsi||''}</b></p><div style="position:relative;filter:blur(5px);user-select:none;pointer-events:none;opacity:0.7;">${m.konten||''}${Array.isArray(m.langkah)&&m.langkah.length>0?'<ol style="padding-left:18px;">'+m.langkah.map(l=>`<li>${l}</li>`).join('')+'</ol>':''}</div><div style="margin-top:12px;background:#fef3c7;border-left:4px solid #f59e0b;padding:12px;border-radius:8px;text-align:center;"><p style="margin:0 0 10px 0;font-size:13px;color:#92400e;font-weight:bold;">🔒 Konten lengkap khusus Mitra Premium</p><p style="margin:0;font-size:12px;color:#92400e;">Upgrade sekarang untuk membaca seluruh modul Akademi dan fitur eksklusif lainnya.</p></div></div>`;
-        inputEl.style.display='none'; actionsEl.classList.remove('single');
-        btnBatal.textContent='Tutup'; btnUtama.textContent='⭐ Upgrade Premium';
-        btnUtama.className='btn-universal btn-universal-utama';
-        document.getElementById('universalModal').classList.add('show');
-        const asli = window.eksekusiModal;
-        window.eksekusiModal = function(){ window.eksekusiModal=asli; tutupModal(); gantiOwnerMenu('upgrade',document.querySelector('[data-owner-menu=akun]')); };
-    };
-
-    window.gantiOwnerMenu = function(menu, element) {
-        document.querySelectorAll('.page-view').forEach(page=>page.classList.remove('active'));
-        document.getElementById('view-'+menu).classList.add('active');
-        document.querySelectorAll('.nav-item-owner').forEach(item=>item.classList.remove('active'));
-        if(element){ element.classList.add('active'); }
-        else { const navItem=document.querySelector(`.nav-item-owner[data-owner-menu="${menu}"]`); if(navItem) navItem.classList.add('active'); }
-        if (menu==='menu') muatDaftarMenu();
-        if (menu==='pesanan'){ gantiTabPesanan('aktif'); document.getElementById('badge-transaksi-owner').classList.remove('show'); }
-        if (menu==='notifikasi') renderNotifikasi();
-        if (menu==='upgrade') {
-            // === TIER SYSTEM: highlight tier aktif di tabel ===
-            try {
-                const jumlahCabang = daftarCabang.length;
-                const tierSekarang = dataKedaiSekarang.tier || tentukanTier(jumlahCabang);
-                const rows = document.querySelectorAll('#tabelTierUpgrade tbody tr');
-                rows.forEach(tr => {
-                    tr.classList.toggle('aktif', tr.dataset.tier === tierSekarang);
-                });
-                const tierAktifInfo = document.getElementById('tierAktifInfo');
-                if (tierAktifInfo) {
-                    const infoTier = getTierInfo(tierSekarang);
-                    const batas = getBatasCabang(tierSekarang);
-                    tierAktifInfo.innerHTML = `
-                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                            <span class="badge-tier ${infoTier.badgeClass}">${infoTier.badgeText}</span>
-                            <b>Tier Aktif: ${infoTier.nama}</b>
-                        </div>
-                        <div>Jumlah cabang saat ini: <b>${jumlahCabang}</b> / <b>${batas === Infinity ? '∞' : batas}</b></div>
-                        <div style="margin-top:4px; font-size:12px; opacity:0.9;">${isPremiumActive ? 'Akun Anda sudah Premium.' : 'Akun Anda masih Basic (1 cabang gratis). Upgrade untuk lebih banyak cabang & fitur.'}</div>
-                    `;
-                }
-            } catch(e) { console.warn('Gagal render tier upgrade:', e); }
-        }
-        if (menu==='akun' && auth.currentUser) {
-            document.getElementById('email-owner-display').textContent = auth.currentUser.email||'-';
-            document.getElementById('nama-owner-display').textContent = dataKedaiSekarang.nama||'Owner';
-            document.getElementById('avatar-owner').textContent = (dataKedaiSekarang.nama||'O').charAt(0).toUpperCase();
-            const badge=document.getElementById('badge-status-akun');
-            const bannerPremium=document.querySelector('.premium-banner');
-            if (isPremiumActive){ badge.innerHTML='👑 PREMIUM'; badge.style.background='#fef3c7'; badge.style.color='#92400e'; if(bannerPremium) bannerPremium.style.display='none'; }
-            else { badge.textContent='REGULER'; badge.style.background='#e5e7eb'; badge.style.color='#4b5563'; if(bannerPremium) bannerPremium.style.display='flex'; }
-        }
-        window.scrollTo(0,0);
-    };
-
-    window.toggleNotifikasiSuara = function(element) {
-        const checkbox=element.querySelector('input[type="checkbox"]');
-        checkbox.checked=!checkbox.checked;
-        if (checkbox.checked) putarSuaraNotifikasi();
-    };
-
-    window.bukaModalUbahNomorWA = function() {
-        if (sessionSekarang && sessionSekarang.type === 'penjaga_cabang') {
-            if (!izinStafSekarang.ubahNomorWA) {
-                bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf mengubah Nomor WA lapak.');
-                return;
-            }
-        }
-        bukaModal('prompt','Ubah Nomor WhatsApp Lapak',
-            'Masukkan nomor WhatsApp aktif lapak (contoh: 08123456789). Nomor ini yang akan dihubungi konsumen.',
-            'Simpan','btn-universal-utama',dataKedaiSekarang.nomorWA||'', async (nilai)=>{
-            if (!nilai) return;
-            if (!/^\d+$/.test(nilai)){ bukaModal('error','Format Salah','Nomor WhatsApp hanya boleh berisi angka.'); return; }
-            try {
-                await updateDoc(doc(db,"kedai",currentUserUid),{ nomorWA:nilai, lastActivityAt:serverTimestamp() });
-                await setDoc(doc(db,"kedai",currentUserUid,"kontakPrivat","dataKontak"),{ nomorWA:nilai },{ merge: true });
-                dataKedaiSekarang.nomorWA=nilai;
-                bukaModal('info','Berhasil','Nomor WhatsApp lapak berhasil diperbarui.');
-            } catch(e) {
-                bukaModal('error','Gagal', pesanErrorRamah(e));
-            }
+async function toggleChecklistItem(modulId, index) {
+    try {
+        let checklistState = (dataKedaiSekarang.akademiChecklist||{})[modulId]||[];
+        while (checklistState.length<=index) checklistState.push(false);
+        checklistState[index] = !checklistState[index];
+        const newAkademiChecklist = {...(dataKedaiSekarang.akademiChecklist||{})};
+        newAkademiChecklist[modulId] = checklistState;
+        await updateDoc(doc(db,"users",currentOwnerUid),{
+            akademiChecklist: newAkademiChecklist,
+            lastActivityAt: serverTimestamp()
         });
-        setTimeout(()=>{ const inputEl=document.getElementById('universalModalInput'); if(inputEl){inputEl.type='tel';inputEl.setAttribute('inputmode','numeric');} },100);
-    };
+        dataKedaiSekarang.akademiChecklist = newAkademiChecklist;
+        if (currentModulAktifId===modulId) bukaModulAkademi(modulId,true);
+    } catch(e){ console.warn("Gagal simpan checklist:",e); }
+}
 
-    window.bukaModalUbahPassword = function() {
-        if (auth.currentUser && auth.currentUser.providerData[0] && auth.currentUser.providerData[0].providerId==='google.com'){ bukaModal('info','Akun Google Terdeteksi','Anda login menggunakan akun Google. Untuk mengubah password, silakan kunjungi pengaturan akun Google Anda (myaccount.google.com).'); return; }
-        const modalContent=`<div class="form-group" style="text-align:left;margin-bottom:10px;"><label style="font-size:12px;font-weight:bold;">Password Lama</label><input type="password" id="pass-lama-input" placeholder="Masukkan password lama" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;"></div><div class="form-group" style="text-align:left;"><label style="font-size:12px;font-weight:bold;">Password Baru (Min. 6 Karakter)</label><input type="password" id="pass-baru-input" placeholder="Masukkan password baru" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;"></div>`;
-        document.getElementById('universalModalTitle').textContent='Ubah Password';
-        document.getElementById('universalModalIcon').textContent='🔒';
-        document.getElementById('universalModalDesc').innerHTML=modalContent;
-        document.getElementById('universalModalInput').style.display='none';
-        const btnUtama=document.getElementById('universalModalBtnUtama');
-        btnUtama.textContent='Simpan Password'; btnUtama.className='btn-universal btn-universal-utama';
-        document.getElementById('universalModalActions').classList.remove('single');
-        document.getElementById('universalModal').classList.add('show');
-        const fungsiEksekusiAsli = window.eksekusiModal;
-        window.eksekusiModal = async function() {
-            const passLama=document.getElementById('pass-lama-input').value;
-            const passBaru=document.getElementById('pass-baru-input').value;
-            if(!passLama||!passBaru){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal','Password lama dan baru wajib diisi.'); return; }
-            if(passBaru.length<6){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal','Password baru minimal 6 karakter.'); return; }
-            try { const credential=EmailAuthProvider.credential(auth.currentUser.email,passLama); await reauthenticateWithCredential(auth.currentUser,credential); await updatePassword(auth.currentUser,passBaru); window.eksekusiModal=fungsiEksekusiAsli; tutupModal(); bukaModal('info','Berhasil','Password Anda berhasil diperbarui.'); }
-            catch(error){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal', pesanErrorRamah(error)); }
-        };
+window.bukaModulAkademi = async function(id, skipAnimation) {
+    currentModulAktifId = id;
+    const m = akademiModulCache.find(x=>x.id===id);
+    if (!m){ bukaModal('error','Gagal','Modul tidak ditemukan.'); return; }
+    const iconEl=document.getElementById('universalModalIcon');
+    const titleEl=document.getElementById('universalModalTitle');
+    const descEl=document.getElementById('universalModalDesc');
+    const inputEl=document.getElementById('universalModalInput');
+    const actionsEl=document.getElementById('universalModalActions');
+    const btnUtama=document.getElementById('universalModalBtnUtama');
+    iconEl.textContent = m.ikon||'📘'; iconEl.style.color='#0f766e';
+    titleEl.textContent = m.judul||'Modul Akademi';
+    descEl.innerHTML='<p style="text-align:center;">Memuat modul...</p>';
+    inputEl.style.display='none'; actionsEl.classList.add('single');
+    btnUtama.textContent='Tutup'; btnUtama.className='btn-universal btn-universal-utama';
+    document.getElementById('universalModal').classList.add('show');
+    try {
+        const snap = await getDoc(doc(db,"akademi",id));
+        if (!snap.exists()){ descEl.innerHTML='<p style="text-align:center;">Modul tidak ditemukan.</p>'; return; }
+        const data = snap.data();
+        const judul=data.judul||'Modul Akademi';
+        const konten=data.konten||'';
+        const langkah=Array.isArray(data.langkah)?data.langkah:[];
+        const checklist=Array.isArray(data.checklist)?data.checklist:[];
+        const checklistState=(dataKedaiSekarang.akademiChecklist||{})[id]||[];
+        let html = `<div style="text-align:left;font-size:13px;line-height:1.6;color:#4b5563;max-height:55vh;overflow-y:auto;padding-right:5px;">`;
+        if (konten) html += `<div style="margin-bottom:10px;">${konten}</div>`;
+        if (langkah.length>0){ html+=`<h4 style="font-size:13px;color:#0f766e;margin:12px 0 6px 0;">Langkah-langkah:</h4><ol style="padding-left:18px;margin:0 0 10px 0;">`; langkah.forEach(l=>{html+=`<li style="margin-bottom:4px;">${l}</li>`;}); html+=`</ol>`; }
+        if (checklist.length>0){ html+=`<h4 style="font-size:13px;color:#0f766e;margin:12px 0 6px 0;">Checklist:</h4><ul style="list-style:none;padding-left:0;margin:0 0 10px 0;">`; checklist.forEach((c,i)=>{ const checked=checklistState[i]===true; html+=`<li class="checklist-item" onclick="toggleChecklistItem('${id}',${i})"><div class="checklist-box ${checked?'checked':''}">${checked?'✔':''}</div><span class="checklist-text ${checked?'checked':''}">${c}</span></li>`; }); html+=`</ul>`; }
+        if (!konten&&langkah.length===0&&checklist.length===0) html+=`<p style="text-align:center;">Konten modul belum diisi.</p>`;
+        html += `</div>`;
+        titleEl.textContent = judul; descEl.innerHTML = html;
+    } catch(e){ console.error('Gagal memuat modul:',e); descEl.innerHTML='<p style="text-align:center;color:#dc2626;">Gagal memuat modul.</p>'; }
+};
+
+window.bukaModulAkademiBlur = async function(id) {
+    const snap = await getDoc(doc(db,"akademi",id));
+    if (!snap.exists()){ bukaModal('error','Gagal','Modul tidak ditemukan.'); return; }
+    const m = snap.data();
+    const iconEl=document.getElementById('universalModalIcon');
+    const titleEl=document.getElementById('universalModalTitle');
+    const descEl=document.getElementById('universalModalDesc');
+    const inputEl=document.getElementById('universalModalInput');
+    const actionsEl=document.getElementById('universalModalActions');
+    const btnUtama=document.getElementById('universalModalBtnUtama');
+    const btnBatal=document.getElementById('universalModalBtnBatal');
+    iconEl.textContent = m.ikon||'📘'; iconEl.style.color='#0f766e';
+    titleEl.textContent = m.judul||'Modul Akademi';
+    descEl.innerHTML = `<div style="text-align:left;font-size:13px;line-height:1.6;color:#4b5563;max-height:55vh;overflow-y:auto;padding-right:5px;"><p style="margin-bottom:10px;"><b>${m.deskripsi||''}</b></p><div style="position:relative;filter:blur(5px);user-select:none;pointer-events:none;opacity:0.7;">${m.konten||''}${Array.isArray(m.langkah)&&m.langkah.length>0?'<ol style="padding-left:18px;">'+m.langkah.map(l=>`<li>${l}</li>`).join('')+'</ol>':''}</div><div style="margin-top:12px;background:#fef3c7;border-left:4px solid #f59e0b;padding:12px;border-radius:8px;text-align:center;"><p style="margin:0 0 10px 0;font-size:13px;color:#92400e;font-weight:bold;">🔒 Konten lengkap khusus Mitra Premium</p><p style="margin:0;font-size:12px;color:#92400e;">Upgrade sekarang untuk membaca seluruh modul Akademi dan fitur eksklusif lainnya.</p></div></div>`;
+    inputEl.style.display='none'; actionsEl.classList.remove('single');
+    btnBatal.textContent='Tutup'; btnUtama.textContent='⭐ Upgrade Premium';
+    btnUtama.className='btn-universal btn-universal-utama';
+    document.getElementById('universalModal').classList.add('show');
+    const asli = window.eksekusiModal;
+    window.eksekusiModal = function(){ window.eksekusiModal=asli; tutupModal(); gantiOwnerMenu('upgrade',document.querySelector('[data-owner-menu=akun]')); };
+};
+
+window.gantiOwnerMenu = function(menu, element) {
+    document.querySelectorAll('.page-view').forEach(page=>page.classList.remove('active'));
+    document.getElementById('view-'+menu).classList.add('active');
+    document.querySelectorAll('.nav-item-owner').forEach(item=>item.classList.remove('active'));
+    if(element){ element.classList.add('active'); }
+    else { const navItem=document.querySelector(`.nav-item-owner[data-owner-menu="${menu}"]`); if(navItem) navItem.classList.add('active'); }
+    if (menu==='menu') muatDaftarMenu();
+    if (menu==='pesanan'){ gantiTabPesanan('aktif'); document.getElementById('badge-transaksi-owner').classList.remove('show'); }
+    if (menu==='notifikasi') renderNotifikasi();
+    if (menu==='upgrade') {
+        // === TIER SYSTEM: highlight tier aktif di tabel ===
+        try {
+            const jumlahCabang = daftarCabang.length;
+            const tierSekarang = dataKedaiSekarang.tier || tentukanTier(jumlahCabang);
+            const rows = document.querySelectorAll('#tabelTierUpgrade tbody tr');
+            rows.forEach(tr => {
+                tr.classList.toggle('aktif', tr.dataset.tier === tierSekarang);
+            });
+            const tierAktifInfo = document.getElementById('tierAktifInfo');
+            if (tierAktifInfo) {
+                const infoTier = getTierInfo(tierSekarang);
+                const batas = getBatasCabang(tierSekarang);
+                tierAktifInfo.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                        <span class="badge-tier ${infoTier.badgeClass}">${infoTier.badgeText}</span>
+                        <b>Tier Aktif: ${infoTier.nama}</b>
+                    </div>
+                    <div>Jumlah cabang saat ini: <b>${jumlahCabang}</b> / <b>${batas === Infinity ? '∞' : batas}</b></div>
+                    <div style="margin-top:4px; font-size:12px; opacity:0.9;">${isPremiumActive ? 'Akun Anda sudah Premium.' : 'Akun Anda masih Basic (1 cabang gratis). Upgrade untuk lebih banyak cabang & fitur.'}</div>
+                `;
+            }
+        } catch(e) { console.warn('Gagal render tier upgrade:', e); }
+    }
+    if (menu==='akun' && auth.currentUser) {
+        document.getElementById('email-owner-display').textContent = auth.currentUser.email||'-';
+        document.getElementById('nama-owner-display').textContent = dataKedaiSekarang.nama||'Owner';
+        document.getElementById('avatar-owner').textContent = (dataKedaiSekarang.nama||'O').charAt(0).toUpperCase();
+        const badge=document.getElementById('badge-status-akun');
+        const bannerPremium=document.querySelector('.premium-banner');
+        if (isPremiumActive){ badge.innerHTML='👑 PREMIUM'; badge.style.background='#fef3c7'; badge.style.color='#92400e'; if(bannerPremium) bannerPremium.style.display='none'; }
+        else { badge.textContent='REGULER'; badge.style.background='#e5e7eb'; badge.style.color='#4b5563'; if(bannerPremium) bannerPremium.style.display='flex'; }
+    }
+    window.scrollTo(0,0);
+};
+
+window.toggleNotifikasiSuara = function(element) {
+    const checkbox=element.querySelector('input[type="checkbox"]');
+    checkbox.checked=!checkbox.checked;
+    if (checkbox.checked) putarSuaraNotifikasi();
+};
+
+window.bukaModalUbahNomorWA = function() {
+    if (sessionSekarang && sessionSekarang.type === 'penjaga_cabang') {
+        if (!izinStafSekarang.ubahNomorWA) {
+            bukaModal('error', 'Tidak Diizinkan', 'Owner tidak mengizinkan staf mengubah Nomor WA lapak.');
+            return;
+        }
+    }
+    bukaModal('prompt','Ubah Nomor WhatsApp Lapak',
+        'Masukkan nomor WhatsApp aktif lapak (contoh: 08123456789). Nomor ini yang akan dihubungi konsumen.',
+        'Simpan','btn-universal-utama',dataKedaiSekarang.nomorWA||'', async (nilai)=>{
+        if (!nilai) return;
+        if (!/^\d+$/.test(nilai)){ bukaModal('error','Format Salah','Nomor WhatsApp hanya boleh berisi angka.'); return; }
+        try {
+            await updateDoc(doc(db,"kedai",currentUserUid),{ nomorWA:nilai, lastActivityAt:serverTimestamp() });
+            await setDoc(doc(db,"kedai",currentUserUid,"kontakPrivat","dataKontak"),{ nomorWA:nilai },{ merge: true });
+            dataKedaiSekarang.nomorWA=nilai;
+            bukaModal('info','Berhasil','Nomor WhatsApp lapak berhasil diperbarui.');
+        } catch(e) {
+            bukaModal('error','Gagal', pesanErrorRamah(e));
+        }
+    });
+    setTimeout(()=>{ const inputEl=document.getElementById('universalModalInput'); if(inputEl){inputEl.type='tel';inputEl.setAttribute('inputmode','numeric');} },100);
+};
+
+window.bukaModalUbahPassword = function() {
+    if (auth.currentUser && auth.currentUser.providerData[0] && auth.currentUser.providerData[0].providerId==='google.com'){ bukaModal('info','Akun Google Terdeteksi','Anda login menggunakan akun Google. Untuk mengubah password, silakan kunjungi pengaturan akun Google Anda (myaccount.google.com).'); return; }
+    const modalContent=`<div class="form-group" style="text-align:left;margin-bottom:10px;"><label style="font-size:12px;font-weight:bold;">Password Lama</label><input type="password" id="pass-lama-input" placeholder="Masukkan password lama" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;"></div><div class="form-group" style="text-align:left;"><label style="font-size:12px;font-weight:bold;">Password Baru (Min. 6 Karakter)</label><input type="password" id="pass-baru-input" placeholder="Masukkan password baru" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;"></div>`;
+    document.getElementById('universalModalTitle').textContent='Ubah Password';
+    document.getElementById('universalModalIcon').textContent='🔒';
+    document.getElementById('universalModalDesc').innerHTML=modalContent;
+    document.getElementById('universalModalInput').style.display='none';
+    const btnUtama=document.getElementById('universalModalBtnUtama');
+    btnUtama.textContent='Simpan Password'; btnUtama.className='btn-universal btn-universal-utama';
+    document.getElementById('universalModalActions').classList.remove('single');
+    document.getElementById('universalModal').classList.add('show');
+    const fungsiEksekusiAsli = window.eksekusiModal;
+    window.eksekusiModal = async function() {
+        const passLama=document.getElementById('pass-lama-input').value;
+        const passBaru=document.getElementById('pass-baru-input').value;
+        if(!passLama||!passBaru){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal','Password lama dan baru wajib diisi.'); return; }
+        if(passBaru.length<6){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal','Password baru minimal 6 karakter.'); return; }
+        try { const credential=EmailAuthProvider.credential(auth.currentUser.email,passLama); await reauthenticateWithCredential(auth.currentUser,credential); await updatePassword(auth.currentUser,passBaru); window.eksekusiModal=fungsiEksekusiAsli; tutupModal(); bukaModal('info','Berhasil','Password Anda berhasil diperbarui.'); }
+        catch(error){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal', pesanErrorRamah(error)); }
     };
-        window.ubahStatus = async function() {
+};
+    window.ubahStatus = async function() {
         const isOpen=document.getElementById('toggle-buka').checked;
         const desc=document.getElementById('desc-status');
         desc.textContent = isOpen?"Sedang Buka":"Sedang Tutup";
@@ -3272,6 +3342,7 @@
     // ============================================================
     window.bukaKelolaCabang = async function() {
         gantiOwnerMenu('kelola-cabang', document.querySelector('[data-owner-menu=utama]'));
+        await muatTierBatas();
         renderDaftarCabang();
         renderInfoTier();
         await muatInfoCabang();
@@ -4069,6 +4140,7 @@
 
                 renderCabangAktif();
 
+                await muatTierBatas();
                 cekResetMingguan();
                 await muatSituasionalData(); sesuaikanMenuSituasional();
                 await muatAkademiDariFirestore();
@@ -4195,6 +4267,7 @@
 
                     renderCabangAktif();
 
+                    await muatTierBatas();
                     cekResetMingguan();
                     await muatSituasionalData(); sesuaikanMenuSituasional();
                     await muatAkademiDariFirestore();
@@ -4280,6 +4353,6 @@
             gantiOwnerMenu('utama',document.querySelector('[data-owner-menu=utama]'));
         }
     });
-</script>
+    </script>
 </body>
 </html>
