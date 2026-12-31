@@ -727,9 +727,38 @@ function getTierBadgeInfo(tier) {
     return null; // basic → tidak ada badge
 }
 
-// === DRAFT 9: Konstanta rotasi carousel ===
+// === DRAFT 9: Konstanta rotasi carousel (default, bisa dioverride dari admin) ===
 const RADIUS_CAROUSEL_KM = 3;
 const BATAS_CAROUSEL = 2;
+
+// === PENGATURAN TIER: default & variabel global ===
+const PENGATURAN_DEFAULT = {
+    carouselMax: 2,
+    carouselRadiusKm: 3,
+    gridBasicMax: 20,
+    lapakLainnyaPremiumMax: 10
+};
+let pengaturanTier = { ...PENGATURAN_DEFAULT };
+
+async function muatPengaturanTier() {
+    try {
+        const snap = await getDoc(doc(db, "konten", "pengaturanTier"));
+        if (snap.exists()) {
+            const d = snap.data();
+            pengaturanTier = {
+                carouselMax: Number(d.carouselMax) > 0 ? Number(d.carouselMax) : PENGATURAN_DEFAULT.carouselMax,
+                carouselRadiusKm: Number(d.carouselRadiusKm) > 0 ? Number(d.carouselRadiusKm) : PENGATURAN_DEFAULT.carouselRadiusKm,
+                gridBasicMax: Number(d.gridBasicMax) > 0 ? Number(d.gridBasicMax) : PENGATURAN_DEFAULT.gridBasicMax,
+                lapakLainnyaPremiumMax: Number(d.lapakLainnyaPremiumMax) > 0 ? Number(d.lapakLainnyaPremiumMax) : PENGATURAN_DEFAULT.lapakLainnyaPremiumMax
+            };
+        } else {
+            pengaturanTier = { ...PENGATURAN_DEFAULT };
+        }
+    } catch (e) {
+        console.warn("Gagal muat pengaturan tier:", e);
+        pengaturanTier = { ...PENGATURAN_DEFAULT };
+    }
+}
 
 function hashString(str) {
     let hash = 0;
@@ -1428,7 +1457,7 @@ window.toggleFavorit = async function(event, kedaiId) {
     terapkanFilterDanRender();
     if (document.getElementById('page-favorit').style.display === 'block') renderFavoritPage();
 };
-        // === DRAFT 9: Filter + rotasi harian + interpolasi P-B-P-B ===
+// === DRAFT 9: Filter + rotasi harian + interpolasi P-B-P-B ===
 function terapkanFilterDanRender() {
     let hasil = daftarKedaiGlobal.filter(k => {
         if (keywordSearch) {
@@ -1437,26 +1466,34 @@ function terapkanFilterDanRender() {
             const cariKota = (k.kota || '').toLowerCase().includes(keywordSearch);
             if (!cariNama && !cariAlamat && !cariKota) return false;
         }
+        // === Filter buka & rating: berlaku untuk semua (premium & basic) ===
         if (filterAktif === 'buka' && !k.isOpen) return false;
-        if (filterAktif === 'promo' && !k.promo) return false;
         if (filterAktif === 'rating' && (k.ratingRataRata || 0) < 4.5) return false;
+        // === Filter promo: HANYA untuk premium. Basic selalu ikut. ===
+        if (filterAktif === 'promo' && k.isPremium && !k.promo) return false;
         if (kategoriAktif !== 'semua') { if (k.kategori !== kategoriAktif && k.kategori !== 'keduanya') return false; }
         return true;
     });
 
     const hariIni = new Date().toDateString();
+    const radiusCarousel = pengaturanTier.carouselRadiusKm;
+    const maxCarousel = pengaturanTier.carouselMax;
+    const maxBasicGrid = pengaturanTier.gridBasicMax;
+    const maxLapakLainnyaPremium = pengaturanTier.lapakLainnyaPremiumMax;
 
-    let premiumSemua = hasil.filter(k => k.isPremium && k.isOpen && (k.jarak === 99999 || k.jarak <= RADIUS_CAROUSEL_KM));
+    let premiumSemua = hasil.filter(k => k.isPremium && k.isOpen && (k.jarak === 99999 || k.jarak <= radiusCarousel));
     premiumSemua.sort((a, b) => {
         if (Math.abs((a.jarak || 0) - (b.jarak || 0)) > 0.5) return (a.jarak || 0) - (b.jarak || 0);
         return hashString(hariIni + a.id) - hashString(hariIni + b.id);
     });
 
-    const mitraCarousel = premiumSemua.slice(0, BATAS_CAROUSEL);
-    const sisaPremium = premiumSemua.slice(BATAS_CAROUSEL);
+    const mitraCarousel = premiumSemua.slice(0, maxCarousel);
+    let sisaPremium = premiumSemua.slice(maxCarousel);
+    sisaPremium = sisaPremium.slice(0, maxLapakLainnyaPremium);
 
     let basic = hasil.filter(k => !k.isPremium);
     basic.sort((a, b) => (a.jarak || 0) - (b.jarak || 0));
+    basic = basic.slice(0, maxBasicGrid);
 
     const gridInterpolasi = [];
     const maxLen = Math.max(sisaPremium.length, basic.length);
@@ -1627,6 +1664,7 @@ function buatHtmlKartu(data, isMitraBlok) {
 
     async function muatDataDanLokasi() {
         await muatSituasionalData();
+        await muatPengaturanTier();
         const container = document.getElementById('daftar-kedai');
         container.innerHTML = '<div class="loading" style="grid-column: 1 / -1;">Memuat data lapak...</div>';
         let daftarKedai = [];
