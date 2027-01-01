@@ -99,6 +99,30 @@
         .btn-hapus-ulasan { background: #fee2e2; color: #dc2626; border: none; padding: 7px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
         .badge-hidden { background: #e5e7eb; color: #4b5563; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
 
+        /* === ADUAN / LAPORAN === */
+        .laporan-card { background: white; border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #f59e0b; }
+        .laporan-card.status-diproses { border-left-color: #3b82f6; }
+        .laporan-card.status-selesai { border-left-color: #16a34a; opacity: 0.75; }
+        .laporan-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 10px; }
+        .laporan-lapak { font-size: 12px; font-weight: 700; color: #0369a1; margin-bottom: 2px; }
+        .laporan-pelapor { font-size: 12px; font-weight: 700; color: #1e293b; }
+        .laporan-tgl { font-size: 11px; color: #9ca3af; white-space: nowrap; }
+        .laporan-kategori { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .laporan-pesan { font-size: 13px; color: #4b5563; line-height: 1.5; margin-bottom: 10px; }
+        .laporan-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-laporan-proses { background: #dbeafe; color: #1e40af; border: none; padding: 7px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .btn-laporan-selesai { background: #dcfce7; color: #166534; border: none; padding: 7px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .btn-laporan-hapus { background: #fee2e2; color: #dc2626; border: none; padding: 7px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .badge-status-baru { background: #fef3c7; color: #92400e; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+        .badge-status-diproses { background: #dbeafe; color: #1e40af; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+        .badge-status-selesai { background: #dcfce7; color: #166534; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+
+        /* === VERIFIKASI OWNER === */
+        .btn-verif-owner { background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; margin-left: 4px; }
+        .btn-verif-owner:active { transform: scale(0.96); }
+        .btn-verif-owner.verified { background: #16a34a; color: white; border-color: #16a34a; }
+        .badge-owner-verif { background: #dcfce7; color: #166534; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+
         .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
         .modal.show { display: flex; }
         .modal-box { background: white; width: 100%; max-width: 480px; border-radius: 16px; padding: 20px; max-height: 90vh; overflow-y: auto; }
@@ -226,6 +250,7 @@
                 <button class="tab-btn active" onclick="bukaTabAdmin('dasbor', this)">📊 Dasbor</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('lapak', this)">🏪 Lapak</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('ulasan', this)">⭐ Ulasan</button>
+                <button class="tab-btn" onclick="bukaTabAdmin('aduan', this)">🚩 Aduan</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('akademi', this)">🎓 Akademi</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('situasional', this)">🎯 Fitur Situasional</button>
                 <button class="tab-btn" onclick="bukaTabAdmin('pengaturanTier', this)">⚙️ Pengaturan Tier</button>
@@ -243,7 +268,7 @@
 
             <div id="panel-lapak" class="tab-panel">
                 <div class="info-box">
-                    <strong>Info:</strong> Klik <b>⚙️ Atur Tier</b> untuk mengatur tier Premium (Basic / Premium 1–3 / Enterprise) dan masa berlakunya.
+                    <strong>Info:</strong> Klik <b>⚙️ Atur Tier</b> untuk mengatur tier Premium (Basic / Premium 1–3 / Enterprise) dan masa berlakunya. Klik <b>Verifikasi</b> untuk memberi badge "Terverifikasi" di lapak.
                 </div>
                 <div class="search-input">
                     <input type="text" id="search-lapak" placeholder="🔍 Cari nama lapak atau alamat..." oninput="renderDaftarLapak()" style="width:100%; padding:8px; border:none; background:transparent; font-size:13px; outline:none;">
@@ -262,6 +287,20 @@
                 </div>
                 <input type="text" id="search-ulasan" class="search-input" placeholder="🔍 Cari teks ulasan atau nama pengulas..." oninput="renderDaftarUlasan()">
                 <div id="daftar-ulasan-admin"><div class="loading">Memuat ulasan...</div></div>
+            </div>
+
+            <div id="panel-aduan" class="tab-panel">
+                <div class="info-box">
+                    <strong>Aduan / Laporan Konsumen:</strong> Laporkan lapak yang bermasalah (fiktif, penipuan, dll.). Tandai diproses / selesai setelah ditindaklanjuti.
+                </div>
+                <div class="sub-tab-bar">
+                    <button class="sub-tab-btn active" id="subtab-aduan-baru" onclick="filterAduan('baru', this)">🆕 Baru</button>
+                    <button class="sub-tab-btn" id="subtab-aduan-diproses" onclick="filterAduan('diproses', this)">🔄 Diproses</button>
+                    <button class="sub-tab-btn" id="subtab-aduan-selesai" onclick="filterAduan('selesai', this)">✅ Selesai</button>
+                    <button class="sub-tab-btn" id="subtab-aduan-semua" onclick="filterAduan('semua', this)">📋 Semua</button>
+                </div>
+                <input type="text" id="search-aduan" class="search-input" placeholder="🔍 Cari nama lapak atau kategori..." oninput="renderDaftarAduan()">
+                <div id="daftar-aduan-container"><div class="loading">Memuat aduan...</div></div>
             </div>
 
             <div id="panel-akademi" class="tab-panel">
@@ -607,8 +646,10 @@
         let daftarKedaiCache = [];
         let daftarModulCache = [];
         let daftarUlasanCache = [];
+        let daftarAduanCache = [];
         let filterModulAktif = 'semua';
         let filterUlasanAktif = 'semua';
+        let filterAduanAktif = 'baru';
         let dataImportValid = null;
         let modeImportAktif = 'tambah';
         let kedaiIdAturTierAktif = null;
@@ -649,6 +690,7 @@
             if (tab === 'dasbor') muatStatistikGlobal();
             if (tab === 'lapak') muatDataKedai();
             if (tab === 'ulasan') { filterUlasan('semua', document.getElementById('subtab-ulasan-semua')); muatUlasanAdmin(); }
+            if (tab === 'aduan') { filterAduan('baru', document.getElementById('subtab-aduan-baru')); muatAduanAdmin(); }
             if (tab === 'akademi') { filterModulAdmin('semua', document.getElementById('subtab-semua')); muatModulAdmin(); }
             if (tab === 'situasional') muatSituasional();
             if (tab === 'pengaturanTier') muatPengaturanTier();
@@ -743,7 +785,7 @@
         }
 
         // ============================================================
-        // ===== FITUR 2: LAPAK (DENGAN TIER) ========================
+        // ===== FITUR 2: LAPAK (DENGAN TIER + VERIFIKASI) ===========
         // ============================================================
         async function muatDataKedai() {
             const container = document.getElementById('daftar-kedai-admin');
@@ -806,17 +848,42 @@
                     } catch(e) {}
                 }
 
+                // === VERIFIKASI OWNER ===
+                const isVerified = data.ownerTerverifikasi === true;
+                const btnVerifHtml = `<button class="btn-verif-owner ${isVerified ? 'verified' : ''}" onclick="toggleVerifikasiOwner('${id}', ${isVerified})">${isVerified ? '✅ Terverifikasi' : '⚪ Verifikasi'}</button>`;
+                const badgeVerifHtml = isVerified ? '<span class="badge-owner-verif">✅ Terverifikasi</span>' : '';
+
                 html += `
                     <div class="kedai-card">
                         <div class="kedai-info">
-                            <h3>${nama} ${badgeTier} ${badgeBuka}</h3>
+                            <h3>${nama} ${badgeTier} ${badgeBuka} ${badgeVerifHtml}</h3>
                             <p>📍 ${alamat}</p>
                             ${untilHtml}
+                            <div style="margin-top:6px;">${btnVerifHtml}</div>
                         </div>
                         <button class="btn-atur-tier" onclick="bukaModalAturTier('${id}')">⚙️ Atur Tier</button>
                     </div>`;
             });
             container.innerHTML = html;
+        };
+
+        // ============================================================
+        // ===== VERIFIKASI OWNER ====================================
+        // ============================================================
+        window.toggleVerifikasiOwner = async function(idKedai, currentStatus) {
+            const statusBaru = !currentStatus;
+            try {
+                await updateDoc(doc(db, "kedai", idKedai), {
+                    ownerTerverifikasi: statusBaru
+                });
+                const idx = daftarKedaiCache.findIndex(k => k.id === idKedai);
+                if (idx >= 0) daftarKedaiCache[idx].ownerTerverifikasi = statusBaru;
+                renderDaftarLapak();
+                bukaModal('info', 'Berhasil', statusBaru ? 'Lapak berhasil diverifikasi. Badge "Terverifikasi" akan tampil di detail.' : 'Verifikasi lapak dicabut.');
+            } catch(e) {
+                console.error('Gagal verifikasi owner:', e);
+                alert('Gagal: ' + e.message);
+            }
         };
 
         // ============================================================
@@ -1188,6 +1255,109 @@
                 renderDaftarUlasan();
             } catch(e) {
                 alert("Gagal hapus: " + e.message);
+            }
+        };
+
+        // ============================================================
+        // ===== FITUR 4B: ADUAN / LAPORAN ===========================
+        // ============================================================
+        window.filterAduan = function(filter, btn) {
+            filterAduanAktif = filter;
+            document.querySelectorAll('#panel-aduan .sub-tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderDaftarAduan();
+        };
+
+        async function muatAduanAdmin() {
+            const container = document.getElementById('daftar-aduan-container');
+            if (!container) return;
+            container.innerHTML = '<div class="loading">Memuat aduan...</div>';
+            try {
+                const snap = await getDocs(collection(db, 'laporan'));
+                daftarAduanCache = [];
+                snap.forEach(d => daftarAduanCache.push({ id: d.id, ...d.data() }));
+                daftarAduanCache.sort((a, b) => {
+                    const ta = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt || 0);
+                    const tb = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt || 0);
+                    return tb - ta;
+                });
+                renderDaftarAduan();
+            } catch(e) {
+                console.error('Gagal muat aduan:', e);
+                container.innerHTML = '<div class="error-box">Gagal memuat aduan.</div>';
+            }
+        }
+
+        window.renderDaftarAduan = function() {
+            const container = document.getElementById('daftar-aduan-container');
+            if (!container) return;
+            const keyword = (document.getElementById('search-aduan')?.value || '').toLowerCase().trim();
+
+            let filtered = daftarAduanCache;
+            if (filterAduanAktif !== 'semua') filtered = filtered.filter(l => (l.status || 'baru') === filterAduanAktif);
+            if (keyword) {
+                filtered = filtered.filter(l => {
+                    const teks = `${l.kedaiNama || ''} ${l.kategori || ''} ${l.pesan || ''} ${l.pelaporNama || ''}`.toLowerCase();
+                    return teks.includes(keyword);
+                });
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="loading">Tidak ada aduan.</div>';
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(l => {
+                const status = l.status || 'baru';
+                let badgeStatus = '';
+                if (status === 'baru') badgeStatus = '<span class="badge-status-baru">BARU</span>';
+                else if (status === 'diproses') badgeStatus = '<span class="badge-status-diproses">DIPROSES</span>';
+                else if (status === 'selesai') badgeStatus = '<span class="badge-status-selesai">SELESAI</span>';
+
+                let tgl = '-';
+                try { tgl = l.createdAt?.toDate ? l.createdAt.toDate().toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'}) : '-'; } catch(e) {}
+
+                html += `
+                    <div class="laporan-card status-${status}">
+                        <div class="laporan-header">
+                            <div>
+                                <div class="laporan-lapak">🏪 ${l.kedaiNama || '(Tanpa Nama)'}</div>
+                                <div class="laporan-pelapor">👤 ${l.pelaporNama || 'Anonim'} ${badgeStatus}</div>
+                            </div>
+                            <div class="laporan-tgl">${tgl}</div>
+                        </div>
+                        <div class="laporan-kategori">🚩 ${l.kategori || '-'}</div>
+                        <div class="laporan-pesan">${l.pesan || '(Tanpa pesan)'}</div>
+                        <div class="laporan-actions">
+                            ${status === 'baru' ? `<button class="btn-laporan-proses" onclick="ubahStatusAduan('${l.id}','diproses')">🔄 Tandai Diproses</button>` : ''}
+                            ${status !== 'selesai' ? `<button class="btn-laporan-selesai" onclick="ubahStatusAduan('${l.id}','selesai')">✅ Tandai Selesai</button>` : ''}
+                            <button class="btn-laporan-hapus" onclick="hapusAduan('${l.id}')">🗑️ Hapus</button>
+                        </div>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        };
+
+        window.ubahStatusAduan = async function(id, statusBaru) {
+            try {
+                await updateDoc(doc(db, 'laporan', id), { status: statusBaru, updatedAt: serverTimestamp() });
+                const idx = daftarAduanCache.findIndex(l => l.id === id);
+                if (idx >= 0) daftarAduanCache[idx].status = statusBaru;
+                renderDaftarAduan();
+            } catch(e) {
+                alert('Gagal: ' + e.message);
+            }
+        };
+
+        window.hapusAduan = async function(id) {
+            if (!confirm('Hapus aduan ini PERMANEN?')) return;
+            try {
+                await deleteDoc(doc(db, 'laporan', id));
+                daftarAduanCache = daftarAduanCache.filter(l => l.id !== id);
+                renderDaftarAduan();
+            } catch(e) {
+                alert('Gagal hapus: ' + e.message);
             }
         };
                 // ============================================================
