@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Lapak - SegarDekat</title>
+    <meta id="meta-desc" name="description" content="Detail lapak minuman segar terdekat di SegarDekat.">
+    <meta id="og-title" property="og:title" content="Detail Lapak - SegarDekat">
+    <meta id="og-desc" property="og:description" content="Detail lapak minuman segar terdekat di SegarDekat.">
+    <meta id="og-image" property="og:image" content="logosegardekat.jpg">
+    <meta id="og-url" property="og:url" content="https://segardekat.com/detail.html">
+    <meta property="og:type" content="website">
+    <meta id="og-site-name" property="og:site_name" content="SegarDekat">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; font-size: 16px; padding-bottom: 100px; }
@@ -76,7 +84,29 @@
         .badge-tier-enterprise { background: linear-gradient(135deg, #78350f, #1c1917); }
         .badge-tier-basic { background: #e5e7eb; color: #4b5563; }
 
+        /* === VERIFIKASI OWNER: BADGE === */
+        .badge-owner-verif {
+            display: inline-flex; align-items: center; gap: 3px;
+            background: #dcfce7; color: #166534;
+            font-size: 10px; font-weight: 800;
+            padding: 3px 8px; border-radius: 4px;
+            text-transform: uppercase; letter-spacing: 0.3px;
+            box-shadow: 0 2px 4px rgba(22, 163, 74, 0.2);
+            flex-shrink: 0;
+        }
+
         .jarak-info { font-weight: bold; color: #0369a1; margin-top: 5px; font-size: 13px; }
+
+        /* === JAM OPERASIONAL PER HARI === */
+        .jam-info-perhari {
+            display: inline-flex; align-items: flex-start; gap: 6px;
+            background: #f0fdfa; border: 1px solid #99f6e4;
+            border-radius: 10px; padding: 8px 12px;
+            font-size: 12px; color: #134e4a; line-height: 1.4;
+            margin-top: 8px; text-align: left;
+        }
+        .jam-info-perhari .jam-icon { font-size: 14px; flex-shrink: 0; }
+        .jam-info-perhari b { color: #0f766e; }
 
         .hero-promo-row {
             display: flex; flex-wrap: wrap; justify-content: center;
@@ -202,6 +232,30 @@
         
         .detail-hero .route-btn { display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: #e5e7eb; color: #1e293b; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 16px; margin-top: 8px; border: none; cursor: pointer; transition: transform 0.1s;}
         .detail-hero .route-btn:active { transform: scale(0.98); }
+
+        /* === TOMBOL SHARE & LAPORKAN === */
+        .hero-secondary-actions {
+            display: flex; justify-content: center; gap: 8px;
+            margin-top: 8px; flex-wrap: wrap;
+        }
+        .btn-share-hero {
+            background: #f0fdfa; color: #0f766e;
+            border: 1px solid #99f6e4;
+            padding: 8px 14px; border-radius: 10px;
+            font-size: 12px; font-weight: 700;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+            transition: all 0.15s;
+        }
+        .btn-share-hero:active { transform: scale(0.96); background: #ccfbf1; }
+        .btn-laporkan {
+            background: transparent; color: #9ca3af; border: none;
+            font-size: 12px; font-weight: 600;
+            padding: 8px 12px; border-radius: 10px;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+            transition: color 0.2s, background 0.2s;
+        }
+        .btn-laporkan:hover { color: #dc2626; background: #fef2f2; }
+        .btn-laporkan:active { transform: scale(0.97); }
         
         .section-box { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; transition: border 0.3s, box-shadow 0.3s; }
         .section-box.premium-section { border: 2px solid #f59e0b; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.15); }
@@ -333,6 +387,23 @@
         .review-name { font-weight: bold; font-size: 14px; }
         .review-date { font-size: 12px; color: #9ca3af; }
         .review-text { font-size: 14px; color: #4b5563; line-height: 1.4; }
+
+        /* === AVATAR INISIAL ULASAN === */
+        .review-avatar {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; font-size: 14px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+            text-transform: uppercase;
+        }
+        .review-body-wrap {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .review-body-right {
+            flex: 1; min-width: 0;
+        }
 
         .form-ulasan-box { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
         .form-ulasan-box h3 { margin: 0 0 15px 0; font-size: 16px; color: #1e293b; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
@@ -705,6 +776,47 @@
         .btn-universal-merah { background: #dc2626; color: white; }
         .universal-modal-actions.single .btn-universal-batal { display: none; }
 
+        /* === MODAL LAPORAN === */
+        .laporan-radio-list {
+            display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;
+        }
+        .laporan-radio-option {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 12px;
+            border: 1.5px solid #e5e7eb; border-radius: 10px;
+            cursor: pointer; transition: all 0.15s;
+            background: #f9fafb; font-size: 13px; text-align: left;
+        }
+        .laporan-radio-option:hover { background: #f3f4f6; }
+        .laporan-radio-option.selected { border-color: #dc2626; background: #fef2f2; }
+        .laporan-radio-option input[type="radio"] {
+            width: 16px; height: 16px; accent-color: #dc2626; flex-shrink: 0; margin: 0;
+        }
+
+        /* === MODAL SHARE === */
+        .share-btn-list {
+            display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
+        }
+        .share-btn-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px; border: none;
+            cursor: pointer; font-size: 14px; font-weight: 700;
+            transition: transform 0.1s, opacity 0.15s;
+            text-align: left; width: 100%;
+        }
+        .share-btn-item:active { transform: scale(0.97); }
+        .share-btn-copy { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+        .share-btn-wa { background: #25D366; color: white; }
+        .share-btn-ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%); color: white; }
+        .share-btn-icon { font-size: 20px; flex-shrink: 0; }
+        .share-link-preview {
+            background: #f9fafb; border: 1px dashed #d1d5db;
+            border-radius: 8px; padding: 8px 10px;
+            font-size: 11px; color: #6b7280; word-break: break-all;
+            margin-bottom: 12px; font-family: 'Courier New', monospace;
+        }
+
         .lightbox-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.9);
             z-index: 10001; display: flex; align-items: center; justify-content: center;
@@ -754,6 +866,83 @@
             <div class="universal-modal-actions">
                 <button class="btn-universal btn-universal-batal" onclick="tutupModalNamaUlasan()">Batal</button>
                 <button class="btn-universal btn-universal-utama" onclick="simpanNamaUlasan()">Simpan & Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- === MODAL LAPORKAN === -->
+    <div class="universal-modal-overlay" id="modalLaporan">
+        <div class="universal-modal-box" style="max-width: 420px; text-align: left;">
+            <span class="universal-modal-icon" style="text-align: center;">🚩</span>
+            <h3 style="text-align: center;">Laporkan Lapak</h3>
+            <p style="text-align: center; font-size: 13px;">Bantu SegarDekat menjaga kualitas. Laporkan lapak yang bermasalah.</p>
+
+            <div style="font-size: 12px; font-weight: 800; color: #374151; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px;">Kategori Laporan *</div>
+            <div class="laporan-radio-list" id="laporanRadioList">
+                <label class="laporan-radio-option" data-kategori="Lapak fiktif">
+                    <input type="radio" name="kategori_laporan" value="Lapak fiktif">
+                    <span>Lapak fiktif / tidak ada</span>
+                </label>
+                <label class="laporan-radio-option" data-kategori="Tutup padahal BUKA">
+                    <input type="radio" name="kategori_laporan" value="Tutup padahal BUKA">
+                    <span>Tutup padahal status BUKA</span>
+                </label>
+                <label class="laporan-radio-option" data-kategori="Penipuan">
+                    <input type="radio" name="kategori_laporan" value="Penipuan">
+                    <span>Penipuan / tidak sesuai janji</span>
+                </label>
+                <label class="laporan-radio-option" data-kategori="Menu tidak sesuai">
+                    <input type="radio" name="kategori_laporan" value="Menu tidak sesuai">
+                    <span>Menu tidak sesuai deskripsi</span>
+                </label>
+                <label class="laporan-radio-option" data-kategori="Ulasan palsu">
+                    <input type="radio" name="kategori_laporan" value="Ulasan palsu">
+                    <span>Ulasan palsu / spam</span>
+                </label>
+                <label class="laporan-radio-option" data-kategori="Lainnya">
+                    <input type="radio" name="kategori_laporan" value="Lainnya">
+                    <span>Lainnya</span>
+                </label>
+            </div>
+
+            <div style="font-size: 12px; font-weight: 800; color: #374151; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px;">Pesan Tambahan (Opsional)</div>
+            <textarea id="laporanPesan" rows="3" maxlength="500" placeholder="Jelaskan singkat masalahnya (opsional)..." style="width: 100%; padding: 10px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 13px; font-family: inherit; resize: vertical; background: #f9fafb; margin-bottom: 14px;"></textarea>
+
+            <div id="laporanStatus" class="status-msg" style="margin-bottom: 10px;"></div>
+
+            <div class="universal-modal-actions">
+                <button class="btn-universal btn-universal-batal" onclick="tutupModalLaporan()" style="background: #f3f4f6; color: #4b5563;">Batal</button>
+                <button class="btn-universal btn-universal-utama" onclick="kirimLaporan()" style="background: #dc2626;">Kirim Laporan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- === MODAL SHARE === -->
+    <div class="universal-modal-overlay" id="modalShare">
+        <div class="universal-modal-box" style="max-width: 420px;">
+            <span class="universal-modal-icon" style="text-align: center;">📤</span>
+            <h3 style="text-align: center;">Bagikan Lapak</h3>
+            <p style="text-align: center; font-size: 13px;">Bantu teman Anda menemukan lapak ini.</p>
+
+            <div class="share-link-preview" id="shareLinkPreview">-</div>
+
+            <div class="share-btn-list">
+                <button class="share-btn-item share-btn-copy" onclick="copyShareLink()">
+                    <span class="share-btn-icon">📋</span>
+                    <span>Salin Link</span>
+                </button>
+                <button class="share-btn-item share-btn-wa" onclick="shareViaWA()">
+                    <span class="share-btn-icon">💬</span>
+                    <span>Bagikan via WhatsApp</span>
+                </button>
+                <button class="share-btn-item share-btn-ig" onclick="shareViaIG()">
+                    <span class="share-btn-icon">📷</span>
+                    <span>Salin Link untuk Instagram</span>
+                </button>
+            </div>
+
+            <div class="universal-modal-actions single">
+                <button class="btn-universal btn-universal-utama" onclick="tutupModalShare()" style="background: #f3f4f6; color: #4b5563;">Tutup</button>
             </div>
         </div>
     </div>
@@ -816,6 +1005,7 @@
                     <div id="detail-jarak" class="jarak-info">-</div>
                     <div id="detail-rating" style="margin-top: 5px; font-weight: bold; color: #f59e0b;">-</div>
                     <div id="detail-info-kurir" style="margin-top: 5px; font-size: 12px; color: #0f766e; font-weight: bold; display: none;">🚚 Layanan Antar Tersedia</div>
+                    <div id="detail-jam-perhari" style="display:none;"></div>
                 </div>
 
                 <div class="hero-promo-row" id="heroPromoRow" style="display:none;">
@@ -839,6 +1029,15 @@
                 </div>
 
                 <button id="detail-rute" class="route-btn">🧭 Buka Rute</button>
+
+                <div class="hero-secondary-actions">
+                    <button id="btn-share" class="btn-share-hero" onclick="bukaModalShare()">
+                        <span>📤</span> Bagikan
+                    </button>
+                    <button id="btn-laporkan" class="btn-laporkan" onclick="bukaModalLaporan()">
+                        <span>🚩</span> Laporkan Lapak
+                    </button>
+                </div>
             </div>
 
             <div class="section-box" id="section-menu-box">
@@ -1313,8 +1512,7 @@
                 }
             });
         }
-
-        async function muatDetailKedai() {
+                async function muatDetailKedai() {
             try {
                 const docRef = doc(db, "kedai", kedaiId);
                 const docSnap = await getDoc(docRef);
@@ -1337,13 +1535,16 @@
                 
                 try { await updateDoc(docRef, { "stats.views": increment(1) }); } catch(e) {}
                 
-                // === TIER SYSTEM: badge hero sesuai tier, basic tanpa badge ===
+                // === TIER SYSTEM + VERIFIKASI OWNER: badge hero ===
                 const namaEl = document.getElementById('detail-nama');
                 const tierBadgeHero = getTierBadgeInfo(dataKedaiLengkap.tier);
                 const badgeHeroHtml = tierBadgeHero
                     ? `<span class="badge-tier ${tierBadgeHero.badgeClass}">${tierBadgeHero.badgeText}</span>`
                     : '';
-                namaEl.innerHTML = `${dataKedaiLengkap.nama || "Tanpa Nama"} ${badgeHeroHtml}`;
+                const badgeVerifOwner = dataKedaiLengkap.ownerTerverifikasi === true
+                    ? '<span class="badge-owner-verif">✅ Terverifikasi</span>'
+                    : '';
+                namaEl.innerHTML = `${dataKedaiLengkap.nama || "Tanpa Nama"} ${badgeHeroHtml} ${badgeVerifOwner}`;
                 
                 document.getElementById('detail-alamat').textContent = `🗺️ ${dataKedaiLengkap.alamat || '-'}`;
                 
@@ -1365,6 +1566,9 @@
                         infoKurir.style.display = 'none';
                     }
                 }
+
+                // === JAM OPERASIONAL PER HARI (tampil di hero) ===
+                renderJamOperasionalPerHari();
 
                 let iconHero = '🧊';
                 if (dataKedaiLengkap.kategori === 'jus') iconHero = '🍹';
@@ -1415,6 +1619,9 @@
                     sectionMenuBox.classList.remove('premium-section');
                 }
 
+                // === OG META TAGS + TITLE DINAMIS + SCHEMA.ORG ===
+                updateSeoDanMeta();
+
                 updateJarakTampilan();
 
                 document.getElementById('detail-wa').onclick = () => klikWA(kedaiId);
@@ -1438,6 +1645,273 @@
                 document.getElementById('detail-alamat').innerHTML = `<div class="error-box">Gagal memuat data.</div>`;
             }
         }
+
+        // === JAM OPERASIONAL PER HARI ===
+        function renderJamOperasionalPerHari() {
+            const container = document.getElementById('detail-jam-perhari');
+            if (!container) return;
+            const perHari = dataKedaiLengkap.jamOperasionalPerHari;
+            if (!perHari || typeof perHari !== 'object') {
+                container.style.display = 'none';
+                container.innerHTML = '';
+                return;
+            }
+
+            const hari = ['senin','selasa','rabu','kamis','jumat','sabtu','minggu'];
+            const labelHari = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+            const items = hari.map((h, i) => {
+                const d = perHari[h] || {};
+                const libur = d.libur === true;
+                const buka = d.buka || '';
+                const tutup = d.tutup || '';
+                return {
+                    idx: i,
+                    label: labelHari[i],
+                    libur: libur,
+                    range: libur ? 'Libur' : (buka && tutup ? `${buka}–${tutup}` : '-')
+                };
+            });
+
+            const semuaLibur = items.every(x => x.libur);
+            if (semuaLibur) {
+                container.innerHTML = `<span class="jam-icon">🕒</span><div><b>Tutup sementara</b></div>`;
+                container.style.display = 'inline-flex';
+                return;
+            }
+
+            const semuaSama = items.every(x => !x.libur && x.range === items[0].range);
+            if (semuaSama) {
+                container.innerHTML = `<span class="jam-icon">🕒</span><div><b>Setiap hari:</b> ${items[0].range}</div>`;
+                container.style.display = 'inline-flex';
+                return;
+            }
+
+            // Cek pola berurutan: Senin-X sama, dst.
+            let html = '<span class="jam-icon">🕒</span><div>';
+            let i = 0;
+            while (i < items.length) {
+                let j = i;
+                while (j + 1 < items.length && items[j + 1].range === items[i].range && items[j + 1].libur === items[i].libur) {
+                    j++;
+                }
+                const labelRange = i === j ? items[i].label : `${items[i].label}–${items[j].label}`;
+                html += `<div><b>${labelRange}:</b> ${items[i].range}</div>`;
+                i = j + 1;
+            }
+            html += '</div>';
+            container.innerHTML = html;
+            container.style.display = 'inline-flex';
+        }
+
+        // === OG META TAGS + TITLE DINAMIS + SCHEMA.ORG ===
+        function updateSeoDanMeta() {
+            try {
+                const nama = dataKedaiLengkap.nama || 'Lapak';
+                const alamat = dataKedaiLengkap.alamat || '';
+                const kec = dataKedaiLengkap.kecamatan || '';
+                const kab = dataKedaiLengkap.kabupaten || '';
+                const alamatLengkap = [alamat, kec, kab].filter(Boolean).join(', ');
+                const rating = dataKedaiLengkap.ratingRataRata || 0;
+                const totalUlasan = dataKedaiLengkap.totalUlasan || 0;
+                const judul = `${nama}${alamatLengkap ? ' - ' + alamatLengkap : ''} - SegarDekat`;
+                const deskripsi = `${nama} di ${alamatLengkap || 'lokasi'}. ⭐ ${rating.toFixed(1)} (${totalUlasan} ulasan). Pesan via aplikasi atau chat WhatsApp.`;
+                const url = `https://segardekat.com/detail.html?id=${kedaiId}`;
+                const gambar = dataKedaiLengkap.fotoProfil || 'https://segardekat.com/logosegardekat.jpg';
+
+                document.title = judul;
+                const setMeta = (id, attr, val) => {
+                    let el = document.getElementById(id);
+                    if (!el) { el = document.createElement('meta'); el.id = id; document.head.appendChild(el); }
+                    el.setAttribute(attr, val);
+                };
+                setMeta('meta-desc', 'name', 'description'); document.getElementById('meta-desc').setAttribute('content', deskripsi);
+                setMeta('og-title', 'property', 'og:title'); document.getElementById('og-title').setAttribute('content', judul);
+                setMeta('og-desc', 'property', 'og:description'); document.getElementById('og-desc').setAttribute('content', deskripsi);
+                setMeta('og-image', 'property', 'og:image'); document.getElementById('og-image').setAttribute('content', gambar);
+                setMeta('og-url', 'property', 'og:url'); document.getElementById('og-url').setAttribute('content', url);
+                setMeta('og-site-name', 'property', 'og:site_name'); document.getElementById('og-site-name').setAttribute('content', 'SegarDekat');
+
+                // === SCHEMA.ORG LocalBusiness ===
+                let schemaEl = document.getElementById('schema-lokal-bisnis');
+                if (!schemaEl) {
+                    schemaEl = document.createElement('script');
+                    schemaEl.type = 'application/ld+json';
+                    schemaEl.id = 'schema-lokal-bisnis';
+                    document.head.appendChild(schemaEl);
+                }
+                const schemaData = {
+                    "@context": "https://schema.org",
+                    "@type": "LocalBusiness",
+                    "name": nama,
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": alamat,
+                        "addressLocality": kab,
+                        "addressRegion": kec,
+                        "addressCountry": "ID"
+                    },
+                    "url": url,
+                    "image": gambar,
+                    "aggregateRating": totalUlasan > 0 ? {
+                        "@type": "AggregateRating",
+                        "ratingValue": rating.toFixed(1),
+                        "reviewCount": totalUlasan
+                    } : undefined,
+                    "geo": (dataKedaiLengkap.latitude && dataKedaiLengkap.longitude) ? {
+                        "@type": "GeoCoordinates",
+                        "latitude": dataKedaiLengkap.latitude,
+                        "longitude": dataKedaiLengkap.longitude
+                    } : undefined
+                };
+                if (dataKedaiLengkap.nomorWA) schemaData.telephone = dataKedaiLengkap.nomorWA;
+                // Jam buka
+                if (dataKedaiLengkap.jamOperasionalPerHari) {
+                    const hariEn = { senin:'Monday', selasa:'Tuesday', rabu:'Wednesday', kamis:'Thursday', jumat:'Friday', sabtu:'Saturday', minggu:'Sunday' };
+                    const openingHoursSpec = [];
+                    Object.keys(hariEn).forEach(h => {
+                        const d = dataKedaiLengkap.jamOperasionalPerHari[h];
+                        if (d && !d.libur && d.buka && d.tutup) {
+                            openingHoursSpec.push({
+                                "@type": "OpeningHoursSpecification",
+                                "dayOfWeek": `https://schema.org/${hariEn[h]}`,
+                                "opens": d.buka,
+                                "closes": d.tutup
+                            });
+                        }
+                    });
+                    if (openingHoursSpec.length) schemaData.openingHoursSpecification = openingHoursSpec;
+                }
+                // Hapus undefined keys
+                Object.keys(schemaData).forEach(k => { if (schemaData[k] === undefined) delete schemaData[k]; });
+                schemaEl.textContent = JSON.stringify(schemaData);
+            } catch(e) {
+                console.warn('Gagal update SEO/meta:', e);
+            }
+        }
+
+        // === SHARE LAPAK ===
+        window.bukaModalShare = function() {
+            const nama = dataKedaiLengkap.nama || 'Lapak';
+            const url = `https://segardekat.com/detail.html?id=${kedaiId}`;
+            document.getElementById('shareLinkPreview').textContent = url;
+            document.getElementById('modalShare').classList.add('show');
+            // Coba native share dulu (kalau didukung)
+            if (navigator.share) {
+                navigator.share({
+                    title: `${nama} - SegarDekat`,
+                    text: `Cek lapak ${nama} di SegarDekat!`,
+                    url: url
+                }).then(() => { tutupModalShare(); }).catch(() => { /* user batal, tetap tampil modal */ });
+            }
+        };
+
+        window.tutupModalShare = function() {
+            document.getElementById('modalShare').classList.remove('show');
+        };
+
+        window.copyShareLink = function() {
+            const url = document.getElementById('shareLinkPreview').textContent;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(() => {
+                    tampilkanToast('📋 Link disalin!');
+                    setTimeout(() => tutupModalShare(), 800);
+                });
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch(e) {}
+                ta.remove();
+                tampilkanToast('📋 Link disalin!');
+                setTimeout(() => tutupModalShare(), 800);
+            }
+        };
+
+        window.shareViaWA = function() {
+            const nama = dataKedaiLengkap.nama || 'Lapak';
+            const url = `https://segardekat.com/detail.html?id=${kedaiId}`;
+            const pesan = `Cek lapak ${nama} di SegarDekat: ${url}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(pesan)}`, '_blank');
+            setTimeout(() => tutupModalShare(), 800);
+        };
+
+        window.shareViaIG = function() {
+            window.copyShareLink();
+        };
+
+        // === LAPORKAN LAPAK ===
+        window.bukaModalLaporan = function() {
+            document.getElementById('laporanStatus').textContent = '';
+            document.getElementById('laporanStatus').className = 'status-msg';
+            document.getElementById('laporanPesan').value = '';
+            document.querySelectorAll('#laporanRadioList .laporan-radio-option').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('input[type="radio"]').checked = false;
+            });
+            document.getElementById('modalLaporan').classList.add('show');
+        };
+
+        window.tutupModalLaporan = function() {
+            document.getElementById('modalLaporan').classList.remove('show');
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('#laporanRadioList .laporan-radio-option').forEach(opt => {
+                opt.addEventListener('click', function() {
+                    document.querySelectorAll('#laporanRadioList .laporan-radio-option').forEach(o => {
+                        o.classList.remove('selected');
+                        o.querySelector('input[type="radio"]').checked = false;
+                    });
+                    this.classList.add('selected');
+                    this.querySelector('input[type="radio"]').checked = true;
+                });
+            });
+        });
+
+        window.kirimLaporan = async function() {
+            const kategori = document.querySelector('#laporanRadioList .laporan-radio-option.selected')?.dataset.kategori;
+            const pesan = document.getElementById('laporanPesan').value.trim();
+            const statusDiv = document.getElementById('laporanStatus');
+
+            if (!kategori) {
+                statusDiv.textContent = 'Pilih kategori laporan terlebih dahulu.';
+                statusDiv.className = 'status-msg err';
+                statusDiv.style.color = '#dc2626';
+                return;
+            }
+
+            if (!currentUserId) {
+                statusDiv.textContent = 'Sistem sedang menyiapkan koneksi. Coba lagi.';
+                statusDiv.className = 'status-msg err';
+                statusDiv.style.color = '#dc2626';
+                return;
+            }
+
+            statusDiv.textContent = 'Mengirim...';
+            statusDiv.style.color = '#6b7280';
+
+            try {
+                await addDoc(collection(db, 'laporan'), {
+                    kedaiId: kedaiId,
+                    kedaiNama: dataKedaiLengkap.nama || '(Tanpa Nama)',
+                    kategori: kategori,
+                    pesan: pesan,
+                    pelaporUid: currentUserId,
+                    pelaporNama: namaPenggunaSekarang || 'Pengguna Anonim',
+                    status: 'baru',
+                    createdAt: serverTimestamp()
+                });
+
+                statusDiv.textContent = '✅ Laporan terkirim. Terima kasih!';
+                statusDiv.style.color = '#16a34a';
+
+                setTimeout(() => { tutupModalLaporan(); }, 1500);
+            } catch(e) {
+                console.error('Gagal kirim laporan:', e);
+                statusDiv.textContent = '❌ Gagal mengirim. Coba lagi.';
+                statusDiv.style.color = '#dc2626';
+            }
+        };
 
         async function muatMenu(premiumStatus) {
             const container = document.getElementById('detail-daftar-menu');
@@ -1759,7 +2233,8 @@
             }
             tampilkanToast('👇 Pilih menu dulu ya, lalu klik + untuk menambah pesanan');
         };
-                window.prosesPesanan = async function() {
+
+        window.prosesPesanan = async function() {
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
                 keranjang = {};
@@ -1993,6 +2468,25 @@
             }
         }
 
+        // === RATE LIMIT ULASAN: 5 ulasan/menit/user (global) ===
+        async function cekRateLimitUlasan() {
+            try {
+                if (!currentUserId) return { allowed: true, count: 0 };
+                const satuMenitLalu = new Date(Date.now() - 60 * 1000);
+                // Query ulasan user dalam 1 menit terakhir di lapak ini (paling efisien)
+                const q = query(
+                    collection(db, "kedai", kedaiId, "ulasan"),
+                    where("konsumenUid", "==", currentUserId),
+                    where("tanggal", ">", satuMenitLalu)
+                );
+                const snap = await getDocs(q);
+                return { allowed: snap.size < 5, count: snap.size };
+            } catch(e) {
+                console.warn("Gagal cek rate limit:", e);
+                return { allowed: true, count: 0 };
+            }
+        }
+
         window.kirimUlasan = async function() {
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak dapat memberikan ulasan pada lapak sendiri.');
@@ -2014,6 +2508,14 @@
             statusDiv.style.color = "#6b7280";
 
             try {
+                // Rate limit
+                const rl = await cekRateLimitUlasan();
+                if (!rl.allowed) {
+                    statusDiv.textContent = "Terlalu banyak ulasan. Coba lagi beberapa saat.";
+                    statusDiv.style.color = "#dc2626";
+                    return;
+                }
+
                 const terverifikasi = await cekPernahOrderSelesai();
                 await addDoc(collection(db, "kedai", kedaiId, "ulasan"), {
                     rating: rating,
@@ -2021,7 +2523,8 @@
                     tanggal: new Date(),
                     namaPengulas: namaPenggunaSekarang,
                     disembunyikan: false,
-                    terverifikasi: terverifikasi
+                    terverifikasi: terverifikasi,
+                    konsumenUid: currentUserId
                 });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
@@ -2084,6 +2587,14 @@
             statusDiv.style.color = "#6b7280";
 
             try {
+                // Rate limit
+                const rl = await cekRateLimitUlasan();
+                if (!rl.allowed) {
+                    statusDiv.textContent = "Terlalu banyak ulasan. Coba lagi beberapa saat.";
+                    statusDiv.style.color = "#dc2626";
+                    return;
+                }
+
                 const terverifikasi = await cekPernahOrderSelesai();
                 await addDoc(collection(db, "kedai", kedaiId, "ulasan"), {
                     rating: rating,
@@ -2091,7 +2602,8 @@
                     tanggal: new Date(),
                     namaPengulas: namaPenggunaSekarang,
                     disembunyikan: false,
-                    terverifikasi: terverifikasi
+                    terverifikasi: terverifikasi,
+                    konsumenUid: currentUserId
                 });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
@@ -2117,6 +2629,23 @@
                 statusDiv.textContent = "Gagal mengirim ulasan.";
                 statusDiv.style.color = "#dc2626";
             }
+        }
+
+        function getAvatarColor(nama) {
+            const palet = ['#0f766e', '#2563eb', '#16a34a', '#d97706', '#dc2626', '#7c3aed', '#db2777', '#64748b'];
+            const str = (nama || '?').toString();
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash = hash & hash;
+            }
+            return palet[Math.abs(hash) % palet.length];
+        }
+
+        function getAvatarInisial(nama) {
+            const str = (nama || '').trim();
+            if (!str) return '?';
+            return str.charAt(0).toUpperCase();
         }
 
         async function muatUlasan() {
@@ -2151,8 +2680,22 @@
                     const badgeVerif = data.terverifikasi === true
                         ? '<span style="display:inline-flex; align-items:center; gap:3px; background:#dcfce7; color:#166534; font-size:10px; font-weight:800; padding:2px 6px; border-radius:4px; margin-left:6px;">✅ Terverifikasi</span>'
                         : '';
+                    const inisial = getAvatarInisial(namaTampil);
+                    const warnaAvatar = getAvatarColor(namaTampil);
                     
-                    html += `<div class="review-card"><div class="review-header"><div class="review-name">${namaTampil}${badgeVerif}</div><div class="review-date">${tanggal}</div></div><div style="font-size:14px; margin-bottom:5px;">${stars}</div><div class="review-text">${data.komentar || '-'}</div></div>`;
+                    html += `<div class="review-card">
+                        <div class="review-body-wrap">
+                            <div class="review-avatar" style="background:${warnaAvatar};">${inisial}</div>
+                            <div class="review-body-right">
+                                <div class="review-header">
+                                    <div class="review-name">${namaTampil}${badgeVerif}</div>
+                                    <div class="review-date">${tanggal}</div>
+                                </div>
+                                <div style="font-size:14px; margin-bottom:5px;">${stars}</div>
+                                <div class="review-text">${data.komentar || '-'}</div>
+                            </div>
+                        </div>
+                    </div>`;
                 });
                 const rataRata = total / ulasanTampil.length;
                 summaryDiv.innerHTML = `<div class="rating-big">${rataRata.toFixed(1)}</div><div class="rating-stars">${'⭐'.repeat(Math.round(rataRata))}</div><div class="rating-count">Berdasarkan ${ulasanTampil.length} ulasan</div>`;
