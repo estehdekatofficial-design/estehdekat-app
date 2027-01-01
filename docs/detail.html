@@ -727,6 +727,7 @@
     </style>
 </head>
 <body>
+
     <div class="universal-modal-overlay" id="universalModal">
         <div class="universal-modal-box" id="universalModalBox">
             <span class="universal-modal-icon" id="universalModalIcon">✅</span>
@@ -1758,8 +1759,7 @@
             }
             tampilkanToast('👇 Pilih menu dulu ya, lalu klik + untuk menambah pesanan');
         };
-
-        window.prosesPesanan = async function() {
+                window.prosesPesanan = async function() {
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak bisa membuat pesanan ke lapak sendiri.');
                 keranjang = {};
@@ -1977,6 +1977,22 @@
             }
         }
 
+        async function cekPernahOrderSelesai() {
+            try {
+                if (!currentUserId) return false;
+                const q = query(
+                    collection(db, "kedai", kedaiId, "pesanan"),
+                    where("konsumenUid", "==", currentUserId),
+                    where("status", "==", "selesai")
+                );
+                const snap = await getDocs(q);
+                return !snap.empty;
+            } catch(e) {
+                console.warn("Gagal cek pesanan selesai:", e);
+                return false;
+            }
+        }
+
         window.kirimUlasan = async function() {
             if (isOwnerSendiri) {
                 bukaModal('error', 'Peringatan', 'Anda tidak dapat memberikan ulasan pada lapak sendiri.');
@@ -1998,12 +2014,14 @@
             statusDiv.style.color = "#6b7280";
 
             try {
+                const terverifikasi = await cekPernahOrderSelesai();
                 await addDoc(collection(db, "kedai", kedaiId, "ulasan"), {
                     rating: rating,
                     komentar: komentar,
                     tanggal: new Date(),
                     namaPengulas: namaPenggunaSekarang,
-                    disembunyikan: false
+                    disembunyikan: false,
+                    terverifikasi: terverifikasi
                 });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
@@ -2066,12 +2084,14 @@
             statusDiv.style.color = "#6b7280";
 
             try {
+                const terverifikasi = await cekPernahOrderSelesai();
                 await addDoc(collection(db, "kedai", kedaiId, "ulasan"), {
                     rating: rating,
                     komentar: komentar,
                     tanggal: new Date(),
                     namaPengulas: namaPenggunaSekarang,
-                    disembunyikan: false
+                    disembunyikan: false,
+                    terverifikasi: terverifikasi
                 });
 
                 const ulasanSnapshot = await getDocs(collection(db, "kedai", kedaiId, "ulasan"));
@@ -2128,8 +2148,11 @@
                     try { tanggal = data.tanggal ? data.tanggal.toDate().toLocaleDateString('id-ID') : '-'; } catch(e){}
                     
                     const namaTampil = data.namaPengulas || "Pengguna Anonim";
+                    const badgeVerif = data.terverifikasi === true
+                        ? '<span style="display:inline-flex; align-items:center; gap:3px; background:#dcfce7; color:#166534; font-size:10px; font-weight:800; padding:2px 6px; border-radius:4px; margin-left:6px;">✅ Terverifikasi</span>'
+                        : '';
                     
-                    html += `<div class="review-card"><div class="review-header"><div class="review-name">${namaTampil}</div><div class="review-date">${tanggal}</div></div><div style="font-size:14px; margin-bottom:5px;">${stars}</div><div class="review-text">${data.komentar || '-'}</div></div>`;
+                    html += `<div class="review-card"><div class="review-header"><div class="review-name">${namaTampil}${badgeVerif}</div><div class="review-date">${tanggal}</div></div><div style="font-size:14px; margin-bottom:5px;">${stars}</div><div class="review-text">${data.komentar || '-'}</div></div>`;
                 });
                 const rataRata = total / ulasanTampil.length;
                 summaryDiv.innerHTML = `<div class="rating-big">${rataRata.toFixed(1)}</div><div class="rating-stars">${'⭐'.repeat(Math.round(rataRata))}</div><div class="rating-count">Berdasarkan ${ulasanTampil.length} ulasan</div>`;
