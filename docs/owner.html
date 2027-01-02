@@ -248,34 +248,10 @@
         .chevron { font-size: 12px; color: #6b7280; transition: transform 0.2s; }
         .custom-select-trigger.active .chevron { transform: rotate(180deg); }
 
-        .bs-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 10050;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
-}
-.bs-overlay.show { opacity: 1; visibility: visible; }
-        .bottom-sheet-kategori {
-    position: fixed;
-    bottom: 0;
-    left: 0; right: 0;
-    background: white;
-    border-radius: 20px 20px 0 0;
-    z-index: 10051;
-    padding: 20px;
-    max-width: 500px;
-    margin: 0 auto;
-    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
-    transform: translateY(100%);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-}
-.bottom-sheet-kategori.show {
-    transform: translateY(0);
-}
+        .bs-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10050; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; }
+        .bs-overlay.show { opacity: 1; visibility: visible; }
+        .bottom-sheet-kategori { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-radius: 20px 20px 0 0; z-index: 10051; padding: 20px; max-width: 500px; margin: 0 auto; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); transform: translateY(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+        .bottom-sheet-kategori.show { transform: translateY(0); }
         .bs-handle { width: 40px; height: 5px; background: #d1d5db; border-radius: 5px; margin: 0 auto 20px auto; }
         .bs-title { font-size: 16px; font-weight: 800; color: #1e293b; margin-bottom: 15px; text-align: center; }
         .bs-option { display: flex; align-items: center; gap: 15px; padding: 15px; border-radius: 12px; cursor: pointer; margin-bottom: 8px; transition: background 0.2s, border 0.2s; border: 2px solid transparent; }
@@ -368,23 +344,7 @@
         .checklist-text.checked { text-decoration: line-through; color:#9ca3af; }
 
         .leaflet-control-attribution { display: none !important; }
-        .leaflet-container::after {
-            content: '© SegarDekat • Data © OpenStreetMap';
-            position: absolute;
-            bottom: 6px;
-            right: 10px;
-            font-size: 9.5px;
-            color: #6b7280;
-            background: rgba(255,255,255,0.9);
-            padding: 3px 8px;
-            border-radius: 6px;
-            z-index: 500;
-            font-family: system-ui, -apple-system, sans-serif;
-            pointer-events: none;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-            font-weight: 600;
-            white-space: nowrap;
-        }
+        .leaflet-container::after { content: '© SegarDekat • Data © OpenStreetMap'; position: absolute; bottom: 6px; right: 10px; font-size: 9.5px; color: #6b7280; background: rgba(255,255,255,0.9); padding: 3px 8px; border-radius: 6px; z-index: 500; font-family: system-ui, -apple-system, sans-serif; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.12); font-weight: 600; white-space: nowrap; }
 
         .nav-popup-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 10000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; padding: 16px; }
         .nav-popup-overlay.show { opacity: 1; visibility: visible; }
@@ -438,6 +398,28 @@
         .promo-warn-text { display: none; font-size: 11px; color: #92400e; background: #fef3c7; border: 1px dashed #f59e0b; padding: 6px 8px; border-radius: 6px; margin-top: 6px; }
         .promo-warn-text.show { display: block; }
         .form-group-promo-app { background: #fffbeb; border: 1.5px dashed #f59e0b; padding: 12px; border-radius: 10px; margin-bottom: 15px; position: relative; }
+
+        /* === JAM PER HARI FORM === */
+        .jam-perhari-row {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px;
+        }
+        .jam-perhari-hari {
+            width: 56px; flex-shrink: 0; font-weight: 700; color: #374151; font-size: 12px;
+        }
+        .jam-perhari-input {
+            flex: 1; min-width: 0;
+            padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px;
+            font-size: 12px; background: white; font-family: inherit;
+        }
+        .jam-perhari-input:disabled { background: #f3f4f6; color: #9ca3af; }
+        .jam-perhari-libur {
+            display: flex; align-items: center; gap: 4px;
+            font-size: 10.5px; color: #6b7280; flex-shrink: 0; cursor: pointer;
+            white-space: nowrap;
+        }
+        .jam-perhari-libur input { width: 14px; height: 14px; margin: 0; accent-color: #dc2626; }
+        .jam-perhari-sep { font-size: 11px; color: #9ca3af; }
     </style>
 </head>
 <body>
@@ -952,7 +934,14 @@
                 </div>
                 <input type="hidden" id="edit-kategori" value="es_teh">
             </div>
-            <div class="form-group"><label>Jam Operasional Normal</label><input type="text" id="edit-jam" placeholder="Cth: 10.00 - 21.00"></div>
+            <div class="form-group">
+                <label>Jam Operasional Per Hari</label>
+                <div id="jam-perhari-container" style="display:flex; flex-direction:column; gap:8px; background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:12px;">
+                    <!-- Diisi oleh JS renderJamPerHariForm() -->
+                </div>
+                <input type="hidden" id="edit-jam" value="">
+                <div style="font-size:11px; color:#6b7280; margin-top:6px;">💡 Kosongkan centang "Libur" untuk hari yang buka. Default: 08.00–21.00.</div>
+            </div>
 
             <div class="form-group">
                 <label>🎉 Promo Umum <span style="font-weight: 500; font-size: 11px; color: #9ca3af;">(berlaku semua channel, maks 60 karakter)</span></label>
@@ -1398,6 +1387,60 @@ const SITUASIONAL_DEFAULT = {
     badgeTeks: '🌙 RAMADAN', warnaBadge: '#fef3c7', warnaTeks: '#92400e'
 };
 let situasionalData = { ...SITUASIONAL_DEFAULT };
+
+// === JAM PER HARI FORM ===
+function renderJamPerHariForm(existingData) {
+    const container = document.getElementById('jam-perhari-container');
+    if (!container) return;
+    const hari = [
+        { key: 'senin', label: 'Senin' },
+        { key: 'selasa', label: 'Selasa' },
+        { key: 'rabu', label: 'Rabu' },
+        { key: 'kamis', label: 'Kamis' },
+        { key: 'jumat', label: 'Jumat' },
+        { key: 'sabtu', label: 'Sabtu' },
+        { key: 'minggu', label: 'Minggu' }
+    ];
+    let html = '';
+    hari.forEach(h => {
+        const d = (existingData && existingData[h.key]) || {};
+        const buka = d.buka || '08:00';
+        const tutup = d.tutup || '21:00';
+        const libur = d.libur === true;
+        html += `<div class="jam-perhari-row" data-hari="${h.key}">
+            <div class="jam-perhari-hari">${h.label}</div>
+            <input type="time" class="jam-perhari-input jam-input-buka" value="${buka}" ${libur ? 'disabled' : ''}>
+            <span class="jam-perhari-sep">–</span>
+            <input type="time" class="jam-perhari-input jam-input-tutup" value="${tutup}" ${libur ? 'disabled' : ''}>
+            <label class="jam-perhari-libur">
+                <input type="checkbox" class="jam-input-libur" ${libur ? 'checked' : ''} onchange="toggleJamLibur('${h.key}', this.checked)">
+                Libur
+            </label>
+        </div>`;
+    });
+    container.innerHTML = html;
+}
+
+window.toggleJamLibur = function(hariKey, isLibur) {
+    const row = document.querySelector(`.jam-perhari-row[data-hari="${hariKey}"]`);
+    if (!row) return;
+    const buka = row.querySelector('.jam-input-buka');
+    const tutup = row.querySelector('.jam-input-tutup');
+    buka.disabled = isLibur;
+    tutup.disabled = isLibur;
+};
+
+function ambilJamPerHariDariForm() {
+    const result = {};
+    document.querySelectorAll('.jam-perhari-row').forEach(row => {
+        const hariKey = row.dataset.hari;
+        const buka = row.querySelector('.jam-input-buka').value;
+        const tutup = row.querySelector('.jam-input-tutup').value;
+        const libur = row.querySelector('.jam-input-libur').checked;
+        result[hariKey] = { buka: buka || '', tutup: tutup || '', libur: libur };
+    });
+    return result;
+}
 
 function getIndukId() {
     if (daftarCabang && daftarCabang.length > 0) {
@@ -2265,7 +2308,7 @@ window.bukaModalUbahPassword = function() {
         catch(error){ window.eksekusiModal=fungsiEksekusiAsli; bukaModal('error','Gagal', pesanErrorRamah(error)); }
     };
 };
-    window.ubahStatus = async function() {
+            window.ubahStatus = async function() {
         const isOpen=document.getElementById('toggle-buka').checked;
         const desc=document.getElementById('desc-status');
         desc.textContent = isOpen?"Sedang Buka":"Sedang Tutup";
@@ -2460,7 +2503,7 @@ window.bukaModalUbahPassword = function() {
             document.getElementById('edit-kabupaten').value = '';
             document.getElementById('edit-wa').value = '';
             document.getElementById('edit-kategori').value = 'es_teh';
-            document.getElementById('edit-jam').value = '';
+            renderJamPerHariForm(null);
             document.getElementById('edit-kurir').checked = false;
             document.getElementById('input-kurir-container').style.display = 'none';
             document.getElementById('edit-radius').value = '';
@@ -2493,7 +2536,7 @@ window.bukaModalUbahPassword = function() {
         else if(currentKat==='es_kekinian'){icon='🧋';label='Aneka Es Kekinian';}
         else if(currentKat==='lainnya'){icon='🥤';label='Lainnya';}
         document.getElementById('selectedCategoryText').innerHTML = `<span style="margin-right:8px;">${icon}</span> ${label}`;
-        document.getElementById('edit-jam').value = dataKedaiSekarang.jamOperasional||'';
+        renderJamPerHariForm(dataKedaiSekarang.jamOperasionalPerHari || null);
         const isKurir=dataKedaiSekarang.hasKurir||false;
         document.getElementById('edit-kurir').checked = isKurir;
         document.getElementById('input-kurir-container').style.display = isKurir?'block':'none';
@@ -2591,7 +2634,19 @@ window.bukaModalUbahPassword = function() {
         const kabupaten=document.getElementById('edit-kabupaten').value.trim();
         const wa=document.getElementById('edit-wa').value.trim();
         const kategori=document.getElementById('edit-kategori').value;
-        const jam=document.getElementById('edit-jam').value.trim();
+        // === JAM PER HARI: validasi & ambil data ===
+        const jamPerHari = ambilJamPerHariDariForm();
+        const semuaHari = Object.keys(jamPerHari);
+        let adaYangKosong = false;
+        for (const h of semuaHari) {
+            const d = jamPerHari[h];
+            if (!d.libur && (!d.buka || !d.tutup)) { adaYangKosong = true; break; }
+        }
+        if (adaYangKosong) {
+            bukaModal('error','Jam Belum Lengkap','Isi jam buka dan tutup untuk hari yang tidak libur, atau centang "Libur".');
+            return;
+        }
+
         const placeId=document.getElementById('edit-place-id').value.trim();
         const hasKurir=document.getElementById('edit-kurir').checked;
         const radiusKurir=document.getElementById('edit-radius').value;
@@ -2629,8 +2684,24 @@ window.bukaModalUbahPassword = function() {
 
         const isOwnerBaru = !currentUserUid;
 
+        // Hitung ringkasan jamOperasional dari jamPerHari (backward compat)
+        const hariUrut = ['senin','selasa','rabu','kamis','jumat','sabtu','minggu'];
+        const ringkasanPerHari = hariUrut.map(h => jamPerHari[h]).filter(d => d && !d.libur && d.buka && d.tutup);
+        let jamRingkasan = '';
+        if (ringkasanPerHari.length === 0) {
+            jamRingkasan = '';
+        } else {
+            const semuaSama = ringkasanPerHari.every(d => d.buka === ringkasanPerHari[0].buka && d.tutup === ringkasanPerHari[0].tutup);
+            if (semuaSama) {
+                jamRingkasan = `${ringkasanPerHari[0].buka.replace(':','.')} - ${ringkasanPerHari[0].tutup.replace(':','.')}`;
+            } else {
+                jamRingkasan = 'Bervariasi per hari';
+            }
+        }
+
         let payload = {
-            nama, alamat, kecamatan, kabupaten, kategori, jamOperasional: jam,
+            nama, alamat, kecamatan, kabupaten, kategori, jamOperasional: jamRingkasan,
+            jamOperasionalPerHari: jamPerHari,
             latitude: pendingLat, longitude: pendingLng,
             ownerUid: currentOwnerUid,
             hasKurir, radiusKurir, ongkirKurir,
