@@ -871,20 +871,20 @@
         // ===== VERIFIKASI OWNER ====================================
         // ============================================================
         window.toggleVerifikasiOwner = async function(idKedai, currentStatus) {
-            const statusBaru = !currentStatus;
-            try {
-                await updateDoc(doc(db, "kedai", idKedai), {
-                    ownerTerverifikasi: statusBaru
-                });
-                const idx = daftarKedaiCache.findIndex(k => k.id === idKedai);
-                if (idx >= 0) daftarKedaiCache[idx].ownerTerverifikasi = statusBaru;
-                renderDaftarLapak();
-                bukaModal('info', 'Berhasil', statusBaru ? 'Lapak berhasil diverifikasi. Badge "Terverifikasi" akan tampil di detail.' : 'Verifikasi lapak dicabut.');
-            } catch(e) {
-                console.error('Gagal verifikasi owner:', e);
-                alert('Gagal: ' + e.message);
-            }
-        };
+    const statusBaru = !currentStatus;
+    try {
+        await updateDoc(doc(db, "kedai", idKedai), {
+            ownerTerverifikasi: statusBaru
+        });
+        const idx = daftarKedaiCache.findIndex(k => k.id === idKedai);
+        if (idx >= 0) daftarKedaiCache[idx].ownerTerverifikasi = statusBaru;
+        renderDaftarLapak();
+        alert(statusBaru ? '✅ Lapak berhasil diverifikasi. Badge "Terverifikasi" tampil di detail.' : 'Verifikasi lapak dicabut.');
+    } catch(e) {
+        console.error('Gagal verifikasi owner:', e);
+        alert('Gagal: ' + e.message);
+    }
+};
 
         // ============================================================
         // ===== MODAL ATUR TIER =====================================
